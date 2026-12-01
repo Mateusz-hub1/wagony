@@ -79,4 +79,5 @@ macOS, przeglądarka Chrome/Safari. Podgląd lokalny: python3 -m http.server 800
 Zasady pracy
 Po każdym etapie uruchom stronę lokalnie (np. npx serve albo python -m http.server) i sprawdź, czy działa.
 Rób małe commity z opisami po polsku.
+Przed commitem uruchom node tools/check-data.mjs (to samo sprawdza GitHub Actions). Strona ma Content-Security-Policy (meta w index.html): bez skryptów i stylów inline, bez zewnętrznych adresów; po zmianie importmapy przelicz skrót (node tools/check-data.mjs --hash). Tekst z JSON wstawiaj przez textContent albo esc().
 Strona będzie publiczna (link), więc nie umieszczaj żadnych danych wewnętrznych firmy.

@@ -1,5 +1,7 @@
 # Atlas budowy wagonów towarowych
 
+[![Sprawdzenie danych](https://github.com/Mateusz-hub1/wagony/actions/workflows/sprawdzenie.yml/badge.svg)](https://github.com/Mateusz-hub1/wagony/actions/workflows/sprawdzenie.yml)
+
 Interaktywna strona do nauki i sprawdzania budowy wagonów towarowych (węglarki, wagony samowyładowcze, platformy). Wybierasz typ wagonu, a potem klikasz jego części w widoku 3D i rozkładasz je coraz głębiej, aż do pojedynczych elementów, np. wagon › wózek Y25 › zestaw kołowy › maźnica › łożysko. Przy każdej części jest opis: do czego służy, z czego się składa, typowe uszkodzenia, wymiary graniczne i przepisy.
 
 Strona jest przeznaczona dla pracowników biurowych serwisu naprawy wagonów – na komputer z myszką (Chrome lub Edge), działa też na telefonie (iPhone, Android, pionowo i poziomo).
@@ -46,6 +48,16 @@ python3 -m http.server 8000
 ```
 
 i w przeglądarce: http://localhost:8000
+
+## Sprawdzenie danych
+
+Przed commitem (i automatycznie w GitHub Actions przy każdym pushu i pull requeście):
+
+```
+node tools/check-data.mjs
+```
+
+Skrypt (Node 22 lub nowszy, bez instalowania pakietów i bez przeglądarki) sprawdza: poprawność wszystkich plików JSON, odwołania `ref` i `opis_wspolny`, id części (tylko `a-z`, `0-9`, `_`, bez polskich znaków), zgodność drzewa części z builderami 3D (każda część ma builder, gniazda buildera = id dzieci), brak ścieżek zaczynających się od `/` oraz skrót importmapy w Content-Security-Policy.
 
 ## Budowa projektu
 

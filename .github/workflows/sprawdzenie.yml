@@ -1,0 +1,20 @@
+# Sprawdzenie danych JSON i zgodności z kodem 3D (tools/check-data.mjs)
+# przy każdym pushu i pull requeście.
+name: Sprawdzenie danych
+
+on: [push, pull_request]
+
+# najmniejsze uprawnienia: tylko odczyt repozytorium
+permissions:
+  contents: read
+
+jobs:
+  sprawdzenie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Sprawdź dane i buildery
+        run: node tools/check-data.mjs

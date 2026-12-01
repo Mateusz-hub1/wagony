@@ -1,0 +1,219 @@
+// Sprawdzenie danych i kodu bez przeglądarki (uruchamiane też w GitHub Actions).
+//   node tools/check-data.mjs          – wszystkie kontrole
+//   node tools/check-data.mjs --hash   – tylko wypisz skrót sha256 importmapy (do CSP w index.html)
+//
+// Kontrole:
+//   1. każdy plik data/**/*.json jest poprawnym JSON-em
+//   2. data/wagons.json: pliki danych i moduły wagonów istnieją
+//   3. "ref" i "opis_wspolny" wskazują istniejący plik i istniejący szablon / opis
+//   4. id części: tylko małe litery łacińskie, cyfry i "_" (bez polskich znaków), bez powtórzeń wśród rodzeństwa
+//   5. zgodność z builderami: każda część ma builder, gniazda buildera = id dzieci w JSON
+//   6. żadna ścieżka nie zaczyna się od "/" (strona działa w podkatalogu GitHub Pages)
+//   7. skrót importmapy w Content-Security-Policy zgadza się z jej treścią
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { resolve, relative, join } from 'node:path';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import * as nodeModule from 'node:module';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const rel = (p) => relative(ROOT, p);
+const errors = [];
+const err = (msg) => errors.push(msg);
+
+// ---------- pomocnicze ----------
+function filesIn(dir, ext) {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) out.push(...filesIn(p, ext));
+    else if (name.endsWith(ext)) out.push(p);
+  }
+  return out.sort();
+}
+
+// Przechodzi po wszystkich obiektach w JSON-ie: fn(obiekt, ścieżka w pliku)
+function eachObject(v, fn, where = '') {
+  if (Array.isArray(v)) v.forEach((x, i) => eachObject(x, fn, `${where}[${i}]`));
+  else if (v && typeof v === 'object') {
+    fn(v, where);
+    for (const [k, x] of Object.entries(v)) eachObject(x, fn, where ? `${where}.${k}` : k);
+  }
+}
+
+function importmapOf(html) {
+  return html.match(/<script type="importmap">([\s\S]*?)<\/script>/)?.[1];
+}
+const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('base64');
+
+const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
+
+if (process.argv.includes('--hash')) {
+  console.log(`'sha256-${sha256(importmapOf(html) ?? '')}'`);
+  process.exit(0);
+}
+
+// ---------- 1. poprawność JSON ----------
+const data = new Map(); // ścieżka względem data/ -> treść
+for (const f of filesIn(join(ROOT, 'data'), '.json')) {
+  try {
+    data.set(relative(join(ROOT, 'data'), f).split('\\').join('/'), JSON.parse(readFileSync(f, 'utf8')));
+  } catch (e) {
+    err(`[json] ${rel(f)}: ${e.message}`);
+  }
+}
+
+// ---------- 6. ścieżki zaczynające się od "/" ----------
+const PATH_KEYS = ['ref', 'opis_wspolny', 'plik', 'modul', 'model'];
+for (const [file, json] of data) {
+  eachObject(json, (o, where) => {
+    for (const k of PATH_KEYS) {
+      if (typeof o[k] === 'string' && o[k].startsWith('/')) err(`[ścieżka] data/${file} ${where}.${k}: "${o[k]}" zaczyna się od "/"`);
+    }
+  });
+}
+const map = importmapOf(html);
+if (!map) err('[importmapa] brak <script type="importmap"> w index.html');
+else {
+  try {
+    for (const [k, v] of Object.entries(JSON.parse(map).imports ?? {})) {
+      if (v.startsWith('/') || /^[a-z]+:/i.test(v)) err(`[ścieżka] index.html importmapa "${k}": "${v}" – ma być ścieżka względna (./...)`);
+    }
+  } catch (e) { err(`[importmapa] niepoprawny JSON: ${e.message}`); }
+}
+const codeFiles = [join(ROOT, 'index.html'), ...filesIn(join(ROOT, 'src'), '.js'), ...filesIn(join(ROOT, 'css'), '.css')];
+const ABS = [
+  /\b(?:src|href)\s*=\s*["']\/(?!\/)/g,                       // atrybuty HTML
+  /\b(?:from|import)\s*\(?\s*["']\/(?!\/)/g,                 // importy modułów
+  /\b(?:fetch|new URL|loadJSON)\s*\(\s*[`"']\/(?!\/)/g,       // adresy w kodzie
+  /url\(\s*["']?\/(?!\/)/g,                                  // CSS
+];
+for (const f of codeFiles) {
+  const lines = readFileSync(f, 'utf8').split('\n');
+  lines.forEach((line, i) => {
+    if (ABS.some((re) => { re.lastIndex = 0; return re.test(line); })) {
+      err(`[ścieżka] ${rel(f)}:${i + 1}: ścieżka zaczyna się od "/": ${line.trim().slice(0, 100)}`);
+    }
+  });
+}
+
+// ---------- 7. skrót importmapy w CSP ----------
+const csp = html.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"/i)?.[1];
+if (!csp) err('[csp] brak meta Content-Security-Policy w index.html');
+else if (map != null) {
+  const h = `'sha256-${sha256(map)}'`;
+  if (!csp.includes(h)) err(`[csp] skrót importmapy w CSP nie pasuje. Wpisz w script-src: ${h} (node tools/check-data.mjs --hash)`);
+}
+
+// ---------- 2. wagons.json ----------
+const wagons = data.get('wagons.json')?.wagony ?? [];
+if (!wagons.length) err('[wagony] data/wagons.json: brak listy "wagony"');
+for (const w of wagons) {
+  if (!data.has(w.plik)) err(`[wagony] ${w.id}: brak pliku data/${w.plik}`);
+  if (w.modul && !existsSync(join(ROOT, w.modul))) err(`[wagony] ${w.id}: brak modułu ${w.modul}`);
+}
+
+// ---------- 3. ref i opis_wspolny (wszystkie wystąpienia, także w nieużywanych szablonach) ----------
+for (const [file, json] of data) {
+  eachObject(json, (o, where) => {
+    if (typeof o.ref === 'string') {
+      const [f, anchor] = o.ref.split('#');
+      const comp = data.get(f);
+      if (!comp) err(`[ref] data/${file} ${where}: "${o.ref}" – brak pliku data/${f}`);
+      else if (anchor ? !comp.szablony?.[anchor] : !comp.drzewo) {
+        err(`[ref] data/${file} ${where}: "${o.ref}" – brak ${anchor ? `szablonu "${anchor}"` : 'drzewa'} w data/${f}`);
+      }
+    }
+    if (typeof o.opis_wspolny === 'string') {
+      const [f, anchor] = o.opis_wspolny.split('#');
+      const comp = data.get(f);
+      if (!comp) err(`[opis_wspolny] data/${file} ${where}: "${o.opis_wspolny}" – brak pliku data/${f}`);
+      else if (!anchor || !comp.opisy?.[anchor]) err(`[opis_wspolny] data/${file} ${where}: "${o.opis_wspolny}" – brak opisu "${anchor}" w data/${f}`);
+    }
+  });
+}
+
+// ---------- 4. id części (w surowych danych: drzewo, szablony, "bez", "nadpisz") ----------
+const ID_RE = /^[a-z0-9_]+$/;
+const badId = (id) => typeof id !== 'string' || !ID_RE.test(id);
+for (const [file, json] of data) {
+  if (file === 'wagons.json') {
+    for (const w of wagons) if (badId(w.id)) err(`[id] data/wagons.json: niepoprawne id "${w.id}"`);
+    continue;
+  }
+  eachObject({ drzewo: json.drzewo, szablony: json.szablony }, (o, where) => {
+    if ('id' in o && badId(o.id)) err(`[id] data/${file} ${where}: niepoprawne id "${o.id}" (dozwolone: a-z, 0-9, _)`);
+    for (const id of o.bez ?? []) if (badId(id)) err(`[id] data/${file} ${where}.bez: niepoprawne id "${id}"`);
+    for (const id of Object.keys(o.nadpisz ?? {})) if (badId(id)) err(`[id] data/${file} ${where}.nadpisz: niepoprawne id "${id}"`);
+    if (Array.isArray(o.children)) {
+      const seen = new Set();
+      for (const c of o.children) {
+        if (c.id && seen.has(c.id)) err(`[id] data/${file} ${where}: powtórzone id "${c.id}" wśród rodzeństwa`);
+        seen.add(c.id);
+      }
+    }
+  });
+}
+
+// ---------- 5. zgodność drzewa części z builderami ----------
+// Wczytujemy dane tym samym kodem co strona (src/engine/dataLoader.js).
+// Potrzebne zastępniki: document.baseURI i fetch czytający pliki z dysku.
+// mapowanie "three" -> vendor/three (jak importmapa); registerHooks w nowszym Node, register w starszym
+const loaderUrl = pathToFileURL(join(ROOT, 'tools/three-loader.mjs')).href;
+if (nodeModule.registerHooks) nodeModule.registerHooks({ resolve: (await import(loaderUrl)).resolve });
+else nodeModule.register(loaderUrl);
+globalThis.document ??= { baseURI: pathToFileURL(ROOT + '/').href };
+globalThis.fetch = async (url) => {
+  const p = fileURLToPath(url);
+  const ok = existsSync(p);
+  return { ok, status: ok ? 200 : 404, json: async () => JSON.parse(readFileSync(p, 'utf8')) };
+};
+// ostrzeżenia z dataLoader.js ("[dane] Brak ...") traktujemy jako błędy
+const origWarn = console.warn;
+let warnPrefix = '';
+console.warn = (...a) => {
+  const msg = a.map(String).join(' ');
+  if (msg.startsWith('[dane]')) err(`${warnPrefix}${msg}`);
+  else origWarn(...a);
+};
+
+const { loadWagonData, walk } = await import(pathToFileURL(join(ROOT, 'src/engine/dataLoader.js')).href);
+let builderChecked = 0;
+for (const w of wagons) {
+  if (!data.has(w.plik) || !w.modul) continue;
+  warnPrefix = `[${w.id}] `;
+  let root, builders;
+  try {
+    root = await loadWagonData(w.plik);
+    ({ builders } = await import(pathToFileURL(join(ROOT, w.modul)).href));
+  } catch (e) {
+    err(`[${w.id}] nie udało się wczytać danych lub modułu: ${e.message ?? e}`);
+    continue;
+  }
+  if (!builders) { err(`[${w.id}] ${w.modul} nie eksportuje "builders"`); continue; }
+  for (const node of walk(root)) {
+    // ścieżki bez polskich znaków i bez powtórzeń wśród rodzeństwa (po rozwinięciu ref i szablonów)
+    if (badId(node.id)) err(`[${w.id}] ${node.path}: niepoprawne id "${node.id}"`);
+    const ids = node.children.map((c) => c.id);
+    for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) err(`[${w.id}] ${node.path}: powtórzone id dziecka "${id}"`);
+
+    if (node.model) continue; // część z pliku .glb – gniazda są w pliku, nie w kodzie
+    const build = builders[node.typ];
+    if (!build) { err(`[${w.id}] ${node.path}: brak buildera dla typu "${node.typ}"`); continue; }
+    let obj;
+    try { obj = build(node); } catch (e) { err(`[${w.id}] ${node.path}: builder "${node.typ}" rzucił wyjątek: ${e.message}`); continue; }
+    const slots = obj?.userData?.slots ?? {};
+    for (const id of ids) if (!slots[id]) err(`[${w.id}] ${node.path}: builder "${node.typ}" nie ma gniazda dla "${id}"`);
+    for (const id of Object.keys(slots)) if (!ids.includes(id)) err(`[${w.id}] ${node.path}: gniazdo "${id}" w "${node.typ}" nie ma części w JSON`);
+    builderChecked++;
+  }
+}
+console.warn = origWarn;
+
+// ---------- wynik ----------
+if (errors.length) {
+  console.error(`Znaleziono błędy (${errors.length}):`);
+  for (const e of errors) console.error(' - ' + e);
+  process.exit(1);
+}
+console.log(`OK: ${data.size} plików JSON, ${wagons.length} wagonów, ${builderChecked} części sprawdzonych z builderami.`);
