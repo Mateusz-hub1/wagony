@@ -52,12 +52,65 @@ async function route() {
     showError(e);
     return;
   }
-  const id = location.hash.slice(1);
+  // Adres: #<wagon> albo #<wagon>/<ścieżka części>, np. #eaos/wozek_1/zestaw_1/maznica_1
+  let id, partPath;
+  try {
+    [id, ...partPath] = decodeURIComponent(location.hash.slice(1)).split('/');
+  } catch { id = ''; partPath = []; } // uszkodzony adres – ekran wyboru
+  partPath = partPath.filter(Boolean).join('/');
   // w trybie ?debug można otworzyć też wagon jeszcze nieaktywny (do sprawdzania w trakcie budowy)
   const debug = new URLSearchParams(location.search).has('debug');
   const w = list.wagony.find((x) => x.id === id && (x.aktywny || (debug && x.modul)));
-  if (w) await openWagon(w);
-  else showSelect(list);
+  if (!w) { showSelect(list); return; }
+  // ten sam wagon już otwarty: tylko przejście do części, bez ponownego budowania modelu
+  if (current?.wagon.id !== w.id) await openWagon(w);
+  if (!current || current.wagon.id !== w.id) return; // błąd wczytywania albo w międzyczasie inny adres
+  if (partPath) {
+    const node = findPart(current.root, partPath);
+    if (node) goToPart(node);
+    else { toast('Nie znaleziono części z linku – pokazuję cały wagon.'); syncHash(); }
+  }
+}
+
+// Część o ścieżce (bez nazwy wagonu na początku), np. "wozek_1/zestaw_1/maznica_1"
+function findPart(root, partPath) {
+  const full = `${root.path}/${partPath}`;
+  for (const n of walk(root)) if (n.path === full) return n;
+  return null;
+}
+
+// Adres części do linku: #eaos/wozek_1/zestaw_1/maznica_1 (cały wagon: #eaos)
+function hashFor(node) {
+  const rest = node.path.split('/').slice(1).join('/');
+  return `#${current.wagon.id}${rest ? `/${rest}` : ''}`;
+}
+
+// Pasek adresu pokazuje bieżącą część (bez nowego wpisu w historii i bez zdarzenia hashchange)
+function syncHash() {
+  const { nav } = current;
+  const h = hashFor(nav.selected ?? nav.focus);
+  if (location.hash !== h) history.replaceState(null, '', h);
+}
+
+// „Kopiuj link” w karcie części: adres strony bez parametrów (?debug, ?theme) + ścieżka części
+async function copyLink(node) {
+  const url = `${location.origin}${location.pathname}${hashFor(node)}`;
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    // zapas (np. przeglądarka bez dostępu do schowka): zaznaczony tekst w ukrytym polu
+    const t = document.createElement('textarea');
+    t.value = url;
+    t.setAttribute('readonly', '');
+    t.className = 'offscreen';
+    document.body.appendChild(t);
+    t.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { /* nic */ }
+    t.remove();
+    if (!ok) { toast(`Skopiuj ręcznie: ${url}`, 8000); return; }
+  }
+  toast('Skopiowano link do części');
 }
 
 function showSelect(list) {
@@ -169,7 +222,7 @@ async function openWagon(w) {
     const toolbar = new Toolbar($('#toolbar'), nav, makeActions(nav), { back: $('#btn-back') });
     const status = new StatusBar($('#statusbar'), w.seria, root);
     $('#tree-count').textContent = `${status.total} części`;
-    current = { root, nav, animator, tree, toolbar, status, model, builders: mod.builders, flyAfterBuild: null };
+    current = { wagon: w, root, nav, animator, tree, toolbar, status, model, builders: mod.builders, flyAfterBuild: null };
     search.setRoot(root);
 
     picker ??= new Picker(viewer, nav, { onDoubleClick: (n) => onDoubleClick(n) });
@@ -216,7 +269,8 @@ function onChange(kind) {
   tree.update();
   toolbar.update();
   current.status.update(nav);
-  renderInfo($('#info-content'), nav.selected ?? nav.focus, nav);
+  renderInfo($('#info-content'), nav.selected ?? nav.focus, nav, { onCopyLink: copyLink });
+  syncHash();
   renderBreadcrumb($('#breadcrumb'), nav);
   if (kind === 'focus' || kind === 'explode') viewer.flyToBox(targetBox(nav.focus));
   if (kind === 'reset') viewer.resetCamera(targetBox(nav.root));
@@ -335,10 +389,10 @@ function frame(dt) {
 }
 
 let toastTimer = null;
-function toast(msg) {
+function toast(msg, ms = 2500) {
   const t = $('#toast');
   t.textContent = msg;
   t.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.hidden = true; }, 2500);
+  toastTimer = setTimeout(() => { t.hidden = true; }, ms);
 }

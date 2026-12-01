@@ -53,6 +53,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+.offscreen { position: fixed; left: -9999px; top: 0; opacity: 0; }
 
 html, body { height: 100%; margin: 0; }
 body {

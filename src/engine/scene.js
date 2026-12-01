@@ -182,6 +182,15 @@ export class Viewer {
       toPos: sphere.center.clone().addScaledVector(viewDir, dist), toTarget: sphere.center.clone(),
     };
     this.setShadowArea(sphere.center, sphere.radius * 1.3);
+    // bez animacji (np. pierwszy widok wagonu): kamera od razu na miejscu, żeby kolejny przelot
+    // (np. do części z linku) startował z właściwego kierunku
+    if (duration < 0.01) {
+      this.camera.position.copy(this.fly.toPos);
+      this.controls.target.copy(this.fly.toTarget);
+      this.camera.lookAt(this.controls.target);
+      this.fly = null;
+      this.invalidate();
+    }
   }
 
   resetCamera(box, duration = 0.9) { this.flyToBox(box, { dir: DEFAULT_DIR, duration }); }
