@@ -46,6 +46,7 @@ export class Search {
         node, pl,
         en: node.opis.nazwa_en ?? '',
         id: node.id,
+        ok: node.opis.status === 'zweryfikowane', // plakietka tylko dla zweryfikowanych
         path: node.path.split('/').slice(1).join('/') || node.id, // bez nazwy wagonu na początku
         fpl: fold(pl), fen: fold(node.opis.nazwa_en), fid: fold(node.path),
         depth: node.path.split('/').length,
@@ -102,7 +103,7 @@ export class Search {
     } else {
       r.innerHTML = this.shown.map((it, i) => `
         <li role="option" data-i="${i}"${i === this.active ? ' class="active"' : ''}>
-          <div class="r-name"><span class="r-pl">${mark(it.pl, it.fpl, words)}</span>${it.en ? `<span class="r-en">${mark(it.en, it.fen, words)}</span>` : ''}</div>
+          <div class="r-name"><span class="r-pl">${mark(it.pl, it.fpl, words)}</span>${it.en ? `<span class="r-en">${mark(it.en, it.fen, words)}</span>` : ''}${it.ok ? '<span class="status ok">zweryfikowane</span>' : ''}</div>
           <div class="r-path">${esc(it.path)}</div>
         </li>`).join('')
         + (total > this.shown.length ? `<li class="empty">… i ${total - this.shown.length} więcej – dopisz więcej liter</li>` : '');

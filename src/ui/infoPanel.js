@@ -30,8 +30,7 @@ function saveClosed() {
 export function renderInfo(el, node, nav, { onCopyLink } = {}) {
   if (!node) { el.innerHTML = ''; return; }
   const o = node.opis;
-  // Status „do weryfikacji” zostaje w danych JSON, ale nie jest wyświetlany.
-  // Plakietkę pokazujemy tylko dla opisów już sprawdzonych.
+  // Plakietka statusu tylko przy „zweryfikowane”; przy każdym innym statusie nic się nie wyświetla.
   const status = o.status === 'zweryfikowane' ? '<span class="status ok">zweryfikowane</span>' : '';
 
   let html = `<div class="sheet-head">

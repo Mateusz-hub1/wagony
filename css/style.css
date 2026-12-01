@@ -143,6 +143,7 @@ kbd {
 #search-results .r-pl { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #search-results .r-en { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #search-results .r-path { font-family: var(--mono); font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#search-results .status { margin-left: auto; flex: none; font-size: 10px; padding: 0 4px; align-self: center; }
 #search-results mark { background: none; color: var(--accent-text); }
 #search-results .empty { color: var(--muted); cursor: default; }
 

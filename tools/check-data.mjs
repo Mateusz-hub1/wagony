@@ -1,6 +1,8 @@
 // Sprawdzenie danych i kodu bez przeglądarki (uruchamiane też w GitHub Actions).
 //   node tools/check-data.mjs          – wszystkie kontrole
 //   node tools/check-data.mjs --hash   – tylko wypisz skrót sha256 importmapy (do CSP w index.html)
+//   node tools/check-data.mjs --zweryfikuj <seria>  – status "zweryfikowane" we wszystkich opisach serii
+//                                       (albo --zweryfikuj components/<plik> dla wspólnego podzespołu)
 //
 // Kontrole:
 //   1. każdy plik data/**/*.json jest poprawnym JSON-em
@@ -13,7 +15,7 @@
 //   8. bez atrybutów style="..." w index.html (CSP blokuje style inline)
 //   9. ikony: każda ikona użyta w kodzie (#i-nazwa, icon('nazwa'), iconHTML('nazwa')) jest w assets/icons.svg
 //  10. data/wagons.json: pole "sylwetka" ma znany rodzaj (src/ui/silhouette.js)
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, relative, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -53,6 +55,36 @@ const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
 if (process.argv.includes('--hash')) {
   console.log(`'sha256-${sha256(importmapOf(html) ?? '')}'`);
+  process.exit(0);
+}
+
+// ---------- --zweryfikuj <seria> ----------
+// Ustawia status "zweryfikowane" we wszystkich opisach jednej serii (np. eas -> data/eas.json)
+// albo wspólnego pliku (np. components/pudlo -> data/components/pudlo.json). Inne kontrole nie są wtedy uruchamiane.
+const zIdx = process.argv.indexOf('--zweryfikuj');
+if (zIdx >= 0) {
+  const arg = process.argv[zIdx + 1];
+  const list = JSON.parse(readFileSync(join(ROOT, 'data/wagons.json'), 'utf8')).wagony ?? [];
+  const w = list.find((x) => x.id === arg);
+  const file = w ? w.plik : arg && /^components\/[a-z0-9_]+$/.test(arg.replace(/\.json$/, '')) ? `${arg.replace(/\.json$/, '')}.json` : null;
+  if (!file || !existsSync(join(ROOT, 'data', file))) {
+    console.error(`Nieznana seria "${arg ?? ''}". Podaj jedną z: ${list.map((x) => x.id).join(', ')} albo components/<plik>.`);
+    process.exit(1);
+  }
+  // Podmiana tylko wartości "status" w tekście pliku – reszta formatowania zostaje bez zmian
+  // (status występuje tylko w opisach: "opisy" i "nadpisz" → "opis")
+  const p = join(ROOT, 'data', file);
+  const text = readFileSync(p, 'utf8');
+  let changed = 0, all = 0;
+  const out = text.replace(/("status"\s*:\s*)"([^"]*)"/g, (m, key, val) => {
+    all++;
+    if (val === 'zweryfikowane') return m;
+    changed++;
+    return `${key}"zweryfikowane"`;
+  });
+  JSON.parse(out); // zabezpieczenie: plik nadal musi być poprawnym JSON-em
+  if (changed) writeFileSync(p, out);
+  console.log(`data/${file}: zmieniono status na "zweryfikowane" w ${changed} z ${all} opisów.`);
   process.exit(0);
 }
 
