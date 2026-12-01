@@ -412,14 +412,14 @@ html, body { overscroll-behavior: none; }
 
   /* drzewo części: menu wysuwane z lewej */
   #tree-panel {
-    position: fixed; top: 0; left: 0; bottom: 0; z-index: 30;
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 46; /* nad paskiem górnym (z-index 40) */
     width: min(85vw, 360px);
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
     transform: translateX(-100%); transition: transform .2s ease;
   }
   .panel-head { height: 44px; }
   body.tree-open #tree-panel { transform: none; border-right: 1px solid var(--line-strong); }
-  body.tree-open #tree-backdrop { display: block !important; position: fixed; inset: 0; z-index: 25; background: rgba(0,0,0,.45); }
+  body.tree-open #tree-backdrop { display: block !important; position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,.45); }
   #tree-resizer { display: none; }
   .tree .row { height: 40px; }
   .tree .caret { width: 32px; height: 40px; }
