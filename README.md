@@ -25,8 +25,12 @@ Strona jest przeznaczona dla pracowników biurowych serwisu naprawy wagonów –
 | Res | platforma z opuszczanymi burtami i kłonicami |
 | Sgs | platforma do kontenerów (do 60 stóp), zaczepy stałe i składane |
 | Sggrss | wagon przegubowy do kontenerów: dwa człony na trzech wózkach Y25 |
+| Eas | węglarka czteroosiowa z uchylnymi ścianami czołowymi (wywrót przez czoło) |
+| Rs | platforma z kłonicami obrotowymi i opuszczanymi burtami czołowymi, bez burt bocznych |
+| Rgns | platforma z kłonicami obrotowymi, burtami czołowymi i zaczepami do kontenerów |
+| Sgnss | platforma szkieletowa do kontenerów i nadwozi wymiennych 60 stóp, do 120 km/h |
 
-Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony, przegub, układ wyładunku) są zbudowane raz i użyte we wszystkich wagonach.
+Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony, przegub, układ wyładunku, uchylna ściana czołowa) są zbudowane raz i użyte we wszystkich wagonach.
 
 ## Funkcje
 
@@ -74,6 +78,15 @@ node tools/check-data.mjs
 ```
 
 Skrypt (Node 22 lub nowszy, bez instalowania pakietów i bez przeglądarki) sprawdza: poprawność wszystkich plików JSON, odwołania `ref` i `opis_wspolny`, id części (tylko `a-z`, `0-9`, `_`, bez polskich znaków), zgodność drzewa części z builderami 3D (każda część ma builder, gniazda buildera = id dzieci), brak ścieżek zaczynających się od `/`, skrót importmapy w Content-Security-Policy, brak atrybutów `style="..."` w `index.html`, istnienie każdej użytej ikony w `assets/icons.svg` oraz rodzaj sylwetki wagonu w `data/wagons.json`.
+
+Status opisów: plakietka „zweryfikowane” jest widoczna (na karcie części i w wynikach wyszukiwania) tylko przy statusie `"zweryfikowane"`; przy innym statusie nic się nie wyświetla. Po sprawdzeniu opisów całej serii:
+
+```
+node tools/check-data.mjs --zweryfikuj eas            # data/eas.json
+node tools/check-data.mjs --zweryfikuj components/pudlo   # wspólny podzespół
+```
+
+zmienia status wszystkich opisów w pliku (także w `nadpisz`) na „zweryfikowane”, bez zmiany reszty formatowania.
 
 ## Budowa projektu
 
