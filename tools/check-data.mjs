@@ -166,7 +166,7 @@ for (const w of wagons) {
   if (!data.has(w.plik)) err(`[wagony] ${w.id}: brak pliku data/${w.plik}`);
   if (w.modul && !existsSync(join(ROOT, w.modul))) err(`[wagony] ${w.id}: brak modułu ${w.modul}`);
   // 10. rodzaj sylwetki na karcie wyboru
-  const SYLWETKI = ['weglarka', 'samowyladowczy', 'platforma', 'kontenerowa', 'przegubowa'];
+  const SYLWETKI = ['weglarka', 'samowyladowczy', 'platforma', 'platforma_klonice', 'kontenerowa', 'przegubowa'];
   if (w.sylwetka !== undefined && !SYLWETKI.includes(w.sylwetka)) err(`[wagony] ${w.id}: nieznana sylwetka "${w.sylwetka}" (dozwolone: ${SYLWETKI.join(', ')})`);
 }
 

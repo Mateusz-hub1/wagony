@@ -1,0 +1,29 @@
+{
+  "seria": "Sgnss",
+  "opisy": {
+    "sgnss": {
+      "nazwa_pl": "Sgnss",
+      "nazwa_en": "Sgnss wagon",
+      "funkcja": "Platforma czteroosiowa do kontenerów 60' (Sgnss) – szkielet, budowa w toku.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "sgnss",
+    "typ": "sgnss",
+    "children": [
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      }
+    ]
+  }
+}

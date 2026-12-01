@@ -1,0 +1,60 @@
+{
+  "seria": "Eas",
+  "opisy": {
+    "eas": {
+      "nazwa_pl": "Eas",
+      "nazwa_en": "Eas wagon",
+      "funkcja": "Węglarka czteroosiowa z uchylnymi ścianami czołowymi (Eas) – szkielet, budowa w toku.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "pudlo_eas": {
+      "nazwa_pl": "pudło",
+      "nazwa_en": "body",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "eas",
+    "typ": "eas",
+    "children": [
+      {
+        "id": "pudlo",
+        "typ": "pudlo_eas",
+        "param": {
+          "sciana_uchylna": {
+            "x_wew": 6.4,
+            "w": 1.38,
+            "y_dol": 1.2,
+            "y_gora": 3.2
+          }
+        },
+        "children": [
+          {
+            "id": "sciana_czolowa_1",
+            "ref": "components/pudlo.json#sciana_czolowa_uchylna",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "sciana_czolowa_2",
+            "ref": "components/pudlo.json#sciana_czolowa_uchylna",
+            "dopisek": "nr 2"
+          }
+        ]
+      },
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      }
+    ]
+  }
+}

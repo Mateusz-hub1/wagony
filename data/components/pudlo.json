@@ -1,0 +1,95 @@
+{
+  "podzespol": "Elementy pudła wagonów odkrytych",
+  "uwaga": "Wspólne elementy pudła: uchylna ściana czołowa (klapa czołowa) wagonów wywracanych przez czoło, np. Eas. Wymiary podaje wagon w param.sciana_uchylna (src/components/pudlo/index.js).",
+  "szablony": {
+    "sciana_czolowa_uchylna": {
+      "typ": "sciana_czolowa_uchylna",
+      "children": [
+        { "id": "rama_klapy", "typ": "rama_klapy" },
+        { "id": "klapa_czolowa", "typ": "klapa_czolowa", "zdejmowalny": true },
+        { "id": "zamkniecie_klapy_1", "typ": "zamkniecie_klapy", "dopisek": "strona 1", "param": { "sz": 1 } },
+        { "id": "zamkniecie_klapy_2", "typ": "zamkniecie_klapy", "dopisek": "strona 2", "param": { "sz": -1 } }
+      ]
+    }
+  },
+  "opisy": {
+    "sciana_czolowa_uchylna": {
+      "nazwa_pl": "ściana czołowa uchylna",
+      "nazwa_en": "hinged end wall (end flap)",
+      "funkcja": "Zamyka przestrzeń ładunkową od czoła, a przy wyładunku na wywrotnicy czołowej odchyla się dołem na zewnątrz, żeby ładunek wysypał się przez czoło wagonu.",
+      "budowa": "Stała rama (słupki narożne i belka górna z dwoma łożyskami), klapa czołowa zawieszona na wale w łożyskach oraz dwa zamknięcia przy dolnych narożnikach. Wg katalogu DB Cargo (Eas 066) klapa spoczywa w dwóch łożyskach przyspawanych u góry pudła, trzymają ją dwa zaczepy, a otwiera się ją dźwignią kolanową.",
+      "typowe_uszkodzenia": "Wg katalogu GCU: ściana boczna lub klapa czołowa uszkodzona – bez ryzyka utraty ładunku i naruszenia skrajni (6.3.1.1), z ryzykiem utraty ładunku (6.3.1.2, naprawić + K, jeśli się nie da – odstawić) lub z ryzykiem naruszenia skrajni (6.3.1.3, odstawienie); brakujące, złamane, pęknięte lub niesprawne sworznie, wałki krzywkowe, zaczepy i wsporniki wałów zamknięć (6.3.2.1–6.3.2.2).",
+      "przepisy": "Oznaczenie literowe: brak litery „o” (jak w Eaos) – wagon może być wywracany przez czoło. GCU Zał. 9 usterki 6.3.1.1–6.3.1.3, 6.3.2.1–6.3.2.2; GCU Zał. 10 pkt 6.21 (klapy czołowe muszą dać się zamknąć i zaryglować, żeby się nie otworzyły same) i 6.22 (zamknięcia klap czołowych – sworznie, wałki krzywkowe, pierścienie, wały – nie mogą brakować, być złamane ani pęknięte; mają być sprawne); kody prac CU60210 (sprawdzenie zamknięć klap czołowych), CU60211 (naprawa), CU60222 (wymiana elementów zamknięć).",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (klapa czołowa w dwóch łożyskach przyspawanych u góry pudła, dwa zaczepy, dźwignia kolanowa; wywrót przez czoło i obrotowy): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "DB Cargo – katalog wagonów, Eas 073 (ściany czołowe jako klapy): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-073-9120466",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
+        "Model 3D: położenie łożysk, profile ramy, budowa zamknięć i kąt otwarcia – szacunkowe; porównać z wagonem Eas na hali (zwłaszcza mechanizm dźwigni kolanowej)"
+      ],
+      "status": "do weryfikacji"
+    },
+    "rama_klapy": {
+      "nazwa_pl": "rama klapy czołowej",
+      "nazwa_en": "end flap frame",
+      "funkcja": "Stała część ściany czołowej: łączy ściany boczne, usztywnia czoło pudła i niesie łożyska, w których wisi klapa.",
+      "budowa": "Dwa słupki narożne z profili zamkniętych, belka górna nad klapą, dwa wsporniki z tulejami łożysk wału klapy, przyspawane pod belką.",
+      "typowe_uszkodzenia": "Pęknięcia spoin słupków i wsporników łożysk, wyrobione tuleje łożysk, odkształcenia belki górnej. Wg katalogu GCU: uszkodzona część szkieletu pudła (6.1.3.1–6.1.3.2); wsporniki wałów zamknięć brakujące, złamane lub pęknięte (6.3.2.1–6.3.2.2).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3, 6.3.2.1–6.3.2.2; GCU Zał. 10 pkt 6.1–6.2, 6.22.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (łożyska klapy przyspawane u góry pudła): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
+        "Czy „shaft supports” z GCU 6.3.2 to łożyska klapy w ramie, czy wsporniki wałka zamknięć – sprawdzić na wagonie"
+      ],
+      "status": "do weryfikacji"
+    },
+    "klapa_czolowa": {
+      "nazwa_pl": "klapa czołowa",
+      "nazwa_en": "end flap",
+      "funkcja": "Ruchoma ściana czołowa: zamknięta trzyma ładunek, przy wywrocie przez czoło odchyla się dołem na zewnątrz i otwiera wylot.",
+      "budowa": "Blacha z użebrowaniem pionowym i poziomym, kątownik wzdłuż dolnej krawędzi (opierają się o niego zaczepy zamknięć), u góry rura zawiasowa z wałem osadzonym w dwóch łożyskach ramy.",
+      "typowe_uszkodzenia": "Wybrzuszenia i dziury w blasze, pęknięte żebra, odgięta dolna krawędź (klapa nie przylega i ładunek się sypie), zatarty lub wytarty wał. Wg katalogu GCU: klapa czołowa uszkodzona – 6.3.1.1 (bez ryzyka), 6.3.1.2 (ryzyko utraty ładunku), 6.3.1.3 (ryzyko naruszenia skrajni – odstawienie).",
+      "przepisy": "GCU Zał. 9 usterki 6.3.1.1–6.3.1.3; GCU Zał. 10 pkt 6.21; kody prac CU60210–CU60211.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "DB Cargo – katalog wagonów, Eas 073: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-073-9120466",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "zamkniecie_klapy": {
+      "nazwa_pl": "zamknięcie klapy czołowej",
+      "nazwa_en": "end flap locking device",
+      "funkcja": "Trzyma klapę czołową zamkniętą w czasie jazdy; zwolnione pozwala klapie odchylić się przy wywrocie.",
+      "budowa": "Wspornik na słupku narożnym, obrotowy zaczep na sworzniu (pazur dociska dolny kątownik klapy), dźwignia z rękojeścią i zawleczka zabezpieczająca. Wg DB Cargo (Eas 066) klapę trzymają dwa zaczepy, otwierane dźwignią kolanową.",
+      "typowe_uszkodzenia": "Wygięty lub pęknięty zaczep, brak sworznia lub zawleczki, zaczep niezaczepiony. Wg katalogu GCU: sworznie, wałki krzywkowe, zaczepy, wsporniki wałów – brak, złamanie, pęknięcie, niesprawność – bez zagrożenia bezpieczeństwa (6.3.2.1: naprawić prowizorycznie + K, jeśli się nie da – odstawić) albo z zagrożeniem bezpieczeństwa (6.3.2.2).",
+      "wymiary_graniczne": "Elementy zamknięć klap czołowych nie mogą brakować, być złamane ani pęknięte i mają być sprawne (GCU Zał. 10 pkt 6.22).",
+      "przepisy": "GCU Zał. 9 usterki 6.3.2.1–6.3.2.2; GCU Zał. 10 pkt 6.21–6.22; kody prac CU60210, CU60211, CU60222.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (dwa zaczepy, dźwignia kolanowa): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
+        "Budowa zamknięcia w modelu uproszczona (zaczep + dźwignia osobno na każdej stronie); w Eas 066 dźwignia kolanowa może obsługiwać oba zaczepy przez wałek – sprawdzić"
+      ],
+      "status": "do weryfikacji"
+    }
+  }
+}

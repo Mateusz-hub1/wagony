@@ -1,0 +1,29 @@
+{
+  "seria": "Rs",
+  "opisy": {
+    "rs": {
+      "nazwa_pl": "Rs",
+      "nazwa_en": "Rs wagon",
+      "funkcja": "Platforma czteroosiowa z kłonicami, bez burt bocznych (Rs) – szkielet, budowa w toku.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "rs",
+    "typ": "rs",
+    "children": [
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      }
+    ]
+  }
+}

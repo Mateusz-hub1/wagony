@@ -1,0 +1,29 @@
+{
+  "seria": "Rgns",
+  "opisy": {
+    "rgns": {
+      "nazwa_pl": "Rgns",
+      "nazwa_en": "Rgns wagon",
+      "funkcja": "Platforma czteroosiowa z kłonicami i zaczepami kontenerowymi (Rgns) – szkielet, budowa w toku.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "rgns",
+    "typ": "rgns",
+    "children": [
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      }
+    ]
+  }
+}

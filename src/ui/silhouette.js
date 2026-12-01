@@ -85,6 +85,16 @@ export function silhouette(w) {
       const x = -hf + 0.6 + i * ((2 * hf - 1.2) / 7);
       line(x, floor + 0.5, x, floor + 1.05, 'k');
     }
+  } else if (kind === 'platforma_klonice') {
+    // platforma z kłonicami, bez burt bocznych (Rs, Rgns): niskie burty czołowe, 8 kłonic na stronę
+    const floor = 1.25;
+    poly([[-hf, floor], [hf, floor], [hf, floor - 0.3], [bogies[1] + 1.3, floor - 0.3],
+      [bogies[1] - 1.6, floor - 0.6], [bogies[0] + 1.6, floor - 0.6], [bogies[0] - 1.3, floor - 0.3], [-hf, floor - 0.3]]);
+    for (const s of [-1, 1]) rect(s * (hf - 0.05), floor, s * (hf - 0.2), floor + 0.45, 'd'); // burty czołowe
+    for (let i = 0; i < 8; i++) {                             // kłonice
+      const x = -hf + 0.9 + i * ((2 * hf - 1.8) / 7);
+      line(x, floor, x, floor + 1.0, 'k');
+    }
   } else if (kind === 'kontenerowa') {
     const top = 1.16;
     poly([[-hf, top], [hf, top], [hf, top - 0.3], [bogies[1] + 1.3, top - 0.3],
