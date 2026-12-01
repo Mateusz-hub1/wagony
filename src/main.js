@@ -57,11 +57,23 @@ function showSelect(list) {
     const b = document.createElement('button');
     b.className = 'card';
     b.disabled = !w.aktywny;
-    b.innerHTML = `<div class="seria">${w.seria}</div><div class="opis">${w.opis}</div>
-      <span class="badge">${w.aktywny ? 'Otwórz' : 'Wkrótce'}</span>`;
+    // tekst z JSON wstawiamy przez textContent (nigdy jako HTML) – ochrona przed XSS
+    b.append(
+      el('div', 'seria', w.seria),
+      el('div', 'opis', w.opis),
+      el('span', 'badge', w.aktywny ? 'Otwórz' : 'Wkrótce'),
+    );
     b.addEventListener('click', () => { location.hash = w.id; });
     box.appendChild(b);
   }
+}
+
+// Nowy element z klasą i zwykłym tekstem (bez interpretowania HTML)
+function el(tag, className, text) {
+  const e = document.createElement(tag);
+  e.className = className;
+  e.textContent = text ?? '';
+  return e;
 }
 
 function showError(e) {
@@ -72,7 +84,7 @@ function showError(e) {
     : `Błąd wczytywania: ${e.message}`;
   $('#screen-select').hidden = false;
   $('#select-loading').hidden = true;
-  $('#wagon-list').innerHTML = `<p class="missing">${msg}</p>`;
+  $('#wagon-list').replaceChildren(el('p', 'missing', msg));
   const l = $('#loading');
   l.textContent = msg;
 }

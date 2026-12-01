@@ -2,6 +2,11 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
+  <!-- Content-Security-Policy: skrypty, style i dane tylko z tej samej domeny, bez skryptów inline.
+       Wyjątek: importmapa poniżej (to dane JSON) jest dopuszczona przez swój skrót sha256.
+       Po KAŻDEJ zmianie importmapy przelicz skrót – patrz README („Bezpieczeństwo”);
+       sprawdzenie w GitHub Actions (tools/check-data.mjs) wykryje niezgodność. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Mne3CI18ZSns61UE2acmcxBJb8wPiixDKJMLGynStww='; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Atlas budowy wagonów towarowych</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">

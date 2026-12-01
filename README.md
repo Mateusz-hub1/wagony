@@ -57,6 +57,18 @@ i w przeglądarce: http://localhost:8000
 
 Treść opisów jest oddzielona od kodu 3D, więc opisy można poprawiać bez zmian w kodzie.
 
+## Bezpieczeństwo
+
+- Tekst z plików JSON trafia na stronę zawsze jako zwykły tekst (escapowany albo przez `textContent`); linki w źródłach tylko `http://` i `https://`.
+- `index.html` ma politykę Content-Security-Policy: skrypty, style, dane i obrazy tylko z tej samej domeny (obrazy także `data:` i `blob:`), bez skryptów inline i bez połączeń z innymi serwerami.
+- Importmapa w `index.html` jest dopuszczona przez skrót sha256 zapisany w CSP. Po każdej zmianie importmapy trzeba go przeliczyć:
+
+```
+node tools/check-data.mjs --hash
+```
+
+i wpisać wynik w `script-src` w `index.html` (sprawdzenie w GitHub Actions zgłosi niezgodność).
+
 ## Źródła
 
 Opracowano na podstawie publicznych źródeł (GCU, karty UIC, normy EN). Wartości graniczne należy potwierdzić w aktualnych przepisach. Źródła każdej części są podane w jej opisie. Wymiary, których nie udało się potwierdzić w źródłach, są w modelu szacunkowe.

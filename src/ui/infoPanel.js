@@ -68,7 +68,13 @@ function list(arr) {
   return '<ul>' + arr.map((x) => `<li>${linkify(x)}</li>`).join('') + '</ul>';
 }
 
-// adresy http(s) w źródłach zamieniamy na klikalne linki
+// Adresy w źródłach zamieniamy na klikalne linki – tylko http i https.
+// Tekst jest najpierw escapowany, a link powstaje tylko z poprawnego adresu http(s).
 function linkify(s) {
-  return esc(s).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  return esc(s).replace(/https?:\/\/[^\s<]+/g, (u) => {
+    let url;
+    try { url = new URL(u.replace(/&amp;/g, '&')); } catch { return u; }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return u;
+    return `<a href="${esc(url.href)}" target="_blank" rel="noopener noreferrer">${u}</a>`;
+  });
 }
