@@ -1,19 +1,842 @@
 {
   "seria": "Rgns",
+  "uwagi": "Wzór: Rgns-z (K) TŽV Gredelj + BDŽ Cargo Rgs. Hamulec ręczny buduje src/wagons/rgns.js (buildHandBrakeRgns – koło przy ostojnicy), opis dopisany przez \"nadpisz\" w węźle hamulec. Wszystkie zaczepy kontenerowe składane.",
+  "szablony": {
+    "belka_skretowa": {
+      "typ": "belka_skretowa_rgns",
+      "ukryj_otoczenie": true,
+      "children": [
+        {
+          "id": "czop_skretu",
+          "ref": "components/ostoja.json#czop_skretu"
+        }
+      ]
+    }
+  },
   "opisy": {
     "rgns": {
       "nazwa_pl": "Rgns",
-      "nazwa_en": "Rgns wagon",
-      "funkcja": "Platforma czteroosiowa z kłonicami i zaczepami kontenerowymi (Rgns) – szkielet, budowa w toku.",
+      "nazwa_en": "Rgns flat wagon with stanchions and container spigots",
+      "funkcja": "Czteroosiowa platforma (wagon płaski na wózkach) bez burt bocznych, do przewozu kontenerów (10', 20', 30', 40') oraz ładunków długich i ciężkich: blach, wyrobów walcowanych, rur, belek, drewna, maszyn i konstrukcji stalowych (Gredelj, BDŽ Cargo). Ładunek zabezpiecza się kłonicami obrotowymi, a kontenery – zaczepami w podłodze; burty czołowe można opuścić.",
+      "budowa": "Spawana ostoja z rybimi ostojnicami, belkami czołowymi, belkami skrętowymi, belką środkową, poprzecznicami, poprzecznicami zaczepów i podłużnicami; podłoga z desek drewnianych na konstrukcji stalowej; 2 opuszczane burty czołowe; 16 kłonic obrotowych (8 na stronę) w kieszeniach na ostojnicach; składane zaczepy kontenerowe w podłodze; dwa wózki, urządzenia cięgłowo-zderzakowe, hamulec zespolony z hamulcem ręcznym. Wzór wymiarów (Gredelj, Rgns-z (K)): długość ze zderzakami 19 900 mm, wysokość podłogi 1 235 mm, długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, odległość między kłonicami 2 740 mm, wysokość burt czołowych 520 mm, masa własna 23,0 t, masa brutto 90 t, nacisk osi 22,5 t, powierzchnia ładunkowa 51 m², prędkość 120 km/h próżny i 100 km/h ładowny; rozstaw czopów skrętu 14 860 mm (BDŽ Cargo, Rgs; UIC 571-2 typ 1).",
+      "przepisy": "Oznaczenie literowe wg UIC (Wikipedia): R – zwykła platforma czteroosiowa (na wózkach), g – do przewozu kontenerów, n – zwiększona granica obciążenia (dla 4-osiowej platformy powyżej 60 t), s – dopuszczony do pociągów do 100 km/h. Typ 1 wg karty UIC 571-2 (platformy normalnej budowy na wózkach). GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu) i 6.1.2 (tabliczka utrzymania); usterki platform 6.4.1–6.4.3; urządzenia do mocowania kontenerów 6.7; GCU Zał. 10 pkt 4.6, 6.5, 6.24–6.26.",
+      "zdjecia": [],
+      "zrodla": [
+        "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf",
+        "TŽV Gredelj – strona produktu Rgns-z (K) (przeznaczenie: kontenery, blachy, ładunki leżące, rury, belki, drewno, maszyny; typ 1 wg UIC 571-2): https://tzv-gredelj.hr/en/proizvod/teretni-4-osovinski-plato-vagon-rgns-z-k/",
+        "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
+        "Wikipedia – Flat wagon (UIC 571-2, typ 1 R(e)s: długość 19,90 m, rozstaw czopów 14,86 m, długość ładunkowa co najmniej 18,50 m): https://en.wikipedia.org/wiki/Flat_wagon",
+        "Wikipedia – UIC classification of goods wagons (znaczenie liter R, g, n, s): https://en.wikipedia.org/wiki/UIC_classification_of_goods_wagons",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wzór: Rgns-z (K) TŽV Gredelj (broszura) + BDŽ Cargo Rgs (rozstaw czopów, liczba kłonic, zaczepy). Gredelj stosuje wózki Lsd1 (K), w atlasie przyjęto Y25 (założenie projektu) – sprawdzić odmianę typową dla serwisu",
+        "Broszura Gredelj nie podaje rozstawu czopów skrętu – 14 860 mm wzięto z BDŽ Cargo (Rgs) i z UIC 571-2 typ 1 (Wikipedia)",
+        "Długość lica belki czołowej wyliczona z długości zderzaka 620 mm (SZACUNKOWE, buffer.js) – sprawdzić na rysunku",
+        "Znaczenie liter R, g, n, s wzięte z Wikipedii (UIC classification) – potwierdzić w UIC 438-2 / TSI WAG; ładowność wg Gredelj 90 − 23 = 67 t (> 60 t – litera n), BDŽ Rgs bez litery n – 56 t",
+        "Oś urządzenia cięgłowego wg Gredelj 1 045 mm (oś zderzaków 1 060 mm); wspólny model urządzeń cięgłowo-zderzakowych stawia hak i zderzaki na jednej wysokości – w modelu 1 060 mm",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "nadwozie_rgns": {
+      "nazwa_pl": "nadwozie",
+      "nazwa_en": "body (floor and drop ends)",
+      "funkcja": "Część ładunkowa platformy: podłoga, na której leży ładunek, i burty czołowe, które go ograniczają z przodu i z tyłu. Boków nie ma – ładunek trzymają kłonice.",
+      "budowa": "Drewniana podłoga na ostoi (z listwami stalowymi przy zaczepach kontenerowych) i 2 burty czołowe opuszczane na zawiasach nad belkami czołowymi. Długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm (Gredelj).",
+      "zdjecia": [],
+      "zrodla": [
+        "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf",
+        "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html"
+      ],
+      "status": "do weryfikacji"
+    },
+    "podloga_rgns": {
+      "nazwa_pl": "podłoga drewniana",
+      "nazwa_en": "timber floor",
+      "funkcja": "Przenosi ciężar ładunku (blachy, rury, drewno, maszyny) na ostoję; drewno pozwala przybijać kliny i przekładki do zabezpieczenia ładunku. Kontenery stoją na zaczepach, nie na podłodze.",
+      "budowa": "Deski poprzeczne przykręcone śrubami do ostojnic, podłużnic i belki środkowej; przy zaczepach kontenerowych stalowe listwy z otworami na głowice zaczepów (zaczepy wbudowane w podłogę – BDŽ Cargo). Wysokość podłogi 1 235 mm nad główką szyny, długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm (Gredelj).",
+      "typowe_uszkodzenia": "Pęknięte, złamane, spróchniałe lub brakujące deski, wyrwane śruby, dziury od wózków widłowych i od ładunku. Wg katalogu GCU: podłoga uszkodzona bez ryzyka utraty ładunku (6.1.5.1) lub z ryzykiem utraty ładunku (6.1.5.2).",
+      "wymiary_graniczne": "Żadna deska podłogi nie może brakować, być złamana, pęknięta ani uszkodzona tak, że ładunek mógłby się wysypać lub zawilgocić (GCU Zał. 10 pkt 6.5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.5.1–6.1.5.2; GCU Zał. 10 pkt 6.5, kody prac CU60050–CU60051 (sprawdzenie i naprawa podłogi); GCU Zał. 10 pkt 4.6 – przy podłodze palnej osłony przeciwiskrowe nad hamowanymi kołami.",
+      "zdjecia": [],
+      "zrodla": [
+        "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf",
+        "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Grubość (w modelu 60 mm) i szerokość desek (ok. 150 mm), kierunek ułożenia i rozmieszczenie listew stalowych – SZACUNKOWE",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "burta_czolowa_rgns": {
+      "nazwa_pl": "burta czołowa",
+      "nazwa_en": "drop end",
+      "funkcja": "Ogranicza ładunek z przodu i z tyłu wagonu; opuszczona do poziomu pozwala ładować z czoła wagonu (np. pojazdy z rampy czołowej) i przewozić ładunki dłuższe niż podłoga.",
+      "budowa": "Stalowa ściana z blachy z przetłoczeniami i ramą z profili (rama górna, słupki końcowe, przerwana rama dolna), na dwóch zawiasach nad belką czołową; w narożnikach rygle zamknięć wchodzące w gniazda na słupkach narożnych belki czołowej. Wysokość 520 mm (Gredelj); BDŽ Cargo: 2 uchylne burty czołowe.",
+      "typowe_uszkodzenia": "Burta opuszczona i niezabezpieczona (GCU 6.4.1.1), odkształcenia i dziury (6.4.1.3–6.4.1.5), niesprawne zawiasy lub zamknięcia (6.4.2.1–6.4.2.2).",
+      "wymiary_graniczne": "Burty muszą dać się podnieść i zabezpieczyć (GCU Zał. 10 pkt 6.24); zawiasy, sworznie i zamknięcia – obecne i sprawne (pkt 6.25).",
+      "przepisy": "GCU Zał. 9 usterki 6.4.1.1–6.4.1.5, 6.4.2.1–6.4.2.2; GCU Zał. 10 pkt 6.24, 6.25, kody prac CU60240–CU60241, CU60250–CU60251.",
+      "zdjecia": [],
+      "zrodla": [
+        "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf",
+        "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Przekrój burty, położenie zawiasów i sposób zamknięcia (w modelu rygle w narożnikach) – SZACUNKOWE",
+        "Położenie po opuszczeniu (w modelu oparta na zawiasach, 90°) – SZACUNKOWE",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "zawias_burty_czolowej_rgns": {
+      "nazwa_pl": "zawias burty czołowej",
+      "nazwa_en": "drop end hinge",
+      "funkcja": "Łączy burtę czołową z belką czołową i pozwala ją opuścić.",
+      "budowa": "Kolanko z okuciem przykręconym do burty, obracane na sworzniu w uchach przyspawanych do górnej krawędzi belki czołowej.",
+      "typowe_uszkodzenia": "Brakujący, złamany lub niesprawny zawias albo sworzeń (GCU 6.4.2.1–6.4.2.2).",
+      "wymiary_graniczne": "Zawiasy i sworznie burt – obecne i sprawne (GCU Zał. 10 pkt 6.25).",
+      "przepisy": "GCU Zał. 9 usterki 6.4.2.1–6.4.2.2; GCU Zał. 10 pkt 6.25; kody prac CU60250–CU60251.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba i rozstaw zawiasów (w modelu 2, ± 450 mm od osi) – SZACUNKOWE"
+      ]
+    },
+    "zamkniecie_burty_czolowej_rgns": {
+      "nazwa_pl": "zamknięcie burty czołowej",
+      "nazwa_en": "drop end locking device",
+      "funkcja": "Utrzymuje podniesioną burtę czołową, żeby nie opadła w czasie jazdy.",
+      "budowa": "W modelu: rygiel przesuwany w dwóch prowadnicach na zewnętrznej stronie burty, wysunięty w gniazdo na słupku narożnym belki czołowej, z rękojeścią opuszczaną w dół i zawleczką na łańcuszku.",
+      "typowe_uszkodzenia": "Brakujący, złamany lub niesprawny rygiel albo zabezpieczenie – GCU 6.4.2.1 (kl. 3) lub 6.4.2.2 (z zagrożeniem bezpieczeństwa lub utraty ładunku, kl. 4). Wygięty rygiel, zerwany łańcuszek, brak zawleczki.",
+      "wymiary_graniczne": "Zamknięcia burt nie mogą brakować ani być złamane i mają być sprawne (GCU Zał. 10 pkt 6.25).",
+      "przepisy": "GCU Zał. 9 usterki 6.4.2.1–6.4.2.2; GCU Zał. 10 pkt 6.25 oraz kody prac CU60250–CU60251.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Konstrukcja zamknięcia burty czołowej Rgns nieznana z dostępnych źródeł – w modelu uproszczony rygiel (SZACUNKOWE); sprawdzić na wagonach serwisu",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "prowadnice_rygla_rgns": {
+      "nazwa_pl": "prowadnice rygla",
+      "nazwa_en": "bolt guides",
+      "funkcja": "Prowadzą rygiel przy wysuwaniu i chowaniu.",
+      "budowa": "Dwa skoble (prowadnice) przyspawane do ramy burty czołowej.",
+      "typowe_uszkodzenia": "Wygięte lub urwane prowadnice, pęknięte spoiny (GCU 6.4.2).",
+      "przepisy": "GCU Zał. 9 usterka 6.4.2; GCU Zał. 10 pkt 6.25.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "rygiel_rgns": {
+      "nazwa_pl": "rygiel",
+      "nazwa_en": "locking bolt",
+      "funkcja": "Wysunięty za bok burty w gniazdo na słupku narożnym blokuje burtę w położeniu podniesionym.",
+      "budowa": "Stalowy pręt z rękojeścią; rękojeść opuszczona w dół nie pozwala ryglowi się cofnąć.",
+      "typowe_uszkodzenia": "Wygięty lub zatarty rygiel, urwana rękojeść (GCU 6.4.2).",
+      "przepisy": "GCU Zał. 9 usterka 6.4.2; GCU Zał. 10 pkt 6.25.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "zawleczka_rgns": {
+      "nazwa_pl": "zawleczka",
+      "nazwa_en": "split pin with chain",
+      "funkcja": "Zabezpiecza rygiel przed samoczynnym otwarciem.",
+      "budowa": "Zawleczka z kółkiem, przypięta łańcuszkiem do burty, żeby się nie zgubiła.",
+      "typowe_uszkodzenia": "Brak zawleczki, zerwany łańcuszek (GCU 6.4.2 – brak zabezpieczenia).",
+      "przepisy": "GCU Zał. 9 usterka 6.4.2; GCU Zał. 10 pkt 6.25.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostoja_rgns": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja platformy: przenosi masę ładunku (przez podłogę i zaczepy kontenerowe) na wózki oraz siły pociągowe i zderzakowe. W platformie bez burt bocznych ostoja jest jedyną konstrukcją nośną.",
+      "budowa": "Spawana rama: dwie rybie ostojnice (wyższe w środku wagonu), dwie belki czołowe, dwie belki skrętowe z czopami, belka środkowa, poprzecznice zwykłe i poprzecznice zaczepów, podłużnice pod podłogą, osłony przeciwiskrowe; na ostojnicach kieszenie kłonic; stopnie i poręcze manewrowe w narożnikach. Rozstaw czopów skrętu 14 860 mm (BDŽ Cargo, Rgs).",
+      "zdjecia": [],
+      "zrodla": [
+        "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
+        "Wikipedia – Flat wagon (UIC 571-2, typ 1 R(e)s: długość 19,90 m, rozstaw czopów 14,86 m, długość ładunkowa co najmniej 18,50 m): https://en.wikipedia.org/wiki/Flat_wagon"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Ostojnice rybie, liczba i rozstaw poprzecznic, podłużnice – przyjęte z wyglądu typowych platform (zdjęcia Gredelj), kształt i wymiary SZACUNKOWE"
+      ]
+    },
+    "ostojnica_rgns": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "solebar",
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "funkcja": "Główna podłużna belka nośna po boku platformy; przenosi zginanie od ładunku między wózkami i niesie kieszenie kłonic.",
+      "budowa": "Blachownica rybia: środnik o wysokości rosnącej ku środkowi wagonu, półka dolna wzdłuż krzywizny, półka górna pod brzegiem podłogi (przerwana przy zaczepach), żebra po wewnętrznej stronie środnika, przekładki pod wsporniki zaczepów, otwory na cięgła hamulca; uchwyty do podnoszenia wagonu przy belkach skrętowych. Zewnętrzna ściana środnika w modelu na brzegu podłogi (szerokość ładunkowa 2 700 mm – Gredelj).",
+      "zdjecia": [],
+      "zrodla": [
+        "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wysokość środnika (w modelu ok. 0,23 m na końcach, 0,46 m w środku) i położenie w poprzek – SZACUNKOWE"
+      ]
+    },
+    "belka_czolowa_rgns": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "funkcja": "Zamyka ostoję na końcu wagonu; mocowane są do niej zderzaki, przechodzi przez nią hak cięgłowy, a na górnej krawędzi są ucha zawiasów burty czołowej i słupki narożne z gniazdami jej zamknięć.",
+      "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki pod zderzaki (oś zderzaków 1 060 mm nad główką szyny – Gredelj), otwór haka, ucha zawiasów burty czołowej ze sworzniami, słupki narożne z gniazdami rygli.",
+      "zdjecia": [],
+      "zrodla": [
+        "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Słupki narożne z gniazdami rygli burty czołowej – SZACUNKOWE (konstrukcja zamknięcia do sprawdzenia)"
+      ]
+    },
+    "belka_skretowa_rgns": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "body bolster",
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "funkcja": "Przenosi masę ostoi i ładunku z ostojnic na czop skrętu i ślizgi boczne wózka.",
+      "budowa": "Belka skrzynkowa w poprzek wagonu nad wózkiem, z żebrami; w środku czop skrętu, po bokach przeciwślizgi. Rozstaw czopów skrętu 14 860 mm (BDŽ Cargo, Rgs).",
+      "zdjecia": [],
+      "zrodla": [
+        "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_rgns": {
+      "nazwa_pl": "belka środkowa",
+      "nazwa_en": "centre sill",
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "funkcja": "Przenosi siły pociągowe i ściskające między końcami wagonu; mieści urządzenie cięgłowe; podpiera podłogę.",
+      "budowa": "Dwa ceowniki wzdłuż osi wagonu połączone przewiązkami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Ciągła belka środkowa na całej długości – SZACUNKOWE, sprawdzić konstrukcję"
+      ]
+    },
+    "poprzecznice_rgns": {
+      "nazwa_pl": "poprzecznice",
+      "nazwa_en": "cross bearers",
+      "opis_wspolny": "components/ostoja.json#poprzecznice",
+      "funkcja": "Łączą belkę środkową z ostojnicami i podpierają podłogę; do ich półek dolnych mocowane są elementy hamulca i wieszaki przewodu głównego.",
+      "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami, z szeroką półką dolną.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba i rozstaw poprzecznic – SZACUNKOWE"
+      ]
+    },
+    "poprzecznice_zaczepow_rgns": {
+      "nazwa_pl": "poprzecznice zaczepów",
+      "nazwa_en": "spigot cross bearers",
+      "funkcja": "Przenoszą na ostoję siły od kontenerów stojących na zaczepach (ciężar, siły wzdłużne przy hamowaniu i uderzeniach).",
+      "budowa": "Blachownice spawane między belką środkową a ostojnicami; część zewnętrzna obniżona – na niej stoi wspornik zaczepu składanego, przyspawany także do ostojnicy.",
+      "typowe_uszkodzenia": "Pęknięcia spoin przy wspornikach zaczepów i przy ostojnicach (GCU 4.1.2, Zał. 10 pkt 4.3); odkształcenia po uderzeniu kontenerem przy załadunku; korozja.",
+      "przepisy": "GCU Zał. 9 usterki 4.1.2, 6.7.1; GCU Zał. 10 pkt 4.2–4.3.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Konstrukcja węzła zaczepu (wspornik na poprzecznicy) – SZACUNKOWA, sprawdzić na wagonie",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "podluznice_rgns": {
+      "nazwa_pl": "podłużnice",
+      "nazwa_en": "floor stringers",
+      "funkcja": "Podpierają deski podłogi między ostojnicami a belką środkową; do nich mocowane są osłony przeciwiskrowe i część elementów hamulca.",
+      "budowa": "Dwuteowniki wzdłuż wagonu, oparte na poprzecznicach, przerwane na belkach skrętowych.",
+      "typowe_uszkodzenia": "Pęknięcia spoin z poprzecznicami, korozja pod deskami podłogi. Wg katalogu GCU: pęknięcia ostoi i spoin (4.1.2; Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterka 4.1.2; GCU Zał. 10 pkt 4.2–4.3.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Czy Rgns ma podłużnice pod podłogą i ile – SZACUNKOWE",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "oslony_przeciwiskrowe_rgns": {
+      "nazwa_pl": "osłony przeciwiskrowe",
+      "nazwa_en": "spark arrestor plates",
+      "funkcja": "Chronią palną (drewnianą) podłogę i ładunek przed iskrami spod hamowanych kół.",
+      "budowa": "Blachy stalowe nad każdym hamowanym kołem (8 sztuk), z zagiętą krawędzią, zawieszone na płaskownikach pod podłużnicami – nie bezpośrednio pod podłogą.",
+      "typowe_uszkodzenia": "Brak osłony lub przerdzewiała na wylot – GCU 3.4.1 (K + R1 – odłączyć hamulec, kl. 4); osłona luźno zwisająca – 3.4.2 (zdjąć, K + R1, jeśli się nie da – odstawić wagon, kl. 4).",
+      "wymiary_graniczne": "Osłony nie mogą być przesunięte ani przerdzewiałe na wylot; osłony zamocowane bezpośrednio pod podłogą są niedopuszczalne (GCU Zał. 10 pkt 4.6).",
+      "przepisy": "GCU Zał. 9 Aneks 1 usterki 3.4.1–3.4.2; GCU Zał. 10 pkt 4.6 (wagony z podłogą palną muszą mieć osłony przeciwiskrowe nad hamowanymi kołami).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Kształt, wymiary i sposób zawieszenia osłon – SZACUNKOWE; sprawdzić na wagonie",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "klonice_rgns": {
+      "nazwa_pl": "kłonice",
+      "nazwa_en": "stanchions",
+      "funkcja": "Zabezpieczają ładunek (np. drewno, rury, profile, wyroby walcowane) przed zsunięciem się w bok – platforma nie ma burt bocznych.",
+      "budowa": "8 kłonic obrotowych na każdym boku (BDŽ Cargo: 16 kłonic obrotowych, po 8 na stronę), w kieszeniach na zewnętrznej ścianie ostojnic; odległość między kłonicami 2 740 mm (Gredelj). Kłonicę obrotową odchyla się na zewnątrz, gdy przeszkadza przy załadunku (np. kontenerów).",
+      "zdjecia": [],
+      "zrodla": [
+        "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
+        "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Rozmieszczenie kłonic wzdłuż wagonu (w modelu co 2,3 m) i wysokość słupka (w modelu 1,5 m nad kieszenią) – SZACUNKOWE"
+      ]
+    },
+    "zaczepy_rgns": {
+      "nazwa_pl": "zaczepy kontenerowe",
+      "nazwa_en": "container spigots",
+      "funkcja": "Ustalają położenie kontenerów na wagonie – czopy wchodzą w otwory dolnych naroży kontenerów. Zaczepy, przy których nie stoi naroże, składa się, żeby podłoga była wolna dla innych ładunków.",
+      "budowa": "Wg BDŽ Cargo ręczne urządzenia do mocowania kontenerów 10', 20', 30' i 40' wbudowane w podłogę. W modelu 20 zaczepów składanych w 10 położeniach wzdłuż wagonu, wyliczonych z wymiarów kontenerów ISO (rozstaw naroży 20' – 5 853 mm, 30' – 8 918 mm, 40' – 11 985 mm) dla układów 3 × 20', 2 × 30', 40' + 20' i 40' w środku.",
+      "typowe_uszkodzenia": "Czop lub płyta oporowa odkształcone (GCU 6.7.1.3 – nieużywany, 6.7.1.4 – używany); ruchome części niezabezpieczone (6.7.5); naroża kontenerów nieosadzone na czopach (7.7.2); czopy płyt uchylnych ani podniesione, ani zabezpieczone (7.7.3).",
+      "przepisy": "GCU Zał. 9 Aneks 1 usterki 6.7.1, 6.7.5, 7.7.2, 7.7.3; GCU Zał. 10 kody prac CU61010–CU61012; UIC 592.",
+      "zdjecia": [],
+      "zrodla": [
+        "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
+        "William Cook Intermodal – broszura (tabela wymiarów kontenerów ISO: długość L i rozstaw naroży S dla 10', 20', 30', 40'): https://www.william-cook.co.uk/_media/images/client-uploads/Intermodal-Brochure.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba i rozmieszczenie zaczepów na Rgns – źródła nie podają; w modelu wyliczone jak w Sgs (SZACUNKOWE). Położenia dla kontenerów 10' nie są wyliczone",
+        "Czy wszystkie zaczepy są składane (w modelu tak – „ręczne urządzenia w podłodze”, BDŽ) – sprawdzić",
+        "Rozstaw poprzeczny czopów 2 259 mm – wartość z ISO 1161, nie potwierdzona w dostępnym źródle (SZACUNKOWE)",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
     }
   },
   "drzewo": {
     "id": "rgns",
     "typ": "rgns",
     "children": [
+      {
+        "id": "nadwozie",
+        "typ": "nadwozie_rgns",
+        "children": [
+          {
+            "id": "podloga",
+            "typ": "podloga_rgns"
+          },
+          {
+            "id": "burta_czolowa_1",
+            "typ": "burta_czolowa_rgns",
+            "dopisek": "koniec 1",
+            "zdejmowalny": true,
+            "children": [
+              {
+                "id": "zawias_1",
+                "typ": "zawias_burty_czolowej_rgns"
+              },
+              {
+                "id": "zawias_2",
+                "typ": "zawias_burty_czolowej_rgns"
+              },
+              {
+                "id": "zamkniecie_1",
+                "typ": "zamkniecie_burty_czolowej_rgns",
+                "dopisek": "narożnik strony 1",
+                "param": {
+                  "sz": 1
+                },
+                "children": [
+                  {
+                    "id": "prowadnice",
+                    "typ": "prowadnice_rygla_rgns"
+                  },
+                  {
+                    "id": "rygiel",
+                    "typ": "rygiel_rgns"
+                  },
+                  {
+                    "id": "zawleczka",
+                    "typ": "zawleczka_rgns"
+                  }
+                ]
+              },
+              {
+                "id": "zamkniecie_2",
+                "typ": "zamkniecie_burty_czolowej_rgns",
+                "dopisek": "narożnik strony 2",
+                "param": {
+                  "sz": -1
+                },
+                "children": [
+                  {
+                    "id": "prowadnice",
+                    "typ": "prowadnice_rygla_rgns"
+                  },
+                  {
+                    "id": "rygiel",
+                    "typ": "rygiel_rgns"
+                  },
+                  {
+                    "id": "zawleczka",
+                    "typ": "zawleczka_rgns"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "burta_czolowa_2",
+            "typ": "burta_czolowa_rgns",
+            "dopisek": "koniec 2",
+            "zdejmowalny": true,
+            "children": [
+              {
+                "id": "zawias_1",
+                "typ": "zawias_burty_czolowej_rgns"
+              },
+              {
+                "id": "zawias_2",
+                "typ": "zawias_burty_czolowej_rgns"
+              },
+              {
+                "id": "zamkniecie_1",
+                "typ": "zamkniecie_burty_czolowej_rgns",
+                "dopisek": "narożnik strony 2",
+                "param": {
+                  "sz": 1
+                },
+                "children": [
+                  {
+                    "id": "prowadnice",
+                    "typ": "prowadnice_rygla_rgns"
+                  },
+                  {
+                    "id": "rygiel",
+                    "typ": "rygiel_rgns"
+                  },
+                  {
+                    "id": "zawleczka",
+                    "typ": "zawleczka_rgns"
+                  }
+                ]
+              },
+              {
+                "id": "zamkniecie_2",
+                "typ": "zamkniecie_burty_czolowej_rgns",
+                "dopisek": "narożnik strony 1",
+                "param": {
+                  "sz": -1
+                },
+                "children": [
+                  {
+                    "id": "prowadnice",
+                    "typ": "prowadnice_rygla_rgns"
+                  },
+                  {
+                    "id": "rygiel",
+                    "typ": "rygiel_rgns"
+                  },
+                  {
+                    "id": "zawleczka",
+                    "typ": "zawleczka_rgns"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ostoja",
+        "typ": "ostoja_rgns",
+        "param": {
+          "pol_dlugosci": 9.33,
+          "z_ostojnicy": 1.35,
+          "pol_szerokosci": 1.35,
+          "y_ostojnicy": 0.95,
+          "y_poreczy": 1.08,
+          "y_stopnia": 0.45,
+          "porecz_pionowa": "belka",
+          "y_poreczy_belka": [
+            0.86,
+            1.16
+          ]
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_rgns",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_rgns",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_rgns",
+            "dopisek": "koniec 1"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_rgns",
+            "dopisek": "koniec 2"
+          },
+          {
+            "id": "belka_skretowa_1",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_skretowa_2",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_rgns"
+          },
+          {
+            "id": "poprzecznice",
+            "typ": "poprzecznice_rgns"
+          },
+          {
+            "id": "poprzecznice_zaczepow",
+            "typ": "poprzecznice_zaczepow_rgns"
+          },
+          {
+            "id": "podluznice",
+            "typ": "podluznice_rgns"
+          },
+          {
+            "id": "oslony_przeciwiskrowe",
+            "typ": "oslony_przeciwiskrowe_rgns"
+          },
+          {
+            "id": "klonice_1",
+            "typ": "klonice_rgns",
+            "dopisek": "strona 1",
+            "param": {
+              "obrotowa": true,
+              "wysokosc": 1.5
+            },
+            "children": [
+              {
+                "id": "klonica_1",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 1"
+              },
+              {
+                "id": "klonica_2",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 2"
+              },
+              {
+                "id": "klonica_3",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 3"
+              },
+              {
+                "id": "klonica_4",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 4"
+              },
+              {
+                "id": "klonica_5",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 5"
+              },
+              {
+                "id": "klonica_6",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 6"
+              },
+              {
+                "id": "klonica_7",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 7"
+              },
+              {
+                "id": "klonica_8",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 8"
+              }
+            ]
+          },
+          {
+            "id": "klonice_2",
+            "typ": "klonice_rgns",
+            "dopisek": "strona 2",
+            "param": {
+              "obrotowa": true,
+              "wysokosc": 1.5
+            },
+            "children": [
+              {
+                "id": "klonica_1",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 1"
+              },
+              {
+                "id": "klonica_2",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 2"
+              },
+              {
+                "id": "klonica_3",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 3"
+              },
+              {
+                "id": "klonica_4",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 4"
+              },
+              {
+                "id": "klonica_5",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 5"
+              },
+              {
+                "id": "klonica_6",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 6"
+              },
+              {
+                "id": "klonica_7",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 7"
+              },
+              {
+                "id": "klonica_8",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 8"
+              }
+            ]
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "zaczepy",
+        "typ": "zaczepy_rgns",
+        "param": {
+          "kat_skladania": 90
+        },
+        "children": [
+          {
+            "id": "zaczep_1",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 1 – koniec 1, strona 1"
+          },
+          {
+            "id": "zaczep_2",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 2 – koniec 1, strona 2"
+          },
+          {
+            "id": "zaczep_3",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 3 – koniec 1, strona 1"
+          },
+          {
+            "id": "zaczep_4",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 4 – koniec 1, strona 2"
+          },
+          {
+            "id": "zaczep_5",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 5 – koniec 1, strona 1"
+          },
+          {
+            "id": "zaczep_6",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 6 – koniec 1, strona 2"
+          },
+          {
+            "id": "zaczep_7",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 7 – koniec 1, strona 1"
+          },
+          {
+            "id": "zaczep_8",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 8 – koniec 1, strona 2"
+          },
+          {
+            "id": "zaczep_9",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 9 – koniec 1, strona 1"
+          },
+          {
+            "id": "zaczep_10",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 10 – koniec 1, strona 2"
+          },
+          {
+            "id": "zaczep_11",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 11 – koniec 2, strona 1"
+          },
+          {
+            "id": "zaczep_12",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 12 – koniec 2, strona 2"
+          },
+          {
+            "id": "zaczep_13",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 13 – koniec 2, strona 1"
+          },
+          {
+            "id": "zaczep_14",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 14 – koniec 2, strona 2"
+          },
+          {
+            "id": "zaczep_15",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 15 – koniec 2, strona 1"
+          },
+          {
+            "id": "zaczep_16",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 16 – koniec 2, strona 2"
+          },
+          {
+            "id": "zaczep_17",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 17 – koniec 2, strona 1"
+          },
+          {
+            "id": "zaczep_18",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 18 – koniec 2, strona 2"
+          },
+          {
+            "id": "zaczep_19",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 19 – koniec 2, strona 1"
+          },
+          {
+            "id": "zaczep_20",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 20 – koniec 2, strona 2"
+          }
+        ]
+      },
       {
         "id": "wozek_1",
         "ref": "components/y25.json",
@@ -23,6 +846,96 @@
         "id": "wozek_2",
         "ref": "components/y25.json",
         "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
+        "param": {
+          "dlugosc": 18.66,
+          "x_wozka": 7.43,
+          "hamulec_reczny": true,
+          "uklad": {
+            "pipeY": 0.93,
+            "pipeZ": 0.32,
+            "valve": [
+              -1.5,
+              0.75,
+              0.6
+            ],
+            "reservoir": [
+              -2.6,
+              0.83,
+              -0.62
+            ],
+            "cyl": [
+              1.275,
+              0.807,
+              0.62
+            ],
+            "loadValve": [
+              -0.8,
+              0.9,
+              0.62
+            ],
+            "release": [
+              -1.9,
+              0.86,
+              -0.35
+            ],
+            "leverY": 0.807,
+            "lever1X": 2.075,
+            "lever2X": 0.625,
+            "leverZ": [
+              0.3,
+              1.0
+            ],
+            "rodZ": 0.95,
+            "slackX": [
+              2.2,
+              3.0
+            ],
+            "mountY": 1.05,
+            "sideZ": 1.43,
+            "pipeHangersX": [
+              -4.5,
+              -1.5,
+              1.5,
+              4.5
+            ],
+            "plateZ": 1.352,
+            "hb": {
+              "leverZ": 0.4
+            }
+          }
+        },
+        "nadpisz": {
+          "hamulec_reczny": {
+            "dopisek": "obsługiwany z ziemi",
+            "opis": {
+              "budowa": "W platformie Rgns (wg broszury Gredelj wagon ma hamulec ręczny) w modelu: koło ręczne przy ostojnicy (obsługa z ziemi), wałek z przekładnią na wsporniku pod ostojnicą i cięgło do dźwigni stałej hamulca wagonu.",
+              "zrodla": [
+                "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf",
+                "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
+                "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+                "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+              ],
+              "do_sprawdzenia": [
+                "Rodzaj i położenie hamulca ręcznego w Rgns nieznane z dostępnych źródeł; BDŽ Cargo (Rgs) podaje długość „bez pomostu hamulcowego”, więc część wagonów ma pomost z kołem hamulca – w modelu koło przy ostojnicy (jak w Res), położenie SZACUNKOWE",
+                "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+              ]
+            }
+          }
+        }
       }
     ]
   }
