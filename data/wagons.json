@@ -15,7 +15,7 @@
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14600, "osie": 4, "wozki": "2 × Y25", "sylwetka": "kontenerowa" },
     { "id": "sggrss", "seria": "Sggrss", "opis": "Wagon przegubowy do kontenerów: dwa człony na trzech wózkach Y25", "plik": "sggrss.json", "modul": "./src/wagons/sggrss.js", "aktywny": true,
       "dlugosc_mm": 26390, "czop_przegub_mm": 10395, "osie": 6, "wozki": "3 × Y25", "sylwetka": "przegubowa" },
-    { "id": "eas",    "seria": "Eas",    "opis": "Węglarka czteroosiowa z uchylnymi ścianami czołowymi (wywrót przez czoło)", "plik": "eas.json", "modul": "./src/wagons/eas.js", "aktywny": false,
+    { "id": "eas",    "seria": "Eas",    "opis": "Węglarka czteroosiowa z uchylnymi ścianami czołowymi (wywrót przez czoło) na wózkach Y25", "plik": "eas.json", "modul": "./src/wagons/eas.js", "aktywny": true,
       "dlugosc_mm": 14040, "rozstaw_czopow_mm": 9000, "osie": 4, "wozki": "2 × Y25", "sylwetka": "weglarka" },
     { "id": "rs",     "seria": "Rs",     "opis": "Platforma czteroosiowa z kłonicami obrotowymi, bez burt bocznych", "plik": "rs.json", "modul": "./src/wagons/rs.js", "aktywny": false,
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "sylwetka": "platforma_klonice" },
