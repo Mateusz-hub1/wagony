@@ -19,7 +19,7 @@
       "dlugosc_mm": 14040, "rozstaw_czopow_mm": 9000, "osie": 4, "wozki": "2 × Y25", "sylwetka": "weglarka" },
     { "id": "rs",     "seria": "Rs",     "opis": "Platforma czteroosiowa z kłonicami obrotowymi i opuszczanymi burtami czołowymi, bez burt bocznych", "plik": "rs.json", "modul": "./src/wagons/rs.js", "aktywny": true,
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "sylwetka": "platforma_klonice" },
-    { "id": "rgns",   "seria": "Rgns",   "opis": "Platforma czteroosiowa z kłonicami i zaczepami do kontenerów", "plik": "rgns.json", "modul": "./src/wagons/rgns.js", "aktywny": false,
+    { "id": "rgns",   "seria": "Rgns",   "opis": "Platforma czteroosiowa z kłonicami obrotowymi, burtami czołowymi i zaczepami do kontenerów", "plik": "rgns.json", "modul": "./src/wagons/rgns.js", "aktywny": true,
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "sylwetka": "platforma_klonice" },
     { "id": "sgnss",  "seria": "Sgnss",  "opis": "Platforma czteroosiowa do kontenerów 60 stóp, do 120 km/h", "plik": "sgnss.json", "modul": "./src/wagons/sgnss.js", "aktywny": false,
       "dlugosc_mm": 19740, "rozstaw_czopow_mm": 13800, "osie": 4, "wozki": "2 × Y25", "sylwetka": "kontenerowa" }
