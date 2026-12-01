@@ -81,3 +81,8 @@ Po każdym etapie uruchom stronę lokalnie (np. npx serve albo python -m http.se
 Rób małe commity z opisami po polsku.
 Przed commitem uruchom node tools/check-data.mjs (to samo sprawdza GitHub Actions). Strona ma Content-Security-Policy (meta w index.html): bez skryptów i stylów inline, bez zewnętrznych adresów; po zmianie importmapy przelicz skrót (node tools/check-data.mjs --hash). Tekst z JSON wstawiaj przez textContent albo esc().
 Strona będzie publiczna (link), więc nie umieszczaj żadnych danych wewnętrznych firmy.
+Wygląd (etap 10)
+
+Styl narzędzia serwisowego: motyw ciemny (domyślny) i jasny, kolory jako zmienne CSS na początku css/style.css (jeden kolor akcentu: pomarańcz sygnałowy), linie 1 px, promień 2–4 px, bez gradientów, rozmyć, cieni dekoracyjnych i emoji. Motyw ustawia src/ui/theme.js (w adresie ?theme=light|dark wymusza motyw). Ikony tylko z assets/icons.svg (helper src/ui/icons.js). Kody, ID i wymiary czcionką monospace.
+Link do części: #<wagon>/<ścieżka części> (node.path bez nazwy wagonu), np. #eaos/wozek_1/zestaw_1/maznica_1. Zmiana id części w JSON zmienia jej link.
+Ekran wyboru: parametry wagonu (dlugosc_mm, rozstaw_czopow_mm, osie, wozki, wysokosc_mm, sylwetka) w data/wagons.json, tylko z opisów wagonu ze źródłami.

@@ -10,7 +10,7 @@ Strona jest przeznaczona dla pracowników biurowych serwisu naprawy wagonów –
 
 ![Ekran wyboru wagonu](docs/img/wybor.jpg)
 
-![Wagon Eaos w widoku 3D z panelem opisu](docs/img/eaos.jpg)
+![Wagon Eaos w widoku 3D z kartą części (zaznaczony wózek Y25)](docs/img/eaos.jpg)
 
 ![Rozłożona maźnica ze zdjętą pokrywą – widać łożysko](docs/img/maznica.jpg)
 
@@ -30,14 +30,30 @@ Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zes
 
 ## Funkcje
 
-- obrót, przybliżanie i przesuwanie widoku myszką,
-- podświetlanie części po najechaniu, kliknięcie otwiera panel opisu,
+- obrót, przybliżanie i przesuwanie widoku myszką; kostka orientacji (PRZÓD, TYŁ, BOK L, BOK P, GÓRA) ustawia kamerę na wprost wybranej strony,
+- podświetlanie części po najechaniu, kliknięcie otwiera kartę części (nazwa, ID, status, sekcje zwijane, wymiary graniczne i przepisy w tabelkach, kody GCU jako znaczniki),
 - rozkładanie (dwuklik albo przycisk „Rozłóż”) z płynną animacją – poziom po poziomie,
 - ścieżka nawigacji (np. Eaos › Wózek Y25 › Zestaw kołowy › Maźnica) z cofaniem,
 - drzewo części w bocznym panelu, zsynchronizowane z widokiem 3D,
-- ukrywanie części i „Pokaż tylko tę”,
-- zdejmowanie elementów (np. pokrywy maźnicy, sworznia przegubu) i otwieranie klap,
-- na telefonie: widok 3D na cały ekran, drzewo części w menu ☰, opis w karcie wysuwanej od dołu, przycisk „‹ Wstecz”; jeden palec obraca, dwa palce przybliżają i przesuwają, dotknięcie zaznacza, podwójne dotknięcie rozkłada.
+- ukrywanie części i „Tylko ta”, zdejmowanie elementów (np. pokrywy maźnicy, sworznia przegubu) i otwieranie klap,
+- **wyszukiwarka części** w pasku górnym (klawisz F): po nazwie polskiej, angielskiej i ID, także bez polskich znaków („maznica”); wybór przechodzi do części,
+- **link do części**: adres strony pokazuje bieżącą część, np. `#eaos/wozek_1/zestaw_1/maznica_1`, a przycisk „Kopiuj link” w karcie kopiuje go do schowka; stare linki (`#eaos`) działają,
+- motyw ciemny (domyślny) albo jasny – przycisk ◐ w pasku górnym, wybór jest zapamiętany,
+- pasek statusu: wagon, zaznaczona część, liczba części, tryb (złożony / rozłożony / izolacja / ukryte),
+- na telefonie: widok 3D na cały ekran, drzewo części w menu ☰, opis w karcie wysuwanej od dołu, wyszukiwarka pod lupą, przycisk „Wstecz”; jeden palec obraca, dwa palce przybliżają i przesuwają, dotknięcie zaznacza, podwójne dotknięcie rozkłada.
+
+### Skróty klawiszowe
+
+| Klawisz | Działanie |
+|---|---|
+| F | szukaj części |
+| Esc | poziom wyżej (w polu wyszukiwania: zamknij listę) |
+| E / C | rozłóż / złóż |
+| H | ukryj zaznaczoną część |
+| I | pokaż tylko zaznaczoną część |
+| A | pokaż wszystko |
+| X | zdejmij / załóż (otwórz / zamknij) |
+| R | reset widoku |
 
 ## Uruchomienie lokalne
 
@@ -57,13 +73,15 @@ Przed commitem (i automatycznie w GitHub Actions przy każdym pushu i pull reque
 node tools/check-data.mjs
 ```
 
-Skrypt (Node 22 lub nowszy, bez instalowania pakietów i bez przeglądarki) sprawdza: poprawność wszystkich plików JSON, odwołania `ref` i `opis_wspolny`, id części (tylko `a-z`, `0-9`, `_`, bez polskich znaków), zgodność drzewa części z builderami 3D (każda część ma builder, gniazda buildera = id dzieci), brak ścieżek zaczynających się od `/` oraz skrót importmapy w Content-Security-Policy.
+Skrypt (Node 22 lub nowszy, bez instalowania pakietów i bez przeglądarki) sprawdza: poprawność wszystkich plików JSON, odwołania `ref` i `opis_wspolny`, id części (tylko `a-z`, `0-9`, `_`, bez polskich znaków), zgodność drzewa części z builderami 3D (każda część ma builder, gniazda buildera = id dzieci), brak ścieżek zaczynających się od `/`, skrót importmapy w Content-Security-Policy, brak atrybutów `style="..."` w `index.html`, istnienie każdej użytej ikony w `assets/icons.svg` oraz rodzaj sylwetki wagonu w `data/wagons.json`.
 
 ## Budowa projektu
 
 - `index.html`, `src/main.js` – strona i start aplikacji,
 - `vendor/three/` – Three.js 0.170.0 (licencja MIT) w repo, bez CDN: tylko `build/three.module.js` i używane dodatki z `examples/jsm/`; aktualizacja = podmiana tych plików na nowszą wersję (wszystkie z tej samej wersji),
-- `src/engine/` – silnik widoku 3D (wczytywanie danych, nawigacja, rozkładanie),
+- `src/engine/` – silnik widoku 3D (wczytywanie danych, nawigacja, rozkładanie, kostka orientacji),
+- `src/ui/` – interfejs: drzewo, karta części, pasek narzędzi i statusu, wyszukiwarka, motyw, sylwetki wagonów na ekranie wyboru,
+- `css/style.css` – wygląd (kolory obu motywów jako zmienne na początku pliku), `assets/icons.svg` – ikony,
 - `src/components/` – wspólne podzespoły 3D, `src/wagons/` – poszczególne wagony,
 - `data/` – opisy części w plikach JSON (drzewo części z polem `children`); `data/components/` – opisy wspólnych podzespołów.
 

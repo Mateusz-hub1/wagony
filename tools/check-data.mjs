@@ -10,6 +10,9 @@
 //   5. zgodność z builderami: każda część ma builder, gniazda buildera = id dzieci w JSON
 //   6. żadna ścieżka nie zaczyna się od "/" (strona działa w podkatalogu GitHub Pages)
 //   7. skrót importmapy w Content-Security-Policy zgadza się z jej treścią
+//   8. bez atrybutów style="..." w index.html (CSP blokuje style inline)
+//   9. ikony: każda ikona użyta w kodzie (#i-nazwa, icon('nazwa'), iconHTML('nazwa')) jest w assets/icons.svg
+//  10. data/wagons.json: pole "sylwetka" ma znany rodzaj (src/ui/silhouette.js)
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, relative, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -105,12 +108,34 @@ else if (map != null) {
   if (!csp.includes(h)) err(`[csp] skrót importmapy w CSP nie pasuje. Wpisz w script-src: ${h} (node tools/check-data.mjs --hash)`);
 }
 
+// ---------- 8. style inline w index.html ----------
+html.split('\n').forEach((line, i) => {
+  if (/\sstyle\s*=\s*["']/i.test(line)) err(`[csp] index.html:${i + 1}: atrybut style="..." – CSP go zablokuje, przenieś styl do css/style.css`);
+});
+
+// ---------- 9. ikony ----------
+const iconsFile = join(ROOT, 'assets/icons.svg');
+if (!existsSync(iconsFile)) err('[ikony] brak pliku assets/icons.svg');
+else {
+  const have = new Set([...readFileSync(iconsFile, 'utf8').matchAll(/<symbol id="i-([a-z0-9-]+)"/g)].map((m) => m[1]));
+  const USE = [/#i-([a-z0-9-]+)/g, /\bicon(?:HTML)?\(\s*'([a-z0-9-]+)'/g];
+  for (const f of [join(ROOT, 'index.html'), ...filesIn(join(ROOT, 'src'), '.js')]) {
+    const text = readFileSync(f, 'utf8');
+    for (const re of USE) for (const m of text.matchAll(re)) {
+      if (!have.has(m[1])) err(`[ikony] ${rel(f)}: brak ikony "${m[1]}" w assets/icons.svg`);
+    }
+  }
+}
+
 // ---------- 2. wagons.json ----------
 const wagons = data.get('wagons.json')?.wagony ?? [];
 if (!wagons.length) err('[wagony] data/wagons.json: brak listy "wagony"');
 for (const w of wagons) {
   if (!data.has(w.plik)) err(`[wagony] ${w.id}: brak pliku data/${w.plik}`);
   if (w.modul && !existsSync(join(ROOT, w.modul))) err(`[wagony] ${w.id}: brak modułu ${w.modul}`);
+  // 10. rodzaj sylwetki na karcie wyboru
+  const SYLWETKI = ['weglarka', 'samowyladowczy', 'platforma', 'kontenerowa', 'przegubowa'];
+  if (w.sylwetka !== undefined && !SYLWETKI.includes(w.sylwetka)) err(`[wagony] ${w.id}: nieznana sylwetka "${w.sylwetka}" (dozwolone: ${SYLWETKI.join(', ')})`);
 }
 
 // ---------- 3. ref i opis_wspolny (wszystkie wystąpienia, także w nieużywanych szablonach) ----------
