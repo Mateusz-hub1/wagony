@@ -922,6 +922,7 @@
           "hamulec_reczny": {
             "dopisek": "obsługiwany z ziemi",
             "opis": {
+              "status": "do weryfikacji",
               "budowa": "W platformie Rgns (wg broszury Gredelj wagon ma hamulec ręczny) w modelu: koło ręczne przy ostojnicy (obsługa z ziemi), wałek z przekładnią na wsporniku pod ostojnicą i cięgło do dźwigni stałej hamulca wagonu.",
               "zrodla": [
                 "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf",

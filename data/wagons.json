@@ -21,7 +21,7 @@
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "sylwetka": "platforma_klonice" },
     { "id": "rgns",   "seria": "Rgns",   "opis": "Platforma czteroosiowa z kłonicami obrotowymi, burtami czołowymi i zaczepami do kontenerów", "plik": "rgns.json", "modul": "./src/wagons/rgns.js", "aktywny": true,
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "sylwetka": "platforma_klonice" },
-    { "id": "sgnss",  "seria": "Sgnss",  "opis": "Platforma czteroosiowa do kontenerów 60 stóp, do 120 km/h", "plik": "sgnss.json", "modul": "./src/wagons/sgnss.js", "aktywny": false,
+    { "id": "sgnss",  "seria": "Sgnss",  "opis": "Platforma czteroosiowa szkieletowa do kontenerów i nadwozi wymiennych 60 stóp, do 120 km/h", "plik": "sgnss.json", "modul": "./src/wagons/sgnss.js", "aktywny": true,
       "dlugosc_mm": 19740, "rozstaw_czopow_mm": 13800, "osie": 4, "wozki": "2 × Y25", "sylwetka": "kontenerowa" }
   ]
 }

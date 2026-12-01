@@ -672,7 +672,8 @@
                 "Położenie koła i przekładni w modelu – SZACUNKOWE (koło między skrajną kłonicą a wózkiem 2)",
                 "W modelu cięgło idzie do wspólnego układu dźwigni pod ostoją; w Rs 684 hamulec postojowy działa na jeden wózek – uproszczenie",
                 "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-              ]
+              ],
+              "status": "do weryfikacji"
             }
           }
         }
