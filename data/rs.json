@@ -1,19 +1,594 @@
 {
   "seria": "Rs",
+  "uwaga": "Hamulec: opis hamulca postojowego Rs (koło przy ostojnicy) jest dopisany przez \"nadpisz\" w węźle hamulec. Kształt hamulca ręcznego buduje src/wagons/rs.js (buildHandBrakeRs). Wersja typowa bez kłonic poprzecznych (folding bolsters) – zob. do_sprawdzenia w opisie \"rs\".",
+  "szablony": {
+    "belka_skretowa": {
+      "typ": "belka_skretowa_rs",
+      "ukryj_otoczenie": true,
+      "children": [
+        {
+          "id": "czop_skretu",
+          "ref": "components/ostoja.json#czop_skretu"
+        }
+      ]
+    }
+  },
   "opisy": {
     "rs": {
       "nazwa_pl": "Rs",
-      "nazwa_en": "Rs wagon",
-      "funkcja": "Platforma czteroosiowa z kłonicami, bez burt bocznych (Rs) – szkielet, budowa w toku.",
+      "nazwa_en": "Rs bogie flat wagon with stanchions",
+      "funkcja": "Czteroosiowa platforma (wagon płaski na wózkach) bez burt bocznych, do przewozu długich i ciężkich ładunków: wyrobów hutniczych (blach, kształtowników, rur, szyn), drewna dłużycowego, elementów konstrukcji i maszyn. Ładunek zabezpiecza się kłonicami obrotowymi na bokach i kłonicami czołowymi; po opuszczeniu burt czołowych i kłonic czołowych przez czoło wagonu mogą wjeżdżać pojazdy.",
+      "budowa": "Spawana ostoja z dwiema ostojnicami rybowymi, belkami czołowymi, belkami skrętowymi, belką środkową i poprzecznicami; drewniana podłoga z desek; 2 opuszczane burty czołowe; po 8 kłonic obrotowych na każdym boku i po 2 kłonice opuszczane przed każdą burtą czołową; brak burt bocznych (to odróżnia Rs od Res). Dwa wózki Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony; hamulec postojowy obsługiwany z ziemi tylko w części wagonów. Wzór wymiarów: długość ze zderzakami 19 900 mm, rozstaw czopów skrętu 14 860 mm (UIC 571-2 typ 1); DB Cargo Rs 684: długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość podłogi nad główką szyny 1 235 mm, powierzchnia ładunkowa 51,3 m², masa własna średnio 25,7 t.",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2: R – zwykła platforma czteroosiowa (na wózkach), s – dopuszczony do pociągów do 100 km/h. GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu) i 6.1.2 (tabliczka utrzymania); usterki platform 6.4.1–6.4.3; GCU Zał. 10 pkt 6.1–6.14, 6.5, 6.24–6.26; EN 12663-2 (wytrzymałość pudeł wagonów towarowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia – Flat wagon (UIC 571-2, typ 1 „R(e)s”: długość ze zderzakami 19 900 mm, rozstaw czopów 14 860 mm): https://en.wikipedia.org/wiki/Flat_wagon",
+        "BDŽ Cargo – platforma czteroosiowa Rgs (19 900 mm, rozstaw czopów 14 860 mm): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
+        "DB Cargo – katalog wagonów, Rs 684 (bez burt bocznych; długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość ładunkowa 1 235 mm, powierzchnia 51,3 m², deski sosnowe 70 × 180 mm, 8 kłonic obrotowych na stronę, 2 kłonice opuszczane przed każdą burtą czołową, burta czołowa opuszczona 38 mm nad podłogą, 8 dzielonych kłonic poprzecznych 70 mm nad podłogą, KE-GP-A, 2 podwójne cylindry 255/300 mm – po jednym na wózek, hamulec postojowy tylko w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890",
+        "DB Cargo – katalog wagonów, Rs 686.0 (szerokość między kłonicami obrotowymi 2 770 mm, bez kłonic poprzecznych, hamulec postojowy obsługiwany z ziemi w części wagonów; ta odmiana ma burty boczne): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-686-0-9120794",
+        "Rail Cargo Group – karta wagonu Rs (2024): rozstaw czopów 14,60 m, długość ze zderzakami 19,90–20,00 m, długość ładunkowa 18,53 m, szerokość 2,75 m, podłoga 1,30 m nad główką szyny, wysokość całkowita 2,60–2,865 m, masa własna 21,5–23,8 t, podłoga drewniana 70 mm, kłonice obrotowe co 2 188 mm (7 × 2 188 = 15 316 mm), ściany czołowe: https://www.railcargo.com/hr/dam/jcr:be947541-74ab-4ad9-8a70-b5d75853baf4/rs-fs.pdf",
+        "Wikipedia – UIC classification of goods wagons (znaczenie liter R, s): https://en.wikipedia.org/wiki/UIC_classification_of_goods_wagons",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wersja typowa: bez kłonic poprzecznych (folding bolsters) – tak RCG Rs i DB Rs 686.0; DB Rs 684 ma 8 dzielonych kłonic poprzecznych w podłodze (70 mm nad podłogą). Potwierdzić, która odmiana jest typowa dla serwisu",
+        "Rozstaw czopów 14 860 mm (UIC 571-2 typ 1) – RCG Rs podaje 14 600 mm; sprawdzić dla floty serwisu",
+        "Znaczenie liter R, s wzięte z Wikipedii (UIC classification) – potwierdzić w UIC 438-2 / TSI WAG. DB Rs 684 jest dopuszczony do 120 km/h, mimo oznaczenia „s” (nie „ss”)",
+        "Długość lica belki czołowej wyliczona z długości zderzaka 620 mm (SZACUNKOWE, buffer.js) – sprawdzić na rysunku",
+        "Uchwytów mocujących na ostojnicach nie modelowano – brak publicznego źródła dla Rs (DB Rs 686.0: 18 opuszczanych zaczepów w podłodze); sprawdzić na wagonach serwisu",
+        "Hamulec: DB Rs 684 ma 2 podwójne cylindry (po jednym na wózek, 255/300 mm) i przestawiacz WM 10 w każdym wózku; model używa wspólnego hamulca z jednym cylindrem pod ostoją – uproszczenie",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "nadwozie_rs": {
+      "nazwa_pl": "nadwozie",
+      "nazwa_en": "body (floor and drop ends)",
+      "funkcja": "Część ładunkowa platformy: podłoga, na której leży ładunek, i burty czołowe, które go ograniczają z przodu i z tyłu. Z boków ładunek trzymają tylko kłonice (wagon nie ma burt bocznych).",
+      "budowa": "Drewniana podłoga z desek na ostoi i 2 burty czołowe opuszczane na zawiasach przy dolnej krawędzi.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Rs 684 (bez burt bocznych; długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość ładunkowa 1 235 mm, powierzchnia 51,3 m², deski sosnowe 70 × 180 mm, 8 kłonic obrotowych na stronę, 2 kłonice opuszczane przed każdą burtą czołową, burta czołowa opuszczona 38 mm nad podłogą, 8 dzielonych kłonic poprzecznych 70 mm nad podłogą, KE-GP-A, 2 podwójne cylindry 255/300 mm – po jednym na wózek, hamulec postojowy tylko w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890"
+      ],
+      "status": "do weryfikacji"
+    },
+    "podloga_rs": {
+      "nazwa_pl": "podłoga drewniana",
+      "nazwa_en": "wooden floor",
+      "funkcja": "Przenosi ciężar ładunku na ostoję; drewno pozwala przybijać kliny i przekładki do zabezpieczenia ładunku. Po podłodze mogą wjeżdżać wózki widłowe (DB Rs 684: nacisk koła do 5,0 t).",
+      "budowa": "Deski sosnowe 70 × 180 mm (DB Rs 684; RCG Rs: podłoga drewniana grubości 70 mm), przykręcone śrubami z łbami grzybkowymi do podłużnic i półek ostojnic. Szerokość podłogi 2 774 mm, długość między burtami czołowymi 18 500 mm.",
+      "typowe_uszkodzenia": "Złamane, pęknięte, przegniłe lub brakujące deski, dziury po wózkach widłowych i po gwoździach, luźne śruby. Wg katalogu GCU: podłoga uszkodzona bez ryzyka utraty ładunku – 6.1.5.1 (oznaczenie K, kl. 3); z ryzykiem utraty ładunku – 6.1.5.2 (naprawić + K, jeśli się nie da – odstawić wagon, kl. 4).",
+      "wymiary_graniczne": "Żadna deska podłogi nie może brakować, być złamana, pęknięta ani uszkodzona tak, że ładunek mógłby się wysypać albo zawilgocić (GCU Zał. 10 pkt 6.5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.5.1–6.1.5.2; GCU Zał. 10 pkt 6.5 oraz kody prac CU60050 (sprawdzenie podłogi) i CU60051 (naprawa podłogi). Podłoga palna wymaga osłon przeciwiskrowych nad hamowanymi kołami (GCU Zał. 10 pkt 4.6).",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Rs 684 (bez burt bocznych; długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość ładunkowa 1 235 mm, powierzchnia 51,3 m², deski sosnowe 70 × 180 mm, 8 kłonic obrotowych na stronę, 2 kłonice opuszczane przed każdą burtą czołową, burta czołowa opuszczona 38 mm nad podłogą, 8 dzielonych kłonic poprzecznych 70 mm nad podłogą, KE-GP-A, 2 podwójne cylindry 255/300 mm – po jednym na wózek, hamulec postojowy tylko w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890",
+        "Rail Cargo Group – karta wagonu Rs (2024): rozstaw czopów 14,60 m, długość ze zderzakami 19,90–20,00 m, długość ładunkowa 18,53 m, szerokość 2,75 m, podłoga 1,30 m nad główką szyny, wysokość całkowita 2,60–2,865 m, masa własna 21,5–23,8 t, podłoga drewniana 70 mm, kłonice obrotowe co 2 188 mm (7 × 2 188 = 15 316 mm), ściany czołowe: https://www.railcargo.com/hr/dam/jcr:be947541-74ab-4ad9-8a70-b5d75853baf4/rs-fs.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Kierunek desek (w modelu w poprzek wagonu, jak w Res 675) – źródła Rs go nie podają",
+        "Wysokość podłogi: DB Rs 684 – 1 235 mm, RCG Rs – 1 300 mm; w modelu 1 235 mm",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "burta_czolowa_rs": {
+      "nazwa_pl": "burta czołowa",
+      "nazwa_en": "drop end",
+      "funkcja": "Ogranicza ładunek z przodu i z tyłu wagonu; opuszczona na zewnątrz tworzy pomost do wjazdu pojazdów przez czoło wagonu (np. z rampy czołowej). Wagon może jechać z opuszczonymi burtami czołowymi i opuszczonymi kłonicami czołowymi (DB Rs 684).",
+      "budowa": "Stalowa ściana z blachy z przetłoczeniami i ramą z profili, na dwóch zawiasach nad belką czołową; w położeniu podniesionym opiera się o dwie kłonice czołowe stojące przed nią. Opuszczona leży 38 mm nad poziomem podłogi (DB Rs 684).",
+      "typowe_uszkodzenia": "Burta opuszczona i niezabezpieczona – GCU 6.4.1.1 (zabezpieczyć, jeśli się nie da – odstawić wagon, kl. 5); opuszczona, a niedozwolone wg tablicy 3 Wytycznych załadunku – 6.4.1.2 (kl. 5); odkształcona bez ryzyka utraty ładunku i przekroczenia skrajni – 6.4.1.3 (M, kl. 3); dziurawa lub odkształcona z ryzykiem utraty ładunku – 6.4.1.4 (kl. 4); odkształcona z ryzykiem przekroczenia skrajni – 6.4.1.5 (kl. 5). Niesprawne zawiasy – 6.4.2.1–6.4.2.2.",
+      "wymiary_graniczne": "Burty muszą dać się podnieść i zabezpieczyć (GCU Zał. 10 pkt 6.24); zawiasy, sworznie i zamknięcia – obecne i sprawne (pkt 6.25).",
+      "przepisy": "GCU Zał. 9 usterki 6.4.1.1–6.4.1.5, 6.4.2.1–6.4.2.2; GCU Zał. 10 pkt 6.24, 6.25, kody prac CU60240–CU60241 (burty), CU60250–CU60251 (zawiasy, sworznie, zamknięcia).",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Rs 684 (bez burt bocznych; długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość ładunkowa 1 235 mm, powierzchnia 51,3 m², deski sosnowe 70 × 180 mm, 8 kłonic obrotowych na stronę, 2 kłonice opuszczane przed każdą burtą czołową, burta czołowa opuszczona 38 mm nad podłogą, 8 dzielonych kłonic poprzecznych 70 mm nad podłogą, KE-GP-A, 2 podwójne cylindry 255/300 mm – po jednym na wózek, hamulec postojowy tylko w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wysokość burty czołowej (w modelu 500 mm nad podłogą), przekrój i użebrowanie – SZACUNKOWE",
+        "Czy burtę czołową trzymają tylko kłonice czołowe, czy ma też własne zamknięcia (rygle) – sprawdzić na wagonie",
+        "Położenie osi zawiasów w modelu wyliczone tak, żeby opuszczona burta leżała 38 mm nad podłogą (DB Rs 684)",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "zawias_burty_czolowej_rs": {
+      "nazwa_pl": "zawias burty czołowej",
+      "nazwa_en": "drop end hinge",
+      "funkcja": "Łączy burtę czołową z belką czołową i pozwala ją opuścić na zewnątrz.",
+      "budowa": "Kolanko z okuciem przykręconym do burty, obracane na sworzniu w uchach przyspawanych do górnej krawędzi belki czołowej.",
+      "typowe_uszkodzenia": "Brakujący, złamany lub niesprawny zawias albo sworzeń – GCU 6.4.2.1 (bez zagrożenia bezpieczeństwa i utraty ładunku – kl. 3) lub 6.4.2.2 (z zagrożeniem – kl. 4). Wyrobione otwory, zatarcie, luźne śruby okucia.",
+      "wymiary_graniczne": "Zawiasy i sworznie burt – obecne i sprawne (GCU Zał. 10 pkt 6.25).",
+      "przepisy": "GCU Zał. 9 usterki 6.4.2.1–6.4.2.2; GCU Zał. 10 pkt 6.25; kody prac CU60250–CU60251.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba i rozstaw zawiasów (w modelu 2, ±450 mm od osi) – SZACUNKOWE"
+      ]
+    },
+    "ostoja_rs": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja platformy: przenosi masę ładunku na wózki oraz siły pociągowe i zderzakowe. W platformie bez pudła ostoja jest jedyną konstrukcją nośną.",
+      "budowa": "Spawana rama: dwie ostojnice rybowe (wyższe w środku), dwie belki czołowe, dwie belki skrętowe z czopami, belka środkowa, poprzecznice i podłużnice pod deskami; na ostojnicach kieszenie kłonic obrotowych, na belkach czołowych kieszenie kłonic czołowych i ucha zawiasów burt czołowych; osłony przeciwiskrowe nad kołami; stopnie i poręcze manewrowe.",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia – Flat wagon (UIC 571-2, typ 1 „R(e)s”: długość ze zderzakami 19 900 mm, rozstaw czopów 14 860 mm): https://en.wikipedia.org/wiki/Flat_wagon",
+        "DB Cargo – katalog wagonów, Rs 684 (bez burt bocznych; długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość ładunkowa 1 235 mm, powierzchnia 51,3 m², deski sosnowe 70 × 180 mm, 8 kłonic obrotowych na stronę, 2 kłonice opuszczane przed każdą burtą czołową, burta czołowa opuszczona 38 mm nad podłogą, 8 dzielonych kłonic poprzecznych 70 mm nad podłogą, KE-GP-A, 2 podwójne cylindry 255/300 mm – po jednym na wózek, hamulec postojowy tylko w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Ostojnice rybowe (o zmiennej wysokości) – przyjęte z wyglądu typowych platform (zdjęcie RCG Rs), kształt i wymiary SZACUNKOWE"
+      ]
+    },
+    "ostojnica_rs": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "sole bar",
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "funkcja": "Główna podłużna belka nośna po boku platformy; niesie kieszenie kłonic obrotowych.",
+      "budowa": "Dwuteownik spawany o zmiennej wysokości (rybowy – najwyższy w środku między wózkami), z szeroką półką górną podpierającą końce desek i żebrami po wewnętrznej stronie środnika. W Rs nie ma uch zawiasów burt bocznych.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Profil i wymiary ostojnicy – SZACUNKOWE"
+      ]
+    },
+    "belka_czolowa_rs": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "funkcja": "Zamyka ostoję na końcu wagonu; mocowane są do niej zderzaki, przechodzi przez nią hak cięgłowy, na górnej krawędzi są ucha zawiasów burty czołowej, a na licu kieszenie kłonic czołowych.",
+      "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki pod zderzaki, otwór haka, ucha zawiasów burty czołowej ze sworzniami.",
       "zdjecia": [],
       "zrodla": [],
       "status": "do weryfikacji"
+    },
+    "belka_skretowa_rs": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "body bolster",
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "funkcja": "Przenosi obciążenie z ostoi na wózek przez czop skrętu i ślizgi boczne.",
+      "budowa": "Belka skrzynkowa w poprzek ostoi z czopem skrętu i przeciwślizgami.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_rs": {
+      "nazwa_pl": "belka środkowa",
+      "nazwa_en": "centre sill",
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "funkcja": "Przenosi siły wzdłużne między belkami czołowymi; na końcach mieści urządzenie cięgłowe.",
+      "budowa": "Dwa ceowniki wzdłuż osi wagonu z przewiązkami.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Ciągła belka środkowa na całej długości – SZACUNKOWE, sprawdzić konstrukcję"
+      ]
+    },
+    "poprzecznice_rs": {
+      "nazwa_pl": "poprzecznice",
+      "nazwa_en": "cross members",
+      "opis_wspolny": "components/ostoja.json#poprzecznice",
+      "funkcja": "Łączą ostojnice z belką środkową i podpierają podłużnice podłogi; na nich wiszą elementy hamulca.",
+      "budowa": "Dwuteowniki spawane, w modelu pod kieszeniami kłonic (bez tych nad wózkami) i w środku wagonu.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba i rozstaw poprzecznic – SZACUNKOWE"
+      ]
+    },
+    "podluznice_rs": {
+      "nazwa_pl": "podłużnice",
+      "nazwa_en": "floor stringers",
+      "funkcja": "Podpierają deski podłogi między ostojnicą a belką środkową.",
+      "budowa": "Ceowniki wzdłuż wagonu, oparte na poprzecznicach i belkach skrętowych; do nich przykręcone są deski.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba i położenie podłużnic – SZACUNKOWE"
+      ]
+    },
+    "oslony_przeciwiskrowe_rs": {
+      "nazwa_pl": "osłony przeciwiskrowe",
+      "nazwa_en": "spark arrestor plates",
+      "funkcja": "Chronią palną (drewnianą) podłogę przed iskrami spod hamowanych kół.",
+      "budowa": "Blachy z zagiętymi krawędziami nad każdym hamowanym kołem, zawieszone na wieszakach pod podłużnicami – nie bezpośrednio pod podłogą.",
+      "typowe_uszkodzenia": "Brak osłony lub przerdzewiała na wylot – GCU 3.4.1 (K + R1 – wyłączyć hamulec, kl. 4); osłona zwisa – 3.4.2 (zdjąć, K + R1, jeśli się nie da – odstawić wagon, kl. 4).",
+      "wymiary_graniczne": "Osłony nie mogą być przesunięte ani przerdzewiałe na wylot; osłony zamocowane bezpośrednio pod podłogą są niedopuszczalne (GCU Zał. 10 pkt 4.6).",
+      "przepisy": "GCU Zał. 10 pkt 4.6 (wagony z palną podłogą muszą mieć osłony przeciwiskrowe nad hamowanymi kołami); GCU Zał. 9 usterki 3.4.1–3.4.2; GCU Zał. 7 pkt 4.1 (osłony przeciwiskrowe jako wymienne części zamienne).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 7 pkt 4.1 (wymienne części zamienne): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Kształt, wymiary i zamocowanie osłon w modelu – SZACUNKOWE",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
+    },
+    "klonice_rs": {
+      "nazwa_pl": "kłonice obrotowe",
+      "nazwa_en": "swivel stanchions",
+      "funkcja": "Zabezpieczają ładunek (np. drewno, rury, profile) przed zsunięciem się w bok – w Rs zastępują burty boczne. Gdy nie są potrzebne, odchyla się je na zewnątrz i opuszcza poniżej podłogi.",
+      "budowa": "8 kłonic obrotowych na każdym boku (DB Rs 684), w kieszeniach na ostojnicach, co 2 188 mm (RCG Rs: 7 × 2 188 = 15 316 mm). Szerokość między kłonicami ok. 2 770 mm (DB Rs 686.0).",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Rs 684 (bez burt bocznych; długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość ładunkowa 1 235 mm, powierzchnia 51,3 m², deski sosnowe 70 × 180 mm, 8 kłonic obrotowych na stronę, 2 kłonice opuszczane przed każdą burtą czołową, burta czołowa opuszczona 38 mm nad podłogą, 8 dzielonych kłonic poprzecznych 70 mm nad podłogą, KE-GP-A, 2 podwójne cylindry 255/300 mm – po jednym na wózek, hamulec postojowy tylko w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890",
+        "DB Cargo – katalog wagonów, Rs 686.0 (szerokość między kłonicami obrotowymi 2 770 mm, bez kłonic poprzecznych, hamulec postojowy obsługiwany z ziemi w części wagonów; ta odmiana ma burty boczne): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-686-0-9120794",
+        "Rail Cargo Group – karta wagonu Rs (2024): rozstaw czopów 14,60 m, długość ze zderzakami 19,90–20,00 m, długość ładunkowa 18,53 m, szerokość 2,75 m, podłoga 1,30 m nad główką szyny, wysokość całkowita 2,60–2,865 m, masa własna 21,5–23,8 t, podłoga drewniana 70 mm, kłonice obrotowe co 2 188 mm (7 × 2 188 = 15 316 mm), ściany czołowe: https://www.railcargo.com/hr/dam/jcr:be947541-74ab-4ad9-8a70-b5d75853baf4/rs-fs.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wysokość słupków: w modelu góra 2 600 mm nad główką szyny (dolna granica wysokości całkowitej RCG Rs 2 600–2 865 mm) – sprawdzić",
+        "Odległość skrajnej kłonicy od końca wagonu na rysunku RCG: 1 572 mm (nie wiadomo, od którego punktu mierzona) – w modelu kłonice symetrycznie względem środka"
+      ]
+    },
+    "klonice_czolowe_rs": {
+      "nazwa_pl": "kłonice czołowe",
+      "nazwa_en": "lowerable end stanchions",
+      "funkcja": "Dwie kłonice opuszczane przed każdą burtą czołową: trzymają podniesioną burtę czołową i ładunek od czoła. Przed opuszczeniem burty czołowej kłonice czołowe trzeba opuścić (DB Rs 684).",
+      "budowa": "Słupki w kieszeniach na licu belki czołowej, przy narożnikach (między zderzakiem a poręczą manewrową), odchylane na zewnątrz i w dół.",
+      "typowe_uszkodzenia": "Jak kłonice boczne: brak, odkształcenie, pęknięcie kłonicy lub mocowania, nieskuteczne zamocowanie – GCU 6.4.3.1–6.4.3.5.",
+      "wymiary_graniczne": "Kłonice nie mogą być odkształcone, złamane ani rozdarte tak, że przekraczają skrajnię (GCU Zał. 10 pkt 6.26).",
+      "przepisy": "GCU Zał. 9 usterki 6.4.3.1–6.4.3.5; GCU Zał. 10 pkt 6.26, kody prac CU60260–CU60262.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Rs 684 (bez burt bocznych; długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość ładunkowa 1 235 mm, powierzchnia 51,3 m², deski sosnowe 70 × 180 mm, 8 kłonic obrotowych na stronę, 2 kłonice opuszczane przed każdą burtą czołową, burta czołowa opuszczona 38 mm nad podłogą, 8 dzielonych kłonic poprzecznych 70 mm nad podłogą, KE-GP-A, 2 podwójne cylindry 255/300 mm – po jednym na wózek, hamulec postojowy tylko w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890",
+        "DB Cargo – katalog wagonów, Rs 686.0 (szerokość między kłonicami obrotowymi 2 770 mm, bez kłonic poprzecznych, hamulec postojowy obsługiwany z ziemi w części wagonów; ta odmiana ma burty boczne): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-686-0-9120794",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Położenie kieszeni (w modelu na licu belki czołowej, ±1 148 mm od osi) i wysokość słupków (100 mm ponad burtę) – SZACUNKOWE",
+        "Sposób opuszczania (odchylane na zewnątrz czy chowane) – sprawdzić na wagonie",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ]
     }
   },
   "drzewo": {
     "id": "rs",
     "typ": "rs",
     "children": [
+      {
+        "id": "nadwozie",
+        "typ": "nadwozie_rs",
+        "children": [
+          {
+            "id": "podloga",
+            "typ": "podloga_rs"
+          },
+          {
+            "id": "burta_czolowa_1",
+            "typ": "burta_czolowa_rs",
+            "dopisek": "koniec 1",
+            "zdejmowalny": true,
+            "children": [
+              {
+                "id": "zawias_1",
+                "typ": "zawias_burty_czolowej_rs"
+              },
+              {
+                "id": "zawias_2",
+                "typ": "zawias_burty_czolowej_rs"
+              }
+            ]
+          },
+          {
+            "id": "burta_czolowa_2",
+            "typ": "burta_czolowa_rs",
+            "dopisek": "koniec 2",
+            "zdejmowalny": true,
+            "children": [
+              {
+                "id": "zawias_1",
+                "typ": "zawias_burty_czolowej_rs"
+              },
+              {
+                "id": "zawias_2",
+                "typ": "zawias_burty_czolowej_rs"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ostoja",
+        "typ": "ostoja_rs",
+        "param": {
+          "pol_dlugosci": 9.33,
+          "z_ostojnicy": 1.37,
+          "pol_szerokosci": 1.387,
+          "y_ostojnicy": 0.92,
+          "y_poreczy": 1.05,
+          "y_stopnia": 0.45,
+          "porecz_pionowa": "belka",
+          "y_poreczy_belka": [
+            0.75,
+            1.15
+          ]
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_rs",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_rs",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_rs",
+            "dopisek": "koniec 1"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_rs",
+            "dopisek": "koniec 2"
+          },
+          {
+            "id": "belka_skretowa_1",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_skretowa_2",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_rs"
+          },
+          {
+            "id": "poprzecznice",
+            "typ": "poprzecznice_rs"
+          },
+          {
+            "id": "podluznice",
+            "typ": "podluznice_rs"
+          },
+          {
+            "id": "oslony_przeciwiskrowe",
+            "typ": "oslony_przeciwiskrowe_rs"
+          },
+          {
+            "id": "klonice_1",
+            "typ": "klonice_rs",
+            "dopisek": "strona 1",
+            "param": {
+              "obrotowa": true,
+              "wysokosc": 1.455
+            },
+            "children": [
+              {
+                "id": "klonica_1",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 1"
+              },
+              {
+                "id": "klonica_2",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 2"
+              },
+              {
+                "id": "klonica_3",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 3"
+              },
+              {
+                "id": "klonica_4",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 4"
+              },
+              {
+                "id": "klonica_5",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 5"
+              },
+              {
+                "id": "klonica_6",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 6"
+              },
+              {
+                "id": "klonica_7",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 7"
+              },
+              {
+                "id": "klonica_8",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 8"
+              }
+            ]
+          },
+          {
+            "id": "klonice_2",
+            "typ": "klonice_rs",
+            "dopisek": "strona 2",
+            "param": {
+              "obrotowa": true,
+              "wysokosc": 1.455
+            },
+            "children": [
+              {
+                "id": "klonica_1",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 1"
+              },
+              {
+                "id": "klonica_2",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 2"
+              },
+              {
+                "id": "klonica_3",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 3"
+              },
+              {
+                "id": "klonica_4",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 4"
+              },
+              {
+                "id": "klonica_5",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 5"
+              },
+              {
+                "id": "klonica_6",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 6"
+              },
+              {
+                "id": "klonica_7",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 7"
+              },
+              {
+                "id": "klonica_8",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "nr 8"
+              }
+            ]
+          },
+          {
+            "id": "klonice_czolowe_1",
+            "typ": "klonice_czolowe_rs",
+            "dopisek": "koniec 1",
+            "param": {
+              "obrotowa": true,
+              "wysokosc": 0.69
+            },
+            "children": [
+              {
+                "id": "klonica_1",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "narożnik strony 1"
+              },
+              {
+                "id": "klonica_2",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "narożnik strony 2"
+              }
+            ]
+          },
+          {
+            "id": "klonice_czolowe_2",
+            "typ": "klonice_czolowe_rs",
+            "dopisek": "koniec 2",
+            "param": {
+              "obrotowa": true,
+              "wysokosc": 0.69
+            },
+            "children": [
+              {
+                "id": "klonica_1",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "narożnik strony 1"
+              },
+              {
+                "id": "klonica_2",
+                "ref": "components/ladunek.json#klonica",
+                "dopisek": "narożnik strony 2"
+              }
+            ]
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
+      },
       {
         "id": "wozek_1",
         "ref": "components/y25.json",
@@ -23,6 +598,84 @@
         "id": "wozek_2",
         "ref": "components/y25.json",
         "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
+        "param": {
+          "dlugosc": 18.66,
+          "x_wozka": 7.43,
+          "hamulec_reczny": true,
+          "uklad": {
+            "pipeY": 0.92,
+            "pipeZ": 0.32,
+            "valve": [
+              -0.7,
+              0.84,
+              0.6
+            ],
+            "reservoir": [
+              -1.9,
+              0.73,
+              0.72
+            ],
+            "cylR": 0.178,
+            "loadValve": [
+              5.5,
+              0.86,
+              1
+            ],
+            "release": [
+              5.85,
+              0.86,
+              0.72
+            ],
+            "mountY": 0.95,
+            "sideZ": 1.46,
+            "hb": {
+              "leverZ": 0.4
+            },
+            "pipeHangersX": [
+              0,
+              1.094,
+              -1.094,
+              3.282,
+              -3.282,
+              5.47,
+              -5.47
+            ]
+          }
+        },
+        "nadpisz": {
+          "hamulec_reczny": {
+            "dopisek": "postojowy, obsługiwany z ziemi (nie we wszystkich wagonach)",
+            "opis": {
+              "budowa": "W platformie Rs: koło ręczne przy ostojnicy (obsługa z ziemi), wałek z przekładnią na wsporniku pod ostojnicą i cięgło do układu dźwigni hamulca. Wg DB Cargo (Rs 684, Rs 686.0) hamulec postojowy obsługiwany z ziemi ma tylko część wagonów i działa na jeden wózek; RCG Rs ma koło przy ostojnicy (zdjęcie w karcie wagonu).",
+              "zrodla": [
+                "DB Cargo – katalog wagonów, Rs 684 (bez burt bocznych; długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość ładunkowa 1 235 mm, powierzchnia 51,3 m², deski sosnowe 70 × 180 mm, 8 kłonic obrotowych na stronę, 2 kłonice opuszczane przed każdą burtą czołową, burta czołowa opuszczona 38 mm nad podłogą, 8 dzielonych kłonic poprzecznych 70 mm nad podłogą, KE-GP-A, 2 podwójne cylindry 255/300 mm – po jednym na wózek, hamulec postojowy tylko w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890",
+                "DB Cargo – katalog wagonów, Rs 686.0 (szerokość między kłonicami obrotowymi 2 770 mm, bez kłonic poprzecznych, hamulec postojowy obsługiwany z ziemi w części wagonów; ta odmiana ma burty boczne): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-686-0-9120794",
+                "Rail Cargo Group – karta wagonu Rs (2024): rozstaw czopów 14,60 m, długość ze zderzakami 19,90–20,00 m, długość ładunkowa 18,53 m, szerokość 2,75 m, podłoga 1,30 m nad główką szyny, wysokość całkowita 2,60–2,865 m, masa własna 21,5–23,8 t, podłoga drewniana 70 mm, kłonice obrotowe co 2 188 mm (7 × 2 188 = 15 316 mm), ściany czołowe: https://www.railcargo.com/hr/dam/jcr:be947541-74ab-4ad9-8a70-b5d75853baf4/rs-fs.pdf",
+                "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+                "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+              ],
+              "do_sprawdzenia": [
+                "Położenie koła i przekładni w modelu – SZACUNKOWE (koło między skrajną kłonicą a wózkiem 2)",
+                "W modelu cięgło idzie do wspólnego układu dźwigni pod ostoją; w Rs 684 hamulec postojowy działa na jeden wózek – uproszczenie",
+                "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+              ]
+            }
+          }
+        }
       }
     ]
   }
