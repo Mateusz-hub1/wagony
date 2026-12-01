@@ -17,6 +17,8 @@ import { ViewCube } from './engine/viewcube.js';
 import { silhouette } from './ui/silhouette.js';
 import { icon } from './ui/icons.js';
 import { onTheme, toggleTheme } from './ui/themeSwitch.js';
+import { Search } from './ui/search.js';
+import { isNarrow } from './engine/device.js';
 
 const $ = (s) => document.querySelector(s);
 let viewer = null;   // scena 3D (tworzona raz)
@@ -30,6 +32,12 @@ $('#btn-home').addEventListener('click', () => { location.hash = ''; });
 $('#btn-theme').addEventListener('click', toggleTheme);
 // kolory sceny 3D i kostki orientacji idą za motywem strony
 onTheme((theme) => applyTheme(theme));
+// wyszukiwarka części (pasek górny)
+const search = new Search({
+  box: $('#search'), input: $('#search-input'), results: $('#search-results'),
+  openBtn: $('#btn-search'), closeBtn: $('#search-close'),
+  onPick: (node) => goToPart(node),
+});
 // po obróceniu telefonu (zmiana układu) ścieżka przełącza się między pełną a skróconą
 onNarrowChange(() => { if (current) renderBreadcrumb($('#breadcrumb'), current.nav); });
 route();
@@ -161,7 +169,8 @@ async function openWagon(w) {
     const toolbar = new Toolbar($('#toolbar'), nav, makeActions(nav), { back: $('#btn-back') });
     const status = new StatusBar($('#statusbar'), w.seria, root);
     $('#tree-count').textContent = `${status.total} części`;
-    current = { root, nav, animator, tree, toolbar, status, model, builders: mod.builders };
+    current = { root, nav, animator, tree, toolbar, status, model, builders: mod.builders, flyAfterBuild: null };
+    search.setRoot(root);
 
     picker ??= new Picker(viewer, nav, { onDoubleClick: (n) => onDoubleClick(n) });
     picker.nav = nav;
@@ -249,6 +258,24 @@ function viewFrom(dir) {
   viewer.flyToBox(targetBox(current.nav.isolated ?? current.nav.focus), { dir });
 }
 
+// Przejście do części (wyszukiwarka, link): poziom rodzica, zaznaczenie, kamera, panel opisu
+function goToPart(node) {
+  if (!current) return;
+  const { nav } = current;
+  if (node === nav.root) nav.reset();
+  else nav.select(node);
+  current.flyAfterBuild = node.lazy ? node : null;
+  if (node !== nav.root) viewer.flyToBox(padded(targetBox(node)));
+  // telefon: karta opisu do połowy ekranu, żeby od razu było widać opis
+  if (isNarrow()) $('#info-panel').dataset.sheet = 'half';
+}
+
+// Pudełko powiększone o 40 % (żeby wokół części było trochę otoczenia)
+function padded(box) {
+  if (box.isEmpty()) return box;
+  return box.clone().expandByVector(box.getSize(new THREE.Vector3()).multiplyScalar(0.2));
+}
+
 function onDoubleClick(node) {
   const { nav } = current;
   if (node === nav.focus) return;
@@ -266,6 +293,8 @@ function buildDetails() {
     if (current !== cur) return; // w międzyczasie otwarto inny wagon
     applyVisibility(cur.nav);
     viewer.invalidate();
+    // część wybrana z wyszukiwarki dopiero teraz ma model – kamera leci do niej
+    if (cur.flyAfterBuild) { viewer.flyToBox(padded(targetBox(cur.flyAfterBuild))); cur.flyAfterBuild = null; }
   }).catch((e) => console.error(e));
 }
 
@@ -286,7 +315,7 @@ function targetBox(node) {
   const box = new THREE.Box3();
   for (const n of walk(node)) {
     if (skip(n)) continue;
-    for (const m of n.meshes) box.expandByObject(m);
+    for (const m of n.meshes ?? []) box.expandByObject(m); // część jeszcze niezbudowana (leniwa) nie ma siatek
   }
   for (const [o, p, r] of saved) { o.position.copy(p); o.rotation.copy(r); }
   root.object.updateMatrixWorld(true);
