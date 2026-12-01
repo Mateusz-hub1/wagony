@@ -41,18 +41,30 @@ export class Viewer {
     this.scene.add(this.sun, this.sun.target);
     this.setShadowArea(new THREE.Vector3(), 9);
 
-    // Podłoże (łapie cienie), dyskretna siatka co 1 m i tor
+    // Podłoże: tylko cienie (ShadowMaterial) – samo ma kolor tła, więc nie ma widocznej krawędzi
     const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(200, 200),
-      new THREE.MeshStandardMaterial({ color: 0xcfd3d6, roughness: 1, metalness: 0 })
+      new THREE.PlaneGeometry(1000, 1000),
+      new THREE.ShadowMaterial({ opacity: 0.4 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.45; // pod spodem podsypki toru
     ground.receiveShadow = true;
     this.ground = ground;
     this.scene.add(ground);
-    this.grid = null; // siatka co 1 m – tworzona w setTheme()
-    this.scene.add(buildTrack());
+    // siatka co 1 m (i co 5 m), zanikająca z odległością – patrz makeGrid()
+    this.grid = makeGrid();
+    this.grid.position.y = -0.449;
+    this.scene.add(this.grid);
+    // tor: materiały zapamiętane, żeby przyciemniać je w motywie ciemnym i przy wejściu głęboko
+    this.track = buildTrack();
+    this.track.traverse((o) => {
+      if (o.isMesh) {
+        o.material.userData.baseColor = o.material.color.clone();
+        o.material.userData.baseEnv = o.material.envMapIntensity ?? 1;
+      }
+    });
+    this.trackDim = false;
+    this.scene.add(this.track);
 
     // --- Kamera i sterowanie myszką ---
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.01, 400);
@@ -82,21 +94,49 @@ export class Viewer {
   // Kolory tła, podłoża i siatki zależnie od motywu strony (ciemny / jasny)
   setTheme(theme) {
     const dark = theme === 'dark';
-    const bg = dark ? 0x1e2124 : 0xdde1e4;
-    this.scene.background = new THREE.Color(bg);
-    // mgła tylko daleko: podłoże łagodnie przechodzi w tło na horyzoncie (model jest bliżej)
-    this.scene.fog = new THREE.Fog(bg, 45, 110);
-    this.ground.material.color.set(dark ? 0x26292c : 0xc9ced2);
-    // siatka budowana od nowa w kolorach motywu (linie osi wagonu wyraźniejsze)
-    const [axis, line] = dark ? [0x5d646b, 0x3d4247] : [0x9aa2a9, 0xb2b9bf];
-    if (this.grid) { this.scene.remove(this.grid); this.grid.geometry.dispose(); this.grid.material.dispose(); }
-    this.grid = new THREE.GridHelper(120, 120, axis, line);
-    this.grid.position.y = -0.448;
-    this.grid.material.transparent = true;
-    this.grid.material.opacity = dark ? 0.6 : 0.45;
-    this.grid.material.depthWrite = false;
-    this.scene.add(this.grid);
+    this.dark = dark;
+    const bg = new THREE.Color(dark ? 0x1e2124 : 0xdde1e4);
+    this.scene.background = bg;
+    // mgła w kolorze tła – odległości dopasowywane do kamery w updateFog()
+    this.scene.fog = new THREE.Fog(bg, 20, 80);
+    this.ground.material.opacity = dark ? 0.5 : 0.22;
+    const u = this.grid.material.uniforms;
+    u.uColor.value.set(dark ? 0x8a949e : 0x5c666f);
+    u.uOpacity.value = dark ? 0.38 : 0.26;
+    this.applyTrackTone();
+    this.updateFog();
     this.invalidate();
+  }
+
+  // Tor przyciemniony w motywie ciemnym; przy wejściu głęboko (np. maźnica) ukryty,
+  // żeby jego krawędzie nie odcinały się od tła w zbliżeniu i w widoku z góry
+  setTrackDim(dim) {
+    if (dim === this.trackDim) return;
+    this.trackDim = dim;
+    this.track.visible = !dim;
+    this.invalidate();
+  }
+  applyTrackTone() {
+    const k = this.dark ? 0.5 : 1;
+    this.track.traverse((o) => {
+      if (!o.isMesh) return;
+      const m = o.material;
+      m.color.copy(m.userData.baseColor).multiplyScalar(k);
+      m.envMapIntensity = m.userData.baseEnv * (this.dark ? 0.6 : 1);
+    });
+  }
+
+  // Mgła i zanikanie siatki zależnie od odległości kamery od punktu, na który patrzy:
+  // blisko (maźnica) mgła zaczyna się tuż za częścią, daleko (cały wagon) – za wagonem.
+  updateFog() {
+    const d = this.camera ? this.camera.position.distanceTo(this.controls.target) : 20;
+    const fog = this.scene.fog;
+    fog.near = d * 1.25 + 1;
+    fog.far = Math.min(d * 3 + 12, 300);
+    const u = this.grid.material.uniforms;
+    if (this.controls) u.uCenter.value.copy(this.controls.target);
+    u.uFadeNear.value = d * 0.6 + 2;
+    u.uFadeFar.value = d * 1.6 + 6;
   }
 
   resize() {
@@ -163,9 +203,60 @@ export class Viewer {
     const moved = this.controls.update();
     if (!(this.dirty || flying || moved)) return; // nic się nie zmieniło – nie rysujemy
     this.dirty = false;
+    this.updateFog();
     this.renderer.render(this.scene, this.camera);
     for (const cb of this.afterRender) cb();
   }
 }
 
 export { DEFAULT_DIR };
+
+// Siatka podłoża liczona w shaderze: linie co 1 m i co 5 m, wygładzone (bez migotania i gęstych
+// pasków przy horyzoncie – linie gęstsze niż piksel znikają) i wygaszane z odległością od środka widoku.
+function makeGrid() {
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: {
+      uColor: { value: new THREE.Color(0x8a949e) },
+      uOpacity: { value: 0.22 },
+      uCenter: { value: new THREE.Vector3() },
+      uFadeNear: { value: 10 },
+      uFadeFar: { value: 30 },
+    },
+    vertexShader: `
+      varying vec3 vWorld;
+      void main() {
+        vec4 w = modelMatrix * vec4(position, 1.0);
+        vWorld = w.xyz;
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }`,
+    fragmentShader: `
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      uniform vec3 uCenter;
+      uniform float uFadeNear;
+      uniform float uFadeFar;
+      varying vec3 vWorld;
+      // jasność linii siatki o oczku "cell" (1 = na linii), 0 gdy linie zlewają się w piksele
+      float gridLine(vec2 p, float cell) {
+        vec2 c = p / cell;
+        vec2 fw = fwidth(c);
+        vec2 g = abs(fract(c - 0.5) - 0.5) / max(fw, vec2(1e-4));
+        float line = 1.0 - min(min(g.x, g.y), 1.0);
+        return line * (1.0 - smoothstep(0.15, 0.45, max(fw.x, fw.y)));
+      }
+      void main() {
+        vec2 p = vWorld.xz;
+        float a = max(gridLine(p, 1.0) * 0.6, gridLine(p, 5.0));
+        float d = distance(p, uCenter.xz);
+        a *= 1.0 - smoothstep(uFadeNear, uFadeFar, d);
+        if (a < 0.003) discard;
+        gl_FragColor = vec4(uColor, a * uOpacity);
+      }`,
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1000, 1000), mat);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.renderOrder = -1;
+  return mesh;
+}

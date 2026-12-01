@@ -200,6 +200,10 @@ function onChange(kind) {
   }
   buildDetails();
   applyVisibility(nav);
+  // wejście w zespół z flagą "ukryj_otoczenie" (np. zestaw kołowy): tor prawie niewidoczny
+  let deep = false;
+  for (let n = nav.focus; n; n = n.parent) if (n.ukryjOtoczenie) deep = true;
+  viewer.setTrackDim(deep);
   tree.update();
   toolbar.update();
   current.status.update(nav);

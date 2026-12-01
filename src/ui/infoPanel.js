@@ -210,7 +210,9 @@ export function tech(raw) {
     out += m[1] ? `<span class="tag">${esc(m[0])}</span>` : `<span class="num">${esc(m[0])}</span>`;
     last = m.index + m[0].length;
   }
-  return out + esc(s.slice(last));
+  out += esc(s.slice(last));
+  // nawias wokół samego znacznika jest zbędny: „(GCU 1.8.1.1)” → znacznik bez nawiasów
+  return out.replace(/\((<span class="tag">[^<]*<\/span>)\)/g, '$1');
 }
 
 // Adresy w źródłach zamieniamy na klikalne linki – tylko http i https.

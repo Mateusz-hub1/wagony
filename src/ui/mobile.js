@@ -70,7 +70,14 @@ content.addEventListener('click', (e) => {
 // po zmianie układu (obrót telefonu, poszerzenie okna) zamykamy menu i czyścimy wysokość
 onNarrowChange(() => { setTree(false); panel.style.height = ''; });
 
-// podpowiedź o gestach znika po pierwszym dotknięciu widoku 3D (na małym ekranie zabiera miejsce)
-document.getElementById('c').addEventListener('pointerdown', () => {
-  if (isNarrow()) body.classList.add('hint-off');
-});
+// podpowiedź o gestach: pokazywana po otwarciu wagonu, znika po 4 s albo po pierwszym dotknięciu widoku 3D
+let hintTimer = null;
+const hideHint = () => { clearTimeout(hintTimer); body.classList.add('hint-off'); };
+document.getElementById('c').addEventListener('pointerdown', () => { if (isNarrow()) hideHint(); });
+const viewerScreen = document.getElementById('screen-viewer');
+new MutationObserver(() => {
+  if (viewerScreen.hidden) return;
+  body.classList.remove('hint-off');
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(hideHint, 4000);
+}).observe(viewerScreen, { attributes: true, attributeFilter: ['hidden'] });

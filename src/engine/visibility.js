@@ -8,7 +8,8 @@ import { Navigator } from './navigator.js';
 const HOVER = new THREE.Color(0xc4ccd4);  // najechanie: neutralny jasny szary
 const SELECT = new THREE.Color(0xff7a1a); // zaznaczenie: kolor akcentu (pomarańcz sygnałowy)
 const GHOST_OPACITY = 0.1;      // części poza bieżącym poziomem
-const GHOST_DEEP_OPACITY = 0.05; // to samo, gdy jesteśmy głęboko (np. w zestawie kołowym)
+const GHOST_DEEP_OPACITY = 0.04; // to samo, gdy jesteśmy głęboko (np. w zestawie kołowym)
+const GHOST_DARKEN = 0.3;       // przyciemnienie koloru „duchów”
 
 // Lista siatek, które można kliknąć (aktualizowana razem z widocznością)
 export const pickables = [];
@@ -49,11 +50,22 @@ function anyUp(node, fn) {
   return false;
 }
 
+// „Duch” = część poza bieżącym poziomem: prawie przezroczysta, przyciemniona i bez odbić otoczenia,
+// żeby nie świeciła jasnymi plamami (np. rama wózka nad maźnicą)
 function setGhost(m, ghost, opacity) {
   const key = ghost ? opacity : false;
   if (m.userData.ghost === key) return;
   m.userData.ghost = key;
   const mat = m.material;
+  if (mat.color && !m.userData.baseColor) {
+    m.userData.baseColor = mat.color.clone();
+    m.userData.baseEnv = mat.envMapIntensity ?? 1;
+  }
+  if (m.userData.baseColor) {
+    mat.color.copy(m.userData.baseColor);
+    if (ghost) mat.color.multiplyScalar(GHOST_DARKEN);
+    if ('envMapIntensity' in mat) mat.envMapIntensity = ghost ? m.userData.baseEnv * 0.15 : m.userData.baseEnv;
+  }
   mat.transparent = ghost ? true : m.userData.baseTransparent;
   mat.opacity = ghost ? opacity * (m.userData.baseOpacity ?? 1) : m.userData.baseOpacity;
   mat.depthWrite = ghost ? false : m.userData.baseDepthWrite;

@@ -32,7 +32,10 @@ export class TreeView {
 
     const label = document.createElement('span');
     label.className = 'label';
-    label.innerHTML = `${esc(displayName(node))} <span class="en">${esc(node.opis.nazwa_en ? `(${node.opis.nazwa_en})` : '')}</span>`;
+    // nazwa i wyróżnik osobno: przy wąskim panelu skraca się nazwa, a „– koniec 1” zostaje widoczne
+    label.innerHTML = `<span class="base">${esc(node.opis.nazwa_pl)}</span>`
+      + (node.dopisek ? `<span class="suf">– ${esc(node.dopisek)}</span>` : '')
+      + (node.opis.nazwa_en ? `<span class="en">(${esc(node.opis.nazwa_en)})</span>` : '');
 
     const eye = document.createElement('button');
     eye.className = 'eye';
