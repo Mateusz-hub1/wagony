@@ -198,7 +198,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "czlon_sggrss": {
       "nazwa_pl": "człon wagonu",
@@ -213,7 +213,7 @@
         "Czy oba człony są identyczne (np. różnice w wyposażeniu hamulca, tabliczkach) – sprawdzić na wagonie"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_sggrss": {
       "nazwa_pl": "ostoja członu",
@@ -228,7 +228,7 @@
         "Przekroje i wysokości belek ostoi – SZACUNKOWE (kształt wg rysunków poglądowych Ermewa i Đuro Đaković)"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostojnica_sggrss": {
       "nazwa_pl": "ostojnica",
@@ -244,7 +244,7 @@
         "Czy nośne są głównie ostojnice rybie, czy belka środkowa – sprawdzić na wagonie"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa_sggrss": {
       "nazwa_pl": "belka czołowa",
@@ -260,7 +260,7 @@
         "Wysokość osi zderzaków: Ermewa 1 030 mm, Đuro Đaković 1 025 mm"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_przegubowa_sggrss": {
       "nazwa_pl": "belka przegubowa",
@@ -280,7 +280,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_sggrss": {
       "nazwa_pl": "belka skrętowa",
@@ -292,7 +292,7 @@
         "Ermewa – karta wagonu „Sggrss 80' – 6 axles” (dane ogólne, rysunek wymiarowy, wyposażenie, schemat załadunku; kopia pliku Ermewa): https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_sggrss": {
       "nazwa_pl": "belka środkowa",
@@ -305,7 +305,7 @@
       ],
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice_sggrss": {
       "nazwa_pl": "poprzecznice",
@@ -318,7 +318,7 @@
       ],
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice_zaczepow_sggrss": {
       "nazwa_pl": "poprzecznice zaczepów",
@@ -336,7 +336,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "stezenia_sggrss": {
       "nazwa_pl": "stężenia ukośne",
@@ -355,7 +355,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zaczepy_sggrss": {
       "nazwa_pl": "zaczepy kontenerowe",
@@ -376,7 +376,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {

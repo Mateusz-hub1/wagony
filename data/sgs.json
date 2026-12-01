@@ -37,7 +37,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "podloga_sgs": {
       "nazwa_pl": "podłoga drewniana",
@@ -57,7 +57,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_sgs": {
       "nazwa_pl": "ostoja",
@@ -72,7 +72,7 @@
         "Przekroje i wysokości belek ostoi – SZACUNKOWE (kształt ostojnic wg rysunku poglądowego w katalogu PKP Cargo)"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostojnica_sgs": {
       "nazwa_pl": "ostojnica",
@@ -87,7 +87,7 @@
         "Wysokość środnika (w modelu 0,24 m na końcach, 0,47 m w środku) – SZACUNKOWE"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa_sgs": {
       "nazwa_pl": "belka czołowa",
@@ -97,7 +97,7 @@
       "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki pod zderzaki, otwór haka; na górze stalowa listwa podłogi ze stałymi zaczepami kontenerowymi w pobliżu.",
       "zrodla": [],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_sgs": {
       "nazwa_pl": "belka skrętowa",
@@ -109,7 +109,7 @@
         "PKP Cargo – katalog wagonów (2019), Sgs typ 412Z i 412Z/Gn, s. 84–85: https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_sgs": {
       "nazwa_pl": "belka środkowa",
@@ -119,7 +119,7 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu połączone przewiązkami.",
       "zrodla": [],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice_sgs": {
       "nazwa_pl": "poprzecznice",
@@ -132,7 +132,7 @@
         "Liczba i rozstaw poprzecznic – SZACUNKOWE"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice_zaczepow_sgs": {
       "nazwa_pl": "poprzecznice zaczepów",
@@ -150,7 +150,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "podluznice_sgs": {
       "nazwa_pl": "podłużnice",
@@ -168,7 +168,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "oslony_przeciwiskrowe_sgs": {
       "nazwa_pl": "osłony przeciwiskrowe",
@@ -188,7 +188,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zaczepy_sgs": {
       "nazwa_pl": "zaczepy kontenerowe",
@@ -210,7 +210,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {

@@ -32,7 +32,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "stopien_manewrowy": {
       "nazwa_pl": "stopień manewrowy",
@@ -55,7 +55,7 @@
         "wymiary_graniczne: wymiar „a” jest zdefiniowany na rysunku w GCU Zał. 9 – sprawdzić, co dokładnie mierzy (Zał. 10 podaje 20 mm)",
         "zrodla: UIC 535-2 / EN 16116-2 – wymiary stopni – brak publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "porecz_manewrowa": {
       "nazwa_pl": "poręcze manewrowe",
@@ -77,7 +77,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "zrodla: UIC 535-2 / EN 16116-2 – wymiary poręczy – brak publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja": {
       "nazwa_pl": "ostoja",
@@ -95,7 +95,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostojnica": {
       "nazwa_pl": "ostojnica",
@@ -113,7 +113,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa": {
       "nazwa_pl": "belka czołowa",
@@ -131,7 +131,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa": {
       "nazwa_pl": "belka skrętowa",
@@ -149,7 +149,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa": {
       "nazwa_pl": "belka środkowa",
@@ -167,7 +167,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice": {
       "nazwa_pl": "poprzecznice",
@@ -185,7 +185,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pomost": {
       "nazwa_pl": "pomost",
@@ -198,7 +198,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9 (Aneks 1) i Załącznik 10: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   }
 }

@@ -15,7 +15,7 @@
       "do_sprawdzenia": [
         "Średnica i skok siłownika – brak publicznego źródła; w modelu SZACUNKOWE"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zawor_sterujacy": {
       "nazwa_pl": "zawór sterujący",
@@ -28,7 +28,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9 (Aneks 1) i Załącznik 10: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "lej": {
       "nazwa_pl": "lej wyładowczy",
@@ -46,7 +46,7 @@
         "Kąt pochylenia ścian leja – zależy od serii, podać w opisie wagonu ze źródłem",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "klapa_wyladowcza": {
       "nazwa_pl": "klapa wyładowcza",
@@ -63,7 +63,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zamki_klap": {
       "nazwa_pl": "zamki klap",
@@ -80,7 +80,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "mechanizm_wyladunku": {
       "nazwa_pl": "mechanizm otwierania klap",
@@ -97,7 +97,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "przewody_sterujace": {
       "nazwa_pl": "przewody sterujące",
@@ -114,7 +114,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "szablony": {

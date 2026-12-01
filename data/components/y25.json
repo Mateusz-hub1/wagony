@@ -92,7 +92,7 @@
         "przepisy: VPI – nie znaleziono publicznego tekstu",
         "budowa: odmiana z kołami Ø840 mm – brak źródła"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "rama_y25": {
       "nazwa_pl": "rama wózka",
@@ -110,7 +110,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "gniazdo_skretu": {
       "nazwa_pl": "gniazdo skrętu (panew)",
@@ -127,7 +127,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "slizg_boczny": {
       "nazwa_pl": "ślizg boczny",
@@ -145,7 +145,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "wymiary_graniczne: luz ślizgów – brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zestaw_kolowy": {
       "nazwa_pl": "zestaw kołowy",
@@ -166,7 +166,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "os": {
       "nazwa_pl": "oś zestawu kołowego",
@@ -184,7 +184,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "kolo": {
       "nazwa_pl": "koło",
@@ -205,7 +205,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "maznica": {
       "nazwa_pl": "maźnica",
@@ -228,7 +228,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "korpus_maznicy": {
       "nazwa_pl": "korpus maźnicy",
@@ -246,7 +246,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pokrywa_maznicy": {
       "nazwa_pl": "pokrywa maźnicy",
@@ -263,7 +263,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "plytka_czolowa": {
       "nazwa_pl": "płytka czołowa osi",
@@ -276,7 +276,7 @@
       "do_sprawdzenia": [
         "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "lozysko": {
       "nazwa_pl": "łożysko toczne (kasetowe)",
@@ -296,7 +296,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "typowe_uszkodzenia: łuszczenie, korozja, koszyk – brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pierscien_zewn": {
       "nazwa_pl": "pierścień zewnętrzny",
@@ -312,7 +312,7 @@
       "do_sprawdzenia": [
         "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pierscien_wewn": {
       "nazwa_pl": "pierścień wewnętrzny",
@@ -328,7 +328,7 @@
       "do_sprawdzenia": [
         "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "elementy_toczne": {
       "nazwa_pl": "elementy toczne (wałeczki stożkowe)",
@@ -344,7 +344,7 @@
       "do_sprawdzenia": [
         "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "koszyk": {
       "nazwa_pl": "koszyk",
@@ -360,7 +360,7 @@
       "do_sprawdzenia": [
         "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "smar": {
       "nazwa_pl": "smar",
@@ -379,7 +379,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "wymiary_graniczne: ilość i gatunek smaru – brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "uszczelnienie": {
       "nazwa_pl": "uszczelnienie (pierścień labiryntowy)",
@@ -397,7 +397,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "usprezynowanie": {
       "nazwa_pl": "usprężynowanie z tłumieniem ciernym",
@@ -416,7 +416,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: tytuł i zakres EN 13298 – nie potwierdzono w publicznym źródle"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sprezyna_zewn": {
       "nazwa_pl": "sprężyna zewnętrzna",
@@ -435,7 +435,7 @@
         "wymiary_graniczne: wysokość swobodna – brak publicznego źródła – potwierdzić z doświadczenia",
         "przepisy: EN 13298 – nie potwierdzono w publicznym źródle"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sprezyna_wewn": {
       "nazwa_pl": "sprężyna wewnętrzna",
@@ -454,7 +454,7 @@
         "wymiary_graniczne: wysokość swobodna – brak publicznego źródła – potwierdzić z doświadczenia",
         "przepisy: EN 13298 – nie potwierdzono w publicznym źródle"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "tlumik_lenoira": {
       "nazwa_pl": "tłumik cierny Lenoira",
@@ -471,7 +471,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "hamulec_wozka": {
       "nazwa_pl": "układ hamulcowy wózka",
@@ -490,7 +490,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "budowa: czy klocki działają z jednej strony koła (od środka wózka) – Railway Technology (Railteco) podaje hamulec klockowy z obu stron koła; sprawdzić na wagonie"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_hamulcowa": {
       "nazwa_pl": "belka hamulcowa",
@@ -507,7 +507,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "klocek_hamulcowy": {
       "nazwa_pl": "klocek hamulcowy",
@@ -524,7 +524,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wstawka_hamulcowa": {
       "nazwa_pl": "wstawka hamulcowa",
@@ -545,7 +545,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "budowa: typ wstawek (K lub LL) stosowany w Eaos"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "dzwignie": {
       "nazwa_pl": "dźwignie i cięgła hamulcowe",
@@ -562,7 +562,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   }
 }

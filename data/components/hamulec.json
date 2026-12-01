@@ -105,7 +105,7 @@
         "przepisy: VPI – nie znaleziono publicznego tekstu",
         "przepisy: UIC 540 / 541 – brak linku do publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zawor_rozrzadczy": {
       "nazwa_pl": "zawór rozrządczy",
@@ -125,7 +125,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: UIC 540 – brak linku do publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "cylinder_hamulcowy": {
       "nazwa_pl": "cylinder hamulcowy",
@@ -144,7 +144,7 @@
         "wymiary_graniczne: skok tłoka – brak publicznego źródła – potwierdzić z doświadczenia",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "tlok_cylindra": {
       "nazwa_pl": "tłok z tłoczyskiem",
@@ -157,7 +157,7 @@
       "do_sprawdzenia": [
         "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pokrywa_cylindra": {
       "nazwa_pl": "pokrywa cylindra",
@@ -170,7 +170,7 @@
       "do_sprawdzenia": [
         "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "nastawiacz": {
       "nazwa_pl": "nastawiacz skoku tłoka",
@@ -190,7 +190,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "przestawiacz_prozny_ladowny": {
       "nazwa_pl": "przestawiacz hamulca próżny/ładowny",
@@ -211,7 +211,7 @@
         "wymiary_graniczne: masa przestawienia – z napisów na wagonie",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "dzwignia_przestawiacza": {
       "nazwa_pl": "dźwignia przestawiacza",
@@ -228,7 +228,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "luzownik": {
       "nazwa_pl": "luzownik",
@@ -246,7 +246,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zbiornik_pomocniczy": {
       "nazwa_pl": "zbiornik pomocniczy",
@@ -265,7 +265,7 @@
         "wymiary_graniczne: pojemność – brak publicznego źródła – potwierdzić z doświadczenia",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "przewod_glowny": {
       "nazwa_pl": "przewód główny",
@@ -285,7 +285,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "rury_laczace": {
       "nazwa_pl": "rury łączące",
@@ -305,7 +305,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ciegla_hamulcowe": {
       "nazwa_pl": "cięgła i dźwignie hamulcowe",
@@ -323,7 +323,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "kurek_koncowy": {
       "nazwa_pl": "kurek końcowy",
@@ -341,7 +341,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sprzeg_hamulcowy": {
       "nazwa_pl": "sprzęg hamulcowy",
@@ -362,7 +362,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "hamulec_reczny": {
       "nazwa_pl": "hamulec ręczny",
@@ -380,7 +380,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   }
 }

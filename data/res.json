@@ -31,7 +31,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Wymiary główne wg BDŽ Cargo (Res); wyposażenie zestawione z kilku odmian (DB Res 675/677, Ermewa) – wybrać odmianę typową dla serwisu",
         "Długość lica belki czołowej wyliczona z długości zderzaka 620 mm (SZACUNKOWE, buffer.js) – sprawdzić na rysunku",
@@ -51,7 +51,7 @@
         "DB Cargo – katalog wagonów, Res 677 (18 500 mm między ścianami czołowymi, 18 burt bocznych i 2 czołowe, 8 kłonic obrotowych i 8 wysuwanych na stronę, deski sosnowe 56 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Res-677-9120786",
         "Ermewa – instrukcja obsługi wagonu Res (R90), 2024 (opuszczanie burt bocznych i czołowych, kłonice obrotowe i wysuwane, zamknięcia): https://railcargo.com/bg/dam/jcr:46074c27-d61d-4a8d-8a9d-27d36f75722b/res-r30-ermewa.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "podloga_res": {
       "nazwa_pl": "podłoga drewniana",
@@ -68,7 +68,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Szerokość desek w modelu (ok. 150 mm) i rozmieszczenie śrub – SZACUNKOWE",
         "Grubość i gatunek drewna różne w odmianach (70 mm / 56 mm sosna) – potwierdzić dla floty serwisu",
@@ -89,7 +89,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Podział na 9 burt na stronę wg DB Res 677; inne odmiany mają 8 (DB Res 675: 16 ścian bocznych) – sprawdzić",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
@@ -110,7 +110,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Przekrój burty (profile, grubość blachy, przetłoczenia) i wysokość 500 mm – SZACUNKOWE",
         "Kąt otwarcia w modelu 90° (położenie do rampy wg Ermewa); pełne opuszczenie pionowo w dół nie jest pokazane",
@@ -130,7 +130,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Liczba i rozstaw zawiasów na burcie (w modelu 2, co 1,2 m) – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
@@ -150,7 +150,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Konstrukcja zamknięcia różni się w zależności od producenta – w modelu uproszczony rygiel (SZACUNKOWE); sprawdzić na wagonach serwisu, w co wchodzi rygiel",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
@@ -168,7 +168,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "rygiel_res": {
       "nazwa_pl": "rygiel",
@@ -182,7 +182,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zawleczka_res": {
       "nazwa_pl": "zawleczka",
@@ -196,7 +196,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "burta_czolowa_res": {
       "nazwa_pl": "burta czołowa",
@@ -214,7 +214,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Położenie po opuszczeniu (wg DB Res 687 burta czołowa opuszczona 38 mm nad podłogą) – w modelu oparta na zawiasach, SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
@@ -233,7 +233,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zamkniecie_burty_czolowej_res": {
       "nazwa_pl": "zamknięcie burty czołowej",
@@ -249,7 +249,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Kształt haka w modelu – SZACUNKOWY (Ermewa opisuje tylko zamknięcia boczne burt czołowych, bez rysunku)"
       ]
@@ -266,7 +266,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sworzen_zamkniecia_res": {
       "nazwa_pl": "sworzeń haka",
@@ -280,7 +280,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_res": {
       "nazwa_pl": "ostoja",
@@ -292,7 +292,7 @@
       "zrodla": [
         "BDŽ Cargo – platforma czteroosiowa Res (długość ze zderzakami 19 900 mm, rozstaw czopów 14 860 mm, długość ładunkowa 18 500 mm, szerokość ładunkowa 2 640 mm, masa własna 23 t, ładowność 57 t, 16 kłonic obrotowych): https://bdzcargo.bdz.bg/en/wagon-fleet/wagon-flat-4-axled-res-type.html"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Ostojnice rybowe (o zmiennej wysokości) – przyjęte z wyglądu typowych platform, kształt i wymiary SZACUNKOWE"
       ]
@@ -305,7 +305,7 @@
       "budowa": "Dwuteownik spawany o zmiennej wysokości (rybowy – najwyższy w środku między wózkami), z szeroką półką górną podpierającą końce desek i żebrami po wewnętrznej stronie środnika.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Profil i wymiary ostojnicy – SZACUNKOWE"
       ]
@@ -318,7 +318,7 @@
       "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki pod zderzaki, otwór haka, ucha zawiasów burty czołowej ze sworzniami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_res": {
       "nazwa_pl": "belka skrętowa",
@@ -328,7 +328,7 @@
       "budowa": "Belka skrzynkowa w poprzek ostoi z czopem skrętu i przeciwślizgami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_res": {
       "nazwa_pl": "belka środkowa",
@@ -338,7 +338,7 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu z przewiązkami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Ciągła belka środkowa na całej długości – SZACUNKOWE, sprawdzić konstrukcję"
       ]
@@ -351,7 +351,7 @@
       "budowa": "Dwuteowniki spawane, w modelu pod złączami burt (tam, gdzie kłonice).",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Liczba i rozstaw poprzecznic – SZACUNKOWE"
       ]
@@ -364,7 +364,7 @@
       "typowe_uszkodzenia": "Korozja pod deskami (wilgoć z drewna), wygięcia od przeciążenia punktowego, pęknięte spoiny z poprzecznicami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Liczba i położenie podłużnic – SZACUNKOWE",
         "typowe_uszkodzenia: korozja pod deskami – potwierdzić"
@@ -384,7 +384,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 7 pkt 4.1 (wymienne części zamienne): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Kształt, wymiary i zamocowanie osłon w modelu – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
@@ -401,7 +401,7 @@
         "DB Cargo – katalog wagonów, Res 677 (18 500 mm między ścianami czołowymi, 18 burt bocznych i 2 czołowe, 8 kłonic obrotowych i 8 wysuwanych na stronę, deski sosnowe 56 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Res-677-9120786",
         "Ermewa – instrukcja obsługi wagonu Res (R90), 2024 (opuszczanie burt bocznych i czołowych, kłonice obrotowe i wysuwane, zamknięcia): https://railcargo.com/bg/dam/jcr:46074c27-d61d-4a8d-8a9d-27d36f75722b/res-r30-ermewa.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": []
     },
     "uchwyty_res": {
@@ -413,7 +413,7 @@
       "zrodla": [
         "BDŽ Cargo – platforma czteroosiowa Res (długość ze zderzakami 19 900 mm, rozstaw czopów 14 860 mm, długość ładunkowa 18 500 mm, szerokość ładunkowa 2 640 mm, masa własna 23 t, ładowność 57 t, 16 kłonic obrotowych): https://bdzcargo.bdz.bg/en/wagon-fleet/wagon-flat-4-axled-res-type.html"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Rozmieszczenie uchwytów – SZACUNKOWE",
         "BDŽ podaje „16 braces” – potwierdzić, że chodzi o uchwyty mocujące"

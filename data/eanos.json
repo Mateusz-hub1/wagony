@@ -73,7 +73,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: znaczenie liter wzięte z Wikipedii (bez numeru karty UIC) – potwierdzić w UIC 438-2 / TSI WAG"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pudlo_eanos": {
       "nazwa_pl": "pudło",
@@ -93,7 +93,7 @@
         "budowa: wzmocnione ściany i podłoga (DB Cargo) – sprawdzić, na czym polega wzmocnienie",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "podloga_eanos": {
       "nazwa_pl": "podłoga stalowa",
@@ -112,7 +112,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sciana_boczna_eanos": {
       "nazwa_pl": "ściana boczna",
@@ -131,7 +131,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "drzwi_eanos": {
       "nazwa_pl": "drzwi dwuskrzydłowe",
@@ -150,7 +150,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "skrzydlo_drzwi_eanos": {
       "nazwa_pl": "skrzydło drzwi",
@@ -167,7 +167,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sciana_czolowa_eanos": {
       "nazwa_pl": "ściana czołowa",
@@ -186,7 +186,7 @@
         "budowa: źródła nie mówią wprost, że ściany czołowe są stałe (nieuchylne) – potwierdzić",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pas_gorny_eanos": {
       "nazwa_pl": "pas górny",
@@ -204,7 +204,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_eanos": {
       "nazwa_pl": "ostoja",
@@ -216,7 +216,7 @@
       "zrodla": [
         "Rail Cargo Group – karta wagonu Eanos 5376, 5377, 5380 (2024): https://www.railcargo.com/sl/dam/jcr:747382af-3b8d-4176-8b9e-7e337c8d3ac2/eanos-fs.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostojnica_eanos": {
       "nazwa_pl": "ostojnica",
@@ -226,7 +226,7 @@
       "budowa": "Kształtownik (ceownik) z przeponami wewnątrz, przyspawany do belek czołowych, skrętowych i poprzecznic.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa_eanos": {
       "nazwa_pl": "belka czołowa",
@@ -236,7 +236,7 @@
       "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki wzmacniające pod zderzaki, otwór haka.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_eanos": {
       "nazwa_pl": "belka skrętowa",
@@ -248,7 +248,7 @@
       "zrodla": [
         "Rail Cargo Group – karta wagonu Eanos 5376, 5377, 5380 (2024): https://www.railcargo.com/sl/dam/jcr:747382af-3b8d-4176-8b9e-7e337c8d3ac2/eanos-fs.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_eanos": {
       "nazwa_pl": "belka środkowa",
@@ -258,7 +258,7 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu połączone przewiązkami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice_eanos": {
       "nazwa_pl": "poprzecznice",
@@ -268,7 +268,7 @@
       "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {

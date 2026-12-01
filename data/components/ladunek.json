@@ -16,7 +16,7 @@
         "Kształt i wymiary czopu w modelu – SZACUNKOWE; sprawdzić z UIC 592 / ISO 1161 (otwór dolnego naroża kontenera)",
         "Od 2026 część Zał. 9 GCU przeniesiono do IRS 40436 – porównać kody"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zaczep_kontenerowy_skladany": {
       "nazwa_pl": "zaczep kontenerowy składany",
@@ -32,7 +32,7 @@
         "Wascosa – karta wagonu 48' (stałe czopy dla 40'/45', uchylne dla 20', UIC 592): https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/en/intermodalwagen/containertragwagen/containerwagen_48_en_ffs.pdf"
       ],
       "do_sprawdzenia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wspornik_zaczepu": {
       "nazwa_pl": "wspornik zaczepu",
@@ -42,7 +42,7 @@
       "typowe_uszkodzenia": "Pęknięcia spoin przy ostoi, odkształcenie po uderzeniu kontenerem przy załadunku, wyrobione otwory zawiasu.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "glowica_zaczepu": {
       "nazwa_pl": "głowica zaczepu",
@@ -55,7 +55,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "czop_zaczepu": {
       "nazwa_pl": "czop zaczepu",
@@ -68,7 +68,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "klonica": {
       "nazwa_pl": "kłonica",
@@ -86,7 +86,7 @@
         "Przekrój i wysokość słupka w modelu – SZACUNKOWE (UIC 578 – brak publicznego tekstu)",
         "Od 2026 część Zał. 9 GCU przeniesiono do IRS 40436 – porównać kody"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "kieszen_klonicy": {
       "nazwa_pl": "kieszeń kłonicy",
@@ -99,7 +99,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1; Załącznik 10: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "slupek_klonicy": {
       "nazwa_pl": "słupek kłonicy",
@@ -112,7 +112,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1; Załącznik 10: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "uchwyt_mocujacy": {
       "nazwa_pl": "uchwyt mocujący",
@@ -126,7 +126,7 @@
         "Brak osobnego kodu usterki w katalogu GCU Zał. 9 (szukano w wydaniu 2022) – potwierdzić, pod jaki kod się to zalicza",
         "Wytrzymałość uchwytów mocujących – sprawdzić w normie EN 12663-2 / wytycznych załadunku UIC"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "szablony": {

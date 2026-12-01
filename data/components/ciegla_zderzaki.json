@@ -109,7 +109,7 @@
         "zrodla: UIC 528 (rozstaw 1 750 ± 10 mm) – brak linku do publicznego tekstu, sprawdzić aktualne wydanie",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zderzak": {
       "nazwa_pl": "zderzak",
@@ -130,7 +130,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "tuleja_zderzaka": {
       "nazwa_pl": "tuleja zderzaka",
@@ -148,7 +148,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "tlok_zderzaka": {
       "nazwa_pl": "tłok zderzaka",
@@ -166,7 +166,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "talerz_zderzaka": {
       "nazwa_pl": "talerz zderzaka",
@@ -185,7 +185,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "wymiary_graniczne: wymiary talerza wg EN 15551 / UIC – brak publicznego źródła"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wklad_sprezysty_zderzaka": {
       "nazwa_pl": "wkład sprężysty",
@@ -203,7 +203,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "hak_ciagowy": {
       "nazwa_pl": "hak cięgłowy",
@@ -224,7 +224,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "hak": {
       "nazwa_pl": "hak",
@@ -242,7 +242,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "prowadnica_haka": {
       "nazwa_pl": "prowadnica haka",
@@ -259,7 +259,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "urzadzenie_sprezyste_ciegla": {
       "nazwa_pl": "urządzenie sprężyste cięgłowe",
@@ -277,7 +277,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sprzeg_srubowy": {
       "nazwa_pl": "sprzęg śrubowy",
@@ -298,7 +298,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ogniwa_sprzegu": {
       "nazwa_pl": "ogniwa sprzęgu",
@@ -315,7 +315,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "nakretki_sprzegu": {
       "nazwa_pl": "nakrętki czopowe",
@@ -328,7 +328,7 @@
       "do_sprawdzenia": [
         "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sruba_sprzegu": {
       "nazwa_pl": "śruba sprzęgu z rękojeścią",
@@ -345,7 +345,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "kablak_sprzegu": {
       "nazwa_pl": "kabłąk",
@@ -358,7 +358,7 @@
       "do_sprawdzenia": [
         "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   }
 }

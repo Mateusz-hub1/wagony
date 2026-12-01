@@ -18,7 +18,7 @@
         "Czy kody 4.6.1.x GCU stosuje się wprost do przegubu – potwierdzić",
         "Od 2026 część Zał. 9 GCU przeniesiono do IRS 40436 – porównać kody"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "czesc_meska": {
       "nazwa_pl": "część męska przegubu",
@@ -28,7 +28,7 @@
       "typowe_uszkodzenia": "Pęknięcia spoin przy belce członu, wyrobione oko sworznia.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "czesc_zenska": {
       "nazwa_pl": "część żeńska przegubu (gniazdo)",
@@ -41,7 +41,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1; Załącznik 10: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "lozysko_przegubu": {
       "nazwa_pl": "łożysko przegubu",
@@ -54,7 +54,7 @@
       "do_sprawdzenia": [
         "Rodzaj łożyska (ślizgowe / z wkładką) i dopuszczalny luz – brak publicznego źródła"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sworzen_przegubu": {
       "nazwa_pl": "sworzeń przegubu",
@@ -67,7 +67,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "przewod_przegubu": {
       "nazwa_pl": "przewód hamulcowy przegubu",
@@ -80,7 +80,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {

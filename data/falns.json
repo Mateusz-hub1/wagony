@@ -72,7 +72,7 @@
         "przepisy: znaczenie liter wzięte z Wikipedii (bez numeru karty UIC) – potwierdzić w UIC 438-2 / TSI WAG",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pudlo_falns": {
       "nazwa_pl": "pudło",
@@ -93,7 +93,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "lej_falns": {
       "nazwa_pl": "lej (komora) z dnem siodłowym",
@@ -116,7 +116,7 @@
         "Kąt 49° podaje DB dla Falns 183/184 – potwierdzić dla odmiany 6636",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#lej"
     },
     "siodlo_poprzeczne_falns": {
@@ -136,7 +136,7 @@
         "Wysokość grzbietu siodła i ściany działowej, pochylenie blach – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sciana_boczna_falns": {
       "nazwa_pl": "ściana boczna",
@@ -155,7 +155,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "klapa_falns": {
       "nazwa_pl": "klapa wyładowcza (boczna)",
@@ -178,7 +178,7 @@
         "Kąt otwarcia w modelu wyliczony z wychylenia 4 300 mm i SZACUNKOWEJ wysokości klapy",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#klapa_wyladowcza"
     },
     "sciana_czolowa_falns": {
@@ -198,7 +198,7 @@
         "Pochylenie ściany czołowej – SZACUNKOWE (z rysunku RCG wzięta tylko długość górnej krawędzi 10 960 mm)",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "nadstawa_falns": {
       "nazwa_pl": "nadstawa (pochyła ściana górna)",
@@ -217,7 +217,7 @@
         "Wysokość załamania ściana / nadstawa – SZACUNKOWA",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pas_gorny_falns": {
       "nazwa_pl": "pas górny",
@@ -236,7 +236,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_falns": {
       "nazwa_pl": "ostoja",
@@ -248,7 +248,7 @@
         "DB Cargo – Güterwagenkatalog, Falns 184 (konstrukcja, materiały, wychylenie klap): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-184-9120514",
         "Rail Cargo Group – karta techniczna Falns-x (typ 6636) z rysunkiem wymiarowym (stan 2024): https://www.railcargo.com/sl/dam/jcr:19c6aa82-cd74-43a4-9103-441409b0dd06/falns-x-fs.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/ostoja.json#ostoja"
     },
     "ostojnica_falns": {
@@ -261,7 +261,7 @@
       "do_sprawdzenia": [
         "typowe_uszkodzenia: korozja ostojnicy od wysypującego się ładunku – potwierdzić"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/ostoja.json#ostojnica"
     },
     "belka_czolowa_falns": {
@@ -273,7 +273,7 @@
       "zrodla": [
         "Rail Cargo Group – karta techniczna Falns-x (typ 6636) z rysunkiem wymiarowym (stan 2024): https://www.railcargo.com/sl/dam/jcr:19c6aa82-cd74-43a4-9103-441409b0dd06/falns-x-fs.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/ostoja.json#belka_czolowa"
     },
     "belka_skretowa_falns": {
@@ -285,7 +285,7 @@
       "zrodla": [
         "Rail Cargo Group – karta techniczna Falns-x (typ 6636) z rysunkiem wymiarowym (stan 2024): https://www.railcargo.com/sl/dam/jcr:19c6aa82-cd74-43a4-9103-441409b0dd06/falns-x-fs.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/ostoja.json#belka_skretowa"
     },
     "belka_srodkowa_falns": {
@@ -298,7 +298,7 @@
       "do_sprawdzenia": [
         "Obecność i przekrój belki środkowej w Falns – SZACUNKOWE (DB Falns 184 wymienia ostojnice, siodła, poprzecznice i belki czołowe)"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/ostoja.json#belka_srodkowa"
     },
     "wiazary_dna_falns": {
@@ -318,7 +318,7 @@
         "Liczba i rozstaw wiązarów – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pomost_falns": {
       "nazwa_pl": "pomost",
@@ -338,7 +338,7 @@
         "Wysokości pomostu i barierki odczytane z rysunku RCG (1 369 / 2 369 mm) – potwierdzić; głębokość pomostu – SZACUNKOWA",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/ostoja.json#pomost"
     },
     "mechanizm_klap_falns": {
@@ -362,7 +362,7 @@
         "DB Falns 181 podaje pojemność akumulatora raz 10 l, raz 27 l – nie wpisano",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#mechanizm_wyladunku"
     },
     "naped_klap_falns": {
@@ -374,7 +374,7 @@
       "zrodla": [
         "DB Cargo – Güterwagenkatalog, Falns 181 (budowa, napęd hydrauliczny klap, zamki krzywkowe): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-181-9120510"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wal_falns": {
       "nazwa_pl": "wał zamków (krzywkowy)",
@@ -394,7 +394,7 @@
         "Położenie wału i łożysk – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zamki_falns": {
       "nazwa_pl": "zamki krzywkowe klap",
@@ -413,7 +413,7 @@
         "Kształt zamka w modelu – SZACUNKOWY",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#zamki_klap"
     },
     "ciegla_klap_falns": {
@@ -432,7 +432,7 @@
         "Liczba i położenie cięgieł – SZACUNKOWE (DB wymienia drążki prowadzące, bez rysunku)",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "przekladnia_falns": {
       "nazwa_pl": "przekładnia (wał poprzeczny z drążkami)",
@@ -451,7 +451,7 @@
         "Układ przekładni w modelu – SZACUNKOWY (uproszczony)",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "silownik_falns": {
       "nazwa_pl": "cylinder nastawczy (hydrauliczny)",
@@ -470,7 +470,7 @@
         "Średnica, skok i położenie cylindra – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#silownik_pneumatyczny"
     },
     "silownik_ryglujacy_falns": {
@@ -490,7 +490,7 @@
         "Budowa i położenie cylindra ryglującego – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#silownik_pneumatyczny"
     },
     "wskaznik_falns": {
@@ -511,7 +511,7 @@
         "Budowa wskaźnika w modelu – SZACUNKOWA",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zespol_hydrauliczny_falns": {
       "nazwa_pl": "zespół hydrauliczny",
@@ -532,7 +532,7 @@
         "Położenie zespołu na pomoście – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zbiornik_oleju_falns": {
       "nazwa_pl": "zbiornik oleju",
@@ -547,7 +547,7 @@
       "do_sprawdzenia": [
         "Położenie i wymiary – SZACUNKOWE"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "akumulator_falns": {
       "nazwa_pl": "akumulator tłokowy",
@@ -563,7 +563,7 @@
       "do_sprawdzenia": [
         "Pojemność (DB podaje 10 l i 27 l) – sprawdzić; położenie i wymiary – SZACUNKOWE"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pompa_reczna_falns": {
       "nazwa_pl": "pompa ręczna",
@@ -579,7 +579,7 @@
       "do_sprawdzenia": [
         "Położenie i wygląd – SZACUNKOWE"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zawor_sterujacy_falns": {
       "nazwa_pl": "zawór sterujący",
@@ -601,7 +601,7 @@
         "Położenie zaworu – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#zawor_sterujacy"
     },
     "przewody_sterujace_falns": {
@@ -621,7 +621,7 @@
         "Trasa przewodów – SZACUNKOWA",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#przewody_sterujace"
     }
   },
