@@ -1,12 +1,193 @@
 {
   "seria": "Sgnss",
+  "uwagi": "Wzór: Sgnss 60' wg ORLOV (19 740 / 13 800 / 18 500 mm, płaszczyzna ładunkowa 1 095 mm). Kształt ostojnic, hamulec postojowy z ziemi i rzędy zaczepów wg rysunku Đuro Đaković. Hamulec ręczny: builder hamulec_reczny zastąpiony w src/wagons/sgnss.js (koło na ostojnicy).",
+  "szablony": {
+    "belka_skretowa": {
+      "typ": "belka_skretowa_sgnss",
+      "ukryj_otoczenie": true,
+      "children": [
+        {
+          "id": "czop_skretu",
+          "ref": "components/ostoja.json#czop_skretu"
+        }
+      ]
+    }
+  },
   "opisy": {
     "sgnss": {
       "nazwa_pl": "Sgnss",
-      "nazwa_en": "Sgnss wagon",
-      "funkcja": "Platforma czteroosiowa do kontenerów 60' (Sgnss) – szkielet, budowa w toku.",
+      "nazwa_en": "Sgnss container flat wagon (60')",
+      "funkcja": "Czteroosiowa platforma szkieletowa do przewozu kontenerów ISO 20', 30', 40' i 45' oraz nadwozi wymiennych grup 1, 2, 3, 3a i 4 (ORLOV) o łącznej długości do 60 stóp. Kursuje z prędkością do 120 km/h. Załadunek i wyładunek z góry dźwignicami – kontener lub nadwozie wymienne opuszcza się na czopy zaczepów.",
+      "budowa": "Ostoja szkieletowa bez podłogi: dwie głębokie ostojnice rybie, belka środkowa, belki czołowe, belki skrętowe, poprzecznice zwykłe i poprzecznice zaczepów, stężenia ukośne; zaczepy kontenerowe – skrajne stałe, pozostałe składane; stopnie i poręcze manewrowe w narożnikach. Dwa wózki Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony i hamulec postojowy obsługiwany z ziemi. Wzór wymiarów: Sgnss 60' wg ORLOV – długość ze zderzakami 19 740 mm, rozstaw czopów skrętu 13 800 mm, długość ładunkowa 18 500 mm, wysokość płaszczyzny ładunkowej kontenerów 1 095 mm, wysokość osi zderzaków 1 025 mm (+15/−0), wysokość sprzęgu automatycznego 1 005 mm, wózki Y25 Ls1-K (rozstaw osi 1 800 mm, koło Ø920 mm), masa własna 18,6 t bez podłogi / 19,4 t z podłogą, ładowność maks. 71,4 t / 70,6 t, masa całkowita 90,0 t, nacisk osi 22,5 t, hamulec KNORR KE-GP-A (K).",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2 (znaczenie liter wg Wikipedii – UIC classification of goods wagons): S – wagon platforma specjalnej budowy na wózkach, g – do kontenerów o długości do 60 stóp, n – ładowność na linii kategorii C ponad 60 t, ss – dopuszczony do pociągów jadących z prędkością do 120 km/h. Urządzenia cięgłowe i sprzęg śrubowy wg EN 15566, zderzaki wg EN 15551 kat. A, skrajnia EN 15273-2 G1 (Đuro Đaković); karty UIC 571-4 (wagony do transportu kombinowanego), UIC 592 (kontenery i nadwozia wymienne); GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu), 6.7 (urządzenia do mocowania jednostek ładunkowych), 7.7.2–7.7.3 (kontenery na czopach).",
+      "zrodla": [
+        "ORLOV – Sgnss 60' (dane techniczne): https://orlov.creanet.sk/wagons/sgnss-60-2/?lang=en",
+        "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf",
+        "VTG – Sgns(s) 60' (I41.060D), dane techniczne: https://www.vtg.com/solutions/fleet/containerwagen/sgns-s-60_sgnss_i41060d",
+        "Wikipedia – UIC classification of goods wagons (litery klasy S: g, n, s, ss): https://en.wikipedia.org/wiki/UIC_classification_of_goods_wagons",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wzór modelu: ORLOV (19 740 / 13 800 / 18 500 mm, płaszczyzna ładunkowa 1 095 mm). Inne wersje: Đuro Đaković 19 600 / 14 060 / lica belek 18 360 mm, wysokość ładunkowa 1 155 mm; VTG 19 640 lub 19 740 mm, długość ładunkowa 18 400 mm, wysokość ładunkowa 1 155 mm – sprawdzić, która wersja jest w serwisie",
+        "Wysokość płaszczyzny ładunkowej 1 095 mm (ORLOV) jest niższa niż u Đuro Đaković i VTG (1 155 mm) – potwierdzić",
+        "Długość zderzaka 620 mm wzięta z rysunku Đuro Đaković (ORLOV jej nie podaje)",
+        "Hamulec postojowy obsługiwany z ziemi – wg Đuro Đaković; ORLOV nie podaje. Sprawdzić na wagonie",
+        "Znaczenie liter wzięte z Wikipedii (UIC classification of goods wagons) – potwierdzić w UIC 438-2",
+        "Granice obciążenia Đuro Đaković (S – A 45,0 t, B 53,0 t, C 63,0 t, D 71,0 t; SS – D 61,0 t) dotyczą wersji Đuro Đaković – nie wpisane do opisu",
+        "Osłony przeciwiskrowe: w modelu brak (wagon bez podłogi) – sprawdzić, czy Sgnss je ma (GCU Zał. 10 pkt 4.6)",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
       "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "ostoja_sgnss": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja platformy szkieletowej: przenosi masę kontenerów (przez zaczepy) na wózki oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama szkieletowa bez podłogi: dwie głębokie ostojnice rybie, belka środkowa, dwie belki czołowe, dwie belki skrętowe z czopami, poprzecznice zwykłe i poprzecznice zaczepów, stężenia ukośne; stopnie i poręcze manewrowe w narożnikach. Odległość lic belek czołowych 18 500 mm, rozstaw czopów skrętu 13 800 mm (ORLOV).",
+      "zrodla": [
+        "ORLOV – Sgnss 60' (dane techniczne): https://orlov.creanet.sk/wagons/sgnss-60-2/?lang=en",
+        "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Przekroje i wysokości belek ostoi – SZACUNKOWE (kształt ostojnic wg rysunku Đuro Đaković)"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "ostojnica_sgnss": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "solebar",
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "funkcja": "Główna podłużna belka nośna po boku wagonu szkieletowego; przenosi zginanie od kontenerów między wózkami.",
+      "budowa": "Głęboka blachownica rybia (fish-belly): nad wózkami niska, między wózkami środnik schodzi nisko pod ostoję (kształt widoczny na rysunku Đuro Đaković), półka dolna wzdłuż krzywizny, półka górna przerwana przy zaczepach. Przy zaczepach składanych wycięcia w środniku na zawiasy, przy wszystkich zaczepach przekładki pod wsporniki; żebra od wewnątrz; otwory na cięgła hamulca; po stronie 1 łożysko koła hamulca postojowego; uchwyty do podnoszenia przy belkach skrętowych.",
+      "typowe_uszkodzenia": "Pęknięcia środnika i spoin (szczególnie w miejscu przejścia brzucha ostojnicy i przy wspornikach zaczepów), odkształcenia, korozja (GCU 4.1.2, Zał. 10 pkt 4.2–4.3).",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3.",
+      "zrodla": [
+        "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wysokość środnika (w modelu ok. 0,13 m nad wózkami, ok. 0,75 m w środku – odczyt z rysunku Đuro Đaković) i położenie przejścia brzucha – SZACUNKOWE",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "belka_czolowa_sgnss": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "funkcja": "Zamyka ostoję na końcu wagonu; mocowane są do niej zderzaki, przechodzi przez nią hak cięgłowy; obok niej stoją stałe zaczepy kontenerowe.",
+      "budowa": "Belka skrzynkowa z blachy czołowej, półek i ściany wewnętrznej, z nakładkami pod zderzaki i otworem haka. Po bokach (poza skrzynką) wsporniki stałych zaczepów. Oś zderzaków 1 025 mm nad główką szyny (ORLOV); zderzak 620 mm (Đuro Đaković).",
+      "zrodla": [
+        "ORLOV – Sgnss 60' (dane techniczne): https://orlov.creanet.sk/wagons/sgnss-60-2/?lang=en",
+        "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Kształt belki i sposób mocowania stałych zaczepów – SZACUNKOWE"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "belka_skretowa_sgnss": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "body bolster",
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "funkcja": "Przenosi masę ostoi i ładunku z ostojnic na czop skrętu i ślizgi boczne wózka.",
+      "budowa": "Belka skrzynkowa w poprzek wagonu nad wózkiem, z żebrami; w środku czop skrętu, po bokach przeciwślizgi. Rozstaw czopów skrętu 13 800 mm (ORLOV), czop 2 350 mm od lica belki czołowej (wyliczone z wymiarów ORLOV).",
+      "zrodla": [
+        "ORLOV – Sgnss 60' (dane techniczne): https://orlov.creanet.sk/wagons/sgnss-60-2/?lang=en"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_sgnss": {
+      "nazwa_pl": "belka środkowa",
+      "nazwa_en": "centre sill",
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "funkcja": "Przenosi siły pociągowe i ściskające między końcami wagonu; przy końcach mieści urządzenie cięgłowe.",
+      "budowa": "Dwa ceowniki wzdłuż osi wagonu połączone przewiązkami.",
+      "do_sprawdzenia": [
+        "Przekrój i przebieg belki środkowej – SZACUNKOWE (sprawdzić, czy biegnie przez całą długość wagonu)"
+      ],
       "zrodla": [],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "poprzecznice_sgnss": {
+      "nazwa_pl": "poprzecznice",
+      "nazwa_en": "cross bearers",
+      "opis_wspolny": "components/ostoja.json#poprzecznice",
+      "funkcja": "Łączą belkę środkową z ostojnicami; do ich półek dolnych mocowane są elementy hamulca i wieszaki przewodu głównego.",
+      "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami, z szeroką półką dolną.",
+      "do_sprawdzenia": [
+        "Liczba i rozstaw poprzecznic – SZACUNKOWE"
+      ],
+      "zrodla": [],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "poprzecznice_zaczepow_sgnss": {
+      "nazwa_pl": "poprzecznice zaczepów",
+      "nazwa_en": "spigot cross bearers",
+      "funkcja": "Przenoszą na ostoję siły od kontenerów stojących na zaczepach składanych (ciężar, siły wzdłużne przy hamowaniu i uderzeniach).",
+      "budowa": "Blachownice spawane między belką środkową a ostojnicami; część zewnętrzna obniżona – na niej stoi wspornik zaczepu, przyspawany także do ostojnicy. Nad wózkami tylko część wewnętrzna (wspornik zaczepu wisi na ostojnicy). Zaczepy stałe stoją przy belkach czołowych.",
+      "typowe_uszkodzenia": "Pęknięcia spoin przy wspornikach zaczepów i przy ostojnicach (GCU 4.1.2, Zał. 10 pkt 4.3); odkształcenia po uderzeniu kontenerem przy załadunku; korozja.",
+      "przepisy": "GCU Zał. 9 usterki 4.1.2, 6.7.1; GCU Zał. 10 pkt 4.2–4.3.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Konstrukcja węzła zaczepu – SZACUNKOWA, sprawdzić na wagonie",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "stezenia_sgnss": {
+      "nazwa_pl": "stężenia ukośne",
+      "nazwa_en": "diagonal bracing",
+      "funkcja": "Usztywniają szkieletową ostoję (bez podłogi) w płaszczyźnie poziomej – przeciw skręcaniu i odkształceniom poziomym przy siłach wzdłużnych i w łukach.",
+      "budowa": "Płaskowniki ułożone na krzyż między belką środkową a ostojnicami, z blachami węzłowymi, w polach między poprzecznicami.",
+      "typowe_uszkodzenia": "Pęknięcia spoin na końcach i w blachach węzłowych, odkształcenia (GCU 4.1.2, Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterka 4.1.2; GCU Zał. 10 pkt 4.2–4.3.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Czy Sgnss ma stężenia ukośne, ich liczba, przekrój i położenie – SZACUNKOWE (przyjęte jak w Sggrss)",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "zaczepy_sgnss": {
+      "nazwa_pl": "zaczepy kontenerowe",
+      "nazwa_en": "container spigots",
+      "funkcja": "Ustalają położenie kontenerów i nadwozi wymiennych na wagonie – czopy wchodzą w otwory dolnych naroży. Zaczepy składane kładzie się na bok tam, gdzie przy danym układzie ładunku nie stoi naroże.",
+      "budowa": "W modelu 28 zaczepów w 14 rzędach (po 2 w rzędzie): skrajne rzędy stałe, pozostałe składane. Rzędy (od środka wagonu): 0,14 / 1,53 / 2,93 / 3,21 / 5,99 / 7,39 / 9,06 m – wyliczone z rozstawu naroży kontenerów ISO (20' – 5 853 mm, 30' – 8 918 mm, 40' – 11 985 mm; William Cook) i zgodne z rzędami widocznymi na rysunku Đuro Đaković. Układy: 3 × 20', 2 × 30', 1 × 40' (45') w środku, 2 × 20' w środku, 40' + 20', 30' na środku wagonu.",
+      "typowe_uszkodzenia": "Czop lub płyta oporowa odkształcone (GCU 6.7.1.3 – nieużywany, 6.7.1.4 – używany); ruchome części niezabezpieczone (6.7.5); naroża kontenerów nieosadzone na czopach (7.7.2); czopy płyt uchylnych ani podniesione, ani zabezpieczone (7.7.3).",
+      "przepisy": "GCU Zał. 9 Aneks 1 usterki 6.7.1, 6.7.5, 7.7.2, 7.7.3; GCU Zał. 10 kody prac CU61010–CU61012; UIC 571-4, UIC 592.",
+      "zrodla": [
+        "ORLOV – Sgnss 60' (dane techniczne): https://orlov.creanet.sk/wagons/sgnss-60-2/?lang=en",
+        "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf",
+        "William Cook Intermodal – broszura (tabela wymiarów kontenerów ISO: długość L i rozstaw naroży S dla 10', 20', 30', 40'): https://www.william-cook.co.uk/_media/images/client-uploads/Intermodal-Brochure.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Liczba i rozmieszczenie zaczepów – wyliczone z wymiarów ISO i odczytane z rysunku Đuro Đaković (SZACUNKOWE); ORLOV nie podaje liczby zaczepów",
+        "Przeznaczenie rzędów 1,53 m i 7,39 m (20' przesunięty ku końcowi albo 30' na środku) – interpretacja SZACUNKOWA",
+        "Które zaczepy są stałe, a które składane – SZACUNKOWE",
+        "Rozstaw poprzeczny czopów 2 259 mm – wartość z ISO 1161, nie potwierdzona w dostępnym źródle (SZACUNKOWE)",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "zdjecia": [],
       "status": "do weryfikacji"
     }
   },
@@ -14,6 +195,292 @@
     "id": "sgnss",
     "typ": "sgnss",
     "children": [
+      {
+        "id": "ostoja",
+        "typ": "ostoja_sgnss",
+        "param": {
+          "pol_dlugosci": 9.25,
+          "z_ostojnicy": 1.29,
+          "pol_szerokosci": 1.3,
+          "y_ostojnicy": 0.95,
+          "y_poreczy": 1.0,
+          "y_stopnia": 0.45,
+          "porecz_pionowa": "belka",
+          "y_poreczy_belka": [
+            0.86,
+            1.06
+          ]
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_sgnss",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_sgnss",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_sgnss",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_sgnss",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_skretowa_1",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_skretowa_2",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_sgnss"
+          },
+          {
+            "id": "poprzecznice",
+            "typ": "poprzecznice_sgnss"
+          },
+          {
+            "id": "poprzecznice_zaczepow",
+            "typ": "poprzecznice_zaczepow_sgnss"
+          },
+          {
+            "id": "stezenia",
+            "typ": "stezenia_sgnss"
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "zaczepy",
+        "typ": "zaczepy_sgnss",
+        "param": {
+          "kat_skladania": 90
+        },
+        "children": [
+          {
+            "id": "zaczep_1",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+            "dopisek": "nr 1 – koniec 1, 9,06 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_2",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+            "dopisek": "nr 2 – koniec 1, 9,06 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_3",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 3 – koniec 1, 7,39 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_4",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 4 – koniec 1, 7,39 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_5",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 5 – koniec 1, 5,99 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_6",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 6 – koniec 1, 5,99 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_7",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 7 – koniec 1, 3,21 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_8",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 8 – koniec 1, 3,21 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_9",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 9 – koniec 1, 2,93 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_10",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 10 – koniec 1, 2,93 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_11",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 11 – koniec 1, 1,53 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_12",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 12 – koniec 1, 1,53 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_13",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 13 – koniec 1, 0,14 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_14",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 14 – koniec 1, 0,14 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_15",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 15 – koniec 2, 0,14 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_16",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 16 – koniec 2, 0,14 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_17",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 17 – koniec 2, 1,53 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_18",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 18 – koniec 2, 1,53 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_19",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 19 – koniec 2, 2,93 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_20",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 20 – koniec 2, 2,93 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_21",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 21 – koniec 2, 3,21 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_22",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 22 – koniec 2, 3,21 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_23",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 23 – koniec 2, 5,99 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_24",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 24 – koniec 2, 5,99 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_25",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 25 – koniec 2, 7,39 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_26",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 26 – koniec 2, 7,39 m od środka, strona 2"
+          },
+          {
+            "id": "zaczep_27",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+            "dopisek": "nr 27 – koniec 2, 9,06 m od środka, strona 1"
+          },
+          {
+            "id": "zaczep_28",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+            "dopisek": "nr 28 – koniec 2, 9,06 m od środka, strona 2"
+          }
+        ]
+      },
       {
         "id": "wozek_1",
         "ref": "components/y25.json",
@@ -23,6 +490,99 @@
         "id": "wozek_2",
         "ref": "components/y25.json",
         "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
+        "param": {
+          "dlugosc": 18.5,
+          "x_wozka": 6.9,
+          "hamulec_reczny": true,
+          "uklad": {
+            "pipeY": 0.92,
+            "pipeZ": 0.32,
+            "valve": [
+              -2.3,
+              0.72,
+              0.6
+            ],
+            "reservoir": [
+              -4.0,
+              0.76,
+              -0.62
+            ],
+            "cyl": [
+              1.65,
+              0.75,
+              0.62
+            ],
+            "loadValve": [
+              -0.8,
+              0.85,
+              0.62
+            ],
+            "release": [
+              -2.2,
+              0.82,
+              -0.35
+            ],
+            "leverY": 0.75,
+            "lever1X": 2.5,
+            "lever2X": 0.95,
+            "leverZ": [
+              0.3,
+              1.0
+            ],
+            "rodZ": 0.45,
+            "slackX": [
+              2.6,
+              3.4
+            ],
+            "mountY": 0.96,
+            "sideZ": 1.37,
+            "plateZ": 1.292,
+            "hb": {
+              "leverZ": 0.4
+            },
+            "pipeHangersX": [
+              -4.6,
+              -2.9265,
+              -1.5325,
+              1.5325,
+              2.9265,
+              4.6
+            ]
+          }
+        },
+        "nadpisz": {
+          "hamulec_reczny": {
+            "dopisek": "postojowy, obsługiwany z ziemi",
+            "opis": {
+              "budowa": "W Sgnss: koło ręczne na ostojnicy (obsługa z ziemi – Đuro Đaković), wałek przez środnik ostojnicy, przekładnia po wewnętrznej stronie i cięgło do dźwigni stałej hamulca wagonu.",
+              "zrodla": [
+                "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf",
+                "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+                "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+              ],
+              "do_sprawdzenia": [
+                "Położenie koła (strona, odległość od środka, wysokość) i średnica koła – SZACUNKOWE, odczyt z rysunku Đuro Đaković",
+                "Na ilu zestawach kołowych działa hamulec postojowy – brak danych w źródle",
+                "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+              ],
+              "status": "do weryfikacji"
+            }
+          }
+        }
       }
     ]
   }
