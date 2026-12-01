@@ -1,17 +1,259 @@
 {
   "seria": "Eas",
+  "szablony": {
+    "drzwi": {
+      "typ": "drzwi_eas",
+      "children": [
+        {
+          "id": "skrzydlo_1",
+          "typ": "skrzydlo_drzwi_eas",
+          "dopisek": "nr 1",
+          "zdejmowalny": true,
+          "param": {
+            "strona": 1
+          }
+        },
+        {
+          "id": "skrzydlo_2",
+          "typ": "skrzydlo_drzwi_eas",
+          "dopisek": "nr 2",
+          "zdejmowalny": true,
+          "param": {
+            "strona": -1
+          }
+        }
+      ]
+    },
+    "sciana_boczna": {
+      "typ": "sciana_boczna_eas",
+      "children": [
+        {
+          "id": "drzwi_1",
+          "szablon": "drzwi",
+          "dopisek": "nr 1"
+        },
+        {
+          "id": "drzwi_2",
+          "szablon": "drzwi",
+          "dopisek": "nr 2"
+        }
+      ]
+    },
+    "belka_skretowa": {
+      "typ": "belka_skretowa_eas",
+      "ukryj_otoczenie": true,
+      "children": [
+        {
+          "id": "czop_skretu",
+          "ref": "components/ostoja.json#czop_skretu"
+        }
+      ]
+    }
+  },
   "opisy": {
     "eas": {
       "nazwa_pl": "Eas",
-      "nazwa_en": "Eas wagon",
-      "funkcja": "Węglarka czteroosiowa z uchylnymi ścianami czołowymi (Eas) – szkielet, budowa w toku.",
+      "nazwa_en": "Eas open wagon",
+      "funkcja": "Węglarka czteroosiowa (wagon odkryty wysokoburtowy) do ładunków masowych i w sztukach (węgiel, ruda, kruszywa, złom, drewno, wyroby hutnicze). Ściany czołowe są uchylnymi klapami, więc wagon można wyładować na wywrotnicy czołowej (przez czoło) albo obrotowej.",
+      "budowa": "Pudło stalowe, spawane: dwie ściany boczne, każda z dwiema parami drzwi dwuskrzydłowych (otwór 1 800 × 1 900 mm), ciągły pas górny, dwie uchylne ściany czołowe (klapy w dwóch łożyskach u góry, zamykane zaczepami), podłoga z desek 45 mm (w wersjach „x” – stalowa); spawana ostoja; dwa wózki Y25; urządzenia cięgłowo-zderzakowe; hamulec zespolony, w części wagonów hamulec postojowy obsługiwany z ziemi z obu stron. Długość ze zderzakami 14 040 mm, rozstaw czopów skrętu 9 000 mm, rozstaw skrajnych osi 10 800 mm, długość ładunkowa 12 700–12 800 mm, szerokość ładunkowa 2 760 mm, wysokość burt 2 000 mm, podłoga 1 190–1 230 mm nad główką szyny, powierzchnia ładunkowa ok. 35 m², pojemność ok. 70–74 m³, tara ok. 21–22,5 t.",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2: E – zwykły wagon odkryty wysokoburtowy, a – 4 zestawy kołowe, s – dopuszczony do pociągów do 100 km/h. Brak litery „o” (o = bez wywrotu przez czoło, jak w Eaos) – zgodnie z katalogiem DB Cargo wagon jest przystosowany do wywrotu przez czoło i obrotowego. GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu) i 6.1.2 (tabliczka utrzymania), 6.3.1–6.3.3 (ściany, klapy, zamknięcia, pas górny); GCU Zał. 10 pkt 6.1–6.14, 6.20–6.23; EN 12663-2 (wytrzymałość pudeł wagonów towarowych).",
       "zdjecia": [],
-      "zrodla": [],
+      "zrodla": [
+        "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf",
+        "DB Cargo – katalog wagonów, Eas 066 (długość ładunkowa 12 800 mm, szerokość 2 760 mm, otwór drzwi 1 800 × 1 900 mm, podłoga z desek 45 mm – w wersji „x” stalowa, klapa czołowa w dwóch łożyskach, hamulec postojowy obsługiwany z ziemi z obu stron – tylko część wagonów, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "DB Cargo – katalog wagonów, Eas 073 (ściany czołowe jako klapy, dwie pary drzwi na stronę, ściany 6 mm u dołu i 4 mm u góry, cylinder hamulcowy 406 mm, wywrót obrotowy i przez czoło): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-073-9120466",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Wikipedia – UIC classification of goods wagons (znaczenie liter E, a, o, s): https://en.wikipedia.org/wiki/UIC_classification_of_goods_wagons",
+        "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
+        "przepisy: znaczenie liter wzięte z Wikipedii (bez numeru karty UIC); Wikipedia nie mówi wprost, że brak „o” oznacza wywrót przez czoło – wynika to z katalogu DB Cargo (Eas 066/073: wywrót przez czoło i obrotowy). Potwierdzić w UIC 438-2 / TSI WAG",
+        "budowa: wersja typowa w modelu – podłoga drewniana 45 mm (DB Eas 066); Eas 073 i część wagonów Srbija Kargo mają podłogę stalową – ustalić, którą wersję uznać za typową",
+        "budowa: DB Cargo podaje wysokość ładunkową 2 100–2 105 mm, Srbija Kargo wysokość burt 2,00 m – w modelu przyjęto 2,00 m",
+        "budowa: prędkość – DB Cargo podaje 120 km/h, litera s oznacza 100 km/h – sprawdzić (np. 120 km/h tylko próżny)"
+      ],
       "status": "do weryfikacji"
     },
     "pudlo_eas": {
       "nazwa_pl": "pudło",
       "nazwa_en": "body",
+      "funkcja": "Przestrzeń ładunkowa wagonu; ściany przenoszą parcie ładunku, klapy czołowe pozwalają wysypać ładunek przez czoło.",
+      "budowa": "Podłoga z desek, dwie ściany boczne (każda z dwiema parami drzwi dwuskrzydłowych), dwie uchylne ściany czołowe (klapy), ciągły pas górny po obu stronach. Ściany ze stali o podwyższonej odporności na korozję: 6 mm u dołu, 4 mm u góry (DB Eas 073). Na zewnątrz pierścienie do mocowania siatek i plandek.",
+      "typowe_uszkodzenia": "Wgniecenia i wybrzuszenia ścian, pęknięcia spoin słupków, korozja dolnej części ścian. Wg katalogu GCU: uszkodzona część szkieletu pudła – bez naruszenia skrajni (6.1.3.1) lub z naruszeniem skrajni – odstawienie (6.1.3.2); dziurawe lub złamane poszycie ścian (6.1.4); ściany boczne lub klapy czołowe uszkodzone (6.3.1.1–6.3.1.3).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.20–6.23, 6.52 (sprawdzanie skrajni po odkształceniu); EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (długość ładunkowa 12 800 mm, szerokość 2 760 mm, otwór drzwi 1 800 × 1 900 mm, podłoga z desek 45 mm – w wersji „x” stalowa, klapa czołowa w dwóch łożyskach, hamulec postojowy obsługiwany z ziemi z obu stron – tylko część wagonów, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "DB Cargo – katalog wagonów, Eas 073 (ściany czołowe jako klapy, dwie pary drzwi na stronę, ściany 6 mm u dołu i 4 mm u góry, cylinder hamulcowy 406 mm, wywrót obrotowy i przez czoło): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-073-9120466",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "podloga_eas": {
+      "nazwa_pl": "podłoga drewniana",
+      "nazwa_en": "wooden floor",
+      "funkcja": "Przenosi masę ładunku na ostoję.",
+      "budowa": "Deski z drewna twardego grubości 45 mm ułożone na styk, przykręcone do poprzecznic ostoi; na końcach stalowe kątowniki pod klapami czołowymi. Góra podłogi 1 190–1 230 mm nad główką szyny. Wagony z literą indeksową „x” mają podłogę stalową.",
+      "typowe_uszkodzenia": "Złamane, przegniłe lub wybite deski, luźne lub brakujące śruby, szczeliny, przez które sypie się ładunek. Wg katalogu GCU: podłoga uszkodzona bez ryzyka utraty ładunku (6.1.5.1) lub z ryzykiem utraty ładunku (6.1.5.2).",
+      "przepisy": "GCU Zał. 9 usterka 6.1.5; GCU Zał. 10 pkt 6.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (długość ładunkowa 12 800 mm, szerokość 2 760 mm, otwór drzwi 1 800 × 1 900 mm, podłoga z desek 45 mm – w wersji „x” stalowa, klapa czołowa w dwóch łożyskach, hamulec postojowy obsługiwany z ziemi z obu stron – tylko część wagonów, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
+        "budowa: kierunek ułożenia i szerokość desek oraz sposób mocowania w modelu – szacunkowe"
+      ],
+      "status": "do weryfikacji"
+    },
+    "sciana_boczna_eas": {
+      "nazwa_pl": "ściana boczna",
+      "nazwa_en": "side wall",
+      "funkcja": "Zamyka przestrzeń ładunkową z boku i przenosi parcie ładunku.",
+      "budowa": "Poszycie z blachy (6 mm u dołu, 4 mm u góry), słupki pośrednie z profili kapeluszowych, wzmocnione słupki drzwiowe, listwa dolna z pierścieniami do mocowania. Dwa otwory drzwiowe 1 800 × 1 900 mm. Na końcach ściana łączy się ze słupkami narożnymi ramy klapy czołowej.",
+      "typowe_uszkodzenia": "Wybrzuszenia poszycia, pęknięte lub odgięte słupki, pęknięcia spoin przy ostoi. Wg katalogu GCU: ściana uszkodzona bez ryzyka (6.3.1.1), z ryzykiem utraty ładunku (6.3.1.2) lub naruszenia skrajni (6.3.1.3); dziurawe lub złamane poszycie (6.1.4).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.20.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (długość ładunkowa 12 800 mm, szerokość 2 760 mm, otwór drzwi 1 800 × 1 900 mm, podłoga z desek 45 mm – w wersji „x” stalowa, klapa czołowa w dwóch łożyskach, hamulec postojowy obsługiwany z ziemi z obu stron – tylko część wagonów, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "DB Cargo – katalog wagonów, Eas 073 (ściany czołowe jako klapy, dwie pary drzwi na stronę, ściany 6 mm u dołu i 4 mm u góry, cylinder hamulcowy 406 mm, wywrót obrotowy i przez czoło): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-073-9120466",
+        "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
+        "budowa: granica blach 6 / 4 mm i rozstaw słupków w modelu – szacunkowe"
+      ],
+      "status": "do weryfikacji"
+    },
+    "drzwi_eas": {
+      "nazwa_pl": "drzwi dwuskrzydłowe",
+      "nazwa_en": "double-leaf door",
+      "funkcja": "Umożliwiają załadunek i ręczny wyładunek z boku wagonu oraz czyszczenie wnętrza.",
+      "budowa": "Dwa skrzydła na zawiasach przy słupkach drzwiowych, zamykane ryglami pionowymi zaczepiającymi o podłogę i pas górny. Prześwit otworu 1 800 × 1 900 mm (DB Cargo); Srbija Kargo podaje 1,80 × 1,80–1,90 m. Dwie pary drzwi na każdym boku.",
+      "typowe_uszkodzenia": "Wygięte skrzydła, zatarte lub urwane zawiasy, niedomykające się rygle, brak zabezpieczenia zamknięcia. Wg katalogu GCU: drzwi niedomknięte lub niezabezpieczone (6.1.6.1); drzwi brakujące lub wypadnięte z prowadzenia (6.1.6.2); uszkodzone zawiasy, zamki, zaczepy, uchwyty lub rama drzwi (6.1.6.3–6.1.6.4); drzwi połamane lub wypaczone (6.1.6.5–6.1.6.6).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.6; GCU Zał. 10 pkt 6.7–6.9, 6.20; kody prac CU60200, CU60201 (zamknięcia drzwi).",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (długość ładunkowa 12 800 mm, szerokość 2 760 mm, otwór drzwi 1 800 × 1 900 mm, podłoga z desek 45 mm – w wersji „x” stalowa, klapa czołowa w dwóch łożyskach, hamulec postojowy obsługiwany z ziemi z obu stron – tylko część wagonów, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "DB Cargo – katalog wagonów, Eas 073 (ściany czołowe jako klapy, dwie pary drzwi na stronę, ściany 6 mm u dołu i 4 mm u góry, cylinder hamulcowy 406 mm, wywrót obrotowy i przez czoło): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-073-9120466",
+        "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
+        "budowa: położenie drzwi wzdłuż ściany w modelu – szacunkowe; Srbija Kargo podaje 4 lub 6 drzwi na wagon"
+      ],
+      "status": "do weryfikacji"
+    },
+    "skrzydlo_drzwi_eas": {
+      "nazwa_pl": "skrzydło drzwi",
+      "nazwa_en": "door leaf",
+      "funkcja": "Ruchoma część drzwi; otwiera się na zewnątrz wagonu.",
+      "budowa": "Blacha z ramą i użebrowaniem z profili, trzy zawiasy, rygiel pionowy z dźwignią.",
+      "typowe_uszkodzenia": "Odkształcenia, pęknięcia przy zawiasach, luzy w zawiasach, uszkodzony rygiel. Wg katalogu GCU: skrzydło połamane lub wypaczone (6.1.6.5–6.1.6.6); uszkodzone zawiasy, rygle, zaczepy lub uchwyty (6.1.6.3).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.3, 6.1.6.5–6.1.6.6; GCU Zał. 10 pkt 6.8–6.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "pas_gorny_eas": {
+      "nazwa_pl": "pas górny",
+      "nazwa_en": "top chord (cantrail)",
+      "funkcja": "Usztywnia górną krawędź ściany bocznej i łączy ją z ramami klap czołowych.",
+      "budowa": "Ciągły profil zamknięty przyspawany do poszycia i słupków na całej długości ściany, zakończony przy słupkach narożnych ram klap; razem z belkami górnymi ram klap tworzy zamknięty obwód górny pudła.",
+      "typowe_uszkodzenia": "Wygięcia od chwytaków i urządzeń wyładowczych, pęknięcia, korozja wewnątrz profilu. Wg katalogu GCU: pas górny złamany lub odkształcony – bez naruszenia skrajni (6.3.3.1) lub z naruszeniem skrajni (6.3.3.2).",
+      "przepisy": "GCU Zał. 9 usterki 6.3.3.1–6.3.3.2; GCU Zał. 10 pkt 6.23; kody prac CU60230, CU60231.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (długość ładunkowa 12 800 mm, szerokość 2 760 mm, otwór drzwi 1 800 × 1 900 mm, podłoga z desek 45 mm – w wersji „x” stalowa, klapa czołowa w dwóch łożyskach, hamulec postojowy obsługiwany z ziemi z obu stron – tylko część wagonów, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "DB Cargo – katalog wagonów, Eas 073 (ściany czołowe jako klapy, dwie pary drzwi na stronę, ściany 6 mm u dołu i 4 mm u góry, cylinder hamulcowy 406 mm, wywrót obrotowy i przez czoło): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-073-9120466",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostoja_eas": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja wagonu: przenosi masę pudła i ładunku na wózki oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama z blach, kształtowników walcowanych i szerokich płaskowników (DB Eas 066): dwie ostojnice, dwie belki czołowe, dwie belki skrętowe z czopami skrętu (rozstaw 9 000 mm), belka środkowa i poprzecznice, na których leżą deski podłogi. Na końcach stopnie i poręcze manewrowe.",
+      "zdjecia": [],
+      "zrodla": [
+        "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf",
+        "DB Cargo – katalog wagonów, Eas 066 (długość ładunkowa 12 800 mm, szerokość 2 760 mm, otwór drzwi 1 800 × 1 900 mm, podłoga z desek 45 mm – w wersji „x” stalowa, klapa czołowa w dwóch łożyskach, hamulec postojowy obsługiwany z ziemi z obu stron – tylko część wagonów, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostojnica_eas": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "sole bar",
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "funkcja": "Główna podłużna belka ostoi po boku wagonu; podpiera ścianę boczną.",
+      "budowa": "Kształtownik (ceownik) z przeponami wewnątrz, przyspawany do belek czołowych, skrętowych i poprzecznic. W wersji z hamulcem postojowym na ostojnicach są wsporniki kół ręcznych.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_czolowa_eas": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "funkcja": "Zamyka ostoję na końcu wagonu; na niej mocowane są zderzaki i przez nią przechodzi hak cięgłowy. Nad nią wisi klapa czołowa.",
+      "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki wzmacniające pod zderzaki, otwór haka.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_skretowa_eas": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "body bolster",
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "funkcja": "Przenosi masę pudła z ostojnic na czop skrętu i ślizgi boczne wózka.",
+      "budowa": "Belka skrzynkowa w poprzek wagonu nad wózkiem; w środku czop skrętu, po bokach przeciwślizgi. Rozstaw czopów 9 000 mm.",
+      "zdjecia": [],
+      "zrodla": [
+        "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_eas": {
+      "nazwa_pl": "belka środkowa",
+      "nazwa_en": "centre sill",
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "funkcja": "Przenosi siły pociągowe i ściskające między końcami wagonu; mieści urządzenie cięgłowe.",
+      "budowa": "Dwa ceowniki wzdłuż osi wagonu połączone przewiązkami.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "poprzecznice_eas": {
+      "nazwa_pl": "poprzecznice",
+      "nazwa_en": "cross bearers",
+      "opis_wspolny": "components/ostoja.json#poprzecznice",
+      "funkcja": "Łączą belkę środkową z ostojnicami i podpierają deski podłogi.",
+      "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami oraz podłużnice pod deskami.",
       "zdjecia": [],
       "zrodla": [],
       "status": "do weryfikacji"
@@ -29,10 +271,25 @@
             "x_wew": 6.4,
             "w": 1.38,
             "y_dol": 1.2,
-            "y_gora": 3.2
+            "y_gora": 3.2,
+            "zebra": 0.07
           }
         },
         "children": [
+          {
+            "id": "podloga",
+            "typ": "podloga_eas"
+          },
+          {
+            "id": "sciana_boczna_1",
+            "szablon": "sciana_boczna",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "sciana_boczna_2",
+            "szablon": "sciana_boczna",
+            "dopisek": "strona 2"
+          },
           {
             "id": "sciana_czolowa_1",
             "ref": "components/pudlo.json#sciana_czolowa_uchylna",
@@ -42,6 +299,164 @@
             "id": "sciana_czolowa_2",
             "ref": "components/pudlo.json#sciana_czolowa_uchylna",
             "dopisek": "nr 2"
+          },
+          {
+            "id": "pas_gorny_1",
+            "typ": "pas_gorny_eas",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "pas_gorny_2",
+            "typ": "pas_gorny_eas",
+            "dopisek": "strona 2"
+          }
+        ]
+      },
+      {
+        "id": "ostoja",
+        "typ": "ostoja_eas",
+        "param": {
+          "pol_dlugosci": 6.4,
+          "z_ostojnicy": 1.38,
+          "pol_szerokosci": 1.38,
+          "y_ostojnicy": 0.9
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_eas",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_eas",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_eas",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_eas",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_skretowa_1",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_skretowa_2",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_eas",
+            "ukryj_otoczenie": true
+          },
+          {
+            "id": "poprzecznice",
+            "typ": "poprzecznice_eas",
+            "ukryj_otoczenie": true
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1,
+              "pol_dlugosci": 6.56,
+              "pol_szerokosci": 1.52,
+              "y_poreczy_pion": [
+                1.5,
+                2.3
+              ]
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1,
+              "pol_dlugosci": 6.56,
+              "pol_szerokosci": 1.52,
+              "y_poreczy_pion": [
+                1.5,
+                2.3
+              ]
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1,
+              "pol_dlugosci": 6.56,
+              "pol_szerokosci": 1.52,
+              "y_poreczy_pion": [
+                1.5,
+                2.3
+              ]
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1,
+              "pol_dlugosci": 6.56,
+              "pol_szerokosci": 1.52,
+              "y_poreczy_pion": [
+                1.5,
+                2.3
+              ]
+            }
           }
         ]
       },
@@ -54,6 +469,49 @@
         "id": "wozek_2",
         "ref": "components/y25.json",
         "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
+        "param": {
+          "dlugosc": 12.8,
+          "x_wozka": 4.5,
+          "hamulec_reczny": true,
+          "uklad": {
+            "sideZ": 1.44,
+            "plateZ": 1.382
+          }
+        },
+        "nadpisz": {
+          "hamulec_reczny": {
+            "dopisek": "obsługa z boku",
+            "opis": {
+              "budowa": "W Eas hamulec postojowy obsługuje się z ziemi z obu stron wagonu (DB Cargo Eas 066): dwa koła ręczne na wspornikach przy ostojnicach, przekładnie kątowe, wałek poprzeczny pod ostoją, dźwignia i cięgło do dźwigni hamulca wagonu. Ściana czołowa jest klapą, więc koła nie ma na czole. Hamulec postojowy ma tylko część wagonów (DB Cargo Eas 073: ok. 25%; Srbija Kargo: seria Eas-z, litera z = hamulec ręczny).",
+              "zrodla": [
+                "DB Cargo – katalog wagonów, Eas 066 (długość ładunkowa 12 800 mm, szerokość 2 760 mm, otwór drzwi 1 800 × 1 900 mm, podłoga z desek 45 mm – w wersji „x” stalowa, klapa czołowa w dwóch łożyskach, hamulec postojowy obsługiwany z ziemi z obu stron – tylko część wagonów, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+                "DB Cargo – katalog wagonów, Eas 073 (ściany czołowe jako klapy, dwie pary drzwi na stronę, ściany 6 mm u dołu i 4 mm u góry, cylinder hamulcowy 406 mm, wywrót obrotowy i przez czoło): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-073-9120466",
+                "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf",
+                "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+                "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+              ],
+              "do_sprawdzenia": [
+                "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
+                "Model 3D: położenie kół wzdłuż wagonu (obok wózka nr 2), przekładnie i wałek poprzeczny – szacunkowe; sprawdzić na wagonie Eas"
+              ],
+              "status": "do weryfikacji"
+            }
+          }
+        }
       }
     ]
   }
