@@ -43,7 +43,7 @@ NIE dodawaj numerów katalogowych.
 Zasada rzetelności: treści opieraj na publicznie dostępnych źródłach. Nie zmyślaj liczb. Jeśli nie masz pewnego źródła, pomiń pole (nie wpisuj "[uzupełnić]"); panel opisu ukrywa puste pola. Liczby bez źródła w kodzie 3D oznaczaj komentarzem SZACUNKOWE. Notatki o tym, co trzeba sprawdzić, wpisuj w ukryte pole do_sprawdzenia (lista tekstów, panel go nie pokazuje). Wszystkie nowe opisy dostają status "do weryfikacji", bo sprawdza je Mateusz na podstawie doświadczenia z pracy. Źródła zapisuj w polu zrodla.
 
 Technologia
-Statyczna strona bez etapu budowania: index.html + JavaScript (moduły ES) + Three.js ładowany przez importmap z CDN. Ma działać na GitHub Pages bez żadnej konfiguracji.
+Statyczna strona bez etapu budowania: index.html + JavaScript (moduły ES) + Three.js 0.170.0 z katalogu vendor/three (w repo, bez CDN), ładowany przez importmap ze ścieżkami względnymi. Nowy dodatek z examples/jsm trzeba skopiować do vendor/three (razem z jego zależnościami). Ma działać na GitHub Pages bez żadnej konfiguracji.
 Dane wagonów są w osobnych plikach JSON (data/eaos.json itd.), zapisanych jako drzewo części z polem children. Kod 3D i treść trzymaj osobno, żeby dało się poprawiać opisy bez ruszania kodu.
 Modele 3D budujemy proceduralnie w kodzie, jak najrealistyczniej:
 prawdziwe wymiary z publicznych źródeł (skala 1 jednostka = 1 m)

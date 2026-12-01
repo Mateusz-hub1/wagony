@@ -49,7 +49,8 @@ i w przeglądarce: http://localhost:8000
 
 ## Budowa projektu
 
-- `index.html`, `src/main.js` – strona i start aplikacji (Three.js ładowany z CDN),
+- `index.html`, `src/main.js` – strona i start aplikacji,
+- `vendor/three/` – Three.js 0.170.0 (licencja MIT) w repo, bez CDN: tylko `build/three.module.js` i używane dodatki z `examples/jsm/`; aktualizacja = podmiana tych plików na nowszą wersję (wszystkie z tej samej wersji),
 - `src/engine/` – silnik widoku 3D (wczytywanie danych, nawigacja, rozkładanie),
 - `src/components/` – wspólne podzespoły 3D, `src/wagons/` – poszczególne wagony,
 - `data/` – opisy części w plikach JSON (drzewo części z polem `children`); `data/components/` – opisy wspólnych podzespołów.
