@@ -11,6 +11,8 @@
   <title>Atlas budowy wagonów towarowych</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
+  <!-- motyw kolorów ustawiany przed narysowaniem strony (zwykły skrypt z pliku, nie inline) -->
+  <script src="./src/ui/theme.js"></script>
 
   <!-- Three.js 0.170.0 z katalogu vendor/three (w repo, bez CDN). Ścieżki względne – strona działa w podkatalogu GitHub Pages. -->
   <script type="importmap">
@@ -24,48 +26,76 @@
 </head>
 <body>
   <header id="topbar">
-    <button id="btn-home" class="btn ghost" hidden title="Wybór wagonu"><span class="wide-only">← Wybór wagonu</span><span class="narrow-only">⌂</span></button>
+    <div class="brand" title="Atlas budowy wagonów towarowych"><span class="mark"></span><span class="wide-only">Atlas wagonów towarowych</span></div>
+    <button id="btn-home" class="btn icon-btn" hidden data-tip="Wybór wagonu" aria-label="Wybór wagonu"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-grid"></use></svg><span class="lbl wide-only">Wagony</span></button>
     <!-- przyciski tylko na telefonie: menu drzewa części i „wstecz” (poziom wyżej) -->
-    <button id="btn-tree" class="btn narrow-only" hidden title="Części (drzewo)" aria-label="Części">☰</button>
-    <button id="btn-back" class="btn narrow-only" hidden title="Poziom wyżej">‹ Wstecz</button>
-    <h1><span class="wide-only">Atlas budowy wagonów towarowych</span><span class="narrow-only">Atlas wagonów</span></h1>
+    <button id="btn-tree" class="btn icon-btn narrow-only" hidden aria-label="Części"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-menu"></use></svg></button>
+    <button id="btn-back" class="btn icon-btn narrow-only" hidden aria-label="Poziom wyżej"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-back"></use></svg></button>
+    <h1 class="narrow-only">Atlas wagonów</h1>
     <nav id="breadcrumb" aria-label="Ścieżka"></nav>
+    <!-- wyszukiwarka części (w przeglądarce 3D) -->
+    <div id="search" hidden>
+      <label class="search-box">
+        <svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-search"></use></svg>
+        <input id="search-input" type="search" placeholder="Szukaj części (nazwa PL / EN, ID)" autocomplete="off" spellcheck="false" aria-label="Szukaj części">
+        <kbd class="wide-only">F</kbd>
+      </label>
+      <button id="search-close" class="btn icon-btn narrow-only" aria-label="Zamknij wyszukiwanie"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-close"></use></svg></button>
+      <ul id="search-results" role="listbox" hidden></ul>
+    </div>
+    <button id="btn-search" class="btn icon-btn narrow-only" hidden aria-label="Szukaj części"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-search"></use></svg></button>
+    <button id="btn-theme" class="btn icon-btn" data-tip="Motyw ciemny / jasny" aria-label="Motyw ciemny / jasny"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-theme"></use></svg></button>
   </header>
 
   <!-- Ekran 1: wybór wagonu -->
   <section id="screen-select">
-    <h2>Wybierz typ wagonu</h2>
+    <div class="select-head">
+      <h2>Wybór wagonu</h2>
+      <span id="select-count" class="muted"></span>
+    </div>
     <p id="select-loading" class="loading-note">Wczytywanie…</p>
     <div id="wagon-list" class="cards"></div>
-    <p class="note">Opracowano na podstawie publicznych źródeł (GCU, karty UIC, normy EN). Wartości graniczne należy potwierdzić w aktualnych przepisach.</p>
+    <p class="note">Opracowano na podstawie publicznych źródeł (GCU, karty UIC, normy EN). Wartości graniczne należy potwierdzić w aktualnych przepisach. Sylwetki schematyczne, w jednej skali.</p>
   </section>
 
   <!-- Ekran 2: przeglądarka 3D -->
   <main id="screen-viewer" hidden>
     <aside id="tree-panel">
-      <h2>Części</h2>
+      <div class="panel-head"><h2>Struktura</h2><span id="tree-count" class="muted mono"></span></div>
       <div id="tree"></div>
       <!-- uchwyt do poszerzania panelu (przeciągnij myszką) -->
       <div id="tree-resizer" title="Przeciągnij, żeby zmienić szerokość panelu"></div>
     </aside>
 
     <div id="viewport">
-      <canvas id="c"></canvas>
       <div id="toolbar">
-        <button class="btn" data-act="explode" title="Wejdź w zaznaczoną część (lub rozłóż bieżący poziom)">Rozłóż</button>
-        <button class="btn" data-act="collapse" title="Złóż bieżący poziom">Złóż</button>
-        <button class="btn" data-act="up" title="Poziom wyżej (Esc)">↑ Poziom wyżej</button>
-        <span class="sep"></span>
-        <button class="btn" data-act="hide" title="Ukryj zaznaczoną część">Ukryj</button>
-        <button class="btn" data-act="isolate" title="Pokaż tylko zaznaczoną część">Pokaż tylko tę</button>
-        <button class="btn" data-act="showall" title="Pokaż wszystkie ukryte części">Pokaż wszystko</button>
-        <button class="btn" data-act="remove" title="Zdejmij / załóż część (np. pokrywę maźnicy) albo otwórz / zamknij (np. klapę)">Zdejmij</button>
-        <span class="sep"></span>
-        <button class="btn" data-act="reset" title="Wróć do widoku całego wagonu">Reset widoku</button>
+        <div class="group">
+          <button class="btn tool" data-act="explode" data-tip="Rozłóż: wejdź w zaznaczoną część albo rozłóż bieżący poziom (też dwuklik)" data-key="E"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-explode"></use></svg><span class="lbl">Rozłóż</span></button>
+          <button class="btn tool" data-act="collapse" data-tip="Złóż bieżący poziom" data-key="C"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-collapse"></use></svg><span class="lbl">Złóż</span></button>
+          <button class="btn tool" data-act="up" data-tip="Poziom wyżej" data-key="Esc"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-up"></use></svg><span class="lbl">Wyżej</span></button>
+        </div>
+        <div class="group">
+          <button class="btn tool" data-act="hide" data-tip="Ukryj zaznaczoną część" data-key="H"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-eye-off"></use></svg><span class="lbl">Ukryj</span></button>
+          <button class="btn tool" data-act="isolate" data-tip="Pokaż tylko zaznaczoną część" data-key="I"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-isolate"></use></svg><span class="lbl">Tylko ta</span></button>
+          <button class="btn tool" data-act="showall" data-tip="Pokaż wszystkie ukryte części" data-key="A"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-layers"></use></svg><span class="lbl">Pokaż wszystko</span></button>
+          <button class="btn tool" data-act="remove" data-tip="Zdejmij / załóż część (np. pokrywę maźnicy) albo otwórz / zamknij (np. klapę)" data-key="X"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-remove"></use></svg><span class="lbl">Zdejmij</span></button>
+        </div>
+        <div class="group">
+          <button class="btn tool" data-act="reset" data-tip="Wróć do widoku całego wagonu" data-key="R"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-reset"></use></svg><span class="lbl">Reset</span></button>
+        </div>
       </div>
-      <div id="hint"><span class="wide-only">Lewy przycisk: obrót · prawy: przesuwanie · kółko: przybliżanie · klik: zaznacz · dwuklik: rozłóż · Esc: poziom wyżej</span><span class="narrow-only">1 palec: obrót · 2 palce: zoom i przesuwanie · dotknij: zaznacz · dotknij 2×: rozłóż</span></div>
-      <div id="loading">Wczytywanie…</div>
-      <div id="toast" hidden></div>
+
+      <div id="stage">
+        <canvas id="c"></canvas>
+        <!-- kostka orientacji widoku (rysowana w canvasie, ten element tylko łapie kliknięcia) -->
+        <div id="viewcube" title="Widok: kliknij ścianę kostki"></div>
+        <div id="hint">1 palec: obrót · 2 palce: zoom i przesuwanie · dotknij: zaznacz · dotknij 2×: rozłóż</div>
+        <div id="loading">Wczytywanie…</div>
+        <div id="toast" hidden></div>
+      </div>
+
+      <!-- pasek statusu (komputer) -->
+      <footer id="statusbar"></footer>
     </div>
 
     <!-- na telefonie: karta wysuwana od dołu (uchwyt do przeciągania + treść) -->
@@ -77,8 +107,12 @@
     <div id="tree-backdrop"></div>
   </main>
 
+  <!-- wspólny dymek podpowiedzi (src/ui/tooltip.js) -->
+  <div id="tip" role="tooltip" hidden></div>
+
   <script type="module" src="./src/main.js"></script>
   <script type="module" src="./src/ui/resizer.js"></script>
   <script type="module" src="./src/ui/mobile.js"></script>
+  <script type="module" src="./src/ui/tooltip.js"></script>
 </body>
 </html>

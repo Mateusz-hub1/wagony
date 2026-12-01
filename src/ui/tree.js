@@ -1,5 +1,6 @@
 // Drzewo części w lewym panelu, zsynchronizowane z widokiem 3D.
 import { displayName, walk } from '../engine/dataLoader.js';
+import { icon } from './icons.js';
 
 export class TreeView {
   constructor(container, nav) {
@@ -22,7 +23,7 @@ export class TreeView {
 
     const caret = document.createElement('span');
     caret.className = 'caret';
-    caret.textContent = node.children.length ? '▸' : '';
+    if (node.children.length) caret.appendChild(icon('chevron')); // obracana w CSS (zwinięte / rozwinięte)
     caret.addEventListener('click', (e) => {
       e.stopPropagation();
       li.classList.toggle('collapsed');
@@ -35,12 +36,13 @@ export class TreeView {
 
     const eye = document.createElement('button');
     eye.className = 'eye';
-    eye.title = 'Ukryj / pokaż';
-    eye.textContent = '👁';
+    eye.dataset.tip = 'Ukryj / pokaż';
+    eye.setAttribute('aria-label', 'Ukryj / pokaż');
+    eye.appendChild(icon('eye'));
     eye.addEventListener('click', (e) => { e.stopPropagation(); this.nav.toggleHidden(node); });
 
     // dymek z pełną nazwą (gdy nazwa jest ucięta w wąskim panelu)
-    row.title = node.opis.nazwa_en ? `${displayName(node)} (${node.opis.nazwa_en})` : displayName(node);
+    row.title = (node.opis.nazwa_en ? `${displayName(node)} (${node.opis.nazwa_en})` : displayName(node)) + `\nID: ${node.id}`;
 
     row.append(caret, label, eye);
     row.addEventListener('click', () => this.nav.select(node));
@@ -57,10 +59,8 @@ export class TreeView {
     return li;
   }
 
-  updateCaret(li, node) {
-    if (!node.children.length) return;
-    li.querySelector(':scope > .row > .caret').textContent = li.classList.contains('collapsed') ? '▸' : '▾';
-  }
+  // Strzałka zwijania jest obracana w CSS według klasy "collapsed" – nic do zrobienia
+  updateCaret() {}
 
   // Odświeża klasy (zaznaczenie, poziom, ukrycie) i rozwija gałąź z zaznaczeniem
   update() {
@@ -70,6 +70,7 @@ export class TreeView {
       li.classList.toggle('is-focus', n === focus);
       li.classList.toggle('is-selected', n === selected);
       li.classList.toggle('is-hidden', n.hidden);
+      li.querySelector(':scope > .row > .eye use')?.setAttribute('href', `./assets/icons.svg#i-${n.hidden ? 'eye-off' : 'eye'}`);
       li.classList.toggle('is-removed', n.removed && !n.object?.userData.opens);
     }
     for (const target of [focus, selected]) {

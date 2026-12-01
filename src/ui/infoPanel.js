@@ -1,48 +1,91 @@
-// Panel opisu części (prawa kolumna).
+// Panel opisu części (prawa kolumna) w formie karty technicznej:
+// nagłówek (nazwa, ID, status), sekcje zwijane, wymiary graniczne i przepisy w tabelkach.
 // Puste pola (brak w JSON, pusty tekst, pusta lista) są pomijane razem z nagłówkiem.
 // Pole "do_sprawdzenia" (notatki do weryfikacji) celowo nie jest wyświetlane.
+//
+// Bezpieczeństwo: każdy tekst z JSON przechodzi przez esc() – także w tech(), która dzieli tekst
+// na kawałki i escapuje każdy z nich osobno, zanim owinie kody i liczby w znaczniki.
 import { displayName } from '../engine/dataLoader.js';
 import { esc } from './tree.js';
+import { iconHTML } from './icons.js';
 
+// Sekcje karty: klucz pola, nagłówek, sposób wyświetlania
 const FIELDS = [
-  ['funkcja', 'Funkcja'],
-  ['budowa', 'Budowa'],
-  ['typowe_uszkodzenia', 'Typowe uszkodzenia'],
-  ['wymiary_graniczne', 'Wymiary graniczne i zużycia'],
-  ['przepisy', 'Przepisy i normy'],
+  ['funkcja', 'Funkcja', 'text'],
+  ['budowa', 'Budowa', 'text'],
+  ['typowe_uszkodzenia', 'Typowe uszkodzenia', 'items'],
+  ['wymiary_graniczne', 'Wymiary graniczne i zużycia', 'limits'],
+  ['przepisy', 'Przepisy i normy', 'rules'],
 ];
 
-export function renderInfo(el, node, nav) {
+// Zwinięte sekcje zapamiętane w przeglądarce (np. ktoś nie chce widzieć źródeł)
+const KEY = 'atlas.closedSections';
+let closed = new Set();
+try { closed = new Set(JSON.parse(localStorage.getItem(KEY) ?? '[]')); } catch { /* domyślnie wszystkie otwarte */ }
+function saveClosed() {
+  try { localStorage.setItem(KEY, JSON.stringify([...closed])); } catch { /* bez zapamiętania */ }
+}
+
+// onCopyLink – funkcja przycisku „Kopiuj link” (ustawiana w main.js)
+export function renderInfo(el, node, nav, { onCopyLink } = {}) {
   if (!node) { el.innerHTML = ''; return; }
   const o = node.opis;
   // Status „do weryfikacji” zostaje w danych JSON, ale nie jest wyświetlany.
   // Plakietkę pokazujemy tylko dla opisów już sprawdzonych.
   const status = o.status === 'zweryfikowane' ? '<span class="status ok">zweryfikowane</span>' : '';
 
-  const en = o.nazwa_en ? ` <span class="en">(${esc(o.nazwa_en)})</span>` : '';
-  let html = `<h2>${esc(displayName(node))}${en}</h2>
-    <div class="path">${esc(pathNames(node))}</div>${status}`;
+  let html = `<div class="sheet-head">
+    <h2>${esc(displayName(node))}</h2>
+    ${o.nazwa_en ? `<div class="en">${esc(o.nazwa_en)}</div>` : ''}
+    <div class="sheet-meta">
+      <span class="id" title="ID części: ${esc(node.path)}">${esc(node.id)}</span>${status}
+      <span class="spacer"></span>
+      <button class="btn sm" data-act="copylink" data-tip="Kopiuj link do tej części">${iconHTML('link')}Kopiuj link</button>
+    </div>
+    ${node.parent ? `<div class="path">${esc(pathNames(node))}</div>` : ''}
+  </div>`;
 
-  for (const [key, label] of FIELDS) {
-    if (!isEmpty(o[key])) html += `<h3>${label}</h3>${text(o[key])}`;
+  for (const [key, label, kind] of FIELDS) {
+    if (isEmpty(o[key])) continue;
+    const v = o[key];
+    let body, count = '';
+    if (kind === 'limits') { const rows = splitItems(v); body = limitsTable(rows); count = rows.length; }
+    else if (kind === 'rules') { const rows = splitItems(v, true); body = rulesTable(rows); count = rows.length; }
+    else if (kind === 'items') { const rows = splitItems(v, true); body = rows.length > 1 ? `<ul>${rows.map((r) => `<li>${tech(r)}</li>`).join('')}</ul>` : text(v); count = rows.length > 1 ? rows.length : ''; }
+    else body = text(v);
+    html += section(key, label, body, count);
   }
-  if (!isEmpty(o.zrodla)) html += '<h3>Źródła</h3>' + list(o.zrodla);
-  if (!isEmpty(o.zdjecia)) html += '<h3>Zdjęcia</h3>' + list(o.zdjecia);
 
   if (node.children.length) {
-    html += '<h3>Składa się z</h3><ul class="children-list">' +
-      node.children.map((c, i) => `<li><a data-i="${i}">${esc(displayName(c))}</a></li>`).join('') + '</ul>';
+    const rows = node.children.map((c, i) =>
+      `<tr class="link" data-i="${i}"><td>${esc(displayName(c))}</td><td class="idc">${esc(c.id)}</td></tr>`).join('');
+    html += section('sklad', 'Składa się z', `<table class="tbl"><tbody>${rows}</tbody></table>`, node.children.length);
   }
   if (node.zdejmowalny) {
-    html += node.object?.userData.opens
-      ? '<h3>Uwaga</h3><p>Tę część można otworzyć przyciskiem „Otwórz”.</p>'
-      : '<h3>Uwaga</h3><p>Tę część można zdjąć przyciskiem „Zdejmij”.</p>';
+    html += section('uwaga', 'Uwaga', node.object?.userData.opens
+      ? '<p>Tę część można otworzyć przyciskiem „Otwórz” (X).</p>'
+      : '<p>Tę część można zdjąć przyciskiem „Zdejmij” (X).</p>');
   }
+  if (!isEmpty(o.zdjecia)) html += section('zdjecia', 'Zdjęcia', list(o.zdjecia));
+  if (!isEmpty(o.zrodla)) html += section('zrodla', 'Źródła', `<div class="src-list">${list(o.zrodla)}</div>`, o.zrodla.length);
 
   el.innerHTML = html;
-  el.querySelectorAll('.children-list a').forEach((a) => {
-    a.addEventListener('click', () => nav.select(node.children[+a.dataset.i]));
+  el.querySelectorAll('tr.link').forEach((tr) => {
+    tr.addEventListener('click', () => nav.select(node.children[+tr.dataset.i]));
   });
+  el.querySelectorAll('details.sec').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (d.open) closed.delete(d.dataset.k); else closed.add(d.dataset.k);
+      saveClosed();
+    });
+  });
+  el.querySelector('[data-act="copylink"]')?.addEventListener('click', () => onCopyLink?.(node));
+}
+
+function section(key, label, body, count = '') {
+  return `<details class="sec" data-k="${key}"${closed.has(key) ? '' : ' open'}>
+    <summary>${iconHTML('chevron')}${label}${count !== '' ? `<span class="count">${count}</span>` : ''}</summary>
+    <div class="sec-body">${body}</div></details>`;
 }
 
 // Ścieżka polskimi nazwami: „Eaos › wózek Y25 – nr 1 › zestaw kołowy – nr 1”
@@ -59,13 +102,115 @@ function isEmpty(v) {
 }
 
 function text(v) {
-  if (Array.isArray(v)) return list(v);
-  return `<p>${esc(String(v).trim())}</p>`;
+  if (Array.isArray(v)) return `<ul>${v.filter((x) => String(x ?? '').trim()).map((x) => `<li>${tech(x)}</li>`).join('')}</ul>`;
+  return `<p>${tech(String(v).trim())}</p>`;
 }
 
 function list(arr) {
   arr = arr.filter((x) => String(x ?? '').trim());
   return '<ul>' + arr.map((x) => `<li>${linkify(x)}</li>`).join('') + '</ul>';
+}
+
+// ---------- Dzielenie tekstu na pozycje (do tabelek i list) ----------
+// Skróty, po których kropka NIE kończy zdania
+const ABBR = /(?:^|[\s(])(?:min|maks|max|ok|np|pkt|Zał|zał|nr|zob|tzn|tj|m\.in|wg|r|poz|ust|str|tab|rys|godz|wym|śr|dł|szer|wys|gr|tys|itd|itp|al|ang|art|kl)\.$/;
+
+// Tekst (albo lista) → lista pozycji. Podział po średnikach (gdy semicolons) i po końcach zdań.
+function splitItems(v, semicolons = false) {
+  const parts = Array.isArray(v) ? v.map(String) : [String(v)];
+  const out = [];
+  for (const p of parts) {
+    for (const seg of semicolons ? splitOutside(p, ';') : [p]) {
+      out.push(...splitSentences(seg));
+    }
+  }
+  return out.map((s) => s.trim().replace(/[;.]$/, '').trim()).filter(Boolean);
+}
+
+// Podział po znaku, ale nie wewnątrz nawiasów
+function splitOutside(s, ch) {
+  const out = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '(') depth++;
+    else if (s[i] === ')') depth = Math.max(0, depth - 1);
+    else if (s[i] === ch && depth === 0) { out.push(s.slice(start, i)); start = i + 1; }
+  }
+  out.push(s.slice(start));
+  return out;
+}
+
+// Podział na zdania: kropka + spacja + wielka litera, poza nawiasami i nie po skrócie
+function splitSentences(s) {
+  const out = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '(') depth++;
+    else if (c === ')') depth = Math.max(0, depth - 1);
+    else if (c === '.' && depth === 0 && /\s/.test(s[i + 1] ?? '') && /[A-ZĄĆĘŁŃÓŚŹŻ]/.test(s.slice(i + 1).trimStart()[0] ?? '')) {
+      if (ABBR.test(s.slice(Math.max(0, i - 8), i + 1))) continue;
+      out.push(s.slice(start, i + 1));
+      start = i + 1;
+    }
+  }
+  out.push(s.slice(start));
+  return out;
+}
+
+// Odniesienie do przepisu w nawiasie na końcu pozycji: „… 5 mm (GCU Zał. 10 pkt 1.21)”
+const REF_HINT = /GCU|EN\s?\d|UIC|IRS|TSI|VPI|PN|RID|pkt|Zał|kod|\d+\.\d+\.\d+/;
+function splitRef(item) {
+  const m = item.match(/^(.*\S)\s*\(([^()]*)\)\s*$/s);
+  if (m && REF_HINT.test(m[2])) return [m[1], m[2]];
+  return [item, ''];
+}
+
+// Wymiary graniczne: Wymaganie | Odniesienie
+function limitsTable(rows) {
+  const split = rows.map(splitRef);
+  const anyRef = split.some(([, r]) => r);
+  const body = split.map(([req, ref]) => `<tr><td>${tech(req)}</td>${anyRef ? `<td class="ref">${ref ? tech(ref) : ''}</td>` : ''}</tr>`).join('');
+  return `<table class="tbl"><thead><tr><th>Wymaganie</th>${anyRef ? '<th>Odniesienie</th>' : ''}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+// Przepisy: jeden wiersz na pozycję; nawias na końcu (zakres / wyjaśnienie) w drugiej linii, przygaszony
+function rulesTable(rows) {
+  const body = rows.map((r) => {
+    const m = r.match(/^(.*\S)\s*\(([^()]*)\)\s*$/s);
+    const [doc, note] = m ? [m[1], m[2]] : [r, ''];
+    return `<tr><td>${tech(doc)}${note ? `<div class="sub">${tech(note)}</div>` : ''}</td></tr>`;
+  }).join('');
+  return `<table class="tbl"><tbody>${body}</tbody></table>`;
+}
+
+// ---------- Kody, normy i wartości ----------
+// Kody przepisów i norm (znacznik .tag) oraz liczby z jednostką (.num).
+const TAG_RE = [
+  String.raw`\b(?:PN-)?EN(?:\s?ISO)?\s?\d{3,5}(?:-\d+)*(?::\d{4})?`,     // EN 12080, EN 12082-1
+  String.raw`\bUIC\s?\d{3}(?:-\d+)*`,                                     // UIC 510-1
+  String.raw`\bIRS\s?\d{5}`,                                              // IRS 40436
+  String.raw`\bTSI\s?WAG\b`,
+  // GCU, GCU Zał. 9, GCU 1.8.1.1, GCU Zał. 10 pkt 1.21 – razem jako jeden znacznik
+  String.raw`\bGCU(?:\s+Zał\.\s*\d+)?(?:\s+(?:pkt\s+)?\d+(?:\.\d+)+(?:\s?[–-]\s?\d+(?:\.\d+)*)?)?`,
+  String.raw`\bZał\.\s*\d+(?:\s+pkt\s+\d+(?:\.\d+)+(?:\s?[–-]\s?\d+(?:\.\d+)*)?)?`, // Zał. 10 pkt 1.21
+  String.raw`\bpkt\s+\d+(?:\.\d+)+(?:\s?[–-]\s?\d+(?:\.\d+)*)?`,          // pkt 2.5.2, pkt 1.20–1.21
+  String.raw`\b\d+\.\d+\.\d+(?:\.\d+)*(?:\s?[–-]\s?\d+(?:\.\d+)+)?`,       // 1.8.1.1, 1.8.1–1.8.4
+].join('|');
+const UNIT = String.raw`(?:mm|cm|m|km\/h|kN|kg|t|bar|kPa|MPa|°C|°|m³|m²|%|‰)`;
+const NUM_RE = String.raw`(?<![\d,.])(?:[≤≥<>±]\s?|Ø\s?)?(?:\d{1,3}(?:[  ]\d{3})+|\d+)(?:,\d+)?(?:\s?[–-]\s?(?:\d{1,3}(?:[  ]\d{3})+|\d+)(?:,\d+)?)?\s?${UNIT}(?![\p{L}\d])|Ø\s?\d+(?:,\d+)?`;
+const TECH = new RegExp(`(${TAG_RE})|(${NUM_RE})`, 'gu');
+
+// Zwykły tekst → HTML: każdy kawałek escapowany osobno, kody i liczby owinięte w znaczniki
+export function tech(raw) {
+  const s = String(raw ?? '');
+  let out = '', last = 0;
+  for (const m of s.matchAll(TECH)) {
+    out += esc(s.slice(last, m.index));
+    out += m[1] ? `<span class="tag">${esc(m[0])}</span>` : `<span class="num">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(s.slice(last));
 }
 
 // Adresy w źródłach zamieniamy na klikalne linki – tylko http i https.

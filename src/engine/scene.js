@@ -41,7 +41,7 @@ export class Viewer {
     this.scene.add(this.sun, this.sun.target);
     this.setShadowArea(new THREE.Vector3(), 9);
 
-    // Podłoże (łapie cienie) i tor
+    // Podłoże (łapie cienie), dyskretna siatka co 1 m i tor
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(200, 200),
       new THREE.MeshStandardMaterial({ color: 0xcfd3d6, roughness: 1, metalness: 0 })
@@ -49,7 +49,9 @@ export class Viewer {
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.45; // pod spodem podsypki toru
     ground.receiveShadow = true;
+    this.ground = ground;
     this.scene.add(ground);
+    this.grid = null; // siatka co 1 m – tworzona w setTheme()
     this.scene.add(buildTrack());
 
     // --- Kamera i sterowanie myszką ---
@@ -65,6 +67,8 @@ export class Viewer {
 
     this.fly = null;          // trwający przelot kamery
     this.frameCallbacks = [];
+    this.afterRender = [];    // rysowanie nakładek po scenie (np. kostka orientacji)
+    this.setTheme('dark');
     // Rysowanie na żądanie: klatka jest rysowana tylko wtedy, gdy coś się zmieniło
     // (ruch kamery, animacja, podświetlenie...). Zmiany zgłasza się przez invalidate().
     this.dirty = true;
@@ -73,6 +77,26 @@ export class Viewer {
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement);
     this.resize();
     this.renderer.setAnimationLoop(() => this.tick());
+  }
+
+  // Kolory tła, podłoża i siatki zależnie od motywu strony (ciemny / jasny)
+  setTheme(theme) {
+    const dark = theme === 'dark';
+    const bg = dark ? 0x1e2124 : 0xdde1e4;
+    this.scene.background = new THREE.Color(bg);
+    // mgła tylko daleko: podłoże łagodnie przechodzi w tło na horyzoncie (model jest bliżej)
+    this.scene.fog = new THREE.Fog(bg, 45, 110);
+    this.ground.material.color.set(dark ? 0x26292c : 0xc9ced2);
+    // siatka budowana od nowa w kolorach motywu (linie osi wagonu wyraźniejsze)
+    const [axis, line] = dark ? [0x5d646b, 0x3d4247] : [0x9aa2a9, 0xb2b9bf];
+    if (this.grid) { this.scene.remove(this.grid); this.grid.geometry.dispose(); this.grid.material.dispose(); }
+    this.grid = new THREE.GridHelper(120, 120, axis, line);
+    this.grid.position.y = -0.448;
+    this.grid.material.transparent = true;
+    this.grid.material.opacity = dark ? 0.6 : 0.45;
+    this.grid.material.depthWrite = false;
+    this.scene.add(this.grid);
+    this.invalidate();
   }
 
   resize() {
@@ -140,6 +164,7 @@ export class Viewer {
     if (!(this.dirty || flying || moved)) return; // nic się nie zmieniło – nie rysujemy
     this.dirty = false;
     this.renderer.render(this.scene, this.camera);
+    for (const cb of this.afterRender) cb();
   }
 }
 

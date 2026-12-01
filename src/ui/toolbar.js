@@ -13,9 +13,14 @@ export class Toolbar {
     });
     this.back = extra.back ?? null;
     this.back?.addEventListener('click', () => actions.up(), { signal });
-    // Esc = poziom wyżej (gdy nie piszemy w polu tekstowym)
+    // Skróty klawiszowe (gdy nie piszemy w polu tekstowym): Esc = poziom wyżej,
+    // litery jak w dymkach przycisków (data-key w index.html)
+    const KEYS = { e: 'explode', c: 'collapse', h: 'hide', i: 'isolate', a: 'showall', x: 'remove', r: 'reset' };
     this.onKey = (e) => {
-      if (e.key === 'Escape' && !e.target.closest?.('input, textarea')) actions.up();
+      if (e.target.closest?.('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Escape') { actions.up(); return; }
+      const act = KEYS[e.key.toLowerCase()];
+      if (act && this.btn[act] && !this.btn[act].disabled) { e.preventDefault(); actions[act](); }
     };
     window.addEventListener('keydown', this.onKey, { signal });
   }
@@ -38,7 +43,7 @@ export class Toolbar {
     this.btn.remove.disabled = !selected?.zdejmowalny;
     // części otwierane obrotem (klapy) mają przycisk „Otwórz / Zamknij”
     const opens = selected?.object?.userData.opens;
-    this.btn.remove.textContent = opens ? (selected.removed ? 'Zamknij' : 'Otwórz')
+    this.btn.remove.querySelector('.lbl').textContent = opens ? (selected.removed ? 'Zamknij' : 'Otwórz')
       : (selected?.removed ? 'Załóż' : 'Zdejmij');
   }
 }

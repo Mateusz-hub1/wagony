@@ -5,8 +5,8 @@ import * as THREE from 'three';
 import { walk } from './dataLoader.js';
 import { Navigator } from './navigator.js';
 
-const HOVER = new THREE.Color(0x2f7bff);
-const SELECT = new THREE.Color(0xff8a00);
+const HOVER = new THREE.Color(0xc4ccd4);  // najechanie: neutralny jasny szary
+const SELECT = new THREE.Color(0xff7a1a); // zaznaczenie: kolor akcentu (pomarańcz sygnałowy)
 const GHOST_OPACITY = 0.1;      // części poza bieżącym poziomem
 const GHOST_DEEP_OPACITY = 0.05; // to samo, gdy jesteśmy głęboko (np. w zestawie kołowym)
 
@@ -61,7 +61,7 @@ function setGhost(m, ghost, opacity) {
   mat.needsUpdate = true;
 }
 
-// Podświetlenie: niebieskie przy najechaniu, pomarańczowe dla zaznaczenia
+// Podświetlenie: szare przy najechaniu, pomarańczowe dla zaznaczenia
 export function applyHighlight(nav) {
   for (const node of walk(nav.root)) {
     for (const m of node.meshes) {
@@ -71,7 +71,7 @@ export function applyHighlight(nav) {
     }
   }
   paint(nav.selected, SELECT, 0.35);
-  if (nav.hovered && nav.hovered !== nav.selected) paint(nav.hovered, HOVER, 0.3);
+  if (nav.hovered && nav.hovered !== nav.selected) paint(nav.hovered, HOVER, 0.22);
 }
 
 function paint(node, color, intensity) {

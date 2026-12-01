@@ -12,15 +12,24 @@ import { TreeView } from './ui/tree.js';
 import { renderInfo } from './ui/infoPanel.js';
 import { renderBreadcrumb, clearBreadcrumb } from './ui/breadcrumb.js';
 import { Toolbar } from './ui/toolbar.js';
+import { StatusBar } from './ui/statusbar.js';
+import { ViewCube } from './engine/viewcube.js';
+import { silhouette } from './ui/silhouette.js';
+import { icon } from './ui/icons.js';
+import { onTheme, toggleTheme } from './ui/themeSwitch.js';
 
 const $ = (s) => document.querySelector(s);
 let viewer = null;   // scena 3D (tworzona raz)
 let picker = null;   // obsługa myszki (tworzona raz)
-let current = null;  // otwarty wagon: { root, nav, animator, tree, toolbar, model }
+let viewcube = null; // kostka orientacji widoku (tworzona raz)
+let current = null;  // otwarty wagon: { root, nav, animator, tree, toolbar, status, model }
 
 // ---------- Routing: #eaos otwiera wagon, pusty adres = wybór wagonu ----------
 window.addEventListener('hashchange', route);
 $('#btn-home').addEventListener('click', () => { location.hash = ''; });
+$('#btn-theme').addEventListener('click', toggleTheme);
+// kolory sceny 3D i kostki orientacji idą za motywem strony
+onTheme((theme) => applyTheme(theme));
 // po obróceniu telefonu (zmiana układu) ścieżka przełącza się między pełną a skróconą
 onNarrowChange(() => { if (current) renderBreadcrumb($('#breadcrumb'), current.nav); });
 route();
@@ -49,23 +58,48 @@ function showSelect(list) {
   $('#screen-select').hidden = false;
   $('#btn-home').hidden = true;
   $('#btn-tree').hidden = $('#btn-back').hidden = true;
+  $('#search').hidden = $('#btn-search').hidden = true;
   clearBreadcrumb($('#breadcrumb'));
   $('#select-loading').hidden = true;
+  const active = list.wagony.filter((w) => w.aktywny).length;
+  $('#select-count').textContent = `${active} ${active === 1 ? 'seria' : active < 5 ? 'serie' : 'serii'}`;
   const box = $('#wagon-list');
   box.innerHTML = '';
-  for (const w of list.wagony) {
-    const b = document.createElement('button');
-    b.className = 'card';
-    b.disabled = !w.aktywny;
-    // tekst z JSON wstawiamy przez textContent (nigdy jako HTML) – ochrona przed XSS
-    b.append(
-      el('div', 'seria', w.seria),
-      el('div', 'opis', w.opis),
-      el('span', 'badge', w.aktywny ? 'Otwórz' : 'Wkrótce'),
-    );
-    b.addEventListener('click', () => { location.hash = w.id; });
-    box.appendChild(b);
+  for (const w of list.wagony) box.appendChild(wagonCard(w));
+}
+
+// Karta techniczna wagonu na ekranie wyboru
+// (tekst z JSON wstawiamy przez textContent – nigdy jako HTML – ochrona przed XSS)
+function wagonCard(w) {
+  const b = document.createElement('button');
+  b.className = 'card';
+  b.disabled = !w.aktywny;
+  const head = el('div', 'card-head');
+  head.append(el('span', 'seria', w.seria), el('div', 'opis', w.opis));
+  const open = el('span', 'open', w.aktywny ? 'Otwórz' : 'Wkrótce');
+  if (w.aktywny) open.appendChild(icon('chevron'));
+  b.append(head, silhouette(w));
+
+  // parametry tylko wtedy, gdy są w danych (data/wagons.json)
+  // liczby z odstępem co 3 cyfry (twarda spacja), też dla 4-cyfrowych: 9 000 mm
+  const mm = (v) => `${String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')} mm`;
+  const rows = [];
+  if (w.dlugosc_mm) rows.push(['Długość ze zderzakami', mm(w.dlugosc_mm)]);
+  if (w.rozstaw_czopow_mm) rows.push(['Rozstaw czopów skrętu', mm(w.rozstaw_czopow_mm)]);
+  if (w.czop_przegub_mm) rows.push(['Czop skrajny – przegub', mm(w.czop_przegub_mm)]);
+  if (w.osie) rows.push(['Osie / wózki', `${w.osie}${w.wozki ? ` · ${w.wozki}` : ''}`]);
+  if (rows.length) {
+    const t = el('table', 'spec');
+    for (const [k, v] of rows) {
+      const tr = document.createElement('tr');
+      tr.append(el('th', '', k), el('td', '', v));
+      t.appendChild(tr);
+    }
+    b.appendChild(t);
   }
+  b.appendChild(open);
+  b.addEventListener('click', () => { location.hash = w.id; });
+  return b;
 }
 
 // Nowy element z klasą i zwykłym tekstem (bez interpretowania HTML)
@@ -96,6 +130,7 @@ async function openWagon(w) {
   $('#screen-viewer').hidden = false;
   $('#btn-home').hidden = false;
   $('#btn-tree').hidden = $('#btn-back').hidden = false;
+  $('#search').hidden = $('#btn-search').hidden = false;
   const loading = $('#loading');
   loading.hidden = false;
   loading.textContent = 'Wczytywanie…';
@@ -104,6 +139,9 @@ async function openWagon(w) {
     if (!viewer) {
       viewer = new Viewer($('#c'));
       viewer.frameCallbacks.push(frame);
+      viewcube = new ViewCube(viewer, $('#viewcube'), { onPick: (dir) => viewFrom(dir) });
+      viewer.afterRender.push(() => viewcube.render());
+      applyTheme(document.documentElement.dataset.theme);
     }
     viewer.resize();
     closeWagon();
@@ -121,7 +159,9 @@ async function openWagon(w) {
     const animator = new Animator(root);
     const tree = new TreeView($('#tree'), nav);
     const toolbar = new Toolbar($('#toolbar'), nav, makeActions(nav), { back: $('#btn-back') });
-    current = { root, nav, animator, tree, toolbar, model, builders: mod.builders };
+    const status = new StatusBar($('#statusbar'), w.seria, root);
+    $('#tree-count').textContent = `${status.total} części`;
+    current = { root, nav, animator, tree, toolbar, status, model, builders: mod.builders };
 
     picker ??= new Picker(viewer, nav, { onDoubleClick: (n) => onDoubleClick(n) });
     picker.nav = nav;
@@ -162,6 +202,7 @@ function onChange(kind) {
   applyVisibility(nav);
   tree.update();
   toolbar.update();
+  current.status.update(nav);
   renderInfo($('#info-content'), nav.selected ?? nav.focus, nav);
   renderBreadcrumb($('#breadcrumb'), nav);
   if (kind === 'focus' || kind === 'explode') viewer.flyToBox(targetBox(nav.focus));
@@ -187,6 +228,21 @@ function makeActions(nav) {
     remove: () => nav.toggleRemoved(nav.selected),
     reset: () => nav.reset(),
   };
+}
+
+// Kolory sceny i kostki orientacji według motywu strony (zmienne CSS z css/style.css)
+function applyTheme(theme) {
+  if (!viewer) return;
+  viewer.setTheme(theme);
+  const css = getComputedStyle(document.documentElement);
+  const v = (name) => css.getPropertyValue(name).trim();
+  viewcube.setColors({ face: v('--panel-2'), faceHover: v('--accent'), text: v('--muted'), textHover: v('--on-accent'), line: v('--line-strong') });
+}
+
+// Widok z kostki orientacji: kamera na wprost wybranej ściany, kadr na bieżący poziom
+function viewFrom(dir) {
+  if (!current) return;
+  viewer.flyToBox(targetBox(current.nav.isolated ?? current.nav.focus), { dir });
 }
 
 function onDoubleClick(node) {
