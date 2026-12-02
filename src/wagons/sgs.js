@@ -21,6 +21,7 @@ import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
 import { underframeBuilders } from '../components/ostoja/index.js';
 import { cargoBuilders } from '../components/ladunek/index.js';
+import { markingBuilders } from '../components/oznakowanie/index.js';
 import { cfg as brakeCfg, layout as brakeLayout } from '../components/hamulec/config.js';
 
 export const PIVOT_X = 7.3;     // pół rozstawu czopów skrętu (14 600 / 2, PKP Cargo)
@@ -138,6 +139,8 @@ export function buildSgs() {
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
   // hamulec zespolony – układ elementów przesunięty przez "uklad" w data/sgs.json
   slot(g, 'hamulec', { explode: [0, -0.25, 0] });
+  // oznakowanie (napisy i znaki na ostojnicach i belkach czołowych) – położenia w data/sgs.json
+  slot(g, 'oznakowanie', {});
   return g;
 }
 
@@ -457,6 +460,7 @@ export const builders = {
   ...airBrakeBuilders,
   ...underframeBuilders,
   ...cargoBuilders,
+  ...markingBuilders,
   sgs: buildSgs,
   podloga_sgs: buildFloor,
   ostoja_sgs: buildUnderframe,
