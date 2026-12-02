@@ -1,6 +1,6 @@
 {
   "podzespol": "Urządzenia cięgłowo-zderzakowe",
-  "uwaga": "Opisy skrócone, wersja robocza. Wszystkie do weryfikacji. Liczby tylko ze źródeł; pola bez danych są pomijane, a notatki do sprawdzenia są w ukrytym polu \"do_sprawdzenia\".",
+  "uwaga": "Opisy skrócone, wersja robocza. Wszystkie do weryfikacji. Liczby tylko ze źródeł; pola bez danych są pomijane, a notatki do sprawdzenia są w ukrytym polu \"do_sprawdzenia\". Parametry złożenia (param w węźle wagonu, np. ciegla_zderzaki_1): rozstaw_zderzakow [m] (domyślnie 1,75) i hak_wzgledem_zderzakow [m] – oś haka względem osi zderzaków, domyślnie 0 (przy innej wartości przesuń też otwór haka w belce czołowej wagonu).",
   "szablony": {
     "zderzak": {
       "typ": "zderzak",

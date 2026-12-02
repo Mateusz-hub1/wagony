@@ -408,41 +408,6 @@ export function buildSpigots() {
   return g;
 }
 
-// Wspornik zaczepu nad wózkiem (rząd 7,39 m): przy płaszczyźnie ładunkowej 1 095 mm zwykły
-// wspornik (0,2 m wysokości, components/ladunek) wchodziłby w sprężyny usprężynowania Y25.
-// Ten builder zastępuje wspólny "wspornik_zaczepu" tylko w Sgnss: w rzędach nad wózkami buduje
-// płytszy wspornik (SZACUNKOWE – kształt do sprawdzenia na wagonie), w pozostałych – wspólny.
-const SHALLOW_H = 0.1;                 // wysokość płytkiego wspornika – SZACUNKOWE
-const HINGE_Y = -0.08, HINGE_Z = 0.15; // oś zawiasu zaczepu składanego (jak w components/ladunek)
-function spigotX(node) {
-  const n = Number(node.parent?.id?.split('_').pop());
-  if (node.parent?.parent?.id !== 'zaczepy' || !n) return null;
-  return ZACZEPY_X[Math.floor((n - 1) / 2)];
-}
-export function buildSpigotBracketSgnss(node) {
-  const x = spigotX(node);
-  if (x === null || Math.abs(Math.abs(x) - PIVOT_X) > 1.5) return cargoBuilders.wspornik_zaczepu(node);
-  const g = part('wspornik_zaczepu');
-  const P = M.paintDark;
-  const topY = -0.06, H = SHALLOW_H; // tylko zaczep składany (rząd nad wózkiem)
-  merged([
-    boxGeom(0.012, H, 0.24, [-0.1, topY - H / 2, 0]),
-    boxGeom(0.012, H, 0.24, [0.1, topY - H / 2, 0]),
-    boxGeom(0.212, 0.012, 0.24, [0, topY - H + 0.006, 0]),
-    boxGeom(0.212, 0.012, 0.24, [0, topY - 0.006, 0]),
-  ], P, { parent: g });
-  // ucha zawiasu i sworzeń
-  for (const dx of [-0.125, 0.125]) box(0.02, 0.08, 0.07, P, { pos: [dx, HINGE_Y, HINGE_Z - 0.01], r: 0.006, parent: g });
-  cylinder(0.014, 0.29, M.steelMachined, { axis: 'x', pos: [0, HINGE_Y, HINGE_Z], parent: g });
-  for (const dx of [-0.145, 0.145]) cylinder(0.022, 0.01, M.steelRaw, { axis: 'x', pos: [dx, HINGE_Y, HINGE_Z], parent: g });
-  // zatrzask blokujący głowicę (czerwony uchwyt)
-  box(0.03, 0.05, 0.03, M.steelRaw, { pos: [0, topY - 0.03, -0.135], r: 0.005, parent: g });
-  box(0.012, 0.012, 0.07, M.paintRed, { pos: [0, topY - 0.05, -0.17], r: 0.004, parent: g });
-  // spoiny do przekładki na ostojnicy
-  for (const dx of [-0.1, 0.1]) weld([dx, topY - H, 0.06], [dx, topY - H, 0.12], 0.006, { parent: g });
-  return g;
-}
-
 // Wszystkie buildery, których potrzebuje Sgnss (wagon + wspólne podzespoły)
 export const builders = {
   ...y25Builders,
@@ -451,7 +416,6 @@ export const builders = {
   ...underframeBuilders,
   ...cargoBuilders,
   ...markingBuilders,
-  wspornik_zaczepu: buildSpigotBracketSgnss, // nad wózkami płytszy wspornik, poza tym wspólny
   sgnss: buildSgnss,
   ostoja_sgnss: buildUnderframe,
   ostojnica_sgnss: buildSoleBar,

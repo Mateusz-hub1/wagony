@@ -359,21 +359,49 @@
           {
             "id": "zaczep_3",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "param": {
+              "wysokosc_wspornika": 0.1,
+              "spoiny_wspornika_z": [
+                0.06,
+                0.12
+              ]
+            },
             "dopisek": "nr 3 – koniec 1, 7,39 m od środka, strona 1"
           },
           {
             "id": "zaczep_4",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "param": {
+              "wysokosc_wspornika": 0.1,
+              "spoiny_wspornika_z": [
+                0.06,
+                0.12
+              ]
+            },
             "dopisek": "nr 4 – koniec 1, 7,39 m od środka, strona 2"
           },
           {
             "id": "zaczep_5",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "param": {
+              "wysokosc_wspornika": 0.1,
+              "spoiny_wspornika_z": [
+                0.06,
+                0.12
+              ]
+            },
             "dopisek": "nr 5 – koniec 1, 5,99 m od środka, strona 1"
           },
           {
             "id": "zaczep_6",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "param": {
+              "wysokosc_wspornika": 0.1,
+              "spoiny_wspornika_z": [
+                0.06,
+                0.12
+              ]
+            },
             "dopisek": "nr 6 – koniec 1, 5,99 m od środka, strona 2"
           },
           {
@@ -459,21 +487,49 @@
           {
             "id": "zaczep_23",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "param": {
+              "wysokosc_wspornika": 0.1,
+              "spoiny_wspornika_z": [
+                0.06,
+                0.12
+              ]
+            },
             "dopisek": "nr 23 – koniec 2, 5,99 m od środka, strona 1"
           },
           {
             "id": "zaczep_24",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "param": {
+              "wysokosc_wspornika": 0.1,
+              "spoiny_wspornika_z": [
+                0.06,
+                0.12
+              ]
+            },
             "dopisek": "nr 24 – koniec 2, 5,99 m od środka, strona 2"
           },
           {
             "id": "zaczep_25",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "param": {
+              "wysokosc_wspornika": 0.1,
+              "spoiny_wspornika_z": [
+                0.06,
+                0.12
+              ]
+            },
             "dopisek": "nr 25 – koniec 2, 7,39 m od środka, strona 1"
           },
           {
             "id": "zaczep_26",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "param": {
+              "wysokosc_wspornika": 0.1,
+              "spoiny_wspornika_z": [
+                0.06,
+                0.12
+              ]
+            },
             "dopisek": "nr 26 – koniec 2, 7,39 m od środka, strona 2"
           },
           {

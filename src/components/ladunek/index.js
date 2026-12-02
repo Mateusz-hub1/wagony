@@ -8,6 +8,10 @@
 //     naroże kontenera); +z = na zewnątrz wagonu (w tę stronę składa się zaczep składany).
 //     param.kat_skladania – 180 (płasko na zewnątrz, domyślnie) albo 90 (pionowo przy boku).
 //     Dla drugiej strony wagonu wystarczy gniazdo z obrotem [0, Math.PI, 0].
+//     param.wysokosc_wspornika – wysokość korpusu wspornika [m], domyślnie 0,2; płytszy np. nad
+//     wózkiem, gdzie zwykły wchodziłby w usprężynowanie (Sgnss). param.spoiny_wspornika_z – zakres
+//     spoin pod wspornikiem w poprzek [z0, z1], domyślnie cała szerokość [-0,12, 0,12].
+//     Oba można ustawić w węźle zaczepu (param jest dziedziczony przez wspornik).
 //   kłonica – początek: górna krawędź kieszeni, na zewnętrznej ścianie ostojnicy; +z na zewnątrz.
 //     param.wysokosc – wysokość słupka nad kieszenią [m], param.obrotowa – true: kłonica
 //     obrotowa (odchyla się na zewnątrz i zwisa), false: zdejmowana (wyjmowana do góry).
@@ -57,11 +61,13 @@ export function buildSpigotBracket(node) {
   const skladany = node.parent?.typ === 'zaczep_kontenerowy_skladany';
   const P = M.paintDark;
   const topY = skladany ? -0.06 : -0.02;
+  // wysokość wspornika i zakres spoin (SZACUNKOWE) – patrz opis param na początku pliku
+  const { wysokosc_wspornika: H, spoiny_wspornika_z: [w0, w1] } = inheritedParam(node, { wysokosc_wspornika: 0.2, spoiny_wspornika_z: [-0.12, 0.12] });
   // korpus wspornika: dwie ścianki i dno (przekrój ceowy)
   const geoms = [
-    boxGeom(0.012, 0.2, 0.24, [-0.1, topY - 0.1, 0]),
-    boxGeom(0.012, 0.2, 0.24, [0.1, topY - 0.1, 0]),
-    boxGeom(0.212, 0.012, 0.24, [0, topY - 0.194, 0]),
+    boxGeom(0.012, H, 0.24, [-0.1, topY - H / 2, 0]),
+    boxGeom(0.012, H, 0.24, [0.1, topY - H / 2, 0]),
+    boxGeom(0.212, 0.012, 0.24, [0, topY - H + 0.006, 0]),
     boxGeom(0.212, 0.012, 0.24, [0, topY - 0.006, 0]),
   ];
   if (!skladany) geoms.push(boxGeom(0.3, 0.02, 0.3, [0, -0.01, 0])); // płyta oporowa
@@ -76,8 +82,7 @@ export function buildSpigotBracket(node) {
     box(0.012, 0.012, 0.07, M.paintRed, { pos: [0, topY - 0.05, -0.17], r: 0.004, parent: g });
   }
   // spoiny do konstrukcji wagonu (dół wspornika)
-  weld([-0.1, topY - 0.2, -0.12], [-0.1, topY - 0.2, 0.12], 0.006, { parent: g });
-  weld([0.1, topY - 0.2, -0.12], [0.1, topY - 0.2, 0.12], 0.006, { parent: g });
+  for (const dx of [-0.1, 0.1]) weld([dx, topY - H, w0], [dx, topY - H, w1], 0.006, { parent: g });
   return g;
 }
 
