@@ -24,6 +24,7 @@ import { airBrakeBuilders } from '../components/hamulec/index.js';
 import { underframeBuilders } from '../components/ostoja/index.js';
 import { cargoBuilders } from '../components/ladunek/index.js';
 import { articulationBuilders } from '../components/przegub/index.js';
+import { markingBuilders } from '../components/oznakowanie/index.js';
 import { cfg as brakeCfg, layout as brakeLayout } from '../components/hamulec/config.js';
 
 // ---------- Wymiary wagonu (Ermewa, rysunek wymiarowy) ----------
@@ -129,6 +130,9 @@ export function buildSggrss() {
   slot(g, 'wozek_3', { pos: [-(U + PIVOT_OUT), 0, 0], rot: [0, Math.PI, 0], explode: [-2.2, 0, 0] });
   slot(g, 'ciegla_zderzaki_1', { pos: [END_X, BUF_Y, 0], explode: [3.2, 0, 0] });
   slot(g, 'ciegla_zderzaki_2', { pos: [-END_X, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-3.2, 0, 0] });
+  // oznakowanie całego wagonu (jeden numer EVN) – znaki na ostojnicach obu członów, położenia
+  // w układzie wagonu w data/sggrss.json (param.nosnik wskazuje ostojnicę właściwego członu)
+  slot(g, 'oznakowanie', {});
   return g;
 }
 
@@ -412,6 +416,7 @@ export const builders = {
   ...airBrakeBuilders,
   ...underframeBuilders,
   ...cargoBuilders,
+  ...markingBuilders,
   ...articulationBuilders,
   sggrss: buildSggrss,
   czlon_sggrss: buildMember,
