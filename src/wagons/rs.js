@@ -15,11 +15,10 @@
 // Długość między licami belek czołowych: 19 900 − 2 × 620 mm (długość zderzaka BUFFER_LEN
 // z src/components/ciegla_zderzaki/buffer.js – tam SZACUNKOWA) = 18 660 mm.
 // Pozostałe wymiary (profile ostoi, wysokość burt czołowych, zawiasy, kieszenie) – SZACUNKOWE.
-import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, cylinder, rod, bolts, rivets, weld, ringGeom } from '../lib/geom.js';
+import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, cylinder, bolts, rivets, weld, ringGeom } from '../lib/geom.js';
 import { y25Builders } from '../components/y25/index.js';
 import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
-import { cfg, layout } from '../components/hamulec/config.js';
 import { underframeBuilders } from '../components/ostoja/index.js';
 import { cargoBuilders } from '../components/ladunek/index.js';
 import { markingBuilders } from '../components/oznakowanie/index.js';
@@ -442,46 +441,6 @@ export function buildEndStakeGroup(node) {
   return g;
 }
 
-// ======================= HAMULEC POSTOJOWY =======================
-// Rs: hamulec postojowy (tylko w części wagonów) obsługiwany z ziemi (DB Cargo Rs 684 / Rs 686.0),
-// działa na jeden wózek – koło ręczne przy ostojnicy, a nie na ścianie czołowej jak we wspólnym
-// module. Ten builder zastępuje wspólny "hamulec_reczny" tylko dla Rs (położenia SZACUNKOWE;
-// koło między ostatnią kłonicą a wózkiem 2, jak na zdjęciu Rail Cargo Group Rs).
-const HB = { x: -5.85, y: 0.74, z: SOLE_Z + 0.16, R: 0.2 };
-
-export function buildHandBrakeRs(node) {
-  const g = part('hamulec_reczny');
-  const lay = layout(cfg(node));
-  const { x, y, z, R } = HB;
-  // koło ręczne w płaszczyźnie xy (oś wzdłuż z – do obsługi z ziemi)
-  mesh(new THREE.TorusGeometry(R, 0.014, 10, 48), M.paintDark, { pos: [x, y, z], parent: g });
-  for (let i = 0; i < 4; i++) {
-    const a = (i * Math.PI) / 2 + Math.PI / 4;
-    rod([x, y, z], [x + Math.cos(a) * R, y + Math.sin(a) * R, z], 0.01, M.paintDark, { seg: 8, parent: g });
-  }
-  cylinder(0.035, 0.06, M.paintDark, { axis: 'z', pos: [x, y, z], parent: g });
-  // rękojeść obrotowa na wieńcu
-  cylinder(0.012, 0.08, M.paintRed, { axis: 'z', pos: [x + R, y, z + 0.04], seg: 10, parent: g });
-  // wałek koła i łożysko na wsporniku
-  cylinder(0.018, z - SOLE_Z + 0.05, M.steelRaw, { axis: 'z', pos: [x, y, (z + SOLE_Z - 0.05) / 2], seg: 12, parent: g });
-  box(0.09, 0.09, 0.05, M.paintDark, { pos: [x, y, SOLE_Z + 0.045], r: 0.01, parent: g });
-  // wspornik przyspawany do środnika ostojnicy
-  boxFromTo([x - 0.045, x + 0.045], [y - 0.05, SOLE_END + 0.1], [SOLE_Z + 0.001, SOLE_Z + 0.017], M.paintDark, { r: 0.004, parent: g });
-  // przekładnia (skrzynka) za wspornikiem, pod ostojnicą
-  box(0.14, 0.12, 0.07, M.paintDark, { pos: [x, y, SOLE_Z - 0.04], r: 0.012, parent: g });
-  // cięgło do dźwigni stałej hamulca
-  const p0 = [x, y, SOLE_Z - 0.08];
-  const p1 = [x + 0.15, 0.78, lay.hb.leverZ];
-  const p2 = [lay.lever2X, lay.leverY, lay.hb.leverZ];
-  rod(p0, p1, 0.013, M.steelRaw, { seg: 10, parent: g });
-  rod(p1, p2, 0.013, M.steelRaw, { seg: 10, parent: g });
-  mesh(new THREE.SphereGeometry(0.02, 10, 8), M.steelRaw, { pos: p1, parent: g });
-  // tabliczka (biała) obok koła – na niej znak hamulca ręcznego (oznakowanie/hamulec_reczny).
-  // Po stronie −x od wspornika koła (po stronie +x jest kieszeń kłonicy) – SZACUNKOWE
-  box(0.15, 0.15, 0.004, M.paintWhite, { pos: [x - 0.23, 1.03, SOLE_Z + 0.003], r: 0.002, parent: g });
-  return g;
-}
-
 // Wszystkie buildery, których potrzebuje Rs (wagon + wspólne podzespoły)
 export const builders = {
   ...y25Builders,
@@ -490,7 +449,6 @@ export const builders = {
   ...underframeBuilders,
   ...cargoBuilders,
   ...markingBuilders,
-  hamulec_reczny: buildHandBrakeRs, // zastępuje wspólny (koło przy ostojnicy, obsługa z ziemi)
   rs: buildRs,
   nadwozie_rs: buildBody,
   podloga_rs: buildFloor,

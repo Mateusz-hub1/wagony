@@ -19,6 +19,8 @@
 //      wszystkie znaki EVN wagonu z tym samym numerem, VKM tylko fikcyjny (lista niżej), tara i długość zgodne z data/wagons.json, tabela obciążeń
 //      z polem zrodlo ("karta" / "obliczeniowa"), nośnik znaku (param.nosnik) istnieje w drzewie,
 //      każdy opis w data/components/oznakowanie.json ma status
+//      hamulec ręczny obsługiwany z ziemi (typ hamulec_reczny_z_ziemi) ma znak hamulca ręcznego z "z_ziemi": true,
+//      a hamulec ręczny na ścianie czołowej (typ hamulec_reczny) – bez "z_ziemi"
 import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, relative, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -303,6 +305,15 @@ function checkMarkings(w, root, walkFn) {
     if (w.tara_kg != null && d.tara_kg != null && w.tara_kg !== d.tara_kg) err(`${where}: tara ${d.tara_kg} kg ≠ wagons.json ${w.tara_kg} kg`);
     if (w.dlugosc_mm != null && d.dlugosc_m != null && Math.round(d.dlugosc_m * 1000) !== w.dlugosc_mm) err(`${where}: długość ${d.dlugosc_m} m ≠ wagons.json ${w.dlugosc_mm} mm`);
     if (d.tabela && !['karta', 'obliczeniowa'].includes(d.tabela.zrodlo)) err(`${where}.tabela: pole zrodlo musi być "karta" albo "obliczeniowa"`);
+  }
+  // znak hamulca ręcznego zgodny z wariantem hamulca (z ziemi – czerwona ramka)
+  const hb = all.find((n) => n.typ === 'hamulec_reczny' || n.typ === 'hamulec_reczny_z_ziemi');
+  const signs = all.filter((n) => n.typ === 'znak_hamulec_reczny');
+  if (hb?.typ === 'hamulec_reczny_z_ziemi') {
+    if (!signs.length) err(`[${w.id}] hamulec ręczny obsługiwany z ziemi bez znaku hamulca ręcznego w oznakowaniu`);
+    for (const n of signs) if (!n.param?.z_ziemi) err(`[${w.id}] ${n.path}: hamulec obsługiwany z ziemi – znak musi mieć "z_ziemi": true`);
+  } else if (hb) {
+    for (const n of signs) if (n.param?.z_ziemi) err(`[${w.id}] ${n.path}: "z_ziemi": true, a hamulec ręczny jest na ścianie czołowej (typ hamulec_reczny)`);
   }
 }
 

@@ -1,6 +1,6 @@
 {
   "seria": "Sgnss",
-  "uwagi": "Wzór: Sgnss 60' wg ORLOV (19 740 / 13 800 / 18 500 mm, płaszczyzna ładunkowa 1 095 mm). Kształt ostojnic, hamulec postojowy z ziemi i rzędy zaczepów wg rysunku Đuro Đaković. Hamulec ręczny: builder hamulec_reczny zastąpiony w src/wagons/sgnss.js (koło na ostojnicy).",
+  "uwagi": "Wzór: Sgnss 60' wg ORLOV (19 740 / 13 800 / 18 500 mm, płaszczyzna ładunkowa 1 095 mm). Kształt ostojnic, hamulec postojowy z ziemi i rzędy zaczepów wg rysunku Đuro Đaković. Hamulec ręczny (koło na ostojnicy): wspólny wariant hamulec_reczny_z_ziemi (src/components/hamulec/handbrakeGround.js), położenie koła w param.uklad.hb węzła hamulec.",
   "szablony": {
     "belka_skretowa": {
       "typ": "belka_skretowa_sgnss",
@@ -559,7 +559,31 @@
             "sideZ": 1.37,
             "plateZ": 1.292,
             "hb": {
-              "leverZ": 0.4
+              "leverZ": 0.4,
+              "mocowanie": "przez_srodnik",
+              "kolo": [
+                -2.69,
+                0.68,
+                1.39
+              ],
+              "ostojnica_z": 1.29,
+              "walek_wysun": 0.04,
+              "R": 0.25,
+              "szprychy": 3,
+              "wieniec_r": 0.015,
+              "szprycha_r": 0.011,
+              "piasta_r": 0.04,
+              "tabliczka": {
+                "pos": [
+                  -2.69,
+                  1.05,
+                  1.292
+                ],
+                "wym": [
+                  0.24,
+                  0.1
+                ]
+              }
             },
             "pipeHangersX": [
               -4.6,
@@ -573,6 +597,7 @@
         },
         "nadpisz": {
           "hamulec_reczny": {
+            "typ": "hamulec_reczny_z_ziemi",
             "dopisek": "postojowy, obsługiwany z ziemi",
             "opis": {
               "budowa": "W Sgnss: koło ręczne na ostojnicy (obsługa z ziemi – Đuro Đaković), wałek przez środnik ostojnicy, przekładnia po wewnętrznej stronie i cięgło do dźwigni stałej hamulca wagonu.",
@@ -584,6 +609,7 @@
               "do_sprawdzenia": [
                 "Położenie koła (strona, odległość od środka, wysokość) i średnica koła – SZACUNKOWE, odczyt z rysunku Đuro Đaković",
                 "Na ilu zestawach kołowych działa hamulec postojowy – brak danych w źródle",
+                "Biała tabliczka nad kołem jest pusta, a znak hamulca ręcznego jest namalowany na ostojnicy obok koła – sprawdzić na wagonie, gdzie jest znak",
                 "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
               ],
               "status": "do weryfikacji"

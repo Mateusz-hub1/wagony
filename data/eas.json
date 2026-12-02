@@ -496,11 +496,23 @@
           "hamulec_reczny": true,
           "uklad": {
             "sideZ": 1.44,
-            "plateZ": 1.382
+            "plateZ": 1.382,
+            "hb": {
+              "mocowanie": "obustronny",
+              "kolo": [
+                -2.75,
+                0.95,
+                1.51
+              ],
+              "ostojnica_z": 1.38,
+              "wal_y": 0.84,
+              "rekojesc": false
+            }
           }
         },
         "nadpisz": {
           "hamulec_reczny": {
+            "typ": "hamulec_reczny_z_ziemi",
             "dopisek": "obsługa z boku",
             "opis": {
               "budowa": "W Eas hamulec postojowy obsługuje się z ziemi z obu stron wagonu (DB Cargo Eas 066): dwa koła ręczne na wspornikach przy ostojnicach, przekładnie kątowe, wałek poprzeczny pod ostoją, dźwignia i cięgło do dźwigni hamulca wagonu. Ściana czołowa jest klapą, więc koła nie ma na czole. Hamulec postojowy ma tylko część wagonów (DB Cargo Eas 073: ok. 25%; Srbija Kargo: seria Eas-z, litera z = hamulec ręczny).",

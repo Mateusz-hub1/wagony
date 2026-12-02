@@ -11,12 +11,11 @@
 //   ściany czołowe jako klapy w dwóch łożyskach u góry (wspólny moduł src/components/pudlo),
 //   hamulec postojowy obsługiwany z ziemi z obu stron wagonu (Eas 066; tylko część wagonów).
 // Pozostałe wymiary (profile, położenie drzwi, słupki, granica blach 6/4 mm) – SZACUNKOWE.
-import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, cylinder, rod, bolts, rivets, weld, hatV, hatH } from '../lib/geom.js';
+import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, cylinder, bolts, rivets, weld, hatV, hatH } from '../lib/geom.js';
 import { y25Builders } from '../components/y25/index.js';
 import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { BUFFER_LEN } from '../components/ciegla_zderzaki/buffer.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
-import { cfg, layout } from '../components/hamulec/config.js';
 import { underframeBuilders } from '../components/ostoja/index.js';
 import { markingBuilders } from '../components/oznakowanie/index.js';
 import { bodyBuilders } from '../components/pudlo/index.js';
@@ -359,47 +358,6 @@ export function buildCrossBearers() {
   return g;
 }
 
-// ======================= HAMULEC POSTOJOWY =======================
-// Eas: hamulec postojowy obsługiwany z ziemi z obu stron wagonu (DB Cargo Eas 066; Srbija Kargo
-// Eas-z – koło na ostojnicy obok wózka). Ściana czołowa jest klapą, więc koła nie ma na czole –
-// zamiast wspólnego buildera (koło na ścianie czołowej) budujemy tu wersję boczną:
-// dwa koła na wspornikach przy ostojnicach, wałek poprzeczny pod ostoją, dźwignia i cięgło
-// do dźwigni stałej hamulca. Położenia i wymiary – SZACUNKOWE.
-const HB_X = -2.75;   // położenie wzdłuż wagonu (między drzwiami nr 2 a wózkiem nr 2)
-const HB_Y = 0.95;    // oś koła
-const HB_SHAFT_Y = 0.84; // wałek poprzeczny pod spodem ostojnic
-
-export function buildSideHandBrake(node) {
-  const g = part('hamulec_reczny');
-  const lay = layout(cfg(node));
-  const R = 0.2, zw = SOLE_Z + 0.13, zg = SOLE_Z + 0.06;
-  for (const s of [1, -1]) {
-    // koło ręczne w płaszczyźnie ściany bocznej (oś w poprzek wagonu)
-    mesh(new THREE.TorusGeometry(R, 0.014, 10, 48), M.paintDark, { pos: [HB_X, HB_Y, s * zw], parent: g });
-    for (let i = 0; i < 4; i++) {
-      const a = (i * Math.PI) / 2 + Math.PI / 4;
-      rod([HB_X, HB_Y, s * zw], [HB_X + Math.cos(a) * R, HB_Y + Math.sin(a) * R, s * zw], 0.01, M.paintDark, { seg: 8, parent: g });
-    }
-    cylinder(0.035, 0.06, M.paintDark, { axis: 'z', pos: [HB_X, HB_Y, s * zw], parent: g });
-    // przekładnia kątowa i wspornik przykręcony do lica ostojnicy
-    box(0.12, 0.14, 0.08, M.paintDark, { pos: [HB_X, HB_Y, s * (zg + 0.01)], r: 0.012, parent: g });
-    boxFromTo([HB_X - 0.1, HB_X + 0.1], [HB_Y - 0.03, HB_Y + 0.15], sorted(s * SOLE_Z, s * (SOLE_Z + 0.012)), M.paintDark, { r: 0.003, parent: g });
-    bolts([-0.07, 0.07].map((dx) => ({ pos: [HB_X + dx, HB_Y + 0.1, s * (SOLE_Z + 0.012)], dir: [0, 0, s] })), 0.016, M.bolt, { parent: g });
-    // wałek pionowy z przekładni w dół do wałka poprzecznego
-    rod([HB_X, HB_Y - 0.07, s * zg], [HB_X, HB_SHAFT_Y, s * zg], 0.018, M.steelRaw, { seg: 12, parent: g });
-    box(0.07, 0.07, 0.07, M.paintDark, { pos: [HB_X, HB_SHAFT_Y, s * zg], r: 0.01, parent: g });
-  }
-  // wałek poprzeczny pod ostoją (łączy oba koła)
-  rod([HB_X, HB_SHAFT_Y, -zg], [HB_X, HB_SHAFT_Y, zg], 0.02, M.steelRaw, { seg: 12, parent: g });
-  // dźwignia na wałku i cięgło do dźwigni stałej hamulca
-  const zl = lay.hb.leverZ;
-  const p0 = [HB_X + 0.04, HB_SHAFT_Y - 0.12, zl];
-  box(0.05, 0.16, 0.025, M.paintDark, { pos: [HB_X + 0.02, HB_SHAFT_Y - 0.06, zl], rot: [0, 0, -0.3], r: 0.005, parent: g });
-  rod(p0, [lay.lever2X, lay.leverY, zl], 0.013, M.steelRaw, { seg: 10, parent: g });
-  mesh(new THREE.SphereGeometry(0.02, 10, 8), M.steelRaw, { pos: p0, parent: g });
-  return g;
-}
-
 // Wszystkie buildery, których potrzebuje Eas (wagon + wspólne podzespoły)
 export const builders = {
   ...y25Builders,
@@ -408,7 +366,6 @@ export const builders = {
   ...underframeBuilders,
   ...markingBuilders,
   ...bodyBuilders,
-  hamulec_reczny: buildSideHandBrake, // wersja z kołami po bokach (zamiast koła na ścianie czołowej)
   eas: buildEas,
   pudlo_eas: buildBody,
   podloga_eas: buildFloor,

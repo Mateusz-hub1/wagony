@@ -1,6 +1,6 @@
 {
   "seria": "Rgns",
-  "uwagi": "Wzór: Rgns-z (K) TŽV Gredelj + BDŽ Cargo Rgs. Hamulec ręczny buduje src/wagons/rgns.js (buildHandBrakeRgns – koło przy ostojnicy), opis dopisany przez \"nadpisz\" w węźle hamulec. Wszystkie zaczepy kontenerowe składane.",
+  "uwagi": "Wzór: Rgns-z (K) TŽV Gredelj + BDŽ Cargo Rgs. Hamulec ręczny (koło przy ostojnicy): wspólny wariant hamulec_reczny_z_ziemi (src/components/hamulec/handbrakeGround.js), położenie koła w param.uklad.hb węzła hamulec; opis dopisany przez \"nadpisz\" w węźle hamulec. Wszystkie zaczepy kontenerowe składane.",
   "szablony": {
     "belka_skretowa": {
       "typ": "belka_skretowa_rgns",
@@ -918,12 +918,37 @@
             ],
             "plateZ": 1.352,
             "hb": {
-              "leverZ": 0.4
+              "leverZ": 0.4,
+              "mocowanie": "wspornik",
+              "kolo": [
+                -4.6,
+                0.66,
+                1.51
+              ],
+              "ostojnica_z": 1.35,
+              "polka": [
+                0.82439,
+                1.18
+              ],
+              "walek_wysun": 0.02,
+              "kolano_y": 0.7,
+              "tabliczka": {
+                "pos": [
+                  -4.28,
+                  0.92,
+                  1.353
+                ],
+                "wym": [
+                  0.13,
+                  0.13
+                ]
+              }
             }
           }
         },
         "nadpisz": {
           "hamulec_reczny": {
+            "typ": "hamulec_reczny_z_ziemi",
             "dopisek": "obsługiwany z ziemi",
             "opis": {
               "status": "do weryfikacji",

@@ -1,6 +1,6 @@
 {
   "podzespol": "Hamulec zespolony",
-  "uwaga": "Opisy skrócone, wersja robocza. Wszystkie do weryfikacji. Liczby tylko ze źródeł; pola bez danych są pomijane, a notatki do sprawdzenia są w ukrytym polu \"do_sprawdzenia\". Wagon podaje w węźle \"param\": dlugosc (między licami belek czołowych), x_wozka (pół rozstawu czopów), hamulec_reczny (true/false – gdy false, dodaj w węźle wagonu \"bez\": [\"hamulec_reczny\"]).",
+  "uwaga": "Opisy skrócone, wersja robocza. Wszystkie do weryfikacji. Liczby tylko ze źródeł; pola bez danych są pomijane, a notatki do sprawdzenia są w ukrytym polu \"do_sprawdzenia\". Wagon podaje w węźle \"param\": dlugosc (między licami belek czołowych), x_wozka (pół rozstawu czopów), hamulec_reczny (true/false – gdy false, dodaj w węźle wagonu \"bez\": [\"hamulec_reczny\"]). Hamulec postojowy obsługiwany z ziemi (koło przy ostojnicy zamiast na ścianie czołowej): w \"nadpisz\" → \"hamulec_reczny\" ustaw \"typ\": \"hamulec_reczny_z_ziemi\", a położenie koła podaj w param.uklad.hb (kolo, ostojnica_z, mocowanie – opis pól w src/components/hamulec/handbrakeGround.js); znak oznakowania hamulca ręcznego dostaje wtedy \"z_ziemi\": true.",
   "drzewo": {
     "id": "hamulec",
     "typ": "hamulec",
@@ -381,6 +381,28 @@
         "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
       "status": "zweryfikowane"
+    },
+    "hamulec_reczny_z_ziemi": {
+      "nazwa_pl": "hamulec ręczny",
+      "nazwa_en": "hand brake (operated from the ground)",
+      "funkcja": "Zabezpiecza odstawiony wagon przed zbiegnięciem. Koło ręczne jest nisko przy ostojnicy, więc hamulec uruchamia się, stojąc na ziemi obok wagonu. Występuje tylko w części wagonów.",
+      "budowa": "Koło ręczne przy ostojnicy (na wsporniku albo na środniku ostojnicy), wałek z przekładnią, cięgło do dźwigni hamulca wagonu; w niektórych wagonach koła po obu stronach połączone wałkiem poprzecznym pod ostoją. Obok koła znak hamulca ręcznego w czerwonej ramce (obsługa z ziemi).",
+      "typowe_uszkodzenia": "Zatarta przekładnia, urwane cięgło, brak koła; hamulec wyraźnie niesprawny – etykieta K i R1 (GCU 3.5.1); brak lub nieczytelny napis o sile hamowania hamulca postojowego (6.1.1.5).",
+      "przepisy": "GCU Zał. 9 usterki 3.5.1, 6.1.1.5; GCU Zał. 10 pkt 3.15 (niesprawny hamulec ręczny/postojowy trzeba naprawić), 6.14 (napis z masą hamującą hamulca ręcznego).",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (hamulec postojowy obsługiwany z ziemi z obu stron – tylko część wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "DB Cargo – katalog wagonów, Res 675 (hamulec postojowy obsługiwany z ziemi): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Res-675-9120782",
+        "DB Cargo – katalog wagonów, Rs 686.0 (hamulec postojowy obsługiwany z ziemi w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-686-0-9120794",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Położenie koła, przekładni i cięgła w modelach – SZACUNKOWE (wspólny wariant, położenie podaje wagon)",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
+        "przepisy: VPI – nie znaleziono publicznego tekstu"
+      ],
+      "status": "do weryfikacji"
     }
   }
 }

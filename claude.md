@@ -24,6 +24,7 @@ Większość części powtarza się we wszystkich wagonach. Buduj je RAZ jako os
 wózek Y25 (z zestawami kołowymi, maźnicami, usprężynowaniem, hamulcem wózka)
 urządzenia cięgłowo-zderzakowe (sprzęg śrubowy, hak, zderzaki)
 hamulec zespolony (zawór rozrządczy, cylinder, nastawiacz, przewody, kurki, zbiornik) Każdy wagon (src/wagons/<seria>.js + data/<seria>.json) dokłada tylko swoje pudło i ostoję oraz rozmieszcza wspólne podzespoły. Opisy wspólnych części są w data/components/*.json, a wagony się do nich odwołują.
+Hamulec ręczny: na ścianie czołowej (typ hamulec_reczny) albo obsługiwany z ziemi, koło przy ostojnicy (typ hamulec_reczny_z_ziemi, src/components/hamulec/handbrakeGround.js). Wariant włącza wagon w data/<seria>.json: "nadpisz" → "hamulec_reczny" → "typ", położenie koła w param.uklad.hb; znak oznakowania hamulca ręcznego wtedy z "z_ziemi": true (sprawdza check-data). Nie kopiuj builderów wspólnych części do wagonu – brakujący wariant dodaj we wspólnym module.
 Język i nazewnictwo
 Cały interfejs po polsku.
 Nazwa każdej części: polska nazwa (English name), np. maźnica (axle box).

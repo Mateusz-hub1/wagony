@@ -627,46 +627,6 @@ export function buildSpigots() {
   return g;
 }
 
-// ======================= HAMULEC POSTOJOWY =======================
-// Hamulec ręczny wg broszury Gredelj jest w wagonie; Rgns nie ma wysokiej ściany czołowej, więc
-// koło ręczne jest przy ostojnicy (obsługa z ziemi), jak w Res – położenie SZACUNKOWE.
-// Cięgło prowadzi do dźwigni stałej hamulca z układu wspólnego (layout() z hamulec/config.js).
-const HB = { x: -4.6, y: 0.66, z: SOLE_Z + 0.16, R: 0.2 };
-
-export function buildHandBrakeRgns(node) {
-  const g = part('hamulec_reczny');
-  const lay = brakeLayout(brakeCfg(node));
-  const { x, y, z, R } = HB;
-  const yb = soleBottom(x);
-  // koło ręczne w płaszczyźnie xy (oś wzdłuż z – do obsługi z ziemi)
-  mesh(new THREE.TorusGeometry(R, 0.014, 10, 48), M.paintDark, { pos: [x, y, z], parent: g });
-  for (let i = 0; i < 4; i++) {
-    const a = (i * Math.PI) / 2 + Math.PI / 4;
-    rod([x, y, z], [x + Math.cos(a) * R, y + Math.sin(a) * R, z], 0.01, M.paintDark, { seg: 8, parent: g });
-  }
-  cylinder(0.035, 0.06, M.paintDark, { axis: 'z', pos: [x, y, z], parent: g });
-  cylinder(0.012, 0.08, M.paintRed, { axis: 'z', pos: [x + R, y, z + 0.04], seg: 10, parent: g });
-  // wałek koła i łożysko na wsporniku
-  cylinder(0.018, z - SOLE_Z + 0.02, M.steelRaw, { axis: 'z', pos: [x, y, (z + SOLE_Z - 0.02) / 2], seg: 12, parent: g });
-  box(0.09, 0.09, 0.05, M.paintDark, { pos: [x, y, SOLE_Z + 0.045], r: 0.01, parent: g });
-  // wspornik przykręcony pod półką dolną ostojnicy (zwisa w dół)
-  boxFromTo([x - 0.045, x + 0.045], [y - 0.05, yb - 0.014], [SOLE_Z + 0.001, SOLE_Z + 0.017], M.paintDark, { r: 0.004, parent: g });
-  boxFromTo([x - 0.06, x + 0.06], [yb - 0.026, yb - 0.014], [FLANGE_IN + 0.01, SOLE_Z + 0.017], M.paintDark, { r: 0.003, parent: g });
-  // przekładnia (skrzynka) za wspornikiem, pod ostojnicą
-  box(0.14, 0.12, 0.07, M.paintDark, { pos: [x, y, SOLE_Z - 0.04], r: 0.012, parent: g });
-  // cięgło do dźwigni stałej hamulca
-  const p0 = [x, y, SOLE_Z - 0.08];
-  const p1 = [x + 0.15, 0.7, lay.hb.leverZ];
-  const p2 = [lay.lever2X, lay.leverY, lay.hb.leverZ];
-  rod(p0, p1, 0.013, M.steelRaw, { seg: 10, parent: g });
-  rod(p1, p2, 0.013, M.steelRaw, { seg: 10, parent: g });
-  mesh(new THREE.SphereGeometry(0.02, 10, 8), M.steelRaw, { pos: p1, parent: g });
-  // tabliczka (biała) obok koła, na środniku ostojnicy – na niej znak hamulca ręcznego
-  // (oznakowanie/hamulec_reczny); położenie SZACUNKOWE
-  box(0.13, 0.13, 0.004, M.paintWhite, { pos: [x + 0.32, 0.92, SOLE_Z + 0.003], r: 0.002, parent: g });
-  return g;
-}
-
 // Wszystkie buildery, których potrzebuje Rgns (wagon + wspólne podzespoły)
 export const builders = {
   ...y25Builders,
@@ -675,7 +635,6 @@ export const builders = {
   ...underframeBuilders,
   ...cargoBuilders,
   ...markingBuilders,
-  hamulec_reczny: buildHandBrakeRgns, // zastępuje wspólny (koło przy ostojnicy, obsługa z ziemi)
   rgns: buildRgns,
   nadwozie_rgns: buildBody,
   podloga_rgns: buildFloor,

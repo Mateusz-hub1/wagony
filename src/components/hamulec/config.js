@@ -5,7 +5,8 @@
 // Położenia elementów – SZACUNKOWE (układ typowy, do sprawdzenia na wagonie).
 // "uklad" (opcjonalny) nadpisuje wybrane położenia z layout(), np. gdy pod środkiem wagonu
 // są leje (Fals): { "cyl": [x, y, z], "valve": [...], "reservoir": [...], "hb": { "wheel": [...] } }.
-// Klucze jak w layout() poniżej; "hb" jest łączony pole po polu.
+// Klucze jak w layout() poniżej; "hb" jest łączony pole po polu (pola hamulca postojowego
+// obsługiwanego z ziemi – patrz opis w handbrakeGround.js).
 import { THREE, rodGeom } from '../../lib/geom.js';
 import { LEVER_ROD_END } from '../y25/brake.js';
 
@@ -55,7 +56,13 @@ export function layout(c) {
     bogie1: [c.x_wozka + LEVER_ROD_END[0], LEVER_ROD_END[1], LEVER_ROD_END[2]],
     bogie2: [-(xw2 + LEVER_ROD_END[0]), LEVER_ROD_END[1], -LEVER_ROD_END[2]],
     // hamulec ręczny na końcu 2; rodX – załamanie cięgła pod belką czołową (domyślnie przy końcu 2)
-    hb: { wheel: [-(L + 0.12), 1.65, -0.5], gear: [-(L + 0.07), 1.0, -0.5], leverZ: 0.45, rodY: 0.8, rodX: -(L - 0.25) },
+    hb: {
+      wheel: [-(L + 0.12), 1.65, -0.5], gear: [-(L + 0.07), 1.0, -0.5], leverZ: 0.45, rodY: 0.8, rodX: -(L - 0.25),
+      // wariant „obsługiwany z ziemi” (typ hamulec_reczny_z_ziemi, handbrakeGround.js) – SZACUNKOWE;
+      // wagon musi podać kolo i ostojnica_z (oraz wspornik_y / polka / wal_y zależnie od mocowania)
+      mocowanie: 'wspornik', R: 0.2, szprychy: 4, wieniec_r: 0.014, szprycha_r: 0.01, piasta_r: 0.035,
+      rekojesc: true, srodnik_t: 0.012, walek_wysun: 0.05, kolano_y: 0.78,
+    },
     mountY: 1.05,                            // wysokość mocowania wsporników do ostoi (spód poprzecznic)
     sideZ: 1.46,                             // dźwignia przestawiacza wyprowadzona za ostojnicę
     plateZ: 1.402,                           // tabliczka próżny/ładowny na zewnętrznej ścianie ostojnicy (Eaos)

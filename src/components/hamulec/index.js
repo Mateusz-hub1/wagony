@@ -9,6 +9,7 @@ import { cylinderBuilders } from './cylinder.js';
 import { pipingBuilders } from './piping.js';
 import { riggingBuilders } from './rigging.js';
 import { handBrakeBuilders } from './handbrake.js';
+import { buildGroundHandBrake } from './handbrakeGround.js';
 
 export function buildAirBrake(node) {
   const g = part('hamulec');
@@ -43,4 +44,5 @@ export const airBrakeBuilders = {
   ...pipingBuilders,
   ...riggingBuilders,
   ...handBrakeBuilders,
+  hamulec_reczny_z_ziemi: buildGroundHandBrake, // wariant: koło przy ostojnicy, obsługa z ziemi
 };

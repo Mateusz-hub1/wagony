@@ -16,7 +16,7 @@
 //   40' – 11 985 mm; długości 6 058 / 9 125 / 12 192 mm.
 // Pozostałe wymiary (przekroje belek, wysokość ostoi, rozstaw poprzecznic, kształt ostojnicy
 // przeniesiony z rysunku Đuro Đaković) – SZACUNKOWE, do sprawdzenia na wagonie.
-import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, cylinder, rod, bolts, weld, beamGeom } from '../lib/geom.js';
+import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, cylinder, bolts, weld, beamGeom } from '../lib/geom.js';
 import { y25Builders } from '../components/y25/index.js';
 import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
@@ -77,11 +77,6 @@ function soleBottom(x) {
   const t = (a - BELLY.x0) / (BELLY.x1 - BELLY.x0);
   return BELLY.yMid + (BELLY.yEnd - BELLY.yMid) * (1 - Math.cos(t * Math.PI)) / 2;
 }
-
-// Hamulec postojowy obsługiwany z ziemi (Đuro Đaković): koło ręczne na ostojnicy strony 1,
-// położenie wg rysunku (ok. 2,7 m od środka ku końcowi 2, oś koła ok. 0,68 m nad główką szyny)
-// – SZACUNKOWE. R – promień koła (SZACUNKOWE).
-const HB = { x: -2.69, y: 0.68, z: SOLE_Z + 0.1, R: 0.25 };
 
 const sorted = (a, b) => (a < b ? [a, b] : [b, a]);
 // Scala przedziały [a, b]
@@ -182,7 +177,8 @@ function soleHoles(node, side) {
   if (side > 0) pts.push([lay.loadValve[0], lay.loadValve[1], 0.03]);    // dźwignia przestawiacza – strona 1
   // w układzie ostojnicy strona 2 jest obrócona o 180° (x → −x)
   const out = pts.map(([x, y, r]) => [side * x, y, r]).filter(([x, y]) => y > soleBottom(x) + 0.05 && y < UF_TOP - 0.05);
-  if (side > 0 && c.hamulec_reczny) out.push([HB.x, HB.y, 0.03]);       // wałek koła ręcznego
+  // wałek koła hamulca postojowego (wspólny wariant z ziemi, położenie w data/sgnss.json: param.uklad.hb.kolo)
+  if (side > 0 && c.hamulec_reczny && lay.hb.kolo) out.push([lay.hb.kolo[0], lay.hb.kolo[1], 0.03]);
   return out;
 }
 
@@ -217,9 +213,11 @@ export function buildSoleBar(node) {
   merged(top, P, { parent: g });
   // żebra pionowe (przepony) po wewnętrznej stronie środnika
   const ribs = [];
+  const ham = brakeNode(node);
+  const kolo = ham ? brakeLayout(brakeCfg(ham)).hb.kolo : null; // koło hamulca postojowego
   for (let x = -SOLE_END + 0.55; x < SOLE_END - 0.4; x += 0.9) {
     if (ZACZEPY_X.some((s) => Math.abs(s - x) < 0.3) || Math.abs(Math.abs(x) - PIVOT_X) < 0.35) continue;
-    if (side > 0 && Math.abs(x - HB.x) < 0.2) continue; // miejsce na przekładnię hamulca postojowego
+    if (side > 0 && kolo && Math.abs(x - kolo[0]) < 0.2) continue; // miejsce na przekładnię hamulca postojowego
     const yb = soleBottom(x) + 0.016;
     ribs.push(boxGeom(0.01, UF_TOP - 0.014 - yb, SOLE_Z - SOLE_T - FLANGE_IN, [x, (yb + UF_TOP - 0.014) / 2, (FLANGE_IN + SOLE_Z - SOLE_T) / 2]));
   }
@@ -445,43 +443,6 @@ export function buildSpigotBracketSgnss(node) {
   return g;
 }
 
-// ======================= HAMULEC POSTOJOWY =======================
-// Hamulec postojowy obsługiwany z ziemi (Đuro Đaković) – koło ręczne na ostojnicy strony 1,
-// a nie na ścianie czołowej jak we wspólnym module. Ten builder zastępuje wspólny "hamulec_reczny"
-// tylko dla Sgnss (położenia SZACUNKOWE). Cięgło prowadzi do dźwigni stałej hamulca
-// z układu wspólnego (layout() z src/components/hamulec/config.js).
-export function buildHandBrakeSgnss(node) {
-  const g = part('hamulec_reczny');
-  const lay = brakeLayout(brakeCfg(node));
-  const { x, y, z, R } = HB;
-  const zin = SOLE_Z - SOLE_T; // wewnętrzna ściana środnika
-  // koło ręczne w płaszczyźnie xy (oś wzdłuż z – do obsługi z ziemi)
-  mesh(new THREE.TorusGeometry(R, 0.015, 10, 48), M.paintDark, { pos: [x, y, z], parent: g });
-  for (let i = 0; i < 3; i++) {
-    const a = (i * 2 * Math.PI) / 3 + Math.PI / 2;
-    rod([x, y, z], [x + Math.cos(a) * R, y + Math.sin(a) * R, z], 0.011, M.paintDark, { seg: 8, parent: g });
-  }
-  cylinder(0.04, 0.06, M.paintDark, { axis: 'z', pos: [x, y, z], parent: g });
-  // rękojeść obrotowa na wieńcu
-  cylinder(0.012, 0.08, M.paintRed, { axis: 'z', pos: [x + R, y, z + 0.04], seg: 10, parent: g });
-  // wałek koła (przez otwór w środniku) i łożysko na zewnętrznej ścianie ostojnicy
-  cylinder(0.018, z - zin + 0.04, M.steelRaw, { axis: 'z', pos: [x, y, (z + zin - 0.04) / 2], seg: 12, parent: g });
-  box(0.1, 0.1, 0.05, M.paintDark, { pos: [x, y, SOLE_Z + 0.026], r: 0.01, parent: g });
-  bolts([[-0.035, 0.035], [0.035, 0.035], [-0.035, -0.035], [0.035, -0.035]].map(([dx, dy]) => ({ pos: [x + dx, y + dy, SOLE_Z + 0.052], dir: [0, 0, 1] })), 0.008, M.bolt, { parent: g, stick: 0 });
-  // przekładnia (skrzynka) po wewnętrznej stronie środnika
-  box(0.14, 0.12, 0.07, M.paintDark, { pos: [x, y, zin - 0.037], r: 0.012, parent: g });
-  // cięgło do dźwigni stałej hamulca
-  const p0 = [x, y - 0.04, zin - 0.075];
-  const p1 = [x + 0.15, 0.78, lay.hb.leverZ];
-  const p2 = [lay.lever2X, lay.leverY, lay.hb.leverZ];
-  rod(p0, p1, 0.013, M.steelRaw, { seg: 10, parent: g });
-  rod(p1, p2, 0.013, M.steelRaw, { seg: 10, parent: g });
-  mesh(new THREE.SphereGeometry(0.02, 10, 8), M.steelRaw, { pos: p1, parent: g });
-  // tabliczka (biała) nad kołem
-  box(0.24, 0.1, 0.004, M.paintWhite, { pos: [x, y + R + 0.12, SOLE_Z + 0.002], r: 0.002, parent: g });
-  return g;
-}
-
 // Wszystkie buildery, których potrzebuje Sgnss (wagon + wspólne podzespoły)
 export const builders = {
   ...y25Builders,
@@ -490,7 +451,6 @@ export const builders = {
   ...underframeBuilders,
   ...cargoBuilders,
   ...markingBuilders,
-  hamulec_reczny: buildHandBrakeSgnss, // zastępuje wspólny (koło na ostojnicy, obsługa z ziemi)
   wspornik_zaczepu: buildSpigotBracketSgnss, // nad wózkami płytszy wspornik, poza tym wspólny
   sgnss: buildSgnss,
   ostoja_sgnss: buildUnderframe,

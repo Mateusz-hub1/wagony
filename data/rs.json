@@ -1,6 +1,6 @@
 {
   "seria": "Rs",
-  "uwaga": "Hamulec: opis hamulca postojowego Rs (koło przy ostojnicy) jest dopisany przez \"nadpisz\" w węźle hamulec. Kształt hamulca ręcznego buduje src/wagons/rs.js (buildHandBrakeRs). Wersja typowa bez kłonic poprzecznych (folding bolsters) – zob. do_sprawdzenia w opisie \"rs\".",
+  "uwaga": "Hamulec: opis hamulca postojowego Rs (koło przy ostojnicy) jest dopisany przez \"nadpisz\" w węźle hamulec. Kształt hamulca ręcznego: wspólny wariant hamulec_reczny_z_ziemi (src/components/hamulec/handbrakeGround.js), położenie koła w param.uklad.hb węzła hamulec. Wersja typowa bez kłonic poprzecznych (folding bolsters) – zob. do_sprawdzenia w opisie \"rs\".",
   "szablony": {
     "belka_skretowa": {
       "typ": "belka_skretowa_rs",
@@ -651,7 +651,26 @@
             "sideZ": 1.46,
             "plateZ": 1.372,
             "hb": {
-              "leverZ": 0.4
+              "leverZ": 0.4,
+              "mocowanie": "wspornik",
+              "kolo": [
+                -5.85,
+                0.74,
+                1.53
+              ],
+              "ostojnica_z": 1.37,
+              "wspornik_y": 1.02,
+              "tabliczka": {
+                "pos": [
+                  -6.08,
+                  1.03,
+                  1.373
+                ],
+                "wym": [
+                  0.15,
+                  0.15
+                ]
+              }
             },
             "pipeHangersX": [
               0,
@@ -666,6 +685,7 @@
         },
         "nadpisz": {
           "hamulec_reczny": {
+            "typ": "hamulec_reczny_z_ziemi",
             "dopisek": "postojowy, obsługiwany z ziemi (nie we wszystkich wagonach)",
             "opis": {
               "budowa": "W platformie Rs: koło ręczne przy ostojnicy (obsługa z ziemi), wałek z przekładnią na wsporniku pod ostojnicą i cięgło do układu dźwigni hamulca. Wg DB Cargo (Rs 684, Rs 686.0) hamulec postojowy obsługiwany z ziemi ma tylko część wagonów i działa na jeden wózek; RCG Rs ma koło przy ostojnicy (zdjęcie w karcie wagonu).",
