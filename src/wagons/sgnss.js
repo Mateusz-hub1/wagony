@@ -22,6 +22,7 @@ import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
 import { underframeBuilders } from '../components/ostoja/index.js';
 import { cargoBuilders } from '../components/ladunek/index.js';
+import { markingBuilders } from '../components/oznakowanie/index.js';
 import { cfg as brakeCfg, layout as brakeLayout } from '../components/hamulec/config.js';
 
 // ---------- Wymiary wagonu (ORLOV) ----------
@@ -136,6 +137,8 @@ export function buildSgnss() {
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
   // hamulec zespolony – układ elementów przesunięty przez "uklad" w data/sgnss.json
   slot(g, 'hamulec', { explode: [0, -0.25, 0] });
+  // oznakowanie (napisy i znaki na ostojnicach i belkach czołowych) – położenia w data/sgnss.json
+  slot(g, 'oznakowanie', {});
   return g;
 }
 
@@ -486,6 +489,7 @@ export const builders = {
   ...airBrakeBuilders,
   ...underframeBuilders,
   ...cargoBuilders,
+  ...markingBuilders,
   hamulec_reczny: buildHandBrakeSgnss, // zastępuje wspólny (koło na ostojnicy, obsługa z ziemi)
   wspornik_zaczepu: buildSpigotBracketSgnss, // nad wózkami płytszy wspornik, poza tym wspólny
   sgnss: buildSgnss,
