@@ -9,7 +9,9 @@
 //                     "param": { "pos": [x, y, z], "kierunek": "+z", "wym": [szer, wys] } }, ... ] }
 //   pos – środek znaku w układzie wagonu [m] (x wzdłuż, y w górę od główki szyny, z w poprzek),
 //   kierunek – w którą stronę „patrzy” znak: "+z" / "-z" (boki), "+x" / "-x" (czoła),
-//   wym – szerokość i wysokość znaku [m] (domyślne wymiary dla rodzaju znaku poniżej – SZACUNKOWE).
+//   wym – szerokość i wysokość znaku [m] (domyślne wymiary dla rodzaju znaku poniżej – SZACUNKOWE),
+//   nosnik – ścieżka części, na której znak jest namalowany (znak jedzie / znika razem z nią),
+//   uklad: "poziomy" – numer EVN w 2 wierszach (platformy: napis na ostojnicy), kolor: "czarny" – na jasnym tle.
 // Dane wagonu (dane) są dziedziczone przez wszystkie znaki (inheritedParam).
 // Wszystkie numery, kody zakładów i daty na modelach są FIKCYJNE (patrz data/components/oznakowanie.json).
 import { THREE, part, slot, inheritedParam } from '../../lib/geom.js';
@@ -121,6 +123,19 @@ export function buildEVN(node) {
       d.seria ?? '',
     ];
     ctx.textAlign = 'left';
+    if (p.uklad === 'poziomy') {
+      // platformy (napis na niskiej ostojnicy): układ wydłużony – 2 wiersze, „WZÓR” z prawej
+      const lh = h / 2.2, ph = lh * 0.8;
+      fitText(ctx, `${evn[0] ?? ''} ${evn[1] ?? ''} ${evn[2] ?? ''} ${evn[3] ?? ''}`, w * 0.02, lh * 0.65, w * 0.76, ph);
+      fitText(ctx, `${d.ten ? 'TEN  ' : ''}${d.kraj ?? ''}-${d.vkm ?? ''}   ${d.seria ?? ''}`, w * 0.02, lh * 1.65, w * 0.76, ph);
+      if (d.wzor !== false) {
+        ctx.textAlign = 'center';
+        const bw = w * 0.17, bh = lh * 0.6, bx = w - bw - w * 0.01, by = h / 2 - bh / 2;
+        frame(ctx, bx, by, bw, bh, Math.max(2, 0.006 * k), fg(p));
+        fitText(ctx, 'WZÓR', bx + bw / 2, by + bh / 2 + 1, bw * 0.85, bh * 0.7);
+      }
+      return;
+    }
     rows.forEach((t, i) => fitText(ctx, t, w * 0.04, line * (i + 0.75), w * 0.92, px));
     // „WZÓR” – numer przykładowy (nie należy do żadnego wagonu)
     if (d.wzor !== false) {
