@@ -14,6 +14,7 @@ import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { BUFFER_LEN } from '../components/ciegla_zderzaki/buffer.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
 import { underframeBuilders } from '../components/ostoja/index.js';
+import { markingBuilders } from '../components/oznakowanie/index.js';
 
 export const PIVOT_X = 5.35;                 // pół rozstawu czopów skrętu (10 700 / 2)
 export const HALF_LEN = 15.74 / 2 - BUFFER_LEN; // lico belki czołowej: pół długości ze zderzakami − długość zderzaka (ta SZACUNKOWA) = 7,25
@@ -70,6 +71,10 @@ export function buildEanos() {
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.7, 0, 0] });
   // hamulec zespolony – budowany w układzie wagonu (parametry w data/eanos.json)
   slot(g, 'hamulec', { explode: [0, 0.1, 0] });
+  // oznakowanie (napisy i znaki) – położenia znaków w data/eanos.json (wspólny moduł src/components/oznakowanie)
+  //   znaki na bokach: na płaskich polach poszycia między słupkami (pola liczone z PANELS / panelPosts),
+  //   raster utrzymania i obwodzina na tabliczkach napisów ostojnicy (x = ±3,3); położenia SZACUNKOWE
+  slot(g, 'oznakowanie', {});
   return g;
 }
 
@@ -416,6 +421,7 @@ export const builders = {
   ...drawGearBuilders,
   ...airBrakeBuilders,
   ...underframeBuilders,
+  ...markingBuilders,
   eanos: buildEanos,
   ostoja_eanos: buildUnderframe,
   pudlo_eanos: buildBody,
