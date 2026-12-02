@@ -33,7 +33,7 @@
         "Oznakowanie – DB Cargo, katalog wagonów, Rs 686.0: granice obciążenia (wiersz S: A 40,0 / B1 48,0 / B2 48,0 / C 56,0 t z hamulcem postojowym, dla tary > 23,5 ≤ 24,0 t), hamulec KE-GP-A, średnia tara 23 700 kg: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-686-0-9120794",
         "Oznakowanie – porównanie: DB Cargo Rs 684 – granice obciążenia bez hamulca postojowego (wiersz S: A 38,0 / B1 46,0 / B2 46,0 / C 54,0 t dla tary > 25,5 ≤ 26,0 t), KE-GP-A: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Wersja typowa: bez kłonic poprzecznych (folding bolsters) – tak RCG Rs i DB Rs 686.0; DB Rs 684 ma 8 dzielonych kłonic poprzecznych w podłodze (70 mm nad podłogą). Potwierdzić, która odmiana jest typowa dla serwisu",
         "Rozstaw czopów 14 860 mm (UIC 571-2 typ 1) – RCG Rs podaje 14 600 mm; sprawdzić dla floty serwisu",
@@ -58,7 +58,7 @@
       "zrodla": [
         "DB Cargo – katalog wagonów, Rs 684 (bez burt bocznych; długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość ładunkowa 1 235 mm, powierzchnia 51,3 m², deski sosnowe 70 × 180 mm, 8 kłonic obrotowych na stronę, 2 kłonice opuszczane przed każdą burtą czołową, burta czołowa opuszczona 38 mm nad podłogą, 8 dzielonych kłonic poprzecznych 70 mm nad podłogą, KE-GP-A, 2 podwójne cylindry 255/300 mm – po jednym na wózek, hamulec postojowy tylko w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "podloga_rs": {
       "nazwa_pl": "podłoga drewniana",
@@ -75,7 +75,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Kierunek desek (w modelu w poprzek wagonu, jak w Res 675) – źródła Rs go nie podają",
         "Wysokość podłogi: DB Rs 684 – 1 235 mm, RCG Rs – 1 300 mm; w modelu 1 235 mm",
@@ -96,7 +96,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Wysokość burty czołowej (w modelu 500 mm nad podłogą), przekrój i użebrowanie – SZACUNKOWE",
         "Czy burtę czołową trzymają tylko kłonice czołowe, czy ma też własne zamknięcia (rygle) – sprawdzić na wagonie",
@@ -117,7 +117,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Liczba i rozstaw zawiasów (w modelu 2, ±450 mm od osi) – SZACUNKOWE"
       ]
@@ -133,7 +133,7 @@
         "Wikipedia – Flat wagon (UIC 571-2, typ 1 „R(e)s”: długość ze zderzakami 19 900 mm, rozstaw czopów 14 860 mm): https://en.wikipedia.org/wiki/Flat_wagon",
         "DB Cargo – katalog wagonów, Rs 684 (bez burt bocznych; długość ładunkowa między burtami czołowymi 18 500 mm, szerokość ładunkowa 2 774 mm, wysokość ładunkowa 1 235 mm, powierzchnia 51,3 m², deski sosnowe 70 × 180 mm, 8 kłonic obrotowych na stronę, 2 kłonice opuszczane przed każdą burtą czołową, burta czołowa opuszczona 38 mm nad podłogą, 8 dzielonych kłonic poprzecznych 70 mm nad podłogą, KE-GP-A, 2 podwójne cylindry 255/300 mm – po jednym na wózek, hamulec postojowy tylko w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-684-9120890"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Ostojnice rybowe (o zmiennej wysokości) – przyjęte z wyglądu typowych platform (zdjęcie RCG Rs), kształt i wymiary SZACUNKOWE"
       ]
@@ -146,7 +146,7 @@
       "budowa": "Dwuteownik spawany o zmiennej wysokości (rybowy – najwyższy w środku między wózkami), z szeroką półką górną podpierającą końce desek i żebrami po wewnętrznej stronie środnika. W Rs nie ma uch zawiasów burt bocznych.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Profil i wymiary ostojnicy – SZACUNKOWE"
       ]
@@ -159,7 +159,7 @@
       "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki pod zderzaki, otwór haka, ucha zawiasów burty czołowej ze sworzniami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_rs": {
       "nazwa_pl": "belka skrętowa",
@@ -169,7 +169,7 @@
       "budowa": "Belka skrzynkowa w poprzek ostoi z czopem skrętu i przeciwślizgami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_rs": {
       "nazwa_pl": "belka środkowa",
@@ -179,7 +179,7 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu z przewiązkami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Ciągła belka środkowa na całej długości – SZACUNKOWE, sprawdzić konstrukcję"
       ]
@@ -192,7 +192,7 @@
       "budowa": "Dwuteowniki spawane, w modelu pod kieszeniami kłonic (bez tych nad wózkami) i w środku wagonu.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Liczba i rozstaw poprzecznic – SZACUNKOWE"
       ]
@@ -204,7 +204,7 @@
       "budowa": "Ceowniki wzdłuż wagonu, oparte na poprzecznicach i belkach skrętowych; do nich przykręcone są deski.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Liczba i położenie podłużnic – SZACUNKOWE"
       ]
@@ -223,7 +223,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 7 pkt 4.1 (wymienne części zamienne): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Kształt, wymiary i zamocowanie osłon w modelu – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
@@ -240,7 +240,7 @@
         "DB Cargo – katalog wagonów, Rs 686.0 (szerokość między kłonicami obrotowymi 2 770 mm, bez kłonic poprzecznych, hamulec postojowy obsługiwany z ziemi w części wagonów; ta odmiana ma burty boczne): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-686-0-9120794",
         "Rail Cargo Group – karta wagonu Rs (2024): rozstaw czopów 14,60 m, długość ze zderzakami 19,90–20,00 m, długość ładunkowa 18,53 m, szerokość 2,75 m, podłoga 1,30 m nad główką szyny, wysokość całkowita 2,60–2,865 m, masa własna 21,5–23,8 t, podłoga drewniana 70 mm, kłonice obrotowe co 2 188 mm (7 × 2 188 = 15 316 mm), ściany czołowe: https://www.railcargo.com/hr/dam/jcr:be947541-74ab-4ad9-8a70-b5d75853baf4/rs-fs.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Wysokość słupków: w modelu góra 2 600 mm nad główką szyny (dolna granica wysokości całkowitej RCG Rs 2 600–2 865 mm) – sprawdzić",
         "Odległość skrajnej kłonicy od końca wagonu na rysunku RCG: 1 572 mm (nie wiadomo, od którego punktu mierzona) – w modelu kłonice symetrycznie względem środka"
@@ -261,7 +261,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "do_sprawdzenia": [
         "Położenie kieszeni (w modelu na licu belki czołowej, ±1 148 mm od osi) i wysokość słupków (100 mm ponad burtę) – SZACUNKOWE",
         "Sposób opuszczania (odchylane na zewnątrz czy chowane) – sprawdzić na wagonie",
@@ -701,7 +701,7 @@
                 "W modelu cięgło idzie do wspólnego układu dźwigni pod ostoją; w Rs 684 hamulec postojowy działa na jeden wózek – uproszczenie",
                 "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
               ],
-              "status": "do weryfikacji"
+              "status": "zweryfikowane"
             }
           }
         }

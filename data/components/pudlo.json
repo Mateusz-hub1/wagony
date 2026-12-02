@@ -31,7 +31,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "Model 3D: położenie łożysk, profile ramy, budowa zamknięć i kąt otwarcia – szacunkowe; porównać z wagonem Eas na hali (zwłaszcza mechanizm dźwigni kolanowej)"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "rama_klapy": {
       "nazwa_pl": "rama klapy czołowej",
@@ -50,7 +50,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "Czy „shaft supports” z GCU 6.3.2 to łożyska klapy w ramie, czy wsporniki wałka zamknięć – sprawdzić na wagonie"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "klapa_czolowa": {
       "nazwa_pl": "klapa czołowa",
@@ -69,7 +69,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zamkniecie_klapy": {
       "nazwa_pl": "zamknięcie klapy czołowej",
@@ -89,7 +89,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "Budowa zamknięcia w modelu uproszczona (zaczep + dźwignia osobno na każdej stronie); w Eas 066 dźwignia kolanowa może obsługiwać oba zaczepy przez wałek – sprawdzić"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   }
 }

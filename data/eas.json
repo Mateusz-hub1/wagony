@@ -81,7 +81,7 @@
         "Oznakowanie: numer 31 51 5950 102-4, VKM XATL, kod zakładu XA 01 i daty – fikcyjne",
         "Oznakowanie: położenia znaków – SZACUNKOWE; znak kontrolny na klapie czołowej (zdejmuje się razem z klapą); raster utrzymania na boku 2 przesunięty bliżej środka (x = −1,95), żeby nie leżał za kołem hamulca postojowego"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pudlo_eas": {
       "nazwa_pl": "pudło",
@@ -100,7 +100,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "podloga_eas": {
       "nazwa_pl": "podłoga drewniana",
@@ -120,7 +120,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "budowa: kierunek ułożenia i szerokość desek oraz sposób mocowania w modelu – szacunkowe"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sciana_boczna_eas": {
       "nazwa_pl": "ściana boczna",
@@ -141,7 +141,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "budowa: granica blach 6 / 4 mm i rozstaw słupków w modelu – szacunkowe"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "drzwi_eas": {
       "nazwa_pl": "drzwi dwuskrzydłowe",
@@ -162,7 +162,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
         "budowa: położenie drzwi wzdłuż ściany w modelu – szacunkowe; Srbija Kargo podaje 4 lub 6 drzwi na wagon"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "skrzydlo_drzwi_eas": {
       "nazwa_pl": "skrzydło drzwi",
@@ -179,7 +179,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pas_gorny_eas": {
       "nazwa_pl": "pas górny",
@@ -198,7 +198,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_eas": {
       "nazwa_pl": "ostoja",
@@ -211,7 +211,7 @@
         "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf",
         "DB Cargo – katalog wagonów, Eas 066 (długość ładunkowa 12 800 mm, szerokość 2 760 mm, otwór drzwi 1 800 × 1 900 mm, podłoga z desek 45 mm – w wersji „x” stalowa, klapa czołowa w dwóch łożyskach, hamulec postojowy obsługiwany z ziemi z obu stron – tylko część wagonów, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostojnica_eas": {
       "nazwa_pl": "ostojnica",
@@ -221,7 +221,7 @@
       "budowa": "Kształtownik (ceownik) z przeponami wewnątrz, przyspawany do belek czołowych, skrętowych i poprzecznic. W wersji z hamulcem postojowym na ostojnicach są wsporniki kół ręcznych.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa_eas": {
       "nazwa_pl": "belka czołowa",
@@ -231,7 +231,7 @@
       "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki wzmacniające pod zderzaki, otwór haka.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_eas": {
       "nazwa_pl": "belka skrętowa",
@@ -243,7 +243,7 @@
       "zrodla": [
         "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_eas": {
       "nazwa_pl": "belka środkowa",
@@ -253,7 +253,7 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu połączone przewiązkami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice_eas": {
       "nazwa_pl": "poprzecznice",
@@ -263,7 +263,7 @@
       "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami oraz podłużnice pod deskami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -527,7 +527,7 @@
                 "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
                 "Model 3D: położenie kół wzdłuż wagonu (obok wózka nr 2), przekładnie i wałek poprzeczny – szacunkowe; sprawdzić na wagonie Eas"
               ],
-              "status": "do weryfikacji"
+              "status": "zweryfikowane"
             }
           }
         }

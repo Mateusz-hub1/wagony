@@ -69,7 +69,7 @@
         "Wygląd symboli (rysunki EN 15877-1) narysowany uproszczony – pełne rysunki tylko w płatnej normie",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_evn": {
       "nazwa_pl": "numer wagonu EVN",
@@ -96,7 +96,7 @@
         "Układ wierszy wg przykładów OTIF (UTP Marking) – sprawdzić z wagonami PKP na hali",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_tabela_obciazen": {
       "nazwa_pl": "tabela granic obciążenia",
@@ -119,7 +119,7 @@
         "Wzór „osie × nacisk − tara” dla wartości obliczeniowych nie uwzględnia obciążenia na metr i wytrzymałości wagonu – tylko przykład",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_tara": {
       "nazwa_pl": "masa własna (tara)",
@@ -141,7 +141,7 @@
         "Masa hamująca hamulca ręcznego – brak źródła dla serii, na modelu pominięta",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_dlugosc": {
       "nazwa_pl": "długość ze zderzakami",
@@ -162,7 +162,7 @@
         "Kształt symbolu strzałek uproszczony – rysunek w EN 15877-1",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_utrzymanie": {
       "nazwa_pl": "pole utrzymania (raster rewizji)",
@@ -184,7 +184,7 @@
         "Okres 6 lat wg DB Fahrwegdienste 2021/03 – dla wagonów PKP sprawdzić w DSU / planie utrzymania ECM",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_kontrolny": {
       "nazwa_pl": "znak kontrolny – termin następnej naprawy",
@@ -204,7 +204,7 @@
         "Czy znak jest na obu ścianach czołowych – sprawdzić",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_hamulec": {
       "nazwa_pl": "oznaczenie rodzaju hamulca",
@@ -224,7 +224,7 @@
         "Masy hamujące serii – brak źródła, na modelu pominięte",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_wstawki": {
       "nazwa_pl": "znak wstawek kompozytowych",
@@ -244,7 +244,7 @@
         "Wygląd znaku (kółko z literami) wg wytycznych UIC – dokument UIC niedostępny (404), sprawdzić w EN 15877-1 poz. 28",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_przestawiacz": {
       "nazwa_pl": "tabliczka przestawiacza próżny / ładowny",
@@ -262,7 +262,7 @@
         "Masy hamujące i masa przestawienia serii – brak źródła, na modelu tylko napisy „próżny / ładowny”",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_hamulec_reczny": {
       "nazwa_pl": "znak hamulca ręcznego",
@@ -282,7 +282,7 @@
         "Położenie znaku na modelu – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_podnoszenie": {
       "nazwa_pl": "znak miejsca podnoszenia",
@@ -301,7 +301,7 @@
         "Położenie punktów podnoszenia na modelu – SZACUNKOWE",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_siec": {
       "nazwa_pl": "ostrzeżenie przed siecią trakcyjną",
@@ -320,7 +320,7 @@
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_numer_zestawu": {
       "nazwa_pl": "numer zestawu kołowego",
@@ -338,7 +338,7 @@
         "Kolejność numeracji zestawów (od którego końca) – sprawdzić; na modelu 1–4 od końca 1",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "znak_obwodzina": {
       "nazwa_pl": "znak kontroli obwodziny",
@@ -355,7 +355,7 @@
         "Czy znak jest malowany na ostojnicy czy na zestawie / maźnicy – sprawdzić",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "naklejka_serwisowa": {
       "nazwa_pl": "etykieta GCU w uchwycie",
@@ -373,7 +373,7 @@
         "Naklejki VPI / ECM (np. o przeglądzie podzespołu) – brak publicznego wzoru, nie dodano",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {

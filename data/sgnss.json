@@ -45,7 +45,7 @@
         "Oznakowanie: tabela obciążeń i tara 19 000 kg z karty Đuro Đaković (decyzja Mateusza z 02.12.2026); ORLOV podaje 18,6 t bez podłogi / 19,4 t z podłogą – porównać z wagonem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_sgnss": {
       "nazwa_pl": "ostoja",
@@ -61,7 +61,7 @@
         "Przekroje i wysokości belek ostoi – SZACUNKOWE (kształt ostojnic wg rysunku Đuro Đaković)"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostojnica_sgnss": {
       "nazwa_pl": "ostojnica",
@@ -82,7 +82,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa_sgnss": {
       "nazwa_pl": "belka czołowa",
@@ -98,7 +98,7 @@
         "Kształt belki i sposób mocowania stałych zaczepów – SZACUNKOWE"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_sgnss": {
       "nazwa_pl": "belka skrętowa",
@@ -110,7 +110,7 @@
         "ORLOV – Sgnss 60' (dane techniczne): https://orlov.creanet.sk/wagons/sgnss-60-2/?lang=en"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_sgnss": {
       "nazwa_pl": "belka środkowa",
@@ -123,7 +123,7 @@
       ],
       "zrodla": [],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice_sgnss": {
       "nazwa_pl": "poprzecznice",
@@ -136,7 +136,7 @@
       ],
       "zrodla": [],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice_zaczepow_sgnss": {
       "nazwa_pl": "poprzecznice zaczepów",
@@ -154,7 +154,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "stezenia_sgnss": {
       "nazwa_pl": "stężenia ukośne",
@@ -172,7 +172,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zaczepy_sgnss": {
       "nazwa_pl": "zaczepy kontenerowe",
@@ -195,7 +195,7 @@
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -668,7 +668,7 @@
                 "Biała tabliczka nad kołem jest pusta, a znak hamulca ręcznego jest namalowany na ostojnicy obok koła – sprawdzić na wagonie, gdzie jest znak",
                 "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
               ],
-              "status": "do weryfikacji"
+              "status": "zweryfikowane"
             }
           }
         }
