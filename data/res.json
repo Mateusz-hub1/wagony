@@ -18,7 +18,7 @@
       "nazwa_pl": "Res",
       "nazwa_en": "Res flat wagon with drop sides and stanchions",
       "funkcja": "Czteroosiowa platforma (wagon płaski na wózkach) do przewozu ładunków długich i ciężkich: wyrobów hutniczych (blach, kształtowników, rur), drewna, maszyn i pojazdów, a po podniesieniu burt także ładunków sypkich w opakowaniach. Ładunek można zabezpieczać kłonicami i uchwytami mocującymi; burty boczne i czołowe można opuścić, żeby ładować z boku (z rampy) albo z czoła wagonu.",
-      "budowa": "Spawana ostoja z dwiema ostojnicami, belkami czołowymi, belkami skrętowymi, belką środkową i poprzecznicami; drewniana podłoga z desek ułożonych w poprzek wagonu; po 9 opuszczanych burt stalowych na każdym boku i 2 opuszczane burty czołowe; kłonice obrotowe w kieszeniach na ostojnicach; uchwyty mocujące; dwa wózki Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony z hamulcem postojowym obsługiwanym z ziemi. Wzór wymiarów (BDŽ Cargo, Res): długość ze zderzakami 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość ładunkowa 18 500 mm, szerokość ładunkowa 2 640 mm, powierzchnia ładunkowa 50 m², masa własna 23 t, ładowność 57 t, nacisk osi 20 t, 16 kłonic obrotowych (8 na stronę).",
+      "budowa": "Spawana ostoja z dwiema ostojnicami, belkami czołowymi, belkami skrętowymi, belką środkową i poprzecznicami; drewniana podłoga z desek ułożonych w poprzek wagonu; po 9 opuszczanych burt stalowych na każdym boku i 2 opuszczane burty czołowe; kłonice obrotowe w kieszeniach na ostojnicach; uchwyty mocujące; dwa wózki Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony z hamulcem postojowym obsługiwanym z ziemi. Wzór wymiarów (BDŽ Cargo, Res): długość ze zderzakami 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość ładunkowa 18 500 mm, szerokość ładunkowa 2 640 mm, powierzchnia ładunkowa 50 m², masa własna 23 t, ładowność 57 t, nacisk osi 20 t, 16 kłonic obrotowych (8 na stronę). Na znakach oznakowania: tara 24 000 kg i tabela granic obciążenia wg kart DB Cargo Res 675 / Res 677 (wagony o tarze 23,5–24,0 t).",
       "przepisy": "Oznaczenie literowe wg UIC 438-2: R – zwykła platforma czteroosiowa (na wózkach), e – z opuszczanymi burtami, s – dopuszczony do pociągów do 100 km/h. GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu) i 6.1.2 (tabliczka utrzymania); usterki platform 6.4.1–6.4.4; GCU Zał. 10 pkt 6.1–6.14, 6.5, 6.6, 6.24–6.26; EN 12663-2 (wytrzymałość pudeł wagonów towarowych).",
       "zdjecia": [],
       "zrodla": [
@@ -31,7 +31,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Oznakowanie – tara na znaku 23 000 kg = masa własna wg BDŽ Cargo (Res: 23 t, ładowność 57 t, nacisk osi 20 t): https://bdzcargo.bdz.bg/en/wagon-fleet/wagon-flat-4-axled-res-type.html",
-        "Oznakowanie – porównanie: DB Cargo Res 675 i Res 677 – granice obciążenia (wiersz S: A 40,0 / B1 48,0 / B2 48,0 / C 56,0 t z hamulcem postojowym, dla tary > 23,5 ≤ 24,0 t), hamulec KE-GP: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Res-675-9120782"
+        "Oznakowanie: DB Cargo Res 675 i Res 677 – granice obciążenia na znaku (wiersz S: A 40,0 / B1 48,0 / B2 48,0 / C 56,0 t z hamulcem postojowym, dla tary > 23,5 ≤ 24,0 t), hamulec KE-GP: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Res-675-9120782"
       ],
       "status": "zweryfikowane",
       "do_sprawdzenia": [
@@ -40,11 +40,11 @@
         "Wysokość podłogi nad główką szyny (w modelu 1 250 mm) i wysokość burt (500 mm) – SZACUNKOWE, brak publicznego źródła dla typowego Res",
         "Brak liter m / mm oznacza długość ładunkową co najmniej 18 m – potwierdzić w UIC 438-2 / TSI WAG; znaczenie liter wzięte z Wikipedii",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "Oznakowanie: tabela obciążeń OBLICZENIOWA (brak karty dla tary 23 t): 4 osie × nacisk kategorii (A 16 t, B 18 t, C 20 t) − tara 23 t = 41,0 / 49,0 / 49,0 / 57,0 t; C = ładowność 57 t wg BDŽ, bez kolumny D (nacisk osi 20 t). Karty DB Res 675/677 (tara 23,5–24,0 t) podają 40,0 / 48,0 / 48,0 / 56,0 t – sprawdzić tabelę na wagonach serwisu",
         "Oznakowanie: rodzaj hamulca KE-GP wg DB Cargo Res 675; wstawki LL przyjęte jak w Eaos (nie ze źródła dla Res)",
         "Oznakowanie: napisy na środniku ostojnicy pod uchami zawiasów burt (y ≤ 1,095 m), między kieszeniami kłonic i uchwytami mocującymi – rozmieszczenie i wymiary znaków SZACUNKOWE (EVN w 2 wierszach, ok. 70 mm wysokości cyfr – na ostojnicy dopuszczalne mniejsze niż 80 mm)",
         "Oznakowanie: numer zestawu 1 i 4 przesunięty o 0,1 m od osi maźnicy w stronę czoła (nad maźnicą jest uchwyt mocujący); znak kontrolny na licu belki czołowej z lewej (burta czołowa zasłania tylko obszar nad podłogą)",
-        "Oznakowanie: numer 31 51 3936 105-1, VKM XATL, kod zakładu XA 01 i daty – fikcyjne"
+        "Oznakowanie: numer 31 51 3936 105-1, VKM XATL, kod zakładu XA 01 i daty – fikcyjne",
+        "Oznakowanie: tabela obciążeń z kart DB Cargo Res 675 / Res 677 (wiersz S: A 40,0 / B1 48,0 / B2 48,0 / C 56,0 t z hamulcem postojowym); tara na znaku 24 000 kg = górna granica przedziału tary tych kart (> 23,5 ≤ 24,0 t) – model zbudowany wg BDŽ Cargo (masa własna 23 t), decyzja Mateusza z 02.12.2026"
       ]
     },
     "nadwozie_res": {
@@ -1992,7 +1992,7 @@
             "kraj": "PL",
             "vkm": "XATL",
             "seria": "Res",
-            "tara_kg": 23000,
+            "tara_kg": 24000,
             "dlugosc_m": 19.9,
             "tabela": {
               "kolumny": [
@@ -2004,13 +2004,13 @@
               "wiersze": [
                 [
                   "S",
-                  "41,0",
-                  "49,0",
-                  "49,0",
-                  "57,0"
+                  "40,0",
+                  "48,0",
+                  "48,0",
+                  "56,0"
                 ]
               ],
-              "zrodlo": "obliczeniowa"
+              "zrodlo": "karta"
             },
             "hamulec": {
               "rodzaj": "KE-GP",

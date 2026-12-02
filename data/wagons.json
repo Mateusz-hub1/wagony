@@ -10,7 +10,7 @@
     { "id": "falns",  "seria": "Falns",  "opis": "Wagon samowyładowczy z dwiema komorami i klapami bocznymi, napęd hydrauliczny", "plik": "falns.json", "modul": "./src/wagons/falns.js", "aktywny": true,
       "dlugosc_mm": 12540, "rozstaw_czopow_mm": 7500, "osie": 4, "wozki": "2 × Y25", "wysokosc_mm": 4000, "tara_kg": 25500, "predkosc_kmh": 100, "sylwetka": "samowyladowczy" },
     { "id": "res",    "seria": "Res",    "opis": "Platforma czteroosiowa z opuszczanymi burtami i kłonicami", "plik": "res.json", "modul": "./src/wagons/res.js", "aktywny": true,
-      "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "tara_kg": 23000, "predkosc_kmh": 100, "sylwetka": "platforma" },
+      "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "tara_kg": 24000, "predkosc_kmh": 100, "sylwetka": "platforma" },
     { "id": "sgs",    "seria": "Sgs",    "opis": "Platforma czteroosiowa do kontenerów (do 60 stóp), zaczepy stałe i składane", "plik": "sgs.json", "modul": "./src/wagons/sgs.js", "aktywny": true,
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14600, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "predkosc_kmh": 100, "sylwetka": "kontenerowa" },
     { "id": "sggrss", "seria": "Sggrss", "opis": "Wagon przegubowy do kontenerów: dwa człony na trzech wózkach Y25", "plik": "sggrss.json", "modul": "./src/wagons/sggrss.js", "aktywny": true,
@@ -22,6 +22,6 @@
     { "id": "rgns",   "seria": "Rgns",   "opis": "Platforma czteroosiowa z kłonicami obrotowymi, burtami czołowymi i zaczepami do kontenerów", "plik": "rgns.json", "modul": "./src/wagons/rgns.js", "aktywny": true,
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "tara_kg": 23000, "predkosc_kmh": 100, "sylwetka": "platforma_klonice" },
     { "id": "sgnss",  "seria": "Sgnss",  "opis": "Platforma czteroosiowa szkieletowa do kontenerów i nadwozi wymiennych 60 stóp, do 120 km/h", "plik": "sgnss.json", "modul": "./src/wagons/sgnss.js", "aktywny": true,
-      "dlugosc_mm": 19740, "rozstaw_czopow_mm": 13800, "osie": 4, "wozki": "2 × Y25", "tara_kg": 18600, "predkosc_kmh": 120, "sylwetka": "kontenerowa" }
+      "dlugosc_mm": 19740, "rozstaw_czopow_mm": 13800, "osie": 4, "wozki": "2 × Y25", "tara_kg": 19000, "predkosc_kmh": 120, "sylwetka": "kontenerowa" }
   ]
 }

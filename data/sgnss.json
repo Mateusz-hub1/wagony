@@ -18,14 +18,15 @@
       "nazwa_pl": "Sgnss",
       "nazwa_en": "Sgnss container flat wagon (60')",
       "funkcja": "Czteroosiowa platforma szkieletowa do przewozu kontenerów ISO 20', 30', 40' i 45' oraz nadwozi wymiennych grup 1, 2, 3, 3a i 4 (ORLOV) o łącznej długości do 60 stóp. Kursuje z prędkością do 120 km/h. Załadunek i wyładunek z góry dźwignicami – kontener lub nadwozie wymienne opuszcza się na czopy zaczepów.",
-      "budowa": "Ostoja szkieletowa bez podłogi: dwie głębokie ostojnice rybie, belka środkowa, belki czołowe, belki skrętowe, poprzecznice zwykłe i poprzecznice zaczepów, stężenia ukośne; zaczepy kontenerowe – skrajne stałe, pozostałe składane; stopnie i poręcze manewrowe w narożnikach. Dwa wózki Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony i hamulec postojowy obsługiwany z ziemi. Wzór wymiarów: Sgnss 60' wg ORLOV – długość ze zderzakami 19 740 mm, rozstaw czopów skrętu 13 800 mm, długość ładunkowa 18 500 mm, wysokość płaszczyzny ładunkowej kontenerów 1 095 mm, wysokość osi zderzaków 1 025 mm (+15/−0), wysokość sprzęgu automatycznego 1 005 mm, wózki Y25 Ls1-K (rozstaw osi 1 800 mm, koło Ø920 mm), masa własna 18,6 t bez podłogi / 19,4 t z podłogą, ładowność maks. 71,4 t / 70,6 t, masa całkowita 90,0 t, nacisk osi 22,5 t, hamulec KNORR KE-GP-A (K).",
+      "budowa": "Ostoja szkieletowa bez podłogi: dwie głębokie ostojnice rybie, belka środkowa, belki czołowe, belki skrętowe, poprzecznice zwykłe i poprzecznice zaczepów, stężenia ukośne; zaczepy kontenerowe – skrajne stałe, pozostałe składane; stopnie i poręcze manewrowe w narożnikach. Dwa wózki Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony i hamulec postojowy obsługiwany z ziemi. Wzór wymiarów: Sgnss 60' wg ORLOV – długość ze zderzakami 19 740 mm, rozstaw czopów skrętu 13 800 mm, długość ładunkowa 18 500 mm, wysokość płaszczyzny ładunkowej kontenerów 1 095 mm, wysokość osi zderzaków 1 025 mm (+15/−0), wysokość sprzęgu automatycznego 1 005 mm, wózki Y25 Ls1-K (rozstaw osi 1 800 mm, koło Ø920 mm), masa własna 18,6 t bez podłogi / 19,4 t z podłogą, ładowność maks. 71,4 t / 70,6 t, masa całkowita 90,0 t, nacisk osi 22,5 t, hamulec KNORR KE-GP-A (K). Na znakach oznakowania: tara 19 000 kg i tabela granic obciążenia (wiersze S i SS) wg karty Đuro Đaković.",
       "przepisy": "Oznaczenie literowe wg UIC 438-2 (znaczenie liter wg Wikipedii – UIC classification of goods wagons): S – wagon platforma specjalnej budowy na wózkach, g – do kontenerów o długości do 60 stóp, n – ładowność na linii kategorii C ponad 60 t, ss – dopuszczony do pociągów jadących z prędkością do 120 km/h. Urządzenia cięgłowe i sprzęg śrubowy wg EN 15566, zderzaki wg EN 15551 kat. A, skrajnia EN 15273-2 G1 (Đuro Đaković); karty UIC 571-4 (wagony do transportu kombinowanego), UIC 592 (kontenery i nadwozia wymienne); GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu), 6.7 (urządzenia do mocowania jednostek ładunkowych), 7.7.2–7.7.3 (kontenery na czopach).",
       "zrodla": [
         "ORLOV – Sgnss 60' (dane techniczne): https://orlov.creanet.sk/wagons/sgnss-60-2/?lang=en",
         "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf",
         "VTG – Sgns(s) 60' (I41.060D), dane techniczne: https://www.vtg.com/solutions/fleet/containerwagen/sgns-s-60_sgnss_i41060d",
         "Wikipedia – UIC classification of goods wagons (litery klasy S: g, n, s, ss): https://en.wikipedia.org/wiki/UIC_classification_of_goods_wagons",
-        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Oznakowanie: Đuro Đaković – karta techniczna Sgnss 60' – granice obciążenia na znaku (S: A 45,0 / B 53,0 / C 63,0 / D 71,0 t; SS: A 45,0 / B 53,0 / C 63,0 / D 61,0 t) dla tary 19,0 t: https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf"
       ],
       "do_sprawdzenia": [
         "Wzór modelu: ORLOV (19 740 / 13 800 / 18 500 mm, płaszczyzna ładunkowa 1 095 mm). Inne wersje: Đuro Đaković 19 600 / 14 060 / lica belek 18 360 mm, wysokość ładunkowa 1 155 mm; VTG 19 640 lub 19 740 mm, długość ładunkowa 18 400 mm, wysokość ładunkowa 1 155 mm – sprawdzić, która wersja jest w serwisie",
@@ -36,13 +37,12 @@
         "Granice obciążenia Đuro Đaković (S – A 45,0 t, B 53,0 t, C 63,0 t, D 71,0 t; SS – D 61,0 t) dotyczą wersji Đuro Đaković – nie wpisane do opisu",
         "Osłony przeciwiskrowe: w modelu brak (wagon bez podłogi) – sprawdzić, czy Sgnss je ma (GCU Zał. 10 pkt 4.6)",
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "Oznakowanie: tabela granic obciążenia OBLICZENIOWA (4 osie × 16 / 18 / 20 / 22,5 t − tara 18,6 t, D przycięte do ładowności 71,4 t wg ORLOV), tylko wiersz S. ORLOV nie podaje tabeli; karta Đuro Đaković (S – A 45,0 / B 53,0 / C 63,0 / D 71,0 t; SS – 45,0 / 53,0 / 63,0 / 61,0 t) dotyczy wersji o tarze 19,0 t – nie pasuje do tary na znaku. Wpisać tabelę z karty wagonu z serwisu",
-        "Oznakowanie: tara na znaku 18 600 kg = ORLOV „bez podłogi” (±2 %); wagon z podłogą 19 400 kg",
         "Oznakowanie: rodzaj hamulca „KE-GP-A (K)” wg ORLOV; wstawki „K” (kompozytowe K) wywnioskowane z dopisku (K) – sprawdzić oznaczenie na wagonie",
         "Oznakowanie: znaki na środniku ostojnicy rybiej (nad wózkami tylko 0,95–1,075 m, w środku 0,33–0,96 m), mniejsze niż 80 mm tam, gdzie brak miejsca (UTP Marking dopuszcza na ostojnicy); położenia SZACUNKOWE. Numery zestawów 2 i 3 przesunięte o 0,22 m od osi (wycięcie pod zaczep nad maźnicą)",
         "Oznakowanie: znak hamulca postojowego (obsługa z ziemi – czerwona ramka) obok koła na ostojnicy strony 1 – SZACUNKOWE",
         "Oznakowanie: znak podnoszenia obok uchwytów do podnoszenia w modelu (czop − 0,45 m) – miejsca podnoszenia sprawdzić na wagonie",
-        "Oznakowanie: numer 31 51 4552 109-4, VKM XATL, kod zakładu XA 01 i daty – fikcyjne"
+        "Oznakowanie: numer 31 51 4552 109-4, VKM XATL, kod zakładu XA 01 i daty – fikcyjne",
+        "Oznakowanie: tabela obciążeń i tara 19 000 kg z karty Đuro Đaković (decyzja Mateusza z 02.12.2026); ORLOV podaje 18,6 t bez podłogi / 19,4 t z podłogą – porównać z wagonem"
       ],
       "zdjecia": [],
       "status": "do weryfikacji"
@@ -601,7 +601,7 @@
             "kraj": "PL",
             "vkm": "XATL",
             "seria": "Sgnss",
-            "tara_kg": 18600,
+            "tara_kg": 19000,
             "dlugosc_m": 19.74,
             "tabela": {
               "kolumny": [
@@ -613,13 +613,20 @@
               "wiersze": [
                 [
                   "S",
-                  "45,4",
-                  "53,4",
-                  "61,4",
-                  "71,4"
+                  "45,0",
+                  "53,0",
+                  "63,0",
+                  "71,0"
+                ],
+                [
+                  "SS",
+                  "45,0",
+                  "53,0",
+                  "63,0",
+                  "61,0"
                 ]
               ],
-              "zrodlo": "obliczeniowa"
+              "zrodlo": "karta"
             },
             "hamulec": {
               "rodzaj": "KE-GP-A (K)",
