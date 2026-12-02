@@ -1,0 +1,385 @@
+{
+  "_opis": "Wspólne oznakowanie wagonów (src/components/oznakowanie). Wagon wstawia drzewo przez ref i rozmieszcza znaki (szablony poniżej) w param.pos / kierunek / wym. Dane do znaków (numer, tara, tabela itd.) w param.dane węzła oznakowanie. Numery, kody posiadacza i zakładów oraz daty – FIKCYJNE.",
+  "szablony": {
+    "evn": {
+      "typ": "znak_evn"
+    },
+    "tabela_obciazen": {
+      "typ": "znak_tabela_obciazen"
+    },
+    "tara": {
+      "typ": "znak_tara"
+    },
+    "dlugosc": {
+      "typ": "znak_dlugosc"
+    },
+    "utrzymanie": {
+      "typ": "znak_utrzymanie"
+    },
+    "kontrolny": {
+      "typ": "znak_kontrolny"
+    },
+    "hamulec": {
+      "typ": "znak_hamulec"
+    },
+    "wstawki": {
+      "typ": "znak_wstawki"
+    },
+    "przestawiacz": {
+      "typ": "znak_przestawiacz"
+    },
+    "hamulec_reczny": {
+      "typ": "znak_hamulec_reczny"
+    },
+    "podnoszenie": {
+      "typ": "znak_podnoszenie"
+    },
+    "siec": {
+      "typ": "znak_siec"
+    },
+    "numer_zestawu": {
+      "typ": "znak_numer_zestawu"
+    },
+    "obwodzina": {
+      "typ": "znak_obwodzina"
+    },
+    "naklejka_serwisowa": {
+      "typ": "naklejka_serwisowa"
+    }
+  },
+  "opisy": {
+    "oznakowanie": {
+      "nazwa_pl": "oznakowanie wagonu",
+      "nazwa_en": "wagon markings",
+      "funkcja": "Napisy i znaki na pudle, ostoi i czołach wagonu: identyfikacja (numer, posiadacz, seria), dane do załadunku i zestawiania pociągu (tara, granice obciążenia, długość), hamulec, utrzymanie (terminy rewizji) i znaki ostrzegawcze. Na tym modelu numer, posiadacz, kody zakładów i daty są FIKCYJNE (przykład do nauki).",
+      "budowa": "Znaki są na obu bokach wagonu (jeśli rysunek normy nie mówi inaczej). Identyfikacja i dane ładunkowe – z lewej strony każdego boku; raster utrzymania – z prawej strony ostojnicy; znaki hamulca – na środku ostojnicy; znaki podnoszenia – przy punktach podnoszenia. Zasady ogólne EN 15877-1 (pkt 4.1–4.2): znak widoczny dla pracownika stojącego na ziemi, nie wyżej niż 2000 mm nad główką szyny, niezasłonięty plandeką, na kontrastowym tle (min. 5 mm wokół), czcionka bezszeryfowa (np. Arial, Helvetica), kolor czarny na jasnym tle albo biały na ciemnym; trwałość min. 6 lat; nieczytelny znak trzeba odnowić. Wykonanie: naklejka (folia) albo malowanie przez szablon.",
+      "typowe_uszkodzenia": "Brak, nieczytelne albo niepełne oznakowanie (GCU 6.1.1: numer, oznaczenie TEN/GE/RIV, tara, siła hamulca postojowego, granice obciążenia, VKM i adres posiadacza, długość ze zderzakami, ostrzeżenie o sieci trakcyjnej) – odstawienie wagonu, klasa 4; jeśli braki tylko na jednym boku – etykieta K. Raster utrzymania nieczytelny lub termin rewizji minął (GCU 6.1.2).",
+      "przepisy": "EN 15877-1:2024 (oznakowanie wagonów towarowych); TSI OPE (UE) 2019/773 i decyzja 2007/756/WE Dodatek 6 (numer EVN, VKM); GCU Zał. 9 usterki 6.1.1–6.1.2; GCU Zał. 9 Aneks 11 (etykiety); TSI WAG 2006/861/WE Zał. B (historycznie).",
+      "zdjecia": [],
+      "zrodla": [
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
+        "OTIF – TECH-24028 Explanatory document on vehicle marking (2024), objaśnienia znaków z przykładami: https://otif.org/fileadmin/new/2-Activities/2E-Technical-Interoperability/2Eb-Working-Group-Tech/2Eb2_Workingdoc_WGTECH/2024/TECH-24028-WGT52-Explanatory_document_on_vehicle_marking.pdf",
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Decyzja Komisji 2007/756/WE, Dodatek 6 (EVN, VKM, cyfra kontrolna, kody krajów), tekst skonsolidowany 15.11.2018: https://legislation.gov.uk/eudn/2007/756/pdfs/eudn_20070756_2018-11-15_en.pdf",
+        "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Rozmieszczenie znaków na modelu – SZACUNKOWE (typowe miejsca wg TSI 2006 Zał. B i katalogu PKP Cargo), porównać z wagonem na hali",
+        "Wygląd symboli (rysunki EN 15877-1) narysowany uproszczony – pełne rysunki tylko w płatnej normie",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_evn": {
+      "nazwa_pl": "numer wagonu EVN",
+      "nazwa_en": "European Vehicle Number (EVN) and keeper marking",
+      "funkcja": "Jednoznaczna identyfikacja wagonu w Europie: 12-cyfrowy numer EVN (cyfry 1–2 – zdolność do interoperacyjności i rodzaj pojazdu, 3–4 – kraj rejestracji, 5–8 – cechy techniczne, 9–11 – numer kolejny, 12 – cyfra kontrolna), skrót kraju z oznaczeniem posiadacza (VKM, 2–5 liter) i oznaczenie literowe serii (np. Eaos). Litery serii odpowiadają cyfrom 5–8 numeru (tabele ERA). Numer na tym modelu jest PRZYKŁADOWY (napis WZÓR): poprawna cyfra kontrolna, nieistniejący posiadacz XATL. Dekoder numeru rozpisuje każdą cyfrę.",
+      "budowa": "Z lewej strony każdego boku wagonu, w czterech wierszach, np. „31 TEN / 51 PL-XATL / 5300 123-7 / Eaos” (na platformach układ wydłużony w poziomie). Opcjonalny napis TEN stoi za kodem interoperacyjności (wagon spełnia TSI WAG pkt 4.2 i 7.1.2); obok numeru może być GE albo CW. Cyfry i litery białe na ciemnym pudle (albo czarne na jasnym), malowane przez szablon lub z folii. Litery krajowe stoją po międzynarodowych, oddzielone myślnikiem (np. w PKP: x – wstawki K, xx – wstawki LL).",
+      "typowe_uszkodzenia": "Numer brak / nieczytelny / niepełny (GCU 6.1.1.1) – odstawienie wagonu, klasa 4; brak oznaczenia RIV albo TEN + GE (6.1.1.2); brak VKM i pełnego adresu posiadacza (6.1.1.8). Jeśli tylko na jednym boku – etykieta K.",
+      "wymiary_graniczne": "Wysokość cyfr i liter min. 80 mm (UTP Marking; TSI 2006 Zał. B.1). Mniejsze tylko, gdy znak musi być na ostojnicy. Położenie nie wyżej niż 2 m nad główką szyny (UTP Marking). Cyfra kontrolna zgodna z obliczeniem (2007/756/WE Dodatek 6 cz. 3).",
+      "przepisy": "TSI OPE (UE) 2019/773 – numeracja pojazdów (dawniej Dodatek P; decyzja 2007/756/WE Dodatek 6); EN 15877-1:2024 Tabela 1 poz. 1–2 i 4 (numer, oznaczenie zgodności z TSI WAG); GCU Zał. 9 usterki 6.1.1.1, 6.1.1.2, 6.1.1.8.",
+      "zdjecia": [],
+      "zrodla": [
+        "Decyzja Komisji 2007/756/WE, Dodatek 6 (EVN, VKM, cyfra kontrolna, kody krajów), tekst skonsolidowany 15.11.2018: https://legislation.gov.uk/eudn/2007/756/pdfs/eudn_20070756_2018-11-15_en.pdf",
+        "ERA – Assignment of EVN, Appendix 6 Part 9 i Part 12 (kody cyfr 5–8 i znaczenie liter): https://www.era.europa.eu/domains/registers/evr_en",
+        "OTIF – projekt UTP Marking (TECH-24024, 2024; odpowiada TSI OPE (UE) 2019/773, Dodatek H): https://otif.org/fileadmin/new/2-Activities/2E-Technical-Interoperability/2Eb-Working-Group-Tech/2Eb2_Workingdoc_WGTECH/2024/TECH-24024-WGT52-UTP_Marking_draft_amendments.pdf",
+        "OTIF – TECH-24028 Explanatory document on vehicle marking (2024), objaśnienia znaków z przykładami: https://otif.org/fileadmin/new/2-Activities/2E-Technical-Interoperability/2Eb-Working-Group-Tech/2Eb2_Workingdoc_WGTECH/2024/TECH-24028-WGT52-Explanatory_document_on_vehicle_marking.pdf",
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
+        "ERA – rejestr VKM (200. lista, 09.11.2026) – kod XATL nie występuje: https://www.era.europa.eu/domains/registers/vkm_en",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Kod interoperacyjności 31 i oznaczenie TEN przyjęte jako typowe dla wagonu na wózkach – na prawdziwym wagonie zależy od dopuszczenia",
+        "Układ wierszy wg przykładów OTIF (UTP Marking) – sprawdzić z wagonami PKP na hali",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_tabela_obciazen": {
+      "nazwa_pl": "tabela granic obciążenia",
+      "nazwa_en": "load limit table",
+      "funkcja": "Podaje największą masę ładunku [t] dla kategorii linii (A, B1, B2, C… – dopuszczalny nacisk osi i obciążenie na metr) i warunków jazdy. Wiersz S – pociągi do 100 km/h, SS – do 120 km/h; wiersz „120” z wartością 00,0 – wagon może jechać 120 km/h tylko próżny. Gwiazdki: ** – istniejący wagon może jechać 120 km/h z ładunkiem jak w ruchu S; *** – nowy wagon o hamowności S2. Kategorie (wg PKP Cargo): A 16 t/oś, 5,0 t/m; B1 18 t, 5,0 t/m; B2 18 t, 6,4 t/m; C2 20 t, 6,4 t/m; C3 20 t, 7,2 t/m; C4 20 t, 8,0 t/m; D2–D4 22,5 t; E4–E5 25 t. Na modelu – wartości z karty katalogowej serii (źródło w opisie wagonu) albo, gdy karty brak, wartości przykładowe, obliczeniowe (wyraźny dopisek na znaku).",
+      "budowa": "Z lewej strony każdego boku, przy numerze wagonu. Raster z liniami: w nagłówku kategorie linii, z lewej oznaczenia wierszy (S, SS, 120), w polach masy w tonach z jednym miejscem po przecinku. Kolumnę D wpisuje się tylko wtedy, gdy na liniach klasy D wagon może przewieźć więcej niż na C. Obok mogą być osobne tablice z granicami uzgodnionymi z zarządcami (np. krajowe). Biały na ciemnym tle, szablon lub folia.",
+      "typowe_uszkodzenia": "Brak, nieczytelne albo niepełne granice obciążenia (GCU 6.1.1.6) – odstawienie wagonu, klasa 4 (na jednym boku – etykieta K).",
+      "wymiary_graniczne": "Wymiary rastra wg EN 15877-1 (rysunek – brak publicznego źródła liczb).",
+      "przepisy": "EN 15877-1:2024 Tabela 1 poz. 19–20; TSI WAG 2006/861/WE Zał. B.3 (gwiazdki, wiersze); GCU Zał. 9 usterka 6.1.1.6; GCU Zał. 11 pkt 2.4 (wg OTIF).",
+      "zdjecia": [],
+      "zrodla": [
+        "OTIF – TECH-24028 Explanatory document on vehicle marking (2024), objaśnienia znaków z przykładami: https://otif.org/fileadmin/new/2-Activities/2E-Technical-Interoperability/2Eb-Working-Group-Tech/2Eb2_Workingdoc_WGTECH/2024/TECH-24028-WGT52-Explanatory_document_on_vehicle_marking.pdf",
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Tabela kategorii linii (nacisk, t/m) przepisana z katalogu PKP Cargo – porównać z EN 15528",
+        "Wzór „osie × nacisk − tara” dla wartości obliczeniowych nie uwzględnia obciążenia na metr i wytrzymałości wagonu – tylko przykład",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_tara": {
+      "nazwa_pl": "masa własna (tara)",
+      "nazwa_en": "tare weight",
+      "funkcja": "Masa własna wagonu w kg (z ważenia po budowie lub naprawie). Potrzebna do obliczenia masy pociągu i ładunku. Przy wagonie z hamulcem ręcznym pod tarą podaje się masę hamującą hamulca ręcznego [t]; hamulec obsługiwany z ziemi – wartość w czerwonej ramce; kilka niezależnych hamulców – np. „2 x 00,0 t”. Nowsze wagony mają też znak siły trzymania hamulca postojowego [kN] (GCU 6.1.1.5).",
+      "budowa": "Z lewej strony każdego boku, przy numerze i tabeli obciążeń (wg PKP Cargo: na pudle z lewej albo na tablicy wagonowej). Biały na ciemnym tle.",
+      "typowe_uszkodzenia": "Brak, nieczytelna albo niepełna tara (GCU 6.1.1.4); brak siły trzymania hamulca postojowego (6.1.1.5) – odstawienie wagonu, klasa 4 (na jednym boku – etykieta K).",
+      "przepisy": "EN 15877-1:2024 Tabela 1 poz. 5–6 i 26; TSI WAG 2006/861/WE Zał. B.2; GCU Zał. 9 usterki 6.1.1.4–6.1.1.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "OTIF – TECH-24028 Explanatory document on vehicle marking (2024), objaśnienia znaków z przykładami: https://otif.org/fileadmin/new/2-Activities/2E-Technical-Interoperability/2Eb-Working-Group-Tech/2Eb2_Workingdoc_WGTECH/2024/TECH-24028-WGT52-Explanatory_document_on_vehicle_marking.pdf",
+        "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Tara na modelu – wartość z karty katalogowej serii (zob. opis wagonu); prawdziwy wagon ma własną tarę z ważenia",
+        "Masa hamująca hamulca ręcznego – brak źródła dla serii, na modelu pominięta",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_dlugosc": {
+      "nazwa_pl": "długość ze zderzakami",
+      "nazwa_en": "length over buffers",
+      "funkcja": "Długość wagonu mierzona między licami zderzaków (niewciśniętych) – do obliczenia długości pociągu i ustawienia na torach.",
+      "budowa": "Z lewej strony każdego boku (wg PKP Cargo: ściana boczna albo ostojnica, z lewej). Liczba w metrach z dwoma miejscami po przecinku między dwiema kreskami ze strzałkami (├ 14,04 m ┤). Biały na ciemnym tle.",
+      "typowe_uszkodzenia": "Brak, nieczytelna albo niepełna długość ze zderzakami (GCU 6.1.1.9) – odstawienie wagonu, klasa 4 (na jednym boku – etykieta K).",
+      "przepisy": "EN 15877-1:2024 Tabela 1 poz. 7; TSI WAG 2006/861/WE Zał. B.4; GCU Zał. 9 usterka 6.1.1.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "OTIF – TECH-24028 Explanatory document on vehicle marking (2024), objaśnienia znaków z przykładami: https://otif.org/fileadmin/new/2-Activities/2E-Technical-Interoperability/2Eb-Working-Group-Tech/2Eb2_Workingdoc_WGTECH/2024/TECH-24028-WGT52-Explanatory_document_on_vehicle_marking.pdf",
+        "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Kształt symbolu strzałek uproszczony – rysunek w EN 15877-1",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_utrzymanie": {
+      "nazwa_pl": "pole utrzymania (raster rewizji)",
+      "nazwa_en": "maintenance panel (revision grid)",
+      "funkcja": "Pokazuje, do kiedy wagon jest dopuszczony po ostatniej naprawie okresowej (rewizji). Cztery pola: 1) okres ważności (lata; domyślnie 6 lat, jeśli podmiot odpowiedzialny za utrzymanie – ECM – nie ustali inaczej), 2) kod zakładu, który wykonał pracę zmieniającą okres ważności, 3) data wykonania (dzień, miesiąc, rok), 4) dopisek – tylko przez właściciela. Napis „+3M” wydłuża ważność o 3 miesiące. Na modelu kod zakładu i data są FIKCYJNE.",
+      "budowa": "Z prawej strony każdej ostojnicy (wg PKP Cargo: na ostojnicy, na elementach ją zasłaniających albo na tablicach na wysokości ostojnicy). Raster z ramkami, biały na ciemnym tle; odnawiany przy każdej naprawie okresowej (szablon lub folia).",
+      "typowe_uszkodzenia": "Napis na rastrze brak / niepełny / nieczytelny (GCU 6.1.2.1) – odstawienie, klasa 4; ważność mija za 15 dni lub mniej (6.1.2.2) – etykieta K, klasa 3; ważność minęła ≤ 6 miesięcy (6.1.2.3) albo > 6 miesięcy (6.1.2.4) – postępowanie wg Aneksu 8 pkt 1, klasa 4.",
+      "przepisy": "EN 15877-1:2024 Tabela 1 poz. 9 (tabela terminów utrzymania); TSI WAG 2006/861/WE Zał. B.11; GCU Zał. 9 usterki 6.1.2.1–6.1.2.4 i Aneks 8 pkt 1.1 (+3M).",
+      "zdjecia": [],
+      "zrodla": [
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Fahrwegdienste – Fahrzeugtechnische Weisung 2021/03 (raster rewizji, okres 6 lat): https://fahrwegdienste-ebl.deutschebahn.com/resource/blob/12869532/64d850ccb1c290d67d98e3266a0a96c9/F_2021-03-Umstellung-Revision-an-Fahrzeugen-data.pdf",
+        "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Format daty i kodu zakładu (np. kod REV z katalogu VPI) – brak publicznego wzoru; na modelu dd.mm.rr i fikcyjny kod XA 01",
+        "Okres 6 lat wg DB Fahrwegdienste 2021/03 – dla wagonów PKP sprawdzić w DSU / planie utrzymania ECM",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_kontrolny": {
+      "nazwa_pl": "znak kontrolny – termin następnej naprawy",
+      "nazwa_en": "next maintenance due mark",
+      "funkcja": "Znak kontrolny odnawiany przy każdej naprawie: pokazuje termin następnych czynności utrzymaniowych, żeby było go widać z końca wagonu (np. przy rozrządzie). Na modelu termin FIKCYJNY.",
+      "budowa": "Wg PKP Cargo: „znak wykonania następnych czynności utrzymaniowych” na ścianie czołowej, z lewej strony. Biały na ciemnym tle, w ramce, malowany przez szablon przy naprawie.",
+      "typowe_uszkodzenia": "Nieczytelny, niezgodny z rastrem utrzymania albo nieodnowiony po naprawie (por. GCU 6.1.2.1).",
+      "przepisy": "Katalog wagonów PKP Cargo (oznaczenia na wagonie); GCU Zał. 9 usterka 6.1.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
+        "Rozporządzenie MTiGM z 10.04.2000 w sprawie warunków technicznych eksploatacji pojazdów szynowych, Dz.U. 2000 nr 36 poz. 415, § 9–10 (akt archiwalny): https://api.sejm.gov.pl/eli/acts/DU/2000/415/text.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wzór znaku (treść, wielkość, rok/miesiąc) – brak publicznego wzoru, potwierdzić w praktyce serwisu",
+        "Czy znak jest na obu ścianach czołowych – sprawdzić",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_hamulec": {
+      "nazwa_pl": "oznaczenie rodzaju hamulca",
+      "nazwa_en": "brake type marking",
+      "funkcja": "Typ zaworu rozrządczego i rodzaj hamulca, np. „KE-GP”: KE – typ zaworu, G – nastawienie towarowe, P – osobowe, GP – z przestawiaczem G/P; R – hamulec dużej mocy, A – samoczynna regulacja siły hamowania od ładunku. Masy hamujące (t) podaje się przy przestawiaczach albo – bez przestawiaczy – obok tego oznaczenia.",
+      "budowa": "Na środku każdej ostojnicy (inne znaki hamulca – B.27.3); masa hamująca na ostojnicy obok oznaczenia rodzaju hamulca. Biały na ciemnym tle.",
+      "typowe_uszkodzenia": "Brak albo nieczytelne oznaczenie hamulca; niezgodność oznaczenia z wyposażeniem po naprawie.",
+      "przepisy": "EN 15877-1:2024 Tabela 1 poz. 22 (ogólny znak hamulca), poz. 23 (hamulec z automatyczną regulacją); TSI WAG 2006/861/WE Zał. B.27.",
+      "zdjecia": [],
+      "zrodla": [
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
+        "Prezentacja „Anschriften an Güterwagen” (2011, źródło pomocnicze): https://www.mist-4.de/archiv/2011-05-vortrag-gueterwagenbeschriftung.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Rozwinięcie skrótu KE (producent zaworu Knorr) – brak źródła w opisach publicznych, nie wpisano",
+        "Masy hamujące serii – brak źródła, na modelu pominięte",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_wstawki": {
+      "nazwa_pl": "znak wstawek kompozytowych",
+      "nazwa_en": "composite brake blocks marking",
+      "funkcja": "Informuje, że wagon ma wstawki hamulcowe z tworzywa (kompozytowe): LL – o charakterystyce zbliżonej do żeliwnych (zamienne bez przeróbki hamulca), K – o wyższym współczynniku tarcia (wymagają dostosowania hamulca). Nie wolno mieszać rodzajów wstawek na wagonie.",
+      "budowa": "Na środku każdej ostojnicy, bezpośrednio na prawo od oznaczenia rodzaju hamulca: litery w kółku (np. LL). W oznaczeniu serii PKP dodatkowo litery po myślniku: x – wstawki K, xx – wstawki LL.",
+      "typowe_uszkodzenia": "Brak znaku przy wstawkach kompozytowych; znak niezgodny z założonymi wstawkami (np. po wymianie).",
+      "przepisy": "EN 15877-1:2024 Tabela 1 poz. 27–28; TSI WAG 2006/861/WE Zał. B.27.3.2; TSI NOI (hałas – wymiana na wstawki kompozytowe).",
+      "zdjecia": [],
+      "zrodla": [
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Rodzaj wstawek na modelu (LL) przyjęty jako typowy po modernizacji – prawdziwy wagon może mieć K albo żeliwne",
+        "Wygląd znaku (kółko z literami) wg wytycznych UIC – dokument UIC niedostępny (404), sprawdzić w EN 15877-1 poz. 28",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_przestawiacz": {
+      "nazwa_pl": "tabliczka przestawiacza próżny / ładowny",
+      "nazwa_en": "empty / loaded changeover plate",
+      "funkcja": "Pokazuje położenia dźwigni przestawiacza: próżny i ładowny, z masami hamującymi dla obu położeń i masą przestawienia (powyżej niej wagon jedzie w położeniu „ładowny”).",
+      "budowa": "Na tabliczce przestawiacza przy dźwigni na ostojnicy: masy hamujące z prawej i lewej strony osi tabliczki, masa przestawienia pod osią dźwigni (przy automatycznym przestawiaczu: u góry z lewej – próżny, u góry z prawej – ładowny, na dole pośrodku – masa przestawienia). Czarny napis na jasnej tabliczce.",
+      "typowe_uszkodzenia": "Tabliczka brak / nieczytelna; dźwignia w położeniu niezgodnym z ładunkiem.",
+      "przepisy": "TSI WAG 2006/861/WE Zał. B.27.2; EN 15877-1:2024 Tabela 1 poz. 22–25.",
+      "zdjecia": [],
+      "zrodla": [
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Masy hamujące i masa przestawienia serii – brak źródła, na modelu tylko napisy „próżny / ładowny”",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_hamulec_reczny": {
+      "nazwa_pl": "znak hamulca ręcznego",
+      "nazwa_en": "hand brake sign",
+      "funkcja": "Oznacza miejsce obsługi hamulca ręcznego (postojowego). Hamulec obsługiwany z ziemi ma masę hamującą w czerwonej ramce przy tarze.",
+      "budowa": "Przy kole ręcznym hamulca (na ścianie czołowej lub pomoście). Symbol koła ręcznego – rysunek w normie.",
+      "typowe_uszkodzenia": "Brak siły trzymania hamulca postojowego na wagonie (GCU 6.1.1.5) – odstawienie, klasa 4.",
+      "przepisy": "TSI WAG 2006/861/WE Zał. B.24 i B.2; EN 15877-1:2024 Tabela 1 poz. 26 (siła trzymania hamulca postojowego); GCU Zał. 9 usterka 6.1.1.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Symbol koła ręcznego narysowany uproszczony (rysunek B32 TSI 2006 / EN 15877-1) – sprawdzić",
+        "Położenie znaku na modelu – SZACUNKOWE",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_podnoszenie": {
+      "nazwa_pl": "znak miejsca podnoszenia",
+      "nazwa_en": "lifting point sign",
+      "funkcja": "Wskazuje miejsca, w których wolno podnosić wagon (podnośnikiem lub dźwigiem) – w zakładzie bez wózków, w 4 punktach z wózkami albo bez, albo na jednym końcu (np. przy wkolejaniu).",
+      "budowa": "Z lewej i prawej strony każdej ostojnicy, na wysokości punktów podnoszenia (zwykle nad belkami skrętowymi). Biały na ciemnym tle.",
+      "typowe_uszkodzenia": "Brak albo nieczytelny znak; uszkodzone miejsce podnoszenia.",
+      "przepisy": "TSI WAG 2006/861/WE Zał. B.13 (rysunki B18–B20); EN 15877-1:2024 Tabela 1 poz. 10–11.",
+      "zdjecia": [],
+      "zrodla": [
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wygląd symbolu uproszczony – trzy warianty w normie (B18–B20) różnią się rysunkiem",
+        "Położenie punktów podnoszenia na modelu – SZACUNKOWE",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_siec": {
+      "nazwa_pl": "ostrzeżenie przed siecią trakcyjną",
+      "nazwa_en": "overhead line warning sign",
+      "funkcja": "Ostrzega przed porażeniem prądem z sieci trakcyjnej przy wchodzeniu na wagon: znak z błyskawicą na żółtym trójkącie.",
+      "budowa": "Na wagonach ze stopniami lub drabinami prowadzącymi wyżej niż 2000 mm nad główką szyny (wagony od 1.1.1987), tak żeby było go widać przed wejściem w strefę zagrożenia.",
+      "typowe_uszkodzenia": "Brak ostrzeżenia „wysokie napięcie” na wagonie ze stopniami lub drabiną powyżej 2 m (GCU 6.1.1.10) – odstawienie, klasa 4.",
+      "wymiary_graniczne": "Wymagany przy stopniach / drabinach powyżej 2000 mm nad główką szyny (TSI 2006 Zał. B.12).",
+      "przepisy": "TSI WAG 2006/861/WE Zał. B.12; EN 15877-1:2024 Tabela 1 poz. 30; GCU Zał. 9 usterka 6.1.1.10.",
+      "zdjecia": [],
+      "zrodla": [
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_numer_zestawu": {
+      "nazwa_pl": "numer zestawu kołowego",
+      "nazwa_en": "wheelset number",
+      "funkcja": "Numer zestawu kołowego w wagonie – potrzebny w dokumentach naprawy i przy opisie usterek (np. który zestaw ma płaskie miejsce).",
+      "budowa": "Nad każdą maźnicą, na ostojnicy (po obu bokach). Biały na ciemnym tle.",
+      "typowe_uszkodzenia": "Brak albo nieczytelny numer.",
+      "przepisy": "TSI WAG 2006/861/WE Zał. B.26; EN 15877-1:2024 Tabela 1 poz. 18 (położenie zestawów).",
+      "zdjecia": [],
+      "zrodla": [
+        "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
+        "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Kolejność numeracji zestawów (od którego końca) – sprawdzić; na modelu 1–4 od końca 1",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "znak_obwodzina": {
+      "nazwa_pl": "znak kontroli obwodziny",
+      "nazwa_en": "wheel tread check mark",
+      "funkcja": "Znak z praktyki serwisu: potwierdza, że obwodzina (powierzchnia toczna i obrzeże kół) została skontrolowana – napis „obwodzina skontrolowana” z datą i kodem zakładu. Na modelu data i kod zakładu FIKCYJNE.",
+      "budowa": "Wg praktyki serwisu – na ostojnicy przy wózku (położenie na modelu przyjęte, do potwierdzenia). W przepisach archiwalnych (Dz.U. 2000 poz. 415 § 9–10) wymieniono napisy dotyczące napraw technicznych i okresowych oraz znaki kontrolne na kołach obręczowych (cztery znaki co 90° na obręczy i kole bosym) – zestawy Y25 mają koła monoblokowe.",
+      "przepisy": "Rozporządzenie MTiGM z 10.04.2000 (Dz.U. 2000 nr 36 poz. 415) § 9–10 – akt archiwalny; wewnętrzne instrukcje przewoźników / ECM.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rozporządzenie MTiGM z 10.04.2000 w sprawie warunków technicznych eksploatacji pojazdów szynowych, Dz.U. 2000 nr 36 poz. 415, § 9–10 (akt archiwalny): https://api.sejm.gov.pl/eli/acts/DU/2000/415/text.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Brak publicznego źródła dla napisu „obwodzina skontrolowana” – treść, miejsce, wielkość i kolor potwierdza Mateusz z praktyki",
+        "Czy znak jest malowany na ostojnicy czy na zestawie / maźnicy – sprawdzić",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    },
+    "naklejka_serwisowa": {
+      "nazwa_pl": "etykieta GCU w uchwycie",
+      "nazwa_en": "GCU wagon label",
+      "funkcja": "Typowe naklejki (etykiety) serwisowe wg GCU: K (niebieska) – usterka, wagon może jechać do miejsca naprawy, ale przed ponownym załadunkiem trzeba ją usunąć (wpisuje się kod usterki); M (biała) – usterka nieblokująca jazdy ani załadunku; I (żółta) – świadectwo zdolności do jazdy; R1 (biało-czerwona) – hamulec niesprawny albo wyłączony; U – przesyłka nadzwyczajna. Widoczne uszkodzenia zaznacza się dodatkowo kredą. Na modelu etykieta K bez wpisów (przykład).",
+      "budowa": "Na obu bokach wagonu, w uchwycie na etykiety albo na tablicach napisowych; R1 – przy kurku odcinającym hamulca albo przy znaku masy hamującej. Format ok. 148 × 210 mm (K, M, I), R1 ok. 105 × 210 mm. Druk po niemiecku, francusku lub włosku, wypełniany w całości.",
+      "wymiary_graniczne": "Etykiety K, M, I: ok. 148 × 210 mm; R1: ok. 105 × 210 mm (GCU Zał. 9 Aneks 11).",
+      "przepisy": "GCU Zał. 9 Aneks 11 (etykiety I, K, M, R1, U) i Aneks 1 (kody usterek wpisywane na etykiecie K).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Położenie uchwytu na etykiety na modelu – SZACUNKOWE",
+        "Naklejki VPI / ECM (np. o przeglądzie podzespołu) – brak publicznego wzoru, nie dodano",
+        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "oznakowanie",
+    "typ": "oznakowanie",
+    "bez_duchow": true,
+    "children": []
+  }
+}

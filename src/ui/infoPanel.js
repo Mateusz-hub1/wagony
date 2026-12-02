@@ -27,7 +27,8 @@ function saveClosed() {
 }
 
 // onCopyLink – funkcja przycisku „Kopiuj link” (ustawiana w main.js)
-export function renderInfo(el, node, nav, { onCopyLink } = {}) {
+// onDecode – przycisk „Rozpisz ten numer” w karcie znaku z numerem wagonu (otwiera dekoder)
+export function renderInfo(el, node, nav, { onCopyLink, onDecode } = {}) {
   if (!node) { el.innerHTML = ''; return; }
   const o = node.opis;
   // Plakietka statusu tylko przy „zweryfikowane”; przy każdym innym statusie nic się nie wyświetla.
@@ -41,6 +42,7 @@ export function renderInfo(el, node, nav, { onCopyLink } = {}) {
       <span class="spacer"></span>
       <button class="btn sm" data-act="copylink" data-tip="Kopiuj link do tej części">${iconHTML('link')}Kopiuj link</button>
     </div>
+    ${node.typ === 'znak_evn' && onDecode ? `<div class="sheet-actions"><button class="btn sm" data-act="decode" data-tip="Otwórz dekoder z numerem tego wagonu">${iconHTML('hash')}Rozpisz ten numer</button></div>` : ''}
     ${node.parent ? `<div class="path">${esc(pathNames(node))}</div>` : ''}
   </div>`;
 
@@ -79,6 +81,7 @@ export function renderInfo(el, node, nav, { onCopyLink } = {}) {
     });
   });
   el.querySelector('[data-act="copylink"]')?.addEventListener('click', () => onCopyLink?.(node));
+  el.querySelector('[data-act="decode"]')?.addEventListener('click', () => onDecode?.(node));
 }
 
 function section(key, label, body, count = '') {

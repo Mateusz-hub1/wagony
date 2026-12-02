@@ -44,6 +44,7 @@
       <ul id="search-results" role="listbox" hidden></ul>
     </div>
     <button id="btn-search" class="btn icon-btn narrow-only" hidden aria-label="Szukaj części"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-search"></use></svg></button>
+    <button id="btn-evn" class="btn icon-btn" data-tip="Dekoder numeru wagonu (EVN)" aria-label="Dekoder numeru wagonu"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-hash"></use></svg><span class="lbl wide-only">Numer</span></button>
     <button id="btn-theme" class="btn icon-btn" data-tip="Motyw ciemny / jasny" aria-label="Motyw ciemny / jasny"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-theme"></use></svg></button>
   </header>
 
@@ -52,6 +53,8 @@
     <div class="select-head">
       <h2>Wybór wagonu</h2>
       <span id="select-count" class="muted"></span>
+      <span class="spacer"></span>
+      <button id="btn-evn-select" class="btn" data-tip="Rozpisz 12-cyfrowy numer wagonu i sprawdź cyfrę kontrolną"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-hash"></use></svg><span class="lbl">Dekoder numeru wagonu</span></button>
     </div>
     <p id="select-loading" class="loading-note">Wczytywanie…</p>
     <div id="wagon-list" class="cards"></div>
@@ -81,6 +84,9 @@
           <button class="btn tool" data-act="remove" data-tip="Zdejmij / załóż część (np. pokrywę maźnicy) albo otwórz / zamknij (np. klapę)" data-key="X"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-remove"></use></svg><span class="lbl">Zdejmij</span></button>
         </div>
         <div class="group">
+          <button class="btn tool" data-act="markings" data-tip="Oznakowanie: wyróżnij wszystkie znaki na wagonie i pokaż ich listę" data-key="O" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-tag"></use></svg><span class="lbl">Oznakowanie</span></button>
+        </div>
+        <div class="group">
           <button class="btn tool" data-act="reset" data-tip="Wróć do widoku całego wagonu" data-key="R"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-reset"></use></svg><span class="lbl">Reset</span></button>
         </div>
       </div>
@@ -92,6 +98,15 @@
         <div id="hint">1 palec: obrót · 2 palce: zoom i przesuwanie · dotknij: zaznacz · dotknij 2×: rozłóż</div>
         <div id="loading">Wczytywanie…</div>
         <div id="toast" hidden></div>
+        <!-- tryb „Oznakowanie”: lista znaków (src/ui/markings.js) -->
+        <div id="markings-panel" hidden>
+          <div class="mk-head">
+            <h2>Oznakowanie</h2><span id="markings-count" class="muted mono"></span>
+            <span class="spacer"></span>
+            <button id="markings-close" class="btn icon-btn sm" aria-label="Zamknij tryb oznakowania"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-close"></use></svg></button>
+          </div>
+          <ul id="markings-list"></ul>
+        </div>
       </div>
 
       <!-- pasek statusu (komputer) -->
@@ -106,6 +121,21 @@
     <!-- przyciemnienie pod wysuwanym menu drzewa (telefon) -->
     <div id="tree-backdrop"></div>
   </main>
+
+  <!-- Dekoder numeru wagonu (src/ui/evnDecoder.js) – liczy tylko w przeglądarce -->
+  <div id="evn-dialog" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="evn-title">
+    <div class="dialog-box">
+      <div class="dialog-head">
+        <h2 id="evn-title">Dekoder numeru wagonu (EVN)</h2>
+        <button id="evn-close" class="btn icon-btn" aria-label="Zamknij dekoder"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-close"></use></svg></button>
+      </div>
+      <label class="evn-field"><span>Numer wagonu – 12 cyfr</span>
+        <input id="evn-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="24" placeholder="31 51 5300 042-9">
+      </label>
+      <div id="evn-result" aria-live="polite"></div>
+      <p class="note">Obliczenia tylko w tej przeglądarce – numer nie jest nigdzie wysyłany. Znaczenie cyfr wg TSI OPE / decyzji 2007/756/WE (Dodatek 6) i tabel ERA (UIC 438); tłumaczenia do weryfikacji.</p>
+    </div>
+  </div>
 
   <!-- wspólny dymek podpowiedzi (src/ui/tooltip.js) -->
   <div id="tip" role="tooltip" hidden></div>

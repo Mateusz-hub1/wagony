@@ -5,7 +5,7 @@ import { loadWagonList, loadWagonData, walk } from './engine/dataLoader.js';
 import { buildModel, materialize } from './engine/partRegistry.js';
 import { perf, onNarrowChange } from './engine/device.js';
 import { Navigator } from './engine/navigator.js';
-import { Animator, setOpenRotation } from './engine/explode.js';
+import { Animator, setOpenRotation, addCarrierOffset, carrierOf } from './engine/explode.js';
 import { applyVisibility, applyHighlight } from './engine/visibility.js';
 import { Picker } from './engine/picking.js';
 import { TreeView } from './ui/tree.js';
@@ -19,6 +19,9 @@ import { icon } from './ui/icons.js';
 import { onTheme, toggleTheme } from './ui/themeSwitch.js';
 import { Search } from './ui/search.js';
 import { isNarrow } from './engine/device.js';
+import { MarkingsPanel } from './ui/markings.js';
+import { EvnDecoder } from './ui/evnDecoder.js';
+import { MARKING_TYPES } from './components/oznakowanie/index.js';
 
 const $ = (s) => document.querySelector(s);
 let viewer = null;   // scena 3D (tworzona raz)
@@ -37,6 +40,17 @@ const search = new Search({
   box: $('#search'), input: $('#search-input'), results: $('#search-results'),
   openBtn: $('#btn-search'), closeBtn: $('#search-close'),
   onPick: (node) => goToPart(node),
+});
+// dekoder numeru wagonu (ekran wyboru i pasek górny) – liczy tylko w przeglądarce
+const decoder = new EvnDecoder({
+  dialog: $('#evn-dialog'), input: $('#evn-input'), result: $('#evn-result'), closeBtn: $('#evn-close'),
+  openBtns: [$('#btn-evn'), $('#btn-evn-select')],
+});
+// tryb „Oznakowanie”: lista znaków nad widokiem 3D
+const markings = new MarkingsPanel({
+  panel: $('#markings-panel'), list: $('#markings-list'), count: $('#markings-count'), closeBtn: $('#markings-close'),
+  onPick: (node) => pickMarking(node),
+  onClose: () => setMarkings(false),
 });
 // po obróceniu telefonu (zmiana układu) ścieżka przełącza się między pełną a skróconą
 onNarrowChange(() => { if (current) renderBreadcrumb($('#breadcrumb'), current.nav); });
@@ -149,6 +163,8 @@ function wagonCard(w) {
   if (w.rozstaw_czopow_mm) rows.push(['Rozstaw czopów skrętu', mm(w.rozstaw_czopow_mm)]);
   if (w.czop_przegub_mm) rows.push(['Czop skrajny – przegub', mm(w.czop_przegub_mm)]);
   if (w.osie) rows.push(['Osie / wózki', `${w.osie}${w.wozki ? ` · ${w.wozki}` : ''}`]);
+  if (w.tara_kg) rows.push(['Masa własna (tara)', `${String(Math.round(w.tara_kg)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')} kg`]);
+  if (w.predkosc_kmh) rows.push(['Prędkość (ładowny)', `${w.predkosc_kmh} km/h`]);
   if (rows.length) {
     const t = el('table', 'spec');
     for (const [k, v] of rows) {
@@ -224,6 +240,8 @@ async function openWagon(w) {
     $('#tree-count').textContent = `${status.total} części`;
     current = { wagon: w, root, nav, animator, tree, toolbar, status, model, builders: mod.builders, flyAfterBuild: null };
     search.setRoot(root);
+    markings.setRoot(root);
+    nav.highlightSet = null;
 
     picker ??= new Picker(viewer, nav, { onDoubleClick: (n) => onDoubleClick(n) });
     picker.nav = nav;
@@ -244,9 +262,14 @@ async function openWagon(w) {
 function closeWagon() {
   if (!current) return;
   current.toolbar.destroy();
+  markings.hide();
   viewer.scene.remove(current.model);
   current.model.traverse((o) => {
-    if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); }
+    if (!o.isMesh) return;
+    // tekstury znaków oznakowania są własne (rysowane na canvas) – zwalniamy je razem z materiałem
+    if (o.material.userData?.decal) o.material.map?.dispose();
+    o.geometry.dispose();
+    o.material.dispose();
   });
   current = null;
 }
@@ -260,6 +283,8 @@ function onChange(kind) {
     viewer.canvas.style.cursor = nav.hovered ? 'pointer' : '';
     return;
   }
+  // wyjście z grupy oznakowania (np. Esc, inny poziom) kończy tryb „Oznakowanie”
+  if (markings.isOpen && !Navigator.isInside(nav.focus, markings.group)) endMarkings();
   buildDetails();
   applyVisibility(nav);
   // wejście w zespół z flagą "ukryj_otoczenie" (np. zestaw kołowy): tor prawie niewidoczny
@@ -268,8 +293,10 @@ function onChange(kind) {
   viewer.setTrackDim(deep);
   tree.update();
   toolbar.update();
+  updateMarkingsButton();
+  if (markings.isOpen) markings.render(nav.selected);
   current.status.update(nav);
-  renderInfo($('#info-content'), nav.selected ?? nav.focus, nav, { onCopyLink: copyLink });
+  renderInfo($('#info-content'), nav.selected ?? nav.focus, nav, { onCopyLink: copyLink, onDecode: (n) => decoder.open(evnOf(n)) });
   syncHash();
   renderBreadcrumb($('#breadcrumb'), nav);
   if (kind === 'focus' || kind === 'explode') viewer.flyToBox(targetBox(nav.focus));
@@ -294,7 +321,61 @@ function makeActions(nav) {
     showall: () => nav.showAll(),
     remove: () => nav.toggleRemoved(nav.selected),
     reset: () => nav.reset(),
+    // telefon: lista zwinięta po wyborze znaku – przycisk najpierw ją rozwija
+    markings: () => (markings.isOpen && !markings.expanded ? markings.show() : setMarkings(!markings.isOpen)),
   };
+}
+
+// ---------- Tryb „Oznakowanie” ----------
+// Włączenie: poziom grupy "oznakowanie" (bez rozkładania, wagon zostaje pełny – flaga bez_duchow),
+// wszystkie znaki wyróżnione, lista znaków. Wyłączenie: powrót do całego wagonu.
+function setMarkings(on) {
+  if (!current || !markings.available) return;
+  const { nav } = current;
+  if (on) {
+    nav.highlightSet = new Set(markings.items);
+    markings.show();
+    const sel = nav.selected && MARKING_TYPES.has(nav.selected.typ) ? nav.selected : null;
+    if (nav.focus !== markings.group) nav.focusTo(markings.group, { explode: false, select: sel });
+    else onChange('select');
+  } else {
+    endMarkings();
+    if (Navigator.isInside(nav.focus, markings.group)) nav.focusTo(nav.root, { explode: nav.root.exploded });
+    else onChange('select');
+  }
+}
+function endMarkings() {
+  markings.hide();
+  if (current) current.nav.highlightSet = null;
+}
+function updateMarkingsButton() {
+  const b = $('#toolbar [data-act="markings"]');
+  if (!b) return;
+  b.disabled = !markings.available;
+  b.classList.toggle('on', markings.isOpen);
+  b.setAttribute('aria-pressed', String(markings.isOpen));
+}
+
+// Wybór znaku (lista, wyszukiwarka, link): tryb oznakowania, zaznaczenie, kamera na wprost znaku
+function pickMarking(node) {
+  const { nav } = current;
+  if (!markings.isOpen) { nav.highlightSet = new Set(markings.items); markings.show(); }
+  if (nav.focus !== markings.group) nav.focusTo(markings.group, { explode: false, select: node });
+  else nav.select(node);
+  // kierunek kamery: prostopadle do znaku (oś z znaku w świecie), lekko z góry
+  const dir = node.object.getWorldDirection(new THREE.Vector3());
+  dir.y += 0.25;
+  const box = targetBox(node);
+  if (!box.isEmpty()) box.expandByScalar(0.6); // małe znaki: trochę otoczenia wokół
+  viewer.flyToBox(box, { dir });
+  // telefon: lista zwija się, karta opisu tylko z nazwą – znak ma być widoczny (dotknięcie karty ją rozwija)
+  if (isNarrow()) { markings.collapse(); $('#info-panel').dataset.sheet = 'min'; }
+}
+
+// Numer EVN z danych grupy oznakowania (param.dane.evn) – do przycisku „Rozpisz ten numer”
+function evnOf(node) {
+  for (let n = node; n; n = n.parent) if (n.param?.dane?.evn) return n.param.dane.evn;
+  return null;
 }
 
 // Kolory sceny i kostki orientacji według motywu strony (zmienne CSS z css/style.css)
@@ -316,6 +397,7 @@ function viewFrom(dir) {
 function goToPart(node) {
   if (!current) return;
   const { nav } = current;
+  if (MARKING_TYPES.has(node.typ)) { pickMarking(node); return; }
   if (node === nav.root) nav.reset();
   else nav.select(node);
   current.flyAfterBuild = node.lazy ? node : null;
@@ -363,6 +445,7 @@ function targetBox(node) {
     o.position.copy(u.basePos)
       .addScaledVector(u.explode, n.parent.exploded ? 1 : 0)
       .addScaledVector(u.remove, n.removed ? 1 : 0);
+    addCarrierOffset(n, root, o.position);
     if (u.removeRot) setOpenRotation(o, n.removed ? 1 : 0);
   }
   root.object.updateMatrixWorld(true);
@@ -377,7 +460,8 @@ function targetBox(node) {
 }
 function skip(n) {
   for (let p = n; p; p = p.parent) if (p.hidden || (p.removed && !p.object.userData.opens)) return true;
-  return false;
+  const c = carrierOf(n, current.root); // znak na ukrytej części (np. ścianie) też pomijamy
+  return c ? skip(c) : false;
 }
 
 // Animacja rozkładania – co klatkę

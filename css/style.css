@@ -466,3 +466,64 @@ html, body { overscroll-behavior: none; }
   #info-panel { left: auto; right: env(safe-area-inset-right); width: min(480px, 55vw); border-left: 1px solid var(--line-strong); }
   #hint { right: calc(min(480px, 55vw) + 8px); }
 }
+
+/* ---------- Tryb „Oznakowanie” (lista znaków nad widokiem 3D) ---------- */
+#toolbar .btn.tool.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+#markings-panel {
+  position: absolute; top: 10px; left: 10px; z-index: 6;
+  width: 270px; max-height: calc(100% - 20px);
+  display: flex; flex-direction: column;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--r);
+}
+#markings-panel[hidden] { display: none; }
+.mk-head { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 4px 0 10px; border-bottom: 1px solid var(--line); flex: none; }
+.mk-head h2 { font-size: 13px; font-weight: 600; margin: 0; }
+.mk-head .spacer, .select-head .spacer { flex: 1; }
+#markings-list { list-style: none; margin: 0; padding: 2px 0; overflow: auto; min-height: 0; }
+#markings-list button {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%;
+  padding: 5px 10px; border: 0; border-left: 2px solid transparent; background: none;
+  font: inherit; font-size: 12px; color: var(--text); text-align: left; cursor: pointer;
+}
+#markings-list button:hover { background: var(--hover); }
+#markings-list li.active button { border-left-color: var(--accent); background: var(--accent-soft); }
+#markings-list .m-name { font-weight: 600; }
+#markings-list .m-id { font-size: 11px; color: var(--faint); }
+.sheet-actions { margin-top: 6px; }
+
+/* ---------- Dekoder numeru wagonu (okno) ---------- */
+.dialog { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-start; justify-content: center; padding: 60px 16px 16px; background: rgba(0, 0, 0, .5); }
+.dialog[hidden] { display: none; }
+.dialog-box {
+  width: min(640px, 100%); max-height: calc(100dvh - 80px); overflow: auto;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 16px 14px;
+}
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 44px; border-bottom: 1px solid var(--line); margin: 0 -16px 12px; padding: 0 8px 0 16px; }
+.dialog-head h2 { font-size: 14px; font-weight: 600; margin: 0; }
+.evn-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+#evn-input {
+  height: 36px; padding: 0 10px; font-family: var(--mono); font-size: 18px; letter-spacing: .04em;
+  color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--r); outline: 0;
+}
+#evn-input:focus { border-color: var(--accent); }
+#evn-result { margin-top: 12px; }
+.evn-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.evn-num { font-size: 16px; font-weight: 600; }
+.evn-state { font-size: 12px; color: var(--muted); }
+.evn-state.ok { color: var(--ok); }
+.evn-state.bad, #evn-result .bad { color: var(--err); }
+.evn-seria { margin: 0 0 8px; font-weight: 600; }
+.evn-tbl td { vertical-align: top; }
+.evn-tbl .evn-v { font-weight: 600; white-space: nowrap; }
+.evn-t { font-weight: 600; }
+.evn-l { color: var(--muted); font-size: 12px; }
+.dialog .note { margin-top: 12px; }
+
+@media (max-width: 760px), (max-height: 520px) {
+  #markings-panel { top: 6px; left: 6px; right: 6px; width: auto; max-height: 34%; }
+  #markings-list button { padding: 9px 12px; font-size: 13px; }
+  .dialog { padding: env(safe-area-inset-top) 0 0; align-items: stretch; }
+  .dialog-box { width: 100%; max-height: none; border-radius: 0; border: 0; }
+  #evn-input { font-size: 18px; height: 44px; }
+  .select-head { flex-wrap: wrap; }
+}

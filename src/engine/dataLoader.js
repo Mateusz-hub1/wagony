@@ -8,6 +8,7 @@
 // "ref": "components/ostoja.json#czop_skretu" wstawia szablon "czop_skretu" z tamtego pliku.
 // Węzeł może też mieć "szablon": "maznica" – wtedy jego dzieci są brane z sekcji
 // "szablony" tego samego pliku (żeby nie powtarzać 4 razy tej samej maźnicy).
+// Opcjonalne "bez_duchow": true – po wejściu w część reszta wagonu zostaje pełna (nie półprzezroczysta).
 // Opcjonalne "param": { ... } trafia do buildera (node.param) – np. wymiary zależne od wagonu.
 // Opcjonalne "bez": ["hamulec_reczny"] pomija wymienione części (dzieci) wstawianego podzespołu,
 // np. wagon bez hamulca ręcznego.
@@ -76,6 +77,8 @@ async function resolveNode(raw, ctx, parent) {
     zdejmowalny: !!src.zdejmowalny,
     // od tego poziomu w dół reszta wagonu jest ukrywana (żeby nie zasłaniała widoku)
     ukryjOtoczenie: !!src.ukryj_otoczenie,
+    // po wejściu w tę część reszta wagonu NIE staje się „duchem” (np. oznakowanie – znaki na pełnym wagonie)
+    bezDuchow: !!src.bez_duchow,
     // pola bez danych są pomijane (panel opisu ich nie pokazuje)
     opis: {
       nazwa_pl: src.id, nazwa_en: '',

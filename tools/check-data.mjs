@@ -15,6 +15,10 @@
 //   8. bez atrybutów style="..." w index.html (CSP blokuje style inline)
 //   9. ikony: każda ikona użyta w kodzie (#i-nazwa, icon('nazwa'), iconHTML('nazwa')) jest w assets/icons.svg
 //  10. data/wagons.json: pole "sylwetka" ma znany rodzaj (src/ui/silhouette.js)
+//  11. oznakowanie (param.dane w węźle "oznakowanie"): numer EVN – 12 cyfr z poprawną cyfrą kontrolną,
+//      VKM tylko fikcyjny (lista niżej), tara i długość zgodne z data/wagons.json, tabela obciążeń
+//      z polem zrodlo ("karta" / "obliczeniowa"), nośnik znaku (param.nosnik) istnieje w drzewie,
+//      każdy opis w data/components/oznakowanie.json ma status
 import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, relative, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -235,6 +239,13 @@ console.warn = (...a) => {
 };
 
 const { loadWagonData, walk } = await import(pathToFileURL(join(ROOT, 'src/engine/dataLoader.js')).href);
+const { isValidEVN } = await import(pathToFileURL(join(ROOT, 'src/lib/evn.js')).href);
+// Fikcyjne oznaczenia posiadacza (VKM) dozwolone na modelach – sprawdzone, że nie ma ich w rejestrze ERA (200. lista, 09.11.2026)
+const VKM_FIKCYJNE = ['XATL'];
+{
+  const oz = data.get('components/oznakowanie.json');
+  for (const [k, o] of Object.entries(oz?.opisy ?? {})) if (!o.status) err(`[oznakowanie] data/components/oznakowanie.json opis "${k}": brak pola status`);
+}
 let builderChecked = 0;
 for (const w of wagons) {
   if (!data.has(w.plik) || !w.modul) continue;
@@ -264,8 +275,27 @@ for (const w of wagons) {
     for (const id of Object.keys(slots)) if (!ids.includes(id)) err(`[${w.id}] ${node.path}: gniazdo "${id}" w "${node.typ}" nie ma części w JSON`);
     builderChecked++;
   }
+  checkMarkings(w, root, walk);
 }
 console.warn = origWarn;
+
+// ---------- 11. oznakowanie ----------
+function checkMarkings(w, root, walkFn) {
+  const all = [...walkFn(root)];
+  for (const n of all) {
+    // nośnik znaku: ścieżka części względem wagonu
+    const nos = n.param?.nosnik;
+    if (nos && !all.some((x) => x.path === `${root.path}/${nos}`)) err(`[${w.id}] ${n.path}: nośnik "${nos}" nie istnieje w drzewie`);
+    const d = n.typ === 'oznakowanie' ? n.param?.dane : null;
+    if (!d) continue;
+    const where = `[${w.id}] ${n.path}.param.dane`;
+    if (!isValidEVN(d.evn)) err(`${where}: numer EVN "${d.evn}" – wymagane 12 cyfr z poprawną cyfrą kontrolną`);
+    if (!VKM_FIKCYJNE.includes(d.vkm)) err(`${where}: VKM "${d.vkm}" – na modelach tylko fikcyjne oznaczenie posiadacza (${VKM_FIKCYJNE.join(', ')})`);
+    if (w.tara_kg != null && d.tara_kg != null && w.tara_kg !== d.tara_kg) err(`${where}: tara ${d.tara_kg} kg ≠ wagons.json ${w.tara_kg} kg`);
+    if (w.dlugosc_mm != null && d.dlugosc_m != null && Math.round(d.dlugosc_m * 1000) !== w.dlugosc_mm) err(`${where}: długość ${d.dlugosc_m} m ≠ wagons.json ${w.dlugosc_mm} mm`);
+    if (d.tabela && !['karta', 'obliczeniowa'].includes(d.tabela.zrodlo)) err(`${where}.tabela: pole zrodlo musi być "karta" albo "obliczeniowa"`);
+  }
+}
 
 // ---------- wynik ----------
 if (errors.length) {

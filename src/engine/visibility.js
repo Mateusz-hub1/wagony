@@ -4,9 +4,11 @@
 import * as THREE from 'three';
 import { walk } from './dataLoader.js';
 import { Navigator } from './navigator.js';
+import { carrierOf } from './explode.js';
 
 const HOVER = new THREE.Color(0xc4ccd4);  // najechanie: neutralny jasny szary
 const SELECT = new THREE.Color(0xff7a1a); // zaznaczenie: kolor akcentu (pomarańcz sygnałowy)
+const WHITE = new THREE.Color(0xffffff);
 const GHOST_OPACITY = 0.1;      // części poza bieżącym poziomem
 const GHOST_DEEP_OPACITY = 0.04; // to samo, gdy jesteśmy głęboko (np. w zestawie kołowym)
 const GHOST_DARKEN = 0.3;       // przyciemnienie koloru „duchów”
@@ -25,7 +27,8 @@ export function applyVisibility(nav) {
   for (const node of walk(nav.root)) {
     let visible = isNodeVisible(node, nav);
     if (scope && !Navigator.isInside(node, scope)) visible = false;
-    const ghost = !Navigator.isInside(node, nav.focus);
+    // „duch” = poza bieżącym poziomem; poziom z flagą bez_duchow (oznakowanie) zostawia wagon pełny
+    const ghost = !Navigator.isInside(node, nav.focus) && !nav.focus.bezDuchow;
     const removing = anyUp(node, (n) => n.removed && !n.object.userData.opens);
     for (const m of node.meshes) {
       m.visible = visible;
@@ -42,6 +45,9 @@ function isNodeVisible(node, nav) {
   // (część otwierana obrotem, np. klapa, zostaje widoczna)
   if (anyUp(node, (n) => n.removed && !n.object.userData.opens && n.object.userData.curR > 0.97)) return false;
   if (nav.isolated && !Navigator.isInside(node, nav.isolated)) return false;
+  // znak namalowany na części (param.nosnik) znika razem z nią (ukryta, zdjęta)
+  const c = carrierOf(node, nav.root);
+  if (c && (anyUp(c, (n) => n.hidden) || anyUp(c, (n) => n.removed && !n.object.userData.opens && n.object.userData.curR > 0.97))) return false;
   return true;
 }
 
@@ -78,10 +84,14 @@ export function applyHighlight(nav) {
   for (const node of walk(nav.root)) {
     for (const m of node.meshes) {
       if (!m.material.emissive) continue;
+      // znak oznakowania: przywrócenie koloru (biały albo przyciemniony „duch” – setGhost)
+      if (m.material.userData?.decal && !m.userData.ghost) m.material.color.copy(m.userData.baseColor ?? WHITE);
       m.material.emissive.setRGB(0, 0, 0);
       m.material.emissiveIntensity = 1;
     }
   }
+  // tryb „Oznakowanie”: wszystkie znaki lekko w kolorze akcentu
+  for (const n of nav.highlightSet ?? []) paint(n, SELECT, 0.16);
   paint(nav.selected, SELECT, 0.35);
   if (nav.hovered && nav.hovered !== nav.selected) paint(nav.hovered, HOVER, 0.22);
 }
@@ -91,6 +101,8 @@ function paint(node, color, intensity) {
   for (const n of walk(node)) {
     for (const m of n.meshes) {
       if (!m.material.emissive || m.userData.ghost) continue;
+      // znaki oznakowania: białe napisy nie pokażą świecenia – barwimy sam napis w stronę koloru wyróżnienia
+      if (m.material.userData?.decal) { m.material.color.lerp(color, Math.min(1, intensity * 2.4)); continue; }
       m.material.emissive.copy(color).multiplyScalar(intensity);
     }
   }

@@ -2,6 +2,9 @@
 // Położenie części = położenie bazowe + explode × (stopień rozłożenia rodzica)
 //                                      + remove  × (stopień zdjęcia)
 // Obrót części     = obrót bazowy + removeRot × (stopień zdjęcia / otwarcia)
+// Część z param.nosnik (np. znak oznakowania namalowany na ścianie) przesuwa się dodatkowo
+// razem z częścią-nośnikiem (np. "pudlo/sciana_boczna_1"), żeby po rozłożeniu wagonu nie wisiała w powietrzu.
+import * as THREE from 'three';
 import { walk } from './dataLoader.js';
 
 const SPEED = 5; // im większe, tym szybciej (wykładnicze dochodzenie do celu)
@@ -28,6 +31,7 @@ export class Animator {
       o.position.copy(u.basePos)
         .addScaledVector(u.explode, u.curE)
         .addScaledVector(u.remove, u.curR);
+      addCarrierOffset(n, this.root, o.position);
       if (u.removeRot) setOpenRotation(o, u.curR);
     }
     return removalChanged;
@@ -54,4 +58,37 @@ function approach(cur, target, k) {
 export function setOpenRotation(o, t) {
   const b = o.userData.baseRot, r = o.userData.removeRot;
   o.rotation.set(b.x + r.x * t, b.y + r.y * t, b.z + r.z * t, b.order);
+}
+
+// ---------- Nośnik (param.nosnik) ----------
+
+// Część-nośnik dla węzła (ścieżka względem wagonu, np. "ostoja/ostojnica_1"); null, gdy brak
+export function carrierOf(node, root) {
+  if (node._carrier !== undefined) return node._carrier;
+  const p = node.param?.nosnik;
+  let found = null;
+  if (p) {
+    const full = `${root.path}/${p}`;
+    for (const n of walk(root)) if (n.path === full) { found = n; break; }
+    if (!found) console.warn(`[model] Brak nośnika "${p}" dla ${node.path}`);
+  }
+  node._carrier = found;
+  return found;
+}
+
+// Dodaje do pozycji węzła bieżące przesunięcie nośnika i jego przodków (rozłożenie / zdjęcie).
+// Nośnik musi być wcześniej w drzewie (jest już przeliczony w tej klatce).
+const tmp = new THREE.Vector3();
+export function addCarrierOffset(node, root, pos) {
+  const c = carrierOf(node, root);
+  if (!c) return;
+  for (let n = c; n && n.parent; n = n.parent) {
+    // przodkowie wspólni ze znakiem przesuwają już sam znak – ich nie liczymy
+    if (isAncestor(n, node)) break;
+    pos.add(tmp.copy(n.object.position).sub(n.object.userData.basePos));
+  }
+}
+function isAncestor(a, node) {
+  for (let n = node.parent; n; n = n.parent) if (n === a) return true;
+  return false;
 }

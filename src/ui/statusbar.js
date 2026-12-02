@@ -3,7 +3,7 @@ import { displayName, walk } from '../engine/dataLoader.js';
 import { esc } from './tree.js';
 import { iconHTML } from './icons.js';
 
-const HELP = 'Mysz: lewy – obrót, prawy – przesuwanie, kółko – przybliżanie, klik – zaznacz, dwuklik – rozłóż. Klawisze: F – szukaj, Esc – poziom wyżej, E – rozłóż, C – złóż, H – ukryj, I – tylko ta, A – pokaż wszystko, X – zdejmij, R – reset.';
+const HELP = 'Mysz: lewy – obrót, prawy – przesuwanie, kółko – przybliżanie, klik – zaznacz, dwuklik – rozłóż. Klawisze: F – szukaj, Esc – poziom wyżej, E – rozłóż, C – złóż, H – ukryj, I – tylko ta, A – pokaż wszystko, X – zdejmij, O – oznakowanie, R – reset.';
 
 export class StatusBar {
   constructor(el, seria, root) {
@@ -20,6 +20,7 @@ export class StatusBar {
       if (n.removed) removed++;
     }
     const modes = [];
+    if (nav.highlightSet) modes.push('Oznakowanie');
     if (isolated) modes.push(`Izolacja: ${displayName(isolated)}`);
     else modes.push(focus.exploded ? 'Rozłożony' : 'Złożony');
     if (hidden) modes.push(`Ukryte: ${hidden}`);

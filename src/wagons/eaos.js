@@ -11,6 +11,7 @@ import { y25Builders } from '../components/y25/index.js';
 import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
 import { underframeBuilders } from '../components/ostoja/index.js';
+import { markingBuilders } from '../components/oznakowanie/index.js';
 
 export const PIVOT_X = 4.5;   // pół rozstawu czopów skrętu (9000 / 2)
 export const HALF_LEN = 6.4;  // lico belki czołowej: (14 040 − 2 × 620 mm długości zderzaka) / 2 – długość zderzaka SZACUNKOWA
@@ -39,6 +40,8 @@ export function buildEaos() {
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
   // hamulec zespolony – budowany w układzie wagonu (parametry w data/eaos.json)
   slot(g, 'hamulec', { explode: [0, 0.1, 0] });
+  // oznakowanie (napisy i znaki) – położenia znaków w data/eaos.json (wspólny moduł src/components/oznakowanie)
+  slot(g, 'oznakowanie', {});
   return g;
 }
 
@@ -335,6 +338,7 @@ export const builders = {
   ...drawGearBuilders,
   ...airBrakeBuilders,
   ...underframeBuilders,
+  ...markingBuilders,
   eaos: buildEaos,
   ostoja_eaos: buildUnderframe,
   pudlo_eaos: buildBody,

@@ -1,8 +1,8 @@
 {
-  "_opis_pol": "dlugosc_mm (ze zderzakami), rozstaw_czopow_mm (Sggrss: czop_przegub_mm – czop wózka skrajnego do osi przegubu), osie, wozki, wysokosc_mm – przepisane z opisów wagonów (data/<seria>.json, tam są źródła); sylwetka – rodzaj schematu na karcie wyboru (src/ui/silhouette.js)",
+  "_opis_pol": "dlugosc_mm (ze zderzakami), rozstaw_czopow_mm (Sggrss: czop_przegub_mm – czop wózka skrajnego do osi przegubu), osie, wozki, tara_kg (masa własna na znaku oznakowania), predkosc_kmh (największa prędkość ładownego wg oznaczenia s/ss), wysokosc_mm – przepisane z opisów wagonów (data/<seria>.json, tam są źródła); sylwetka – rodzaj schematu na karcie wyboru (src/ui/silhouette.js)",
   "wagony": [
     { "id": "eaos",   "seria": "Eaos",   "opis": "Węglarka czteroosiowa na wózkach Y25", "plik": "eaos.json", "modul": "./src/wagons/eaos.js", "aktywny": true,
-      "dlugosc_mm": 14040, "rozstaw_czopow_mm": 9000, "osie": 4, "wozki": "2 × Y25", "sylwetka": "weglarka" },
+      "dlugosc_mm": 14040, "rozstaw_czopow_mm": 9000, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "predkosc_kmh": 100, "sylwetka": "weglarka" },
     { "id": "eanos",  "seria": "Eanos",  "opis": "Węglarka czteroosiowa, długa (15,74 m) na wózkach Y25", "plik": "eanos.json", "modul": "./src/wagons/eanos.js", "aktywny": true,
       "dlugosc_mm": 15740, "rozstaw_czopow_mm": 10700, "osie": 4, "wozki": "2 × Y25", "wysokosc_mm": 3340, "sylwetka": "weglarka" },
     { "id": "fals",   "seria": "Fals",   "opis": "Wagon samowyładowczy z dnem siodłowym i klapami bocznymi", "plik": "fals.json", "modul": "./src/wagons/fals.js", "aktywny": true,
