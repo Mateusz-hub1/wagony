@@ -23,6 +23,7 @@ import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
 import { underframeBuilders } from '../components/ostoja/index.js';
 import { cargoBuilders } from '../components/ladunek/index.js';
+import { markingBuilders } from '../components/oznakowanie/index.js';
 import { cfg as brakeCfg, layout as brakeLayout } from '../components/hamulec/config.js';
 
 export const PIVOT_X = 7.43;    // pół rozstawu czopów skrętu (14 860 / 2, BDŽ Cargo Rgs)
@@ -163,6 +164,11 @@ export function buildRgns() {
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
   // hamulec zespolony – układ elementów przesunięty przez "uklad" w data/rgns.json
   slot(g, 'hamulec', { explode: [0, -0.25, 0] });
+  // oznakowanie (napisy i znaki) – położenia w data/rgns.json (wspólny moduł src/components/oznakowanie).
+  // Znaki boczne na środniku ostojnicy między kieszeniami kłonic (zaczepy kontenerowe są w podłodze,
+  // nad ostojnicą – nie zasłaniają napisów); znak kontrolny na burcie czołowej (lico belki
+  // czołowej zajmują zderzaki, hak i poręcze).
+  slot(g, 'oznakowanie', {});
   return g;
 }
 
@@ -420,8 +426,7 @@ export function buildSoleBar(node) {
     box(0.3, 0.06, 0.04, M.paintDark, { pos: [sx * (PIVOT_X + 0.35), BELLY.yEnd + 0.04, SOLE_Z + 0.02], r: 0.006, parent: g });
     bolts([-0.1, 0.1].map((dx) => ({ pos: [sx * (PIVOT_X + 0.35) + dx, BELLY.yEnd + 0.04, SOLE_Z + 0.04], dir: [0, 0, 1] })), 0.016, M.bolt, { parent: g, stick: 0 });
   }
-  // tabliczka z oznaczeniem (biała ramka napisów) na środniku
-  box(1.2, 0.2, 0.004, M.paintWhite, { pos: [-2.3, 0.95, SOLE_Z + 0.002], r: 0.002, parent: g });
+  // napisy na środniku – osobne części w grupie „oznakowanie” (data/rgns.json)
   return g;
 }
 
@@ -656,8 +661,9 @@ export function buildHandBrakeRgns(node) {
   rod(p0, p1, 0.013, M.steelRaw, { seg: 10, parent: g });
   rod(p1, p2, 0.013, M.steelRaw, { seg: 10, parent: g });
   mesh(new THREE.SphereGeometry(0.02, 10, 8), M.steelRaw, { pos: p1, parent: g });
-  // tabliczka (biała) obok koła na wsporniku
-  box(0.12, 0.08, 0.004, M.paintWhite, { pos: [x + 0.13, y + 0.12, SOLE_Z + 0.003], r: 0.002, parent: g });
+  // tabliczka (biała) obok koła, na środniku ostojnicy – na niej znak hamulca ręcznego
+  // (oznakowanie/hamulec_reczny); położenie SZACUNKOWE
+  box(0.13, 0.13, 0.004, M.paintWhite, { pos: [x + 0.32, 0.92, SOLE_Z + 0.003], r: 0.002, parent: g });
   return g;
 }
 
@@ -668,6 +674,7 @@ export const builders = {
   ...airBrakeBuilders,
   ...underframeBuilders,
   ...cargoBuilders,
+  ...markingBuilders,
   hamulec_reczny: buildHandBrakeRgns, // zastępuje wspólny (koło przy ostojnicy, obsługa z ziemi)
   rgns: buildRgns,
   nadwozie_rgns: buildBody,
