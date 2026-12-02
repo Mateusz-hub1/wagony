@@ -71,11 +71,16 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Wikipedia – UIC classification of goods wagons (znaczenie liter E, F, a, o, s, n, l): https://en.wikipedia.org/wiki/UIC_classification_of_goods_wagons",
-        "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf"
+        "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
+        "DB Cargo Romania – katalog wagonów (wagon catalog), Fals 175, s. 6: granice obciążenia (wiersz S: A/B1 35,0 / B2 47,0 / C2 51,5 / C3/C4 55,0 t, ★★), tara 24 700 kg, hamulec KE-GP – dane na znakach oznakowania: https://ro.dbcargo.com/resource/blob/5568470/f66cbf8075b69ea48aab07daedf16074/wagon-catalog-pdf-en-ro-data.pdf"
       ],
       "do_sprawdzenia": [
         "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: znaczenie liter wzięte z Wikipedii (bez numeru karty UIC) – potwierdzić w UIC 438-2 / TSI WAG"
+        "przepisy: znaczenie liter wzięte z Wikipedii (bez numeru karty UIC) – potwierdzić w UIC 438-2 / TSI WAG",
+        "Oznakowanie: numer 31 51 6650 103-3, VKM XATL, kod zakładu XA 01 i daty – fikcyjne; wstawki LL przyjęte jak w Eaos (źródło nie podaje rodzaju wstawek)",
+        "Oznakowanie: tabela obciążeń i tara 24 700 kg z karty DB Cargo Romania Fals 175 (tara średnia – prawdziwy wagon ma własną tarę z ważenia); karta RCG Fals 6650/6652 dotyczy innego wagonu (14,40 m, 25,0 t, s: A 39,0 / B 47,0 / C 55,0 t) – nie użyta",
+        "Oznakowanie: napisy boczne (numer, tabela obciążeń, tara, długość, etykieta K, raster utrzymania, hamulec, obwodzina) umieszczone na klapach wyładowczych – w modelu to jedyne płaskie, pionowe pola poniżej 2 m (ostojnicę zasłania wał zamków klap, ściany czołowe są pochyłe); na zdjęciach w kartach RCG napisy też są na lewej klapie. Po otwarciu klapy znak nie obraca się razem z nią (nośnik przenosi tylko przesunięcie) – rozmieszczenie SZACUNKOWE, sprawdzić na wagonie",
+        "Oznakowanie: znak kontrolny i znak hamulca ręcznego na licu belki czołowej (między hakiem a zderzakiem, ściany czołowe są pochyłe), numery zestawów i znaki podnoszenia na ostojnicy pod wałem klap (zmniejszone do 70–85 mm) – położenia SZACUNKOWE; znak sieci trakcyjnej przy drabince w słupku środkowym (szczeble powyżej 2 m)"
       ],
       "status": "zweryfikowane"
     },
@@ -794,6 +799,653 @@
             ]
           }
         }
+      },
+      {
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
+        "param": {
+          "dane": {
+            "evn": "315166501033",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Fals",
+            "tara_kg": 24700,
+            "dlugosc_m": 11.95,
+            "tabela": {
+              "kolumny": [
+                "A/B1",
+                "B2",
+                "C2",
+                "C3/C4"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "35,0",
+                  "47,0",
+                  "51,5",
+                  "55,0"
+                ]
+              ],
+              "gwiazdki": "**",
+              "zrodlo": "karta"
+            },
+            "hamulec": {
+              "rodzaj": "KE-GP",
+              "wstawki": "LL"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -3.6775,
+                1.855,
+                1.463
+              ],
+              "kierunek": "+z",
+              "wym": [
+                1.05,
+                0.27
+              ],
+              "uklad": "poziomy",
+              "nosnik": "pudlo/sciana_boczna_1/klapa_2"
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -2.585,
+                1.855,
+                1.463
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.8,
+                0.27
+              ],
+              "nosnik": "pudlo/sciana_boczna_1/klapa_2"
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.9,
+                1.855,
+                1.463
+              ],
+              "kierunek": "+z",
+              "etykieta": "K",
+              "nosnik": "pudlo/sciana_boczna_1/klapa_2"
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -3.6775,
+                1.53,
+                1.463
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1/klapa_2"
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -3.6775,
+                1.34,
+                1.463
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1/klapa_2"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -0.76,
+                1.435,
+                1.463
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1/klapa_2"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                0.55,
+                1.435,
+                1.463
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1/klapa_1"
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                0.95,
+                1.435,
+                1.463
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1/klapa_1"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                2.22,
+                1.435,
+                1.463
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1/klapa_1"
+            }
+          },
+          {
+            "id": "siec_1",
+            "ref": "components/oznakowanie.json#siec",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                0.0,
+                2.05,
+                1.465
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.12,
+                0.108
+              ],
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, koniec 1",
+            "param": {
+              "pos": [
+                3.29,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, koniec 2",
+            "param": {
+              "pos": [
+                -3.29,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 1",
+            "param": {
+              "pos": [
+                4.1,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 1,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 2",
+            "param": {
+              "pos": [
+                2.3,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 2,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 3",
+            "param": {
+              "pos": [
+                -2.3,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 3,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 4",
+            "param": {
+              "pos": [
+                -4.1,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 4,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                3.6775,
+                1.855,
+                -1.463
+              ],
+              "kierunek": "-z",
+              "wym": [
+                1.05,
+                0.27
+              ],
+              "uklad": "poziomy",
+              "nosnik": "pudlo/sciana_boczna_2/klapa_2"
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                2.585,
+                1.855,
+                -1.463
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.8,
+                0.27
+              ],
+              "nosnik": "pudlo/sciana_boczna_2/klapa_2"
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.9,
+                1.855,
+                -1.463
+              ],
+              "kierunek": "-z",
+              "etykieta": "K",
+              "nosnik": "pudlo/sciana_boczna_2/klapa_2"
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                3.6775,
+                1.53,
+                -1.463
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2/klapa_2"
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                3.6775,
+                1.34,
+                -1.463
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2/klapa_2"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                0.76,
+                1.435,
+                -1.463
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2/klapa_2"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -0.55,
+                1.435,
+                -1.463
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2/klapa_1"
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -0.95,
+                1.435,
+                -1.463
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2/klapa_1"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -2.22,
+                1.435,
+                -1.463
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2/klapa_1"
+            }
+          },
+          {
+            "id": "siec_2",
+            "ref": "components/oznakowanie.json#siec",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -0.0,
+                2.05,
+                -1.465
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.12,
+                0.108
+              ],
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, koniec 1",
+            "param": {
+              "pos": [
+                3.29,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, koniec 2",
+            "param": {
+              "pos": [
+                -3.29,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 1",
+            "param": {
+              "pos": [
+                4.1,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 1,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 2",
+            "param": {
+              "pos": [
+                2.3,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 2,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 3",
+            "param": {
+              "pos": [
+                -2.3,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 3,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 4",
+            "param": {
+              "pos": [
+                -4.1,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 4,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "przestawiacz",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -0.25,
+                0.94,
+                1.404
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 1",
+            "param": {
+              "pos": [
+                5.338,
+                1.03,
+                0.4
+              ],
+              "kierunek": "+x",
+              "nosnik": "ostoja/belka_czolowa_1"
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 2",
+            "param": {
+              "pos": [
+                -5.338,
+                1.03,
+                -0.27
+              ],
+              "kierunek": "-x",
+              "wym": [
+                0.24,
+                0.18
+              ],
+              "nosnik": "ostoja/belka_czolowa_2"
+            }
+          },
+          {
+            "id": "hamulec_reczny",
+            "ref": "components/oznakowanie.json#hamulec_reczny",
+            "dopisek": "czoło 2",
+            "param": {
+              "pos": [
+                -5.338,
+                1.03,
+                -0.53
+              ],
+              "kierunek": "-x",
+              "wym": [
+                0.18,
+                0.18
+              ],
+              "nosnik": "ostoja/belka_czolowa_2"
+            }
+          }
+        ]
       }
     ]
   }
