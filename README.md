@@ -30,7 +30,7 @@ Strona jest przeznaczona dla pracowników biurowych serwisu naprawy wagonów –
 | Rgns | platforma z kłonicami obrotowymi, burtami czołowymi i zaczepami do kontenerów |
 | Sgnss | platforma szkieletowa do kontenerów i nadwozi wymiennych 60 stóp, do 120 km/h |
 
-Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony, przegub, układ wyładunku, uchylna ściana czołowa) są zbudowane raz i użyte we wszystkich wagonach.
+Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony, przegub, układ wyładunku, uchylna ściana czołowa, oznakowanie) są zbudowane raz i użyte we wszystkich wagonach.
 
 ## Funkcje
 
@@ -41,6 +41,8 @@ Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zes
 - drzewo części w bocznym panelu, zsynchronizowane z widokiem 3D,
 - ukrywanie części i „Tylko ta”, zdejmowanie elementów (np. pokrywy maźnicy, sworznia przegubu) i otwieranie klap,
 - **wyszukiwarka części** w pasku górnym (klawisz F): po nazwie polskiej, angielskiej i ID, także bez polskich znaków („maznica”); wybór przechodzi do części,
+- **oznakowanie wagonu** (przycisk „Oznakowanie” albo klawisz O): numer EVN z oznaczeniem kraju i posiadacza, tabela granic obciążenia, tara, długość ze zderzakami, raster utrzymania, znaki hamulca, punkty podnoszenia, numery zestawów kołowych, etykiety GCU i inne – każdy znak to osobna część z opisem (co oznacza, gdzie i jak się go nanosi, przepisy); tryb wyróżnia wszystkie znaki i pokazuje ich listę, kliknięcie ustawia kamerę na wprost znaku. Numery, posiadacz (`PL-XATL`), kody zakładów i daty na modelach są fikcyjne (napis WZÓR),
+- **dekoder numeru wagonu** (przycisk # w pasku górnym, na ekranie wyboru i „Rozpisz ten numer” w karcie znaku): 12 cyfr EVN rozpisanych wg TSI / UIC 438 (interoperacyjność, kraj, kategoria i litery serii z tabel ERA, numer kolejny) i sprawdzenie cyfry kontrolnej; liczone tylko w przeglądarce, nic nie jest wysyłane,
 - **link do części**: adres strony pokazuje bieżącą część, np. `#eaos/wozek_1/zestaw_1/maznica_1`, a przycisk „Kopiuj link” w karcie kopiuje go do schowka; stare linki (`#eaos`) działają,
 - motyw ciemny (domyślny) albo jasny – przycisk ◐ w pasku górnym, wybór jest zapamiętany,
 - pasek statusu: wagon, zaznaczona część, liczba części, tryb (złożony / rozłożony / izolacja / ukryte),
@@ -57,6 +59,7 @@ Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zes
 | I | pokaż tylko zaznaczoną część |
 | A | pokaż wszystko |
 | X | zdejmij / załóż (otwórz / zamknij) |
+| O | tryb „Oznakowanie” (lista znaków) |
 | R | reset widoku |
 
 ## Uruchomienie lokalne
@@ -77,7 +80,7 @@ Przed commitem (i automatycznie w GitHub Actions przy każdym pushu i pull reque
 node tools/check-data.mjs
 ```
 
-Skrypt (Node 22 lub nowszy, bez instalowania pakietów i bez przeglądarki) sprawdza: poprawność wszystkich plików JSON, odwołania `ref` i `opis_wspolny`, id części (tylko `a-z`, `0-9`, `_`, bez polskich znaków), zgodność drzewa części z builderami 3D (każda część ma builder, gniazda buildera = id dzieci), brak ścieżek zaczynających się od `/`, skrót importmapy w Content-Security-Policy, brak atrybutów `style="..."` w `index.html`, istnienie każdej użytej ikony w `assets/icons.svg` oraz rodzaj sylwetki wagonu w `data/wagons.json`.
+Skrypt (Node 22 lub nowszy, bez instalowania pakietów i bez przeglądarki) sprawdza: poprawność wszystkich plików JSON, odwołania `ref` i `opis_wspolny`, id części (tylko `a-z`, `0-9`, `_`, bez polskich znaków), zgodność drzewa części z builderami 3D (każda część ma builder, gniazda buildera = id dzieci), brak ścieżek zaczynających się od `/`, skrót importmapy w Content-Security-Policy, brak atrybutów `style="..."` w `index.html`, istnienie każdej użytej ikony w `assets/icons.svg`, rodzaj sylwetki wagonu w `data/wagons.json` oraz oznakowanie: numer EVN z poprawną cyfrą kontrolną i ten sam na wszystkich znakach wagonu, fikcyjny posiadacz, tara i długość zgodne z `data/wagons.json`, istnienie części-nośnika każdego znaku.
 
 Status opisów: plakietka „zweryfikowane” jest widoczna (na karcie części i w wynikach wyszukiwania) tylko przy statusie `"zweryfikowane"`; przy innym statusie nic się nie wyświetla. Po sprawdzeniu opisów całej serii:
 
@@ -95,7 +98,8 @@ zmienia status wszystkich opisów w pliku (także w `nadpisz`) na „zweryfikowa
 - `src/engine/` – silnik widoku 3D (wczytywanie danych, nawigacja, rozkładanie, kostka orientacji),
 - `src/ui/` – interfejs: drzewo, karta części, pasek narzędzi i statusu, wyszukiwarka, motyw, sylwetki wagonów na ekranie wyboru,
 - `css/style.css` – wygląd (kolory obu motywów jako zmienne na początku pliku), `assets/icons.svg` – ikony,
-- `src/components/` – wspólne podzespoły 3D, `src/wagons/` – poszczególne wagony,
+- `src/components/` – wspólne podzespoły 3D (w tym `oznakowanie/` – znaki rysowane na canvas), `src/wagons/` – poszczególne wagony,
+- `src/lib/evn.js` – obliczenia numeru EVN (cyfra kontrolna, rozpisanie cyfr), tabele kodów w `data/components/evn_kody.json`,
 - `data/` – opisy części w plikach JSON (drzewo części z polem `children`); `data/components/` – opisy wspólnych podzespołów.
 
 Treść opisów jest oddzielona od kodu 3D, więc opisy można poprawiać bez zmian w kodzie.
