@@ -1,5 +1,5 @@
 // Autorstwo: stopka na ekranie wyboru i okno „O projekcie” (przycisk ⓘ w pasku górnym,
-// na telefonie także w menu ☰). Dane z data/wersja.json: autor, data powstania, repozytorium.
+// na telefonie także w menu ☰). Dane z data/wersja.json: autor, data powstania.
 // Pole "wersja" (data ostatniego commita) dopisuje tylko publikacja w GitHub Actions
 // (.github/workflows/publikacja.yml) – lokalnie go nie ma i strona pokazuje „wersja robocza”.
 // Tekst z JSON wstawiany przez textContent (bez HTML).
@@ -57,9 +57,6 @@ async function fill() {
   $('#about-autor').textContent = w.autor;
   $('#about-powstanie').textContent = plDate(w.powstanie);
   $('#about-wersja').textContent = w.wersja ? plDate(w.wersja) : 'wersja robocza';
-  const a = $('#about-repo');
-  a.href = w.repozytorium;
-  a.textContent = w.repozytorium.replace(/^https:\/\//, '');
   $('#about-copy').textContent = `© ${lata} ${w.autor}. Wszelkie prawa zastrzeżone.`;
 }
 fill();

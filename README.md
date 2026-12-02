@@ -76,7 +76,7 @@ Lokalnie stopka i okno „O projekcie” pokazują „wersja robocza” – dat�
 
 ## Publikacja
 
-Strona jest publikowana na GitHub Pages przez GitHub Actions (`.github/workflows/publikacja.yml`, źródło Pages w ustawieniach repozytorium: „GitHub Actions”) przy każdym pushu na `main`. Workflow najpierw uruchamia `node tools/check-data.mjs`, potem dopisuje do `data/wersja.json` pole `wersja` z datą ostatniego commita i publikuje katalog. W repozytorium `data/wersja.json` ma tylko autora, datę powstania i adres repozytorium – pola `wersja` nie wpisuje się ręcznie (check-data to sprawdza).
+Strona jest publikowana na GitHub Pages przez GitHub Actions (`.github/workflows/publikacja.yml`, źródło Pages w ustawieniach repozytorium: „GitHub Actions”) przy każdym pushu na `main`. Workflow najpierw uruchamia `node tools/check-data.mjs`, potem dopisuje do `data/wersja.json` pole `wersja` z datą ostatniego commita i publikuje katalog. W repozytorium `data/wersja.json` ma tylko autora i datę powstania – pola `wersja` nie wpisuje się ręcznie (check-data to sprawdza).
 
 ## Sprawdzenie danych
 
