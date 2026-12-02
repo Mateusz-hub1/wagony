@@ -18,6 +18,7 @@ import { BUFFER_LEN } from '../components/ciegla_zderzaki/buffer.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
 import { cfg, layout } from '../components/hamulec/config.js';
 import { underframeBuilders } from '../components/ostoja/index.js';
+import { markingBuilders } from '../components/oznakowanie/index.js';
 import { bodyBuilders } from '../components/pudlo/index.js';
 
 export const PIVOT_X = 4.5;                    // pół rozstawu czopów skrętu (9 000 / 2)
@@ -63,6 +64,11 @@ export function buildEas() {
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
   // hamulec zespolony – budowany w układzie wagonu (parametry w data/eas.json)
   slot(g, 'hamulec', { explode: [0, 0.1, 0] });
+  // oznakowanie (napisy i znaki) – położenia znaków w data/eas.json (wspólny moduł src/components/oznakowanie)
+  //   znaki na bokach: na płaskich polach poszycia między słupkami (pola liczone z PANELS / panelPosts),
+  //   znak kontrolny na klapie czołowej (między żebrami), znak hamulca ręcznego obok kół przy ostojnicy;
+  //   położenia SZACUNKOWE
+  slot(g, 'oznakowanie', {});
   return g;
 }
 
@@ -400,6 +406,7 @@ export const builders = {
   ...drawGearBuilders,
   ...airBrakeBuilders,
   ...underframeBuilders,
+  ...markingBuilders,
   ...bodyBuilders,
   hamulec_reczny: buildSideHandBrake, // wersja z kołami po bokach (zamiast koła na ścianie czołowej)
   eas: buildEas,
