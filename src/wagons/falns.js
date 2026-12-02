@@ -22,6 +22,7 @@ import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
 import { underframeBuilders, buildPlatform } from '../components/ostoja/index.js';
 import { buildActuator, buildControlValve, buildControlPipes } from '../components/wyladunek/index.js';
+import { markingBuilders } from '../components/oznakowanie/index.js';
 
 export const PIVOT_X = 3.75;   // pół rozstawu czopów skrętu (7 500 / 2, RCG 6636)
 export const HALF_LEN = 5.65;  // lico belki czołowej: 3 750 + 1 900 (RCG 6636)
@@ -115,6 +116,9 @@ export function buildFalns() {
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.4, 0, 0] });
   // hamulec zespolony – układ elementów przesunięty przez "uklad" w data/falns.json
   slot(g, 'hamulec', { explode: [0, -0.1, 0] });
+  // oznakowanie (napisy i znaki) – położenia znaków w data/falns.json (wspólny moduł src/components/oznakowanie).
+  // Napisy boczne są na klapach (jedyne płaskie, pionowe pola poniżej 2 m), małe znaki – na ostojnicy pod wałem klap.
+  slot(g, 'oznakowanie', {});
   return g;
 }
 
@@ -694,6 +698,7 @@ export const builders = {
   ...drawGearBuilders,
   ...airBrakeBuilders,
   ...underframeBuilders,
+  ...markingBuilders,
   falns: buildFalns,
   pudlo_falns: buildBody,
   lej_falns: buildHopper,
