@@ -31,8 +31,8 @@ export class Animator {
       o.position.copy(u.basePos)
         .addScaledVector(u.explode, u.curE)
         .addScaledVector(u.remove, u.curR);
-      addCarrierOffset(n, this.root, o.position);
       if (u.removeRot) setOpenRotation(o, u.curR);
+      applyCarrier(n, this.root, o);
     }
     return removalChanged;
   }
@@ -76,17 +76,36 @@ export function carrierOf(node, root) {
   return found;
 }
 
-// Dodaje do pozycji węzła bieżące przesunięcie nośnika i jego przodków (rozłożenie / zdjęcie).
+// Znak „jedzie” razem z nośnikiem: bieżące położenie i obrót nośnika względem jego położenia bazowego
+// (rozłożenie, zdjęcie, otwarcie klapy) są nakładane na znak. Liczone w układzie wspólnego przodka,
+// więc działa też dla obróconych zespołów (np. drugi człon, otwierana klapa).
 // Nośnik musi być wcześniej w drzewie (jest już przeliczony w tej klatce).
-const tmp = new THREE.Vector3();
-export function addCarrierOffset(node, root, pos) {
+const mNow = new THREE.Matrix4(), mBase = new THREE.Matrix4(), mTmp = new THREE.Matrix4(), mObj = new THREE.Matrix4();
+const qTmp = new THREE.Quaternion(), vScale = new THREE.Vector3(), eTmp = new THREE.Euler();
+export function applyCarrier(node, root, obj) {
   const c = carrierOf(node, root);
   if (!c) return;
-  for (let n = c; n && n.parent; n = n.parent) {
-    // przodkowie wspólni ze znakiem przesuwają już sam znak – ich nie liczymy
-    if (isAncestor(n, node)) break;
-    pos.add(tmp.copy(n.object.position).sub(n.object.userData.basePos));
+  // obrót znaku od nowa z położenia bazowego (inaczej narastałby z klatki na klatkę)
+  const u0 = obj.userData;
+  if (u0?.baseRot && !u0.removeRot) obj.rotation.copy(u0.baseRot);
+  // macierze nośnika: bieżąca i bazowa, od pierwszego przodka niewspólnego ze znakiem w dół
+  mNow.identity(); mBase.identity();
+  for (let n = c; n && n.parent && !isAncestor(n, node); n = n.parent) {
+    const o = n.object, u = o.userData;
+    mNow.premultiply(mTmp.compose(o.position, o.quaternion, vScale.set(1, 1, 1)));
+    qTmp.setFromEuler(u.baseRot ?? eTmp.set(0, 0, 0));
+    mBase.premultiply(mTmp.compose(u.basePos ?? o.position, qTmp, vScale.set(1, 1, 1)));
   }
+  // zmiana = bieżąca × odwrotność bazowej, nałożona na własne położenie znaku
+  mNow.multiply(mBase.invert());
+  mObj.compose(obj.position, obj.quaternion, vScale.set(1, 1, 1)).premultiply(mNow);
+  mObj.decompose(obj.position, obj.quaternion, vScale);
+}
+// Zgodność wstecz: tylko przesunięcie (pozycja) – używane przy liczeniu pudełka kamery
+export function addCarrierOffset(node, root, pos) {
+  const o = { position: pos.clone(), quaternion: new THREE.Quaternion() };
+  applyCarrier(node, root, o);
+  pos.copy(o.position);
 }
 function isAncestor(a, node) {
   for (let n = node.parent; n; n = n.parent) if (n === a) return true;

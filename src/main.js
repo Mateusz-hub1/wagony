@@ -5,7 +5,7 @@ import { loadWagonList, loadWagonData, walk } from './engine/dataLoader.js';
 import { buildModel, materialize } from './engine/partRegistry.js';
 import { perf, onNarrowChange } from './engine/device.js';
 import { Navigator } from './engine/navigator.js';
-import { Animator, setOpenRotation, addCarrierOffset, carrierOf } from './engine/explode.js';
+import { Animator, setOpenRotation, applyCarrier, carrierOf } from './engine/explode.js';
 import { applyVisibility, applyHighlight } from './engine/visibility.js';
 import { Picker } from './engine/picking.js';
 import { TreeView } from './ui/tree.js';
@@ -445,8 +445,8 @@ function targetBox(node) {
     o.position.copy(u.basePos)
       .addScaledVector(u.explode, n.parent.exploded ? 1 : 0)
       .addScaledVector(u.remove, n.removed ? 1 : 0);
-    addCarrierOffset(n, root, o.position);
     if (u.removeRot) setOpenRotation(o, n.removed ? 1 : 0);
+    applyCarrier(n, root, o);
   }
   root.object.updateMatrixWorld(true);
   const box = new THREE.Box3();
