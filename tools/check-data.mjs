@@ -16,7 +16,7 @@
 //   9. ikony: każda ikona użyta w kodzie (#i-nazwa, icon('nazwa'), iconHTML('nazwa')) jest w assets/icons.svg
 //  10. data/wagons.json: pole "sylwetka" ma znany rodzaj (src/ui/silhouette.js)
 //  11. oznakowanie (param.dane w węźle "oznakowanie"): numer EVN – 12 cyfr z poprawną cyfrą kontrolną,
-//      VKM tylko fikcyjny (lista niżej), tara i długość zgodne z data/wagons.json, tabela obciążeń
+//      wszystkie znaki EVN wagonu z tym samym numerem, VKM tylko fikcyjny (lista niżej), tara i długość zgodne z data/wagons.json, tabela obciążeń
 //      z polem zrodlo ("karta" / "obliczeniowa"), nośnik znaku (param.nosnik) istnieje w drzewie,
 //      każdy opis w data/components/oznakowanie.json ma status
 import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
@@ -282,6 +282,15 @@ console.warn = origWarn;
 // ---------- 11. oznakowanie ----------
 function checkMarkings(w, root, walkFn) {
   const all = [...walkFn(root)];
+  // wszystkie znaki z numerem (znak_evn) pokazują ten sam numer – z najbliższego param.dane.evn w górę drzewa
+  const evns = new Map();
+  for (const n of all.filter((x) => x.typ === 'znak_evn')) {
+    let evn = null;
+    for (let a = n; a; a = a.parent) if (a.param?.dane?.evn != null) { evn = String(a.param.dane.evn); break; }
+    if (evn == null) err(`[${w.id}] ${n.path}: znak EVN bez numeru (param.dane.evn w grupie oznakowanie)`);
+    else evns.set(evn, [...(evns.get(evn) ?? []), n.id]);
+  }
+  if (evns.size > 1) err(`[${w.id}] znaki EVN z różnymi numerami: ${[...evns].map(([e, ids]) => `${e} (${ids.join(', ')})`).join('; ')}`);
   for (const n of all) {
     // nośnik znaku: ścieżka części względem wagonu
     const nos = n.param?.nosnik;

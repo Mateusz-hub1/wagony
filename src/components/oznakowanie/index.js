@@ -17,8 +17,11 @@ import { formatEVN, digitsOf } from '../../lib/evn.js';
 
 const hasDOM = typeof document !== 'undefined' && typeof document.createElement === 'function';
 
-const PPM = 700;        // pikseli tekstury na metr znaku
-const MAX_PX = 1024;    // największy bok tekstury
+// Rozdzielczość tekstury: dłuższy bok znaku = MAX_PX pikseli (komputer 1024, telefon 512 – mniej pamięci).
+// Bez importu src/engine/device.js, bo moduł jest też wczytywany w Node (tools/check-data.mjs).
+const PHONE = hasDOM && (/[?&]mobile\b/.test(globalThis.location?.search ?? '')
+  || (!/[?&]desktop\b/.test(globalThis.location?.search ?? '') && globalThis.matchMedia?.('(pointer: coarse)').matches));
+const MAX_PX = PHONE ? 512 : 1024;
 const LIFT = 0.003;     // odsunięcie od powierzchni [m] (żeby znak nie migotał na farbie)
 const FONT = 'Arial, Helvetica, "Helvetica Neue", sans-serif'; // bezszeryfowa (EN 15877-1 pkt 4.1.7)
 
@@ -60,7 +63,7 @@ function decal(name, node, [wm, hm], draw) {
   });
   mat.userData.decal = true; // tekstura własna – zwalniana przy zamknięciu wagonu
   if (hasDOM) {
-    const k = Math.min(PPM, MAX_PX / Math.max(wm, hm));
+    const k = MAX_PX / Math.max(wm, hm); // pikseli na metr znaku
     const c = document.createElement('canvas');
     c.width = Math.max(8, Math.round(wm * k));
     c.height = Math.max(8, Math.round(hm * k));
@@ -70,7 +73,7 @@ function decal(name, node, [wm, hm], draw) {
     draw(ctx, c.width, c.height, k, inheritedParam(node));
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
+    tex.anisotropy = 8; // ostrzejszy napis oglądany pod kątem
     mat.map = tex;
   }
   const m = new THREE.Mesh(geo, mat);
@@ -131,24 +134,31 @@ export function buildEVN(node) {
 
 // Tabela granic obciążenia (raster): nagłówek z kategoriami linii, wiersze prędkości (S, SS, 120)
 export function buildLoadTable(node) {
-  return decal('znak_tabela_obciazen', node, wym(node, [0.62, 0.34]), (ctx, w, h, k, p) => {
+  return decal('znak_tabela_obciazen', node, wym(node, [0.7, 0.34]), (ctx, w, h, k, p) => {
     const t = p.dane?.tabela ?? {};
     const cols = t.kolumny ?? ['A', 'B', 'C', 'D'];
     const rows = t.wiersze ?? [];
     const calc = t.zrodlo === 'obliczeniowa';
     const note = calc ? 1 : 0;
     const n = 1 + Math.max(1, rows.length);
-    const rh = h / (n + note * 0.8), cw = w / (cols.length + 1);
-    const lw = Math.max(2, 0.008 * k);
+    const rh = h / (n + note * 0.8);
+    // kolumna oznaczeń wierszy (S, SS, 120) węższa, pola z masami szersze; miejsce na gwiazdki z prawej
+    const star = t.gwiazdki ? 0.5 : 0;
+    const cw = w / (cols.length + 0.75 + star), c0 = cw * 0.75;
+    const xOf = (j) => c0 + cw * j;      // lewa krawędź kolumny kategorii j
+    const lw = Math.max(2, 0.006 * k);
     ctx.strokeStyle = fg(p); ctx.fillStyle = fg(p); ctx.lineWidth = lw;
-    // linie rastra
-    for (let i = 1; i < n; i++) { ctx.beginPath(); ctx.moveTo(0, rh * i); ctx.lineTo(w, rh * i); ctx.stroke(); }
-    for (let j = 1; j <= cols.length; j++) { ctx.beginPath(); ctx.moveTo(cw * j, 0); ctx.lineTo(cw * j, rh * n); ctx.stroke(); }
-    frame(ctx, 0, 0, w, rh * n, lw, fg(p));
-    const px = rh * 0.6;
-    cols.forEach((c, j) => fitText(ctx, c, cw * (j + 1.5), rh * 0.55, cw * 0.85, px));
-    rows.forEach((r, i) => r.forEach((v, j) => fitText(ctx, String(v), cw * (j + 0.5), rh * (i + 1.55), cw * 0.9, px)));
-    if (t.gwiazdki) fitText(ctx, t.gwiazdki, w - cw * 0.3, rh * 1.55, cw * 0.5, px * 0.7);
+    const gw = xOf(cols.length);          // szerokość rastra
+    for (let i = 1; i < n; i++) { ctx.beginPath(); ctx.moveTo(0, rh * i); ctx.lineTo(gw, rh * i); ctx.stroke(); }
+    for (let j = 0; j < cols.length; j++) { ctx.beginPath(); ctx.moveTo(xOf(j), 0); ctx.lineTo(xOf(j), rh * n); ctx.stroke(); }
+    frame(ctx, 0, 0, gw, rh * n, lw, fg(p));
+    const px = rh * 0.62, pad = 0.76; // tekst zajmuje najwyżej 76 % szerokości pola – liczby nie stykają się z liniami
+    cols.forEach((c, j) => fitText(ctx, c, xOf(j) + cw / 2, rh * 0.55, cw * pad, px));
+    rows.forEach((r, i) => r.forEach((v, j) => {
+      if (j === 0) fitText(ctx, String(v), c0 / 2, rh * (i + 1.55), c0 * 0.8, px);
+      else fitText(ctx, String(v), xOf(j - 1) + cw / 2, rh * (i + 1.55), cw * pad, px);
+    }));
+    if (t.gwiazdki) fitText(ctx, t.gwiazdki, gw + (w - gw) / 2, rh * 1.55, (w - gw) * 0.9, px * 0.8);
     if (calc) fitText(ctx, 'wartości przykładowe, obliczeniowe', w / 2, rh * (n + 0.4), w * 0.95, rh * 0.42, 400);
   });
 }
@@ -184,17 +194,17 @@ export function buildLength(node) {
 
 // Pole utrzymania (raster rewizji): okres ważności | kod zakładu | data | dopisek właściciela
 export function buildMaintenance(node) {
-  return decal('znak_utrzymanie', node, wym(node, [0.62, 0.17]), (ctx, w, h, k, p) => {
+  return decal('znak_utrzymanie', node, wym(node, [0.72, 0.2]), (ctx, w, h, k, p) => {
     const u = p.dane?.utrzymanie ?? {};
     const c = fg(p), lw = Math.max(2, 0.008 * k);
     ctx.fillStyle = c;
-    const parts = [0.16, 0.3, 0.34, 0.2]; // szerokości pól (SZACUNKOWE)
+    const parts = [0.13, 0.29, 0.38, 0.2]; // szerokości pól (SZACUNKOWE)
     let x = 0;
     const vals = [u.okres ?? '', u.zaklad ?? '', u.data ?? '', u.dopisek ?? ''];
     parts.forEach((f, i) => {
       const cw = w * f;
       frame(ctx, x, 0, cw + (i < 3 ? lw : 0), h, lw, c);
-      fitText(ctx, String(vals[i]), x + cw / 2, h * 0.55, cw * 0.86, h * 0.55);
+      fitText(ctx, String(vals[i]), x + cw / 2, h * 0.55, cw * 0.8, h * 0.62);
       x += cw;
     });
   });
@@ -206,8 +216,8 @@ export function buildNextDue(node) {
     const u = p.dane?.utrzymanie ?? {};
     ctx.fillStyle = fg(p);
     frame(ctx, 0, 0, w, h, Math.max(2, 0.008 * k), fg(p));
-    fitText(ctx, u.nastepna_etykieta ?? 'NASTĘPNA', w / 2, h * 0.3, w * 0.88, h * 0.26);
-    fitText(ctx, u.nastepna ?? '', w / 2, h * 0.68, w * 0.88, h * 0.4);
+    fitText(ctx, u.nastepna_etykieta ?? 'NASTĘPNA', w / 2, h * 0.28, w * 0.84, h * 0.24);
+    fitText(ctx, u.nastepna ?? '', w / 2, h * 0.68, w * 0.84, h * 0.44);
   });
 }
 
