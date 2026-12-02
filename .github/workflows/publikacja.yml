@@ -1,0 +1,57 @@
+# Publikacja strony na GitHub Pages (źródło Pages: „GitHub Actions”) przy każdym pushu na main.
+# Przed publikacją dopisuje do data/wersja.json pole "wersja" = data ostatniego commita
+# (w repozytorium tego pola nie ma – lokalnie strona pokazuje „wersja robocza”).
+name: Publikacja na GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# tylko uprawnienia potrzebne do publikacji
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# jedna publikacja naraz; rozpoczęta nie jest przerywana
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      # nie publikujemy zepsutych danych
+      - name: Sprawdź dane i buildery
+        run: node tools/check-data.mjs
+      - name: Wpisz datę wersji (data ostatniego commita)
+        run: |
+          DATA=$(git log -1 --format=%cs)
+          node -e '
+            const fs = require("fs");
+            const p = "data/wersja.json";
+            const w = JSON.parse(fs.readFileSync(p, "utf8"));
+            w.wersja = process.argv[1];
+            fs.writeFileSync(p, JSON.stringify(w, null, 2) + "\n");
+            console.log("wersja:", w.wersja);
+          ' "$DATA"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

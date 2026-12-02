@@ -45,6 +45,7 @@
     </div>
     <button id="btn-search" class="btn icon-btn narrow-only" hidden aria-label="Szukaj części"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-search"></use></svg></button>
     <button id="btn-evn" class="btn icon-btn" data-tip="Dekoder numeru wagonu (EVN)" aria-label="Dekoder numeru wagonu"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-hash"></use></svg><span class="lbl wide-only">Numer</span></button>
+    <button id="btn-about" class="btn icon-btn" data-tip="O projekcie" aria-label="O projekcie"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-info"></use></svg></button>
     <button id="btn-theme" class="btn icon-btn" data-tip="Motyw ciemny / jasny" aria-label="Motyw ciemny / jasny"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-theme"></use></svg></button>
   </header>
 
@@ -59,6 +60,8 @@
     <p id="select-loading" class="loading-note">Wczytywanie…</p>
     <div id="wagon-list" class="cards"></div>
     <p class="note">Opracowano na podstawie publicznych źródeł (GCU, karty UIC, normy EN). Wartości graniczne należy potwierdzić w aktualnych przepisach. Sylwetki schematyczne, w jednej skali.</p>
+    <!-- autorstwo i wersja (src/ui/about.js, dane z data/wersja.json) -->
+    <footer id="select-footer" class="mono">Autor: Mateusz Połacik · © 2026</footer>
   </section>
 
   <!-- Ekran 2: przeglądarka 3D -->
@@ -68,6 +71,8 @@
       <div id="tree"></div>
       <!-- uchwyt do poszerzania panelu (przeciągnij myszką) -->
       <div id="tree-resizer" title="Przeciągnij, żeby zmienić szerokość panelu"></div>
+      <!-- tylko telefon: „O projekcie” na dole menu ☰ -->
+      <button id="btn-about-menu" class="btn narrow-only"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-info"></use></svg><span class="lbl">O projekcie</span></button>
     </aside>
 
     <div id="viewport">
@@ -137,6 +142,25 @@
     </div>
   </div>
 
+  <!-- O projekcie: autor, wersja, repozytorium (src/ui/about.js) -->
+  <div id="about-dialog" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="dialog-box">
+      <div class="dialog-head">
+        <h2 id="about-title">O projekcie</h2>
+        <button id="about-close" class="btn icon-btn" aria-label="Zamknij okno"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-close"></use></svg></button>
+      </div>
+      <p>Atlas budowy wagonów towarowych – interaktywna strona do nauki i sprawdzania budowy wagonów towarowych.</p>
+      <table class="about-table">
+        <tr><th>Autor</th><td id="about-autor">Mateusz Połacik</td></tr>
+        <tr><th>Powstanie projektu</th><td id="about-powstanie" class="mono">26.11.2026</td></tr>
+        <tr><th>Wersja</th><td id="about-wersja" class="mono">–</td></tr>
+        <tr><th>Repozytorium</th><td><a id="about-repo" class="mono" href="https://github.com/Mateusz-hub1/wagony" target="_blank" rel="noopener noreferrer">github.com/Mateusz-hub1/wagony</a></td></tr>
+      </table>
+      <p id="about-copy" class="about-copy">© 2026 Mateusz Połacik. Wszelkie prawa zastrzeżone.</p>
+      <p class="note">Biblioteka Three.js (katalog vendor/three) – licencja MIT. Treści opracowane na podstawie publicznych źródeł; numery wagonów na modelach są fikcyjne.</p>
+    </div>
+  </div>
+
   <!-- wspólny dymek podpowiedzi (src/ui/tooltip.js) -->
   <div id="tip" role="tooltip" hidden></div>
 
@@ -144,5 +168,6 @@
   <script type="module" src="./src/ui/resizer.js"></script>
   <script type="module" src="./src/ui/mobile.js"></script>
   <script type="module" src="./src/ui/tooltip.js"></script>
+  <script type="module" src="./src/ui/about.js"></script>
 </body>
 </html>

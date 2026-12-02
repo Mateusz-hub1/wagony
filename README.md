@@ -72,6 +72,12 @@ python3 -m http.server 8000
 
 i w przeglądarce: http://localhost:8000
 
+Lokalnie stopka i okno „O projekcie” pokazują „wersja robocza” – datę wersji wpisuje dopiero publikacja.
+
+## Publikacja
+
+Strona jest publikowana na GitHub Pages przez GitHub Actions (`.github/workflows/publikacja.yml`, źródło Pages w ustawieniach repozytorium: „GitHub Actions”) przy każdym pushu na `main`. Workflow najpierw uruchamia `node tools/check-data.mjs`, potem dopisuje do `data/wersja.json` pole `wersja` z datą ostatniego commita i publikuje katalog. W repozytorium `data/wersja.json` ma tylko autora, datę powstania i adres repozytorium – pola `wersja` nie wpisuje się ręcznie (check-data to sprawdza).
+
 ## Sprawdzenie danych
 
 Przed commitem (i automatycznie w GitHub Actions przy każdym pushu i pull requeście):
@@ -80,7 +86,7 @@ Przed commitem (i automatycznie w GitHub Actions przy każdym pushu i pull reque
 node tools/check-data.mjs
 ```
 
-Skrypt (Node 22 lub nowszy, bez instalowania pakietów i bez przeglądarki) sprawdza: poprawność wszystkich plików JSON, odwołania `ref` i `opis_wspolny`, id części (tylko `a-z`, `0-9`, `_`, bez polskich znaków), zgodność drzewa części z builderami 3D (każda część ma builder, gniazda buildera = id dzieci), brak ścieżek zaczynających się od `/`, skrót importmapy w Content-Security-Policy, brak atrybutów `style="..."` w `index.html`, istnienie każdej użytej ikony w `assets/icons.svg`, rodzaj sylwetki wagonu w `data/wagons.json` oraz oznakowanie: numer EVN z poprawną cyfrą kontrolną i ten sam na wszystkich znakach wagonu, fikcyjny posiadacz, tara i długość zgodne z `data/wagons.json`, istnienie części-nośnika każdego znaku.
+Skrypt (Node 22 lub nowszy, bez instalowania pakietów i bez przeglądarki) sprawdza: poprawność wszystkich plików JSON, odwołania `ref` i `opis_wspolny`, id części (tylko `a-z`, `0-9`, `_`, bez polskich znaków), zgodność drzewa części z builderami 3D (każda część ma builder, gniazda buildera = id dzieci), brak ścieżek zaczynających się od `/`, skrót importmapy w Content-Security-Policy, brak atrybutów `style="..."` w `index.html`, istnienie każdej użytej ikony w `assets/icons.svg`, rodzaj sylwetki wagonu w `data/wagons.json`, pola `data/wersja.json` oraz oznakowanie: numer EVN z poprawną cyfrą kontrolną i ten sam na wszystkich znakach wagonu, fikcyjny posiadacz, tara i długość zgodne z `data/wagons.json`, istnienie części-nośnika każdego znaku, znak hamulca ręcznego zgodny z wariantem hamulca (obsługiwany z ziemi – czerwona ramka).
 
 Status opisów: plakietka „zweryfikowane” jest widoczna (na karcie części i w wynikach wyszukiwania) tylko przy statusie `"zweryfikowane"`; przy innym statusie nic się nie wyświetla. Po sprawdzeniu opisów całej serii:
 
@@ -120,6 +126,6 @@ i wpisać wynik w `script-src` w `index.html` (sprawdzenie w GitHub Actions zgł
 
 Opracowano na podstawie publicznych źródeł (GCU, karty UIC, normy EN). Wartości graniczne należy potwierdzić w aktualnych przepisach. Źródła każdej części są podane w jej opisie. Wymiary, których nie udało się potwierdzić w źródłach, są w modelu szacunkowe.
 
----
+## Autor i licencja
 
-© 2026 Mateusz. Wszelkie prawa zastrzeżone.
+Autor: Mateusz Połacik. © 2026. Wszelkie prawa zastrzeżone – szczegóły w pliku [LICENSE](LICENSE). Biblioteka Three.js (`vendor/three/`) jest na licencji MIT.

@@ -74,7 +74,7 @@ Etapy
 Szkielet strony: wybór wagonu, scena 3D, panel opisu, breadcrumb, wczytywanie JSON.
 Biblioteka wspólna: wózek Y25 (rozłożony do końca, łącznie z maźnicą), urządzenia cięgłowo-zderzakowe, hamulec, z opisami.
 Eaos kompletny jako wzorzec dla pozostałych wagonów.
-Publikacja na GitHub Pages (repo publiczne, Pages z gałęzi main).
+Publikacja na GitHub Pages (repo publiczne): GitHub Actions (.github/workflows/publikacja.yml), źródło Pages „GitHub Actions”, przy każdym pushu na main. Workflow dopisuje do data/wersja.json pole wersja (data ostatniego commita); w repo tego pola nie ma (lokalnie „wersja robocza”).
 Pozostałe serie: można je robić równolegle, każdą w osobnym worktree lub gałęzi. Agent od danej serii zmienia tylko src/wagons/<seria>.js i data/<seria>.json. Zmiany w src/components/ i w silniku robi tylko jedna sesja, żeby uniknąć konfliktów.
 Środowisko
 macOS, przeglądarka Chrome/Safari. Podgląd lokalny: python3 -m http.server 8000.
@@ -86,5 +86,6 @@ Strona będzie publiczna (link), więc nie umieszczaj żadnych danych wewnętrzn
 Wygląd (etap 10)
 
 Styl narzędzia serwisowego: motyw ciemny (domyślny) i jasny, kolory jako zmienne CSS na początku css/style.css (jeden kolor akcentu: pomarańcz sygnałowy), linie 1 px, promień 2–4 px, bez gradientów, rozmyć, cieni dekoracyjnych i emoji. Motyw ustawia src/ui/theme.js (w adresie ?theme=light|dark wymusza motyw). Ikony tylko z assets/icons.svg (helper src/ui/icons.js). Kody, ID i wymiary czcionką monospace.
+Autorstwo: stopka na ekranie wyboru i okno „O projekcie” (ikona i-info w pasku górnym, na telefonie w menu ☰) – src/ui/about.js, dane z data/wersja.json; plik LICENSE (wszelkie prawa zastrzeżone, Three.js na MIT).
 Link do części: #<wagon>/<ścieżka części> (node.path bez nazwy wagonu), np. #eaos/wozek_1/zestaw_1/maznica_1. Zmiana id części w JSON zmienia jej link.
 Ekran wyboru: parametry wagonu (dlugosc_mm, rozstaw_czopow_mm, osie, wozki, wysokosc_mm, sylwetka) w data/wagons.json, tylko z opisów wagonu ze źródłami.

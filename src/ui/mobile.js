@@ -12,6 +12,8 @@ const topbar = document.getElementById('topbar');
 const setTree = (open) => body.classList.toggle('tree-open', open);
 document.getElementById('btn-tree').addEventListener('click', () => setTree(!body.classList.contains('tree-open')));
 document.getElementById('tree-backdrop').addEventListener('click', () => setTree(false));
+// „O projekcie” w menu: okno otwiera src/ui/about.js, tu tylko zamykamy menu
+document.getElementById('btn-about-menu').addEventListener('click', () => setTree(false));
 // dotknięcie wiersza (nie strzałki rozwijania i nie oka) wybiera część i zamyka menu
 document.getElementById('tree').addEventListener('click', (e) => {
   if (!isNarrow()) return;

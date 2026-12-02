@@ -15,6 +15,8 @@
 //   8. bez atrybutów style="..." w index.html (CSP blokuje style inline)
 //   9. ikony: każda ikona użyta w kodzie (#i-nazwa, icon('nazwa'), iconHTML('nazwa')) jest w assets/icons.svg
 //  10. data/wagons.json: pole "sylwetka" ma znany rodzaj (src/ui/silhouette.js)
+//  12. data/wersja.json: pola autor, powstanie (RRRR-MM-DD) i repozytorium (https://...); pola "wersja"
+//      nie wpisujemy ręcznie – dopisuje je publikacja w GitHub Actions (.github/workflows/publikacja.yml)
 //  11. oznakowanie (param.dane w węźle "oznakowanie"): numer EVN – 12 cyfr z poprawną cyfrą kontrolną,
 //      wszystkie znaki EVN wagonu z tym samym numerem, VKM tylko fikcyjny (lista niżej), tara i długość zgodne z data/wagons.json, tabela obciążeń
 //      z polem zrodlo ("karta" / "obliczeniowa"), nośnik znaku (param.nosnik) istnieje w drzewie,
@@ -174,6 +176,18 @@ for (const w of wagons) {
   // 10. rodzaj sylwetki na karcie wyboru
   const SYLWETKI = ['weglarka', 'samowyladowczy', 'platforma', 'platforma_klonice', 'kontenerowa', 'przegubowa'];
   if (w.sylwetka !== undefined && !SYLWETKI.includes(w.sylwetka)) err(`[wagony] ${w.id}: nieznana sylwetka "${w.sylwetka}" (dozwolone: ${SYLWETKI.join(', ')})`);
+}
+
+// ---------- 12. wersja.json ----------
+{
+  const v = data.get('wersja.json');
+  if (!v) err('[wersja] brak pliku data/wersja.json');
+  else {
+    if (typeof v.autor !== 'string' || !v.autor) err('[wersja] data/wersja.json: brak pola "autor"');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v.powstanie ?? '')) err('[wersja] data/wersja.json: pole "powstanie" w formacie RRRR-MM-DD');
+    if (!/^https:\/\//.test(v.repozytorium ?? '')) err('[wersja] data/wersja.json: pole "repozytorium" ma być adresem https://');
+    if ('wersja' in v) err('[wersja] data/wersja.json: pole "wersja" wpisuje tylko publikacja w GitHub Actions – usuń je z repozytorium');
+  }
 }
 
 // ---------- 3. ref i opis_wspolny (wszystkie wystąpienia, także w nieużywanych szablonach) ----------
