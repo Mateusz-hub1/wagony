@@ -527,3 +527,8 @@ html, body { overscroll-behavior: none; }
   #evn-input { font-size: 18px; height: 44px; }
   .select-head { flex-wrap: wrap; }
 }
+
+/* telefon poziomo: lista znaków jako kolumna z lewej (karta opisu jest z prawej) */
+@media (max-height: 520px) and (min-width: 561px) {
+  #markings-panel { right: auto; width: min(260px, 34vw); max-height: calc(100% - 12px); }
+}

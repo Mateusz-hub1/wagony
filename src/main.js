@@ -366,7 +366,7 @@ function pickMarking(node) {
   const dir = node.object.getWorldDirection(new THREE.Vector3());
   dir.y += 0.25;
   const box = targetBox(node);
-  if (!box.isEmpty()) box.expandByScalar(0.6); // małe znaki: trochę otoczenia wokół
+  if (!box.isEmpty()) box.expandByScalar(isNarrow() ? 0.2 : 0.6); // trochę otoczenia wokół (telefon: ciaśniej – mały ekran)
   viewer.flyToBox(box, { dir });
   // telefon: lista zwija się, karta opisu tylko z nazwą – znak ma być widoczny (dotknięcie karty ją rozwija)
   if (isNarrow()) { markings.collapse(); $('#info-panel').dataset.sheet = 'min'; }
