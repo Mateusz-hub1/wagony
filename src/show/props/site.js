@@ -65,3 +65,18 @@ export function buildTrestle({ height = 1.1 } = {}) {
   noPick(g);
   return { object: g };
 }
+
+// Przyrząd do pomiaru profilu koła (szablon z suwakami, bez napisów) – przykładany do obręczy.
+// Początek: punkt przyłożenia na powierzchni tocznej; płytka w płaszczyźnie x–y. Wymiary SZACUNKOWE.
+export function buildProfileGauge() {
+  const g = new THREE.Group();
+  g.name = 'przyrząd_profilu';
+  const alu = M.steelMachined;
+  boxFromTo([-0.02, 0.2], [0, 0.012], [-0.004, 0.004], alu, { r: 0.002, parent: g });        // ramię oparte na powierzchni tocznej
+  boxFromTo([-0.02, -0.008], [-0.06, 0.12], [-0.004, 0.004], alu, { r: 0.002, parent: g });  // ramię przy wewnętrznej powierzchni koła
+  boxFromTo([0.04, 0.06], [-0.03, 0.012], [-0.006, 0.006], P.orange, { r: 0.002, parent: g }); // suwak pomiaru obrzeża
+  boxFromTo([0.12, 0.14], [-0.02, 0.012], [-0.006, 0.006], P.orange, { r: 0.002, parent: g });
+  mesh(rodGeom([0.1, 0.012, 0], [0.1, 0.09, 0], 0.01), P.rubber, { parent: g });                // uchwyt
+  noPick(g);
+  return { object: g };
+}

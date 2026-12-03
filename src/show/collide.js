@@ -39,6 +39,7 @@ export async function checkCollisions({ player, show, viewer }, { step = 0.25, f
   // styki istniejące w modelu (np. wstawki klocków przy kołach) były rozpoznane jak w pierwszej klatce
   if (show.parts.newInBogie) addGroup('wozek_1 zestawy', show.parts.newInBogie, (m) => (m.userData.owner?.path ?? 'zestaw').replace(/^pokaz_zestaw_1/, 'wozek_1/zestaw_1'));
   trestles.forEach((t, i) => addGroup(`kozioł ${i + 1}`, t, () => `kozioł ${i + 1}`));
+  if (show.parts.tester) addGroup('urządzenie do próby', show.parts.tester, (m) => (m.geometry.type === 'TubeGeometry' ? 'wąż urządzenia' : 'urządzenie do próby'));
   // szyny toru (z terenu pokazu)
   viewer.scene.traverse((o) => { if (o.name === 'tor') o.children.filter((r) => r.isGroup).forEach((r) => addGroup('szyny', r, () => 'szyna')); });
   // hak wieszaka należy do pudła (jest na belce czołowej)

@@ -8,7 +8,8 @@ import { buildTerrain, GROUND_Y } from '../props/terrain.js';
 import { buildHDS } from '../props/hds.js';
 import { buildWheelsetProp, weatherObject } from '../props/wheelset.js';
 import { buildJack } from '../props/jack.js';
-import { buildChock, buildSign, buildTrestle } from '../props/site.js';
+import { buildChock, buildSign, buildTrestle, buildProfileGauge } from '../props/site.js';
+import { buildBrakeTester } from '../props/brakeTester.js';
 import { buildPowerUnit } from '../props/powerUnit.js';
 import { createWorker } from '../props/workerGlb.js';
 import { hungQuaternion, buildCouplingHanger } from '../couplingHang.js';
@@ -17,7 +18,8 @@ import { tiltMatrix } from '../lift.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // Kolejność kroków (id jak w JSON). Kroki jeszcze niezbudowane są pomijane.
-export const STEP_IDS = ['wstep', 'dojazd', 'zabezpieczenie', 'odlaczenie', 'podniesienie', 'wytoczenie', 'wyjecie_zestawu', 'przeladunek', 'montaz_zestawu'];
+export const STEP_IDS = ['wstep', 'dojazd', 'zabezpieczenie', 'odlaczenie', 'podniesienie', 'wytoczenie', 'wyjecie_zestawu', 'przeladunek', 'montaz_zestawu',
+  'wtoczenie', 'podlaczenie_hamulca', 'proba_hamulca', 'pomiary_odjazd'];
 
 // Pracownicy w pokazie (model .glb, assets/models/pracownik.glb) – do decyzji, czy zostają
 export const WORKERS = true;
@@ -548,8 +550,8 @@ export async function setup({ viewer, find, builders, perf }) {
     // kamera: szeroko, za hakiem
     s.cam(3.0, { pos: V(16.5, 4.0, -7.5), target: V(OLD_ON_TRACK.x - 0.3, 0.9, 0.0) });
     s.cam(8.0, { pos: V(15.5, 7.5, -12.5), target: V(8.6, 1.6, 2.6) });
-    s.cam(13.0, { pos: V(6.0, 13.0, -9.0), target: V(5.0, 1.4, 4.6) });
-    s.cam(17.0, { pos: V(7.5, 13.0, -9.0), target: V(6.4, 1.5, 4.4) });
+    s.cam(13.0, { pos: V(2.0, 8.5, 15.5), target: V(4.8, 1.3, 4.8) });
+    s.cam(17.0, { pos: V(3.5, 8.5, 15.5), target: V(6.2, 1.4, 4.6) });
     s.cam(22.0, { pos: V(15.5, 7.5, -12.5), target: V(8.8, 1.6, 2.4) });
     s.cam(27.6, { pos: V(15.8, 2.6, -5.5), target: V(NEW_ON_TRACK.x - 0.5, 0.7, -0.2) });
     s.cam(30, { pos: V(15.6, 2.7, -5.7), target: V(NEW_ON_TRACK.x - 0.6, 0.8, -0.2), stop: true });
@@ -600,10 +602,215 @@ export async function setup({ viewer, find, builders, perf }) {
     s.cam(22, { pos: V(17.5, 5.0, -10.5), target: V(BX, 1.4, 1.5), stop: true });
   });
 
+
+  // =================== Kroki 10–13: powrót wózka, hamulec, próba, pomiary, odjazd ===================
+  // urządzenie do próby hamulca przy końcu z wózkiem nr 1 (wąż do sprzęgu hamulcowego nr 1)
+  const tester = buildBrakeTester();
+  const TESTER_POS = V(8.15, groundY(2.15), 2.15);
+  tester.object.rotation.y = Math.PI / 2;             // panel z manometrami w stronę +x (od końca wagonu), króciec węża w stronę toru
+  tester.object.visible = false;
+  add(tester.object);
+  tester.object.position.copy(TESTER_POS);
+  tester.object.updateMatrixWorld(true);
+  const headW = new THREE.Box3().setFromObject(find('hamulec/sprzeg_hamulcowy_1').object);
+  const hoseEnd = tester.object.worldToLocal(V(headW.max.x + 0.02, headW.min.y + 0.03, (headW.min.z + headW.max.z) / 2 + 0.09));
+  tester.setHoseEnd(hoseEnd, { minY: tester.object.worldToLocal(V(0, 0.1, 0)).y });
+  const testerHose = tester.object.children.filter((m) => m.isMesh && m.geometry.type === 'TubeGeometry');
+  const testerParts = tester.object.children.filter((m) => !testerHose.includes(m));
+  const testerCh = tl.channel([0, 0, 0], ([k, v, hose]) => {
+    tester.object.visible = v > 0.5;
+    tester.object.position.copy(TESTER_POS).add(V(0.6 * (1 - k), 0, 1.4 * (1 - k)));
+    testerHose.forEach((m) => { m.visible = hose > 0.5; });
+    // głowica węża: przy sprzęgu (podłączona) albo przy urządzeniu
+    testerParts.forEach((m) => { if (m.isGroup && m.position.distanceTo(hoseEnd) < 0.01) m.visible = hose > 0.5; });
+  }, 'urządzenie do próby');
+  // wskazania: zasilanie i przewód główny (bar), rękojeść zaworu (-1 luzowanie, 0 jazda, 1 hamowanie)
+  // Ciśnienia SZACUNKOWE (ilustracja): przewód główny ok. 5 bar, hamowanie – obniżenie ciśnienia w przewodzie.
+  const gauges = tl.channel({ supply: 0, pipe: 0, handle: 0 }, (g) => tester.set(g), 'manometry');
+  // tłok cylindra hamulcowego (wysuw przy hamowaniu – SZACUNKOWE) i miarka przy tłoczysku
+  const piston = find('hamulec/cylinder_hamulcowy/tlok_cylindra').object;
+  const pistonX = piston.position.x;
+  const pistonCh = tl.channel(0, (u) => { piston.position.x = pistonX + u; }, 'tłok');
+  const rulerMat = new THREE.MeshStandardMaterial({ color: 0xf2c200, roughness: 0.5 });
+  const ruler = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.016, 0.004), rulerMat);
+  for (let i = 0; i <= 16; i++) ruler.add(new THREE.Mesh(new THREE.BoxGeometry(0.002, i % 5 ? 0.006 : 0.012, 0.005).translate(-0.16 + i * 0.02, 0.002, 0.001), new THREE.MeshStandardMaterial({ color: 0x111111 })));
+  ruler.visible = false;
+  // miarka wzdłuż tłoczyska, od przedniej pokrywy cylindra
+  const coverBox = new THREE.Box3().setFromObject(find('hamulec/cylinder_hamulcowy/pokrywa_cylindra').object);
+  ruler.position.set(coverBox.max.x + 0.16, (coverBox.min.y + coverBox.max.y) / 2 + 0.035, (coverBox.min.z + coverBox.max.z) / 2 + 0.05);
+  add(ruler);
+  const rulerVis = visCh(ruler, 'miarka');
+  // przyrząd do pomiaru profilu przy nowym kole (strona −z)
+  const gauge = buildProfileGauge();
+  gauge.object.visible = false;
+  add(gauge.object);
+  const GAUGE_POS = V(bogieBaseX + 0.9 - 0.12, WHEEL_R + 0.4, -0.72);
+  gauge.object.position.copy(GAUGE_POS);
+  gauge.object.rotation.set(0, 0, -0.25);
+  const gaugeVis = visCh(gauge.object, 'przyrząd');
+  const hlCyl = hl(['hamulec/cylinder_hamulcowy']);
+  const hlAdj = hl(['hamulec/nastawiacz']);
+  const hlPipe = hl(['hamulec/przewod_glowny']);
+  const hlNewWheel = highlightChannel(tl, [newInBogie.object]);
+  const hlNumber = hl(['oznakowanie/numer_zestawu_1_1']);
+  const hlBeams1 = hl(['wozek_1/hamulec_wozka']);
+
+  // ---------- Krok 10: wtoczenie wózka i opuszczenie pudła ----------
+  tl.step('wtoczenie', 18, (s) => {
+    s.to(roll, 1.0, 8.0, 0, 'inOut');
+    s.to(unitOn, 8.4, 8.8, 1);
+    s.to(tilt, 8.8, 13.6, 0, 'sine');
+    s.to(unitOn, 13.8, 14.2, 0);
+    s.to(hlPivot, 12.4, 13.0, 1); s.to(hlPivot, 15.0, 15.6, 0);
+    s.set(hosesVis, 14.4, false);
+    jacks.forEach((j, i) => { s.to(jackPos[i], 14.6 + i * 0.3, 16.6 + i * 0.3, j.final.clone().add(V(0, 0, j.s * 0.9)), 'inOut'); s.set(jackVis[i], 16.7 + i * 0.3, false); });
+    s.to(unitPos, 15.0, 17.0, UNIT_POS.clone().add(V(-1.6, 0, 0)), 'inOut');
+    s.set(unitVis, 17.1, false);
+    if (B) {
+      walkTo(s, B, 0.0, [V(5.4, 0, 2.6), V(4.62, 0, 2.88)]);
+      face(s, B, 3.4, V(-1, 0, 0));
+      reach(s, B, 8.0, 14.0, on(unit.object, V(0.36, 0.6, 0.08)), 'R');
+    }
+    if (A) walkTo(s, A, 0.5, [V(BX - 1.4, 0, -2.6), V(2.0, 0, -2.6)]);
+    s.cam(3.0, { pos: V(11.5, 2.6, -6.5), target: V(6.8, 0.6, 0.0) });
+    s.cam(8.0, { pos: V(8.8, 3.0, -7.5), target: V(4.8, 0.8, 0.0) });
+    s.cam(11.0, { pos: V(-6.0, 4.5, -13.0), target: V(2.0, 1.1, 0.0) });
+    s.cam(13.2, { pos: V(8.2, 1.05, -3.6), target: V(4.6, 0.75, 0.0), stop: true });
+    s.cam(15.2, { pos: V(8.3, 1.1, -3.7), target: V(4.6, 0.75, 0.0), stop: true });
+    s.cam(18, { pos: V(9.5, 2.6, -6.0), target: V(4.8, 0.6, 0.6), stop: true });
+  });
+
+  // ---------- Krok 11: podłączenie hamulca i cięgieł, regulacja ----------
+  tl.step('podlaczenie_hamulca', 12, (s) => {
+    s.set(pinCh, 0.1, [1, 1]);
+    s.to(hlRod, 0.6, 1.2, 1); s.to(hlRod, 6.6, 7.2, 0);
+    s.to(pinCh, 3.6, 5.2, [0, 1], 'inOut');
+    s.to(hlAdj, 7.4, 8.0, 1); s.to(hlAdj, 10.8, 11.4, 0);
+    if (B) {
+      walkTo(s, B, 0.0, [V(3.7, 0, 2.4), V(3.7, 0, 1.6)]);
+      face(s, B, 2.6, V(0.2, 0, -1));
+      crouch(s, B, 2.7, 6.0);
+      reach(s, B, 3.2, 5.6, on(pin), 'R');
+      walkTo(s, B, 6.4, [V(2.0, 0, 1.75)]);
+      face(s, B, 8.0, V(-0.2, 0, -1));
+      crouch(s, B, 8.0, 11.0);
+      reach(s, B, 8.4, 10.6, () => world(find('hamulec/nastawiacz').object, V(2.0, 0.82, 0.9)), 'R');
+    }
+    s.cam(2.0, { pos: V(1.6, 0.75, 1.9), target: V(3.9, 0.5, 0.0) });
+    s.cam(4.4, { pos: V(2.4, 0.86, -0.3), target: V(3.95, 0.5, 0.08), stop: true });
+    s.cam(6.4, { pos: V(2.45, 0.86, -0.25), target: V(3.95, 0.5, 0.12) });
+    s.cam(8.6, { pos: V(0.3, 0.72, 2.3), target: V(1.9, 0.82, 0.6), stop: true });
+    s.cam(12, { pos: V(0.25, 0.72, 2.35), target: V(1.9, 0.82, 0.6), stop: true });
+  });
+
+  // ---------- Krok 12: szczegółowa próba hamulca ----------
+  tl.step('proba_hamulca', 28, (s) => {
+    // urządzenie podjeżdża, wąż do sprzęgu hamulcowego nr 1, kurek końcowy nr 1 otwarty
+    s.set(testerCh, 0.2, [0, 1, 0]);
+    s.to(testerCh, 0.2, 2.8, [1, 1, 0], 'inOut');
+    s.set(testerCh, 3.4, [1, 1, 1]);
+    s.to(hlCock, 4.0, 4.5, 1); s.to(hlCock, 5.8, 6.4, 0);
+    s.to(cocks[0], 4.4, 5.2, 0, 'inOut');
+    // napełnianie
+    s.to(gauges, 6.0, 7.0, { supply: 8, pipe: 0, handle: 0 }, 'out');
+    s.to(gauges, 7.0, 11.0, { supply: 8, pipe: 5, handle: 0 }, 'inOut');
+    s.to(hlPipe, 6.8, 7.4, 1); s.to(hlPipe, 10.6, 11.2, 0);
+    // hamowanie: obniżenie ciśnienia w przewodzie, tłok wysuwa się, klocki dociskają koła, kontrola skoku tłoka
+    s.to(gauges, 11.6, 13.0, { supply: 8, pipe: 3.5, handle: 1 }, 'inOut');
+    s.to(pistonCh, 12.4, 14.2, 0.1, 'inOut');
+    s.to(release, 12.4, 13.6, 0, 'inOut');
+    s.to(hlCyl, 12.2, 12.8, 1); s.to(hlCyl, 17.0, 17.6, 0);
+    s.set(rulerVis, 14.6, true); s.set(rulerVis, 17.4, false);
+    s.to(hlBeams1, 15.0, 15.6, 1); s.to(hlBeams1, 20.4, 21.0, 0);
+    // luzowanie
+    s.to(gauges, 18.4, 20.4, { supply: 8, pipe: 5, handle: -1 }, 'inOut');
+    s.to(pistonCh, 18.8, 20.4, 0, 'inOut');
+    s.to(release, 18.8, 20.0, 1, 'inOut');
+    // kontrola szczelności: rękojeść w położeniu jazdy, wskazówka przewodu stoi
+    s.to(gauges, 20.8, 21.4, { supply: 8, pipe: 5, handle: 0 }, 'inOut');
+    s.to(hlPipe, 21.6, 22.2, 1); s.to(hlPipe, 26.4, 27.0, 0);
+    if (B) {
+      walkTo(s, B, 0.0, [V(5.6, 0, 2.7), V(TESTER_POS.x + 0.5, 0, TESTER_POS.z + 0.7)]);
+      walkTo(s, B, 3.0, [V(7.6, 0, 1.0)]);
+      face(s, B, 3.9, V(-1, 0, -0.3));
+      reach(s, B, 4.2, 5.4, on(cockHandles[0], V(-0.05, 0.03, 0)), 'R');
+      walkTo(s, B, 5.8, [V(TESTER_POS.x + 0.85, 0, TESTER_POS.z - 0.15)]);
+      face(s, B, 6.6, V(-1, 0, 0.1));
+      reach(s, B, 6.6, 26.0, () => world(tester.object, V(0, 0.48, 0.3)), 'R');
+    }
+    if (A) {
+      walkTo(s, A, 6.0, [V(1.0, 0, -2.4)]);
+      face(s, A, 10.0, V(0, 0, 1));
+    }
+    s.cam(1.6, { pos: V(10.6, 1.8, 3.4), target: V(8.0, 0.5, 1.6) });
+    s.cam(4.6, { pos: V(7.5, 2.2, 2.1), target: V(6.45, 0.8, 0.32), stop: true });
+    s.cam(9.0, { pos: V(10.2, 1.5, 3.4), target: V(8.2, 0.55, 2.1), stop: true });
+    s.cam(12.6, { pos: V(2.6, 0.72, 2.1), target: V(1.0, 0.82, 0.7) });
+    s.cam(14.6, { pos: V(1.9, 0.72, 1.8), target: V(1.0, 0.82, 0.7), stop: true });
+    s.cam(16.4, { pos: V(1.95, 0.72, 1.85), target: V(1.0, 0.82, 0.7) });
+    s.cam(18.0, { pos: V(4.45, 0.33, 1.9), target: V(4.4, 0.47, 0.7), stop: true });
+    s.cam(20.4, { pos: V(4.47, 0.34, 1.92), target: V(4.4, 0.47, 0.7), stop: true });
+    s.cam(23.0, { pos: V(10.2, 1.5, 3.4), target: V(8.2, 0.55, 2.1), stop: true });
+    s.cam(28, { pos: V(10.3, 1.55, 3.45), target: V(8.2, 0.55, 2.1), stop: true });
+  });
+
+  // ---------- Krok 13: pomiary, znaki, zdjęcie zabezpieczeń, odjazd ----------
+  tl.step('pomiary_odjazd', 36, (s) => {
+    // pomiar profilu nowego koła, znak numeru zestawu
+    s.set(gaugeVis, 2.4, true); s.set(gaugeVis, 6.4, false);
+    s.to(hlNewWheel, 2.0, 2.6, 1); s.to(hlNewWheel, 6.2, 6.8, 0);
+    s.to(hlNumber, 6.8, 7.4, 1); s.to(hlNumber, 9.4, 10.0, 0);
+    if (A) {
+      walkTo(s, A, 0.0, [V(GAUGE_POS.x, 0, -1.7)]);
+      face(s, A, 1.6, V(0, 0, 1));
+      crouch(s, A, 1.7, 6.6);
+      reach(s, A, 2.2, 6.2, () => GAUGE_POS.clone().add(V(0.1, 0.05, 0)), 'R');
+      walkTo(s, A, 7.0, [V(-3.4, 0, -1.95), V(-3.3, 0, -1.62)]);
+      face(s, A, 11.2, V(0, 0, 1));
+      crouch(s, A, 11.3, 13.4);
+      reach(s, A, 11.7, 13.0, on(chocks[1].obj, V(-0.12, 0.1, 0)), 'both');
+      walkTo(s, A, 13.8, [V(-3.4, 0, -2.6), V(2.0, 0, -2.6), V(8.6, 0, -2.6), V(10.6, 0, 3.2), V(11.4, 0, 3.6)]);
+    }
+    // urządzenie do próby odłączone i odjeżdża, kurek nr 1 zamknięty, kliny i tablica zdjęte
+    s.set(testerCh, 0.6, [1, 1, 0]);
+    s.to(cocks[0], 0.4, 1.2, Math.PI / 2, 'inOut');
+    s.to(testerCh, 1.2, 4.0, [0, 1, 0], 'inOut');
+    s.set(testerCh, 4.1, [0, 0, 0]);
+    chocks.forEach((c, i) => {
+      const t = 11.9 + (i < 2 ? 0 : 0.3) + (c.s > 0 ? 0.2 : 0);
+      s.to(chockCh[i].pos, t, t + 0.9, c.final.clone().add(V(0, 0.25, c.s * 0.7)), 'in');
+      s.set(chockCh[i].vis, t + 0.95, false);
+    });
+    if (B) {
+      walkTo(s, B, 4.4, [V(12.4, 0, 2.75)]);
+      face(s, B, 7.0, V(0.6, 0, -0.4));
+      reach(s, B, 7.2, 8.6, on(sign.object, V(0, 0.75, 0)), 'both');
+      walkTo(s, B, 9.0, [V(11.6, 0, 3.5)]);
+    }
+    s.to(signPos, 7.6, 8.8, V(12.0, 0.4, 2.6), 'inOut');
+    s.set(signVis, 8.9, false);
+    // pracownicy wsiadają, podpory chowają się, samochód odjeżdża
+    if (B) s.set(B.vis, 12.2, false);
+    if (A) s.set(A.vis, 29.2, false);
+    s.to(outrig, 29.4, 30.8, [1, 0]);
+    s.to(outrig, 30.8, 32.2, [0, 0]);
+    s.to(truckX, 32.4, 36, TRUCK.x + 40, 'in');
+    // kamera
+    s.cam(2.6, { pos: V(GAUGE_POS.x - 2.7, 1.45, -3.9), target: V(GAUGE_POS.x, 0.6, -0.72) });
+    s.cam(5.6, { pos: V(GAUGE_POS.x - 2.8, 1.5, -4.0), target: V(GAUGE_POS.x, 0.62, -0.72), stop: true });
+    s.cam(7.6, { pos: V(7.4, 1.6, 4.3), target: V(5.4, 1.08, 1.4), stop: true });
+    s.cam(9.6, { pos: V(7.5, 1.65, 4.4), target: V(5.4, 1.08, 1.4) });
+    s.cam(12.4, { pos: V(-1.0, 1.9, -5.0), target: V(-4.2, 0.1, -0.8), stop: true });
+    s.cam(14.0, { pos: V(-0.8, 2.0, -5.2), target: V(-4.0, 0.2, -0.8) });
+    s.cam(20.0, { pos: V(16.0, 4.5, -12.0), target: V(8.0, 1.2, 2.0) });
+    s.cam(30.0, { pos: V(19.0, 5.0, -13.5), target: V(10.0, 1.3, 3.0) });
+    s.cam(36, { pos: V(16.0, 6.5, -16.0), target: V(6.0, 1.2, 2.0), stop: true });
+  });
+
   return {
     tl,
     // do sprawdzania kolizji (src/show/collide.js, ?debug)
-    parts: { root, hds, jacks, unit, chocks, sign, hanger, people, pivot, oldSet: oldSet.object, newSet: newWorld.object, newInBogie: newInBogie.object, trestles: trestles.map((t) => t.obj) },
+    parts: { root, hds, jacks, unit, chocks, sign, hanger, people, pivot, oldSet: oldSet.object, newSet: newWorld.object, newInBogie: newInBogie.object, trestles: trestles.map((t) => t.obj), tester: tester.object },
     dispose() {
       for (const o of added) {
         o.removeFromParent();
