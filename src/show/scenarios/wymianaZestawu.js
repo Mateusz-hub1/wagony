@@ -795,6 +795,8 @@ export async function setup({ viewer, find, builders, perf }) {
     s.to(outrig, 29.4, 30.8, [1, 0]);
     s.to(outrig, 30.8, 32.2, [0, 0]);
     s.to(truckX, 32.4, 36, TRUCK.x + 40, 'in');
+    // stary zestaw (obiekt sceny) jedzie na skrzyni razem z samochodem – ta sama droga i to samo przyspieszenie
+    s.to(oldCh, 32.4, 36, { p: OLD_ON_BED.clone().add(V(40, 0, 0)), a: -ROLL_OUT / WHEEL_R + rollA(SET_OUT), v: 1 }, 'in');
     // kamera
     s.cam(2.6, { pos: V(GAUGE_POS.x - 2.7, 1.45, -3.9), target: V(GAUGE_POS.x, 0.6, -0.72) });
     s.cam(5.6, { pos: V(GAUGE_POS.x - 2.8, 1.5, -4.0), target: V(GAUGE_POS.x, 0.62, -0.72), stop: true });

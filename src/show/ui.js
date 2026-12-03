@@ -79,6 +79,7 @@ export class ShowUI {
 
     // wskazówki: pauza = rozglądanie się; telefon pionowo = obróć
     this.hint = el('div', 'show-hint', 'Pauza: przeciągnij, żeby się rozejrzeć. Odtwórz – kamera wraca na trasę.');
+    this.hint.title = this.hint.textContent;
     const rotate = el('div', 'show-rotate', 'Obróć telefon poziomo');
 
     root.append(head, cap, bar, this.hint, rotate);

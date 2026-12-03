@@ -57,12 +57,15 @@ export async function startShow(id, { viewer, cur, picker, onExit }) {
   // Kadr podniesiony nad plansze na dole (podpis + sterowanie): kamera patrzy na środek
   // większej „wirtualnej” klatki, a widać jej dolną część – obiekt nie chowa się pod podpisem.
   const cam = viewer.camera;
+  const baseFov = cam.fov;
   const fitView = () => {
     const el = viewer.canvas.parentElement;
     const w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) return;
     const cap = ui.root.querySelector('.show-caption').getBoundingClientRect();
     const d = Math.max(0, Math.round((h - cap.top) * 0.8));
+    // wąski ekran (telefon pionowo): szerszy kąt widzenia, żeby kadr nie obcinał wagonu
+    cam.fov = w < h ? Math.min(72, baseFov / Math.pow(w / h, 0.6)) : baseFov;
     cam.aspect = w / (h + d);
     cam.setViewOffset(w, h + d, 0, d, w, h);
     viewer.invalidate();
@@ -71,7 +74,7 @@ export async function startShow(id, { viewer, cur, picker, onExit }) {
   ro.observe(viewer.canvas.parentElement);
   ro.observe(ui.root.querySelector('.show-caption'));
   fitView();
-  const undoView = () => { ro.disconnect(); cam.clearViewOffset(); viewer.resize(); };
+  const undoView = () => { ro.disconnect(); cam.clearViewOffset(); cam.fov = baseFov; viewer.resize(); };
 
   // Jakość dopasowana do komputera: gdy w czasie odtwarzania jest poniżej ok. 55 klatek/s, najpierw
   // mniejsza rozdzielczość rysowania (DPR), na końcu bez SSAO. Po wyjściu – ustawienia atlasu.
