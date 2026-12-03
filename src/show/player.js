@@ -219,10 +219,11 @@ export class Player extends EventTarget {
   toggle() { if (this.playing) this.pause(); else this.play(); }
   setSpeed(s) { this.speed = s; this.emit('state'); }
 
-  seek(T, { blend = true } = {}) {
+  // blend – płynne przejście kamery na trasę; camera – kamera od razu na trasie (sprawdzanie, zrzuty)
+  seek(T, { blend = true, camera = false } = {}) {
     this.T = THREE.MathUtils.clamp(T, 0, this.tl.duration);
     if (blend) this.startBlend();
-    this.render(true);
+    this.render(true, camera);
   }
   goStep(i) {
     const s = this.tl.steps[THREE.MathUtils.clamp(i, 0, this.tl.steps.length - 1)];
@@ -252,7 +253,7 @@ export class Player extends EventTarget {
     if (this.blend && this.blend.k >= 1) this.blend = null;
   }
 
-  render(force) {
+  render(force, snapCamera = false) {
     const v = this.viewer;
     this.tl.evaluate(this.T);
     // kamera: na ścieżce w czasie odtwarzania i w trakcie powrotu na ścieżkę
@@ -263,7 +264,7 @@ export class Player extends EventTarget {
           this._p.lerpVectors(this.blend.pos, this._p, k);
           this._t.lerpVectors(this.blend.target, this._t, k);
         }
-        if (this.playing || this.blend) {
+        if (this.playing || this.blend || snapCamera) {
           v.camera.position.copy(this._p);
           v.controls.target.copy(this._t);
           v.camera.lookAt(this._t);

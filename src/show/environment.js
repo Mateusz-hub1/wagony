@@ -64,14 +64,20 @@ function buildComposer(viewer) {
   const r = viewer.renderer;
   const size = r.getSize(new THREE.Vector2());
   const target = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 4 });
+  target.depthTexture = new THREE.DepthTexture(size.x, size.y);
   const composer = new EffectComposer(r, target);
   composer.setPixelRatio(r.getPixelRatio());
   composer.setSize(size.x, size.y);
   composer.addPass(new RenderPass(viewer.scene, viewer.camera));
   const ao = new GTAOPass(viewer.scene, viewer.camera, size.x, size.y);
+  // AO z głębi głównego renderu (normalne odtwarzane z głębi) – bez drugiego rysowania całej sceny.
+  // RenderPass rysuje zawsze do composer.readBuffer (dwie zamiany buforów na klatkę wracają do stanu wyjściowego).
+  // setGBuffer wołany po konstruktorze, bo w three r170 ścieżka „tylko głębia” w konstruktorze odwołuje się
+  // do nieutworzonego bufora normalnych.
+  ao.setGBuffer(composer.readBuffer.depthTexture);
   // delikatnie: małe zagłębienia i styki (koło–szyna, rama–ziemia), bez ciemnych obwódek
-  ao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1.0, scale: 1.0, samples: 16 });
-  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+  ao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1.0, scale: 1.0, samples: 12 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
   ao.blendIntensity = 0.75;
   composer.addPass(ao);
   composer.addPass(new OutputPass());

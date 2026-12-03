@@ -91,10 +91,15 @@ export async function createWorker({ shadows = true } = {}) {
     a.weight = 0;
     actions[key] = a;
   }
-  const legs = ['UpperLeg.L', 'UpperLeg.R', 'LowerLeg.L', 'LowerLeg.R', 'Foot.L', 'Foot.R', 'Hips'].map(bone);
+  const legs = ['UpperLeg.L', 'UpperLeg.R', 'LowerLeg.L', 'LowerLeg.R', 'Foot.L', 'Foot.R', 'Hips', 'Abdomen'].map(bone);
+  // długość uda (≈ goleni) w metrach – do obniżenia bioder przy kucaniu
+  const LEG = legs[0] && legs[2] ? legs[0].getWorldPosition(new THREE.Vector3()).distanceTo(legs[2].getWorldPosition(new THREE.Vector3())) : 0.42;
+  const baseY = model.position.y;
+  const LATERAL = new THREE.Vector3(1, 0, 0);   // oś poprzeczna postaci (przód = +z)
+  const qw = new THREE.Quaternion(), qp = new THREE.Quaternion(), tmpS = new THREE.Vector3();
   const track = [{ t: -1e9, clip: 'idle' }];  // kolejne animacje: { t – początek (czas pokazu), clip }
   const crouchCh = [{ t: -1e9, k: 0 }];       // kucanie: { t, k } z płynnym przejściem
-  const q = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), tmpS = new THREE.Vector3();
+  const q = new THREE.Quaternion();
 
   return {
     object: root,
@@ -120,13 +125,32 @@ export async function createWorker({ shadows = true } = {}) {
       const c0 = crouchCh[j];
       const from = crouchCh[j - 1]?.k ?? 0;   // przejście 0,6 s od poprzedniej wartości
       const kk = THREE.MathUtils.lerp(from, c0.k, THREE.MathUtils.smoothstep(T - c0.t, 0, 0.6));
+      model.position.y = baseY;
       if (kk > 0.001) {
-        const [ulL, ulR, llL, llR, fL, fR, hips] = legs;
-        for (const b of [ulL, ulR]) b?.quaternion.multiply(q.setFromAxisAngle(X, -1.3 * kk));
-        for (const b of [llL, llR]) b?.quaternion.multiply(q.setFromAxisAngle(X, 2.1 * kk));
-        for (const b of [fL, fR]) b?.quaternion.multiply(q.setFromAxisAngle(X, -0.8 * kk));
-        // biodra niżej o ok. 0,42 m (przeliczone na jednostki kości)
-        if (hips) hips.position.y -= (kk * 0.42) / hips.parent.getWorldScale(tmpS).y;
+        // obrót kości wokół poprzecznej osi postaci (w układzie rodzica kości – niezależnie od osi kości modelu)
+        const th = 1.05 * kk;                          // kąt uda (rad)
+        const bend = (b, ang) => {
+          if (!b) return;
+          b.parent.updateMatrixWorld(true);
+          const axis = LATERAL.clone().applyQuaternion(root.getWorldQuaternion(qw)).applyQuaternion(b.parent.getWorldQuaternion(qp).invert());
+          b.quaternion.premultiply(q.setFromAxisAngle(axis.normalize(), ang));
+        };
+        const [ulL, ulR, llL, llR, fL, fR, , abdomen] = legs;
+        bend(ulL, -th); bend(ulR, -th);
+        bend(llL, 2 * th); bend(llR, 2 * th);
+        bend(abdomen, -0.45 * kk);                    // pochylenie tułowia do przodu
+        // biodra niżej tyle, żeby stopy zostały na ziemi: 2 · długość nogi · (1 − cos θ)
+        const drop = 2 * LEG * (1 - Math.cos(th));
+        model.position.y = baseY - drop;
+        // stopy w tym modelu to osobne kości (cele IK przy Root), nie dzieci goleni – podnosimy je
+        // o tyle samo w górę (w układzie ich rodzica), żeby zostały na ziemi
+        model.updateMatrixWorld(true);
+        for (const f of [fL, fR]) {
+          if (!f) continue;
+          const pq = f.parent.getWorldQuaternion(qp).invert();
+          const ps = f.parent.getWorldScale(tmpS).y;
+          f.position.add(new THREE.Vector3(0, drop / ps, 0).applyQuaternion(pq));
+        }
       }
     },
   };

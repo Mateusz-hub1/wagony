@@ -36,6 +36,7 @@ export async function startShow(id, { viewer, cur, picker, onExit }) {
     if (closed) return;
     closed = true;
     player.destroy();
+    undoQuality();
     undoView();
     ui.destroy();
     show.dispose?.();
@@ -47,6 +48,11 @@ export async function startShow(id, { viewer, cur, picker, onExit }) {
     onExit();
   };
   const ui = new ShowUI(player, { title: data.tytul, texts, onExit: exit });
+  // tryb sprawdzania (?debug): dostęp z konsoli – window.pokaz.player.seek(t), kolizje (src/show/collide.js)
+  if (new URLSearchParams(location.search).has('debug')) {
+    window.pokaz = { player, show, tl: show.tl, viewer, quality: () => levels[level] };
+    window.pokaz.check = async (o) => (await import('./collide.js')).checkCollisions(window.pokaz, o);
+  }
 
   // Kadr podniesiony nad plansze na dole (podpis + sterowanie): kamera patrzy na środek
   // większej „wirtualnej” klatki, a widać jej dolną część – obiekt nie chowa się pod podpisem.
@@ -66,6 +72,38 @@ export async function startShow(id, { viewer, cur, picker, onExit }) {
   ro.observe(ui.root.querySelector('.show-caption'));
   fitView();
   const undoView = () => { ro.disconnect(); cam.clearViewOffset(); viewer.resize(); };
+
+  // Jakość dopasowana do komputera: gdy w czasie odtwarzania jest poniżej ok. 55 klatek/s, najpierw
+  // mniejsza rozdzielczość rysowania (DPR), na końcu bez SSAO. Po wyjściu – ustawienia atlasu.
+  const basePR = viewer.renderer.getPixelRatio();
+  const levels = [...new Set([basePR, 1.5, 1.25, 1].filter((p) => p <= basePR))].map((pr) => ({ pr, ao: true }));
+  if (viewer.composer) levels.push({ pr: levels[levels.length - 1].pr, ao: false });
+  let level = 0, frames = 0, time = 0, cooldown = 1.5;
+  const setLevel = (i) => {
+    level = i;
+    const L = levels[i];
+    viewer.renderer.setPixelRatio(L.pr);
+    if (viewer.composer) {
+      viewer.composer.setPixelRatio(L.pr);
+      viewer.composer.passes.forEach((p) => { if (p.constructor.name === 'GTAOPass') p.enabled = L.ao; });
+    }
+    viewer.resize();
+    fitView();
+  };
+  const quality = (dt) => {
+    if (!player.playing || level >= levels.length - 1) return;
+    if ((cooldown -= dt) > 0) return;
+    frames++; time += dt;
+    if (frames < 90) return;
+    if (frames / time < 55) { setLevel(level + 1); cooldown = 1.5; }
+    frames = 0; time = 0;
+  };
+  if (levels.length > 1) viewer.frameCallbacks.push(quality);
+  const undoQuality = () => {
+    const i = viewer.frameCallbacks.indexOf(quality);
+    if (i >= 0) viewer.frameCallbacks.splice(i, 1);
+    viewer.renderer.setPixelRatio(basePR);
+  };
   // krótka chwila na ułożenie się widoku i start
   setTimeout(() => { if (!closed) player.play(); }, 400);
   return { player, exit };

@@ -101,7 +101,7 @@ export function overlaps(root, { depth = 1, tol = 0.01, log = true, ignore = [],
 const ray = new THREE.Raycaster();
 const DIRS = [new THREE.Vector3(1, 0.31, 0.17).normalize(), new THREE.Vector3(-0.23, -1, 0.41).normalize()];
 const MAX_SAMPLES = 40; // ile wierzchołków sprawdzamy na parę (więcej = dokładniej, ale wolniej)
-function countInside(a, b, box) {
+export function countInside(a, b, box) {
   const pos = a.geometry.attributes.position, v = new THREE.Vector3();
   const cand = [];
   for (let i = 0; i < pos.count; i++) {
