@@ -1,26 +1,59 @@
 // Pracownik z gotowego modelu .glb (assets/models/pracownik.glb – „Worker”, autor Quaternius, licencja CC0 1.0,
 // źródło i suma kontrolna w README, sekcja „Zasoby zewnętrzne”). Plik wczytywany dopiero w trybie pokazu.
-// Model ma twarz, kask i kamizelkę, szkielet i animacje (m.in. Idle, Walk, Interact). Tu dokładamy:
+// Model ma twarz, kask i kamizelkę, szkielet i animacje (używamy Idle_Neutral i Walk). Tu dokładamy:
+//  - gładkie cieniowanie (wierzchołki połączone, normalne przeliczone – bez widocznych płaskich trójkątów),
+//  - rękawice robocze: dłonie przebarwione (wierzchołki przypisane do kości dłoni i palców),
 //  - kamizelkę w kolorze odblaskowym; pasy kamizelki i kask (wspólny materiał w modelu) – jasne, odblaskowe,
-//  - rękawice robocze na kościach nadgarstków,
+//  - sięganie rękami do punktu (IK dwóch odcinków: ramię i przedramię) – przy kurku, klinie, dźwigni,
 //  - kucanie (zgięcie bioder i nóg ponad bieżącą animacją).
 // Animacja jest funkcją czasu pokazu (pose(T)) – przewijanie i pauza działają tak jak reszta pokazu.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const HEIGHT = 1.78;       // wysokość postaci w pokazie (m) – SZACUNKOWE
 const FADE = 0.35;         // przejście między animacjami (s)
-const CLIPS = { idle: 'Idle_Neutral', walk: 'Walk', work: 'Interact', wave: 'Wave' };
+const REACH_FADE = 0.5;    // włączanie / wyłączanie sięgania (s)
+const CLIPS = { idle: 'Idle_Neutral', walk: 'Walk' };
+const HIVIS = new THREE.Color(0xf2ff3a);   // kamizelka: żółć fluorescencyjna
+const GLOVE = new THREE.Color(0x6f6338);   // rękawice robocze (oliwkowo-brązowe)
+const HAND_BONE = /^(Wrist|Index|Middle|Ring|Pinky|Thumb)/;
 
 let asset = null;
 export function loadWorkerAsset() {
-  asset ??= new GLTFLoader().loadAsync(new URL('./assets/models/pracownik.glb', document.baseURI).href);
+  asset ??= new GLTFLoader().loadAsync(new URL('./assets/models/pracownik.glb', document.baseURI).href).then(prepare);
   return asset;
 }
 
-const HIVIS = new THREE.Color(0xf2ff3a);   // kamizelka: żółć fluorescencyjna
-const GLOVE = new THREE.MeshStandardMaterial({ color: 0x8c7a4a, roughness: 0.85 });
+// Raz dla wczytanego modelu (geometria jest wspólna dla wszystkich kopii postaci)
+function prepare(gltf) {
+  gltf.scene.traverse((o) => {
+    if (!o.isSkinnedMesh) return;
+    // gładkie cieniowanie: łączymy wierzchołki o tym samym położeniu (normalne usunięte przed łączeniem)
+    const g = o.geometry.clone();
+    g.deleteAttribute('normal');
+    const merged = mergeVertices(g, 1e-7);
+    merged.computeVertexNormals();
+    o.geometry = merged;
+    // dłonie w kolorze rękawic: kolory wierzchołków (materiał biały, kolor skóry w wierzchołkach)
+    if (o.material.name === 'Skin') {
+      const skin = o.material.color.clone();
+      const idx = merged.attributes.skinIndex, wgt = merged.attributes.skinWeight;
+      const col = new Float32Array(idx.count * 3);
+      for (let i = 0; i < idx.count; i++) {
+        let hand = 0;
+        for (let k = 0; k < 4; k++) if (HAND_BONE.test(o.skeleton.bones[idx.getComponent(i, k)]?.name ?? '')) hand += wgt.getComponent(i, k);
+        const c = hand > 0.5 ? GLOVE : skin;
+        col.set([c.r, c.g, c.b], i * 3);
+      }
+      merged.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      o.material.color.set(0xffffff);
+      o.material.vertexColors = true;
+    }
+  });
+  return gltf;
+}
 
 export async function createWorker({ shadows = true } = {}) {
   const gltf = await loadWorkerAsset();
@@ -40,6 +73,7 @@ export async function createWorker({ shadows = true } = {}) {
     o.castShadow = shadows; o.receiveShadow = true;
     o.frustumCulled = false; // animowana siatka – granice z pozy spoczynkowej bywają za małe
     o.material = o.material.clone();
+    o.material.flatShading = false;
     // kask i pasy kamizelki mają w modelu wspólny materiał: jasny, odblaskowy (biały kask, srebrne pasy)
     if (o.material.name === 'Worker_Yellow') {
       o.material.color.set(0xe4e7e9);
@@ -56,30 +90,6 @@ export async function createWorker({ shadows = true } = {}) {
   const bone = (n) => model.getObjectByName(n.replaceAll('.', ''));
   model.updateMatrixWorld(true);
 
-  // dodatki przyczepione do kości (rozmiar w metrach mimo skali kości)
-  const attach = (b, geo, mat, offset = [0, 0, 0]) => {
-    const ws = b.getWorldScale(new THREE.Vector3()).x;
-    const m = new THREE.Mesh(geo, mat);
-    m.scale.setScalar(1 / ws);
-    m.position.set(...offset.map((v) => v / ws));
-    m.castShadow = shadows;
-    b.add(m);
-    return m;
-  };
-  // rękawice: na nadgarstkach, wzdłuż dłoni (od nadgarstka do środkowego palca)
-  for (const side of ['L', 'R']) {
-    const w = bone(`Wrist.${side}`), f = bone(`Middle2.${side}`);
-    if (!w || !f) continue;
-    const tip = w.worldToLocal(f.getWorldPosition(new THREE.Vector3()));
-    const ws = w.getWorldScale(new THREE.Vector3()).x;
-    const len = tip.length() * ws;                           // długość dłoni w metrach
-    const glove = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 12).scale(0.13, len * 1.45, 0.085), GLOVE);
-    glove.scale.setScalar(1 / ws);
-    glove.position.copy(tip).multiplyScalar(0.62);
-    glove.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tip.clone().normalize());
-    glove.castShadow = shadows;
-    w.add(glove);
-  }
   // animacje
   const mixer = new THREE.AnimationMixer(model);
   const actions = {};
@@ -92,21 +102,60 @@ export async function createWorker({ shadows = true } = {}) {
     actions[key] = a;
   }
   const legs = ['UpperLeg.L', 'UpperLeg.R', 'LowerLeg.L', 'LowerLeg.R', 'Foot.L', 'Foot.R', 'Hips', 'Abdomen'].map(bone);
+  const arms = { L: ['UpperArm.L', 'LowerArm.L', 'Wrist.L'].map(bone), R: ['UpperArm.R', 'LowerArm.R', 'Wrist.R'].map(bone) };
   // długość uda (≈ goleni) w metrach – do obniżenia bioder przy kucaniu
   const LEG = legs[0] && legs[2] ? legs[0].getWorldPosition(new THREE.Vector3()).distanceTo(legs[2].getWorldPosition(new THREE.Vector3())) : 0.42;
   const baseY = model.position.y;
-  const LATERAL = new THREE.Vector3(1, 0, 0);   // oś poprzeczna postaci (przód = +z)
-  const qw = new THREE.Quaternion(), qp = new THREE.Quaternion(), tmpS = new THREE.Vector3();
+  const LATERAL = new THREE.Vector3(1, 0, 0);   // oś poprzeczna postaci (przód = +z, lewa strona = +x modelu)
+  const qw = new THREE.Quaternion(), qp = new THREE.Quaternion(), tmpS = new THREE.Vector3(), q = new THREE.Quaternion();
+
   const track = [{ t: -1e9, clip: 'idle' }];  // kolejne animacje: { t – początek (czas pokazu), clip }
   const crouchCh = [{ t: -1e9, k: 0 }];       // kucanie: { t, k } z płynnym przejściem
-  const q = new THREE.Quaternion();
+  const reaches = [];                          // sięganie: { t0, t1, side: 'L'|'R'|'both', target }
+
+  // obrót kości tak, żeby jej dziecko (child) znalazło się w kierunku punktu "to" (świat)
+  const wp = (o) => o.getWorldPosition(new THREE.Vector3());
+  function aim(b, child, to) {
+    const p = wp(b);
+    const cur = wp(child).sub(p).normalize(), des = to.clone().sub(p).normalize();
+    const qWorld = new THREE.Quaternion().setFromUnitVectors(cur, des);
+    const pq = b.parent.getWorldQuaternion(qp).clone();
+    const local = pq.clone().invert().multiply(qWorld).multiply(pq);
+    b.quaternion.premultiply(local);
+    b.updateMatrixWorld(true);
+  }
+  // IK ręki: łokieć z twierdzenia cosinusów (w dół i na zewnątrz), potem ramię i przedramię
+  function reachArm(side, target, w) {
+    const [up, low, wrist] = arms[side];
+    if (!up || !low || !wrist) return;
+    const q0 = up.quaternion.clone(), q1 = low.quaternion.clone();
+    const S = wp(up), E = wp(low), W = wp(wrist);
+    const l1 = S.distanceTo(E), l2 = E.distanceTo(W);
+    const d = target.clone().sub(S);
+    const dist = THREE.MathUtils.clamp(d.length(), Math.abs(l1 - l2) + 1e-3, l1 + l2 - 1e-3);
+    d.normalize();
+    const rq = root.getWorldQuaternion(qw).clone();
+    const out = LATERAL.clone().multiplyScalar(side === 'L' ? 1 : -1).applyQuaternion(rq);
+    const pole = new THREE.Vector3(0, -1, 0).addScaledVector(out, 0.7).addScaledVector(new THREE.Vector3(0, 0, -1).applyQuaternion(rq), 0.3);
+    const n = pole.sub(d.clone().multiplyScalar(pole.dot(d))).normalize();
+    const cosA = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist);
+    const elbow = S.clone().addScaledVector(d, l1 * cosA).addScaledVector(n, l1 * Math.sqrt(Math.max(0, 1 - cosA * cosA)));
+    aim(up, low, elbow);
+    aim(low, wrist, S.clone().addScaledVector(d, dist));
+    // płynne włączanie: między pozą z animacji a pozą sięgania
+    up.quaternion.copy(q0.slerp(up.quaternion, w));
+    low.quaternion.copy(q1.slerp(low.quaternion, w));
+    up.updateMatrixWorld(true);
+  }
 
   return {
     object: root,
-    // zaplanuj animację od chwili t (czas pokazu, s)
+    // zaplanuj animację od chwili t (czas pokazu, s): 'idle' | 'walk'
     play(t, clip) { track.push({ t, clip }); track.sort((a, b) => a.t - b.t); },
     crouch(t, k) { crouchCh.push({ t, k }); crouchCh.sort((a, b) => a.t - b.t); },
-    // poza w chwili T: bieżąca animacja (z przejściem z poprzedniej) + kucanie
+    // sięganie od t0 do t1 do punktu (Vector3 albo funkcja czasu pokazu → Vector3, w układzie świata)
+    reach(t0, t1, target, side = 'R') { reaches.push({ t0, t1, target, side }); },
+    // poza w chwili T: animacja (z przejściem), kucanie, sięganie
     pose(T) {
       let i = 0;
       while (i < track.length - 1 && track[i + 1].t <= T) i++;
@@ -126,6 +175,7 @@ export async function createWorker({ shadows = true } = {}) {
       const from = crouchCh[j - 1]?.k ?? 0;   // przejście 0,6 s od poprzedniej wartości
       const kk = THREE.MathUtils.lerp(from, c0.k, THREE.MathUtils.smoothstep(T - c0.t, 0, 0.6));
       model.position.y = baseY;
+      root.updateMatrixWorld(true);
       if (kk > 0.001) {
         // obrót kości wokół poprzecznej osi postaci (w układzie rodzica kości – niezależnie od osi kości modelu)
         const th = 1.05 * kk;                          // kąt uda (rad)
@@ -151,6 +201,20 @@ export async function createWorker({ shadows = true } = {}) {
           const ps = f.parent.getWorldScale(tmpS).y;
           f.position.add(new THREE.Vector3(0, drop / ps, 0).applyQuaternion(pq));
         }
+        root.updateMatrixWorld(true);
+      }
+      // sięganie rękami (po kucaniu – barki są już na właściwej wysokości)
+      for (const r of reaches) {
+        if (T < r.t0 - REACH_FADE || T > r.t1 + REACH_FADE) continue;
+        const wgt = THREE.MathUtils.smoothstep(T, r.t0 - REACH_FADE, r.t0) * (1 - THREE.MathUtils.smoothstep(T, r.t1, r.t1 + REACH_FADE));
+        if (wgt <= 0.001) continue;
+        const target = typeof r.target === 'function' ? r.target(T) : r.target;
+        if (r.side === 'both') {
+          // obie ręce: punkty po bokach celu (rozstaw dłoni ok. 0,3 m, w poprzek postaci)
+          const lat = LATERAL.clone().applyQuaternion(root.getWorldQuaternion(qw)).multiplyScalar(0.15);
+          reachArm('L', target.clone().add(lat), wgt);
+          reachArm('R', target.clone().sub(lat), wgt);
+        } else reachArm(r.side, target, wgt);
       }
     },
   };

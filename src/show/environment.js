@@ -11,7 +11,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-const SKY = { zenith: 0x5b8fc9, horizon: 0xcfdbe4, ground: 0x8d8a7c };
+const SKY = { zenith: 0x3f7fc8, horizon: 0xd9e6ef, ground: 0xd9e6ef }; // pogodny dzień: błękit, jasny pas przy horyzoncie
 // do oświetlenia i odbić: niebo mniej nasycone (inaczej cienie są niebieskie)
 const ENV = { zenith: 0x9db3c8, horizon: 0xdfe2e2, ground: 0x9b9483 };
 const SUN = { color: 0xffe0b5, intensity: 2.4, dir: new THREE.Vector3(-5, 7.5, 9) }; // ok. 30° nad horyzontem
@@ -32,7 +32,8 @@ function skyMaterial(c = SKY) {
       varying vec3 vDir;
       void main() {
         float h = vDir.y;
-        vec3 c = h > 0.0 ? mix(uHorizon, uZenith, pow(smoothstep(0.0, 0.6, h), 0.8)) : mix(uHorizon, uGround, smoothstep(0.0, -0.08, h));
+        // zamglenie przy horyzoncie przechodzi łagodnie w błękit (szerokie przejście, bez szarej ściany)
+        vec3 c = h > 0.0 ? mix(uHorizon, uZenith, pow(smoothstep(-0.02, 0.55, h), 0.65)) : mix(uHorizon, uGround, smoothstep(0.0, -0.08, h));
         gl_FragColor = vec4(c, 1.0);
         #include <colorspace_fragment>
       }`,
@@ -100,7 +101,7 @@ export function enterDaylight(viewer, { ssao = false } = {}) {
   s.environment = envRT.texture;
   s.environmentIntensity = 0.7;
   s.background = new THREE.Color(SKY.horizon);
-  s.fog = new THREE.Fog(SKY.horizon, 45, 190); // grunt znika w kolorze horyzontu
+  s.fog = new THREE.Fog(SKY.horizon, 110, 430); // lekka mgła: daleki grunt i drzewa przechodzą w kolor horyzontu
   viewer.fogLock = true;
   viewer.sun.color.set(SUN.color);
   viewer.sun.intensity = SUN.intensity;

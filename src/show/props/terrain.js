@@ -99,42 +99,69 @@ function grassTexture() {
 }
 
 // ---------- linia drzew ----------
-// Korony: spłaszczone dwudziestościany (liściaste) i stożki (iglaste), pnie – walce. Jedna siatka
-// instancji na rodzaj bryły (mało poleceń rysowania). Pasy 110–190 m od toru, po obu stronach.
+// Cztery rodzaje brył: drzewo liściaste (kulista korona z kilku brył), topola (wysoka, wąska),
+// świerk (piętrowe stożki), krzew. Ciemne zielenie w różnych odcieniach i wielkościach.
+// Jedna siatka instancji na rodzaj bryły (mało poleceń rysowania). Pasy 100–190 m od toru, po obu stronach.
 function treeLine() {
   const g = new THREE.Group();
   g.name = 'drzewa';
-  const leafy = new THREE.IcosahedronGeometry(1, 1);
-  const conif = new THREE.ConeGeometry(1, 2.6, 8);
-  const trunk = new THREE.CylinderGeometry(0.12, 0.18, 1, 6);
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true });
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3c2e, roughness: 1 });
-  const spots = [];
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x3e3328, roughness: 1 });
+  // bryły (jednostkowe – skalowane na instancji)
+  const blob = new THREE.IcosahedronGeometry(1, 1);
+  const cone = new THREE.ConeGeometry(1, 1, 9);
+  const trunk = new THREE.CylinderGeometry(0.1, 0.16, 1, 6).translate(0, 0.5, 0);
+  const kinds = {
+    lisc: new THREE.InstancedMesh(blob, mat, 2400),
+    stozek: new THREE.InstancedMesh(cone, mat, 1200),
+    pien: new THREE.InstancedMesh(trunk, trunkMat, 900),
+  };
+  const n = { lisc: 0, stozek: 0, pien: 0 };
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
+  const put = (kind, x, y, z, sx, sy, sz, col) => {
+    const im = kinds[kind];
+    if (n[kind] >= im.count) return;
+    im.setMatrixAt(n[kind], m.compose(new THREE.Vector3(x, y, z), q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), x * 1.7), new THREE.Vector3(sx, sy, sz)));
+    if (col) im.setColorAt(n[kind], col);
+    n[kind]++;
+  };
+  const green = (h, l) => c.setHSL(0.26 + h * 0.08, 0.38 + h * 0.15, 0.1 + l * 0.09).clone();
+  const y0 = GROUND_Y;
   for (const side of [-1, 1]) {
-    for (let x = -330; x <= 330; x += 4.5) {
-      const r = hash(x, side);
-      if (r < 0.25) continue; // przerwy w linii drzew
-      const z = side * (115 + hash(x * 0.3, side * 5) * 70 + Math.sin(x / 45) * 12);
-      spots.push({ x: x + (hash(x, 3) - 0.5) * 4, z, h: 7 + hash(x, 9) * 9, conifer: hash(x, 11) > 0.65, shade: hash(x, 13) });
+    for (let x = -330; x <= 330; x += 3.6) {
+      if (hash(x, side) < 0.18) continue;                         // przerwy w linii drzew
+      const z = side * (100 + hash(x * 0.3, side * 5) * 80 + Math.sin(x / 45) * 12);
+      const px = x + (hash(x, 3) - 0.5) * 3;
+      const r = hash(x, 11), h = 6 + hash(x, 9) * 12, col = green(hash(x, 13), hash(x, 17));
+      if (r < 0.45) {
+        // liściaste: pień + korona z 3 brył
+        put('pien', px, y0, z, 1.4, h * 0.45, 1.4);
+        const w = h * 0.32;
+        put('lisc', px, y0 + h * 0.62, z, w, w * 0.85, w, col);
+        put('lisc', px + w * 0.45, y0 + h * 0.52, z + w * 0.2, w * 0.7, w * 0.6, w * 0.7, col);
+        put('lisc', px - w * 0.4, y0 + h * 0.55, z - w * 0.25, w * 0.65, w * 0.6, w * 0.65, col);
+      } else if (r < 0.62) {
+        // topola: wysoka, wąska korona
+        put('pien', px, y0, z, 1.2, h * 0.3, 1.2);
+        put('lisc', px, y0 + h * 0.75, z, h * 0.13, h * 0.5, h * 0.13, col);
+      } else if (r < 0.85) {
+        // świerk: trzy stożki jeden nad drugim
+        const dark = green(hash(x, 19) * 0.4, hash(x, 23) * 0.4);
+        put('pien', px, y0, z, 1.1, h * 0.25, 1.1);
+        for (let k = 0; k < 3; k++) put('stozek', px, y0 + h * (0.35 + k * 0.22), z, h * (0.24 - k * 0.05), h * 0.38, h * (0.24 - k * 0.05), dark);
+      } else {
+        // krzewy (nisko, szeroko)
+        const w = 1.5 + hash(x, 29) * 2;
+        put('lisc', px, y0 + w * 0.4, z, w, w * 0.6, w * 0.9, col);
+        put('lisc', px + w * 0.8, y0 + w * 0.3, z + 0.6, w * 0.7, w * 0.5, w * 0.7, col);
+      }
     }
   }
-  const n = spots.length;
-  const crownsL = new THREE.InstancedMesh(leafy, mat, n), crownsC = new THREE.InstancedMesh(conif, mat, n), trunks = new THREE.InstancedMesh(trunk, trunkMat, n);
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
-  let iL = 0, iC = 0;
-  spots.forEach((s, i) => {
-    const y0 = GROUND_Y;
-    trunks.setMatrixAt(i, m.compose(new THREE.Vector3(s.x, y0 + s.h * 0.2, s.z), q, new THREE.Vector3(1.5, s.h * 0.4, 1.5)));
-    c.setHSL(0.24 + s.shade * 0.06, 0.32, 0.16 + s.shade * 0.08);
-    if (s.conifer) {
-      crownsC.setMatrixAt(iC, m.compose(new THREE.Vector3(s.x, y0 + s.h * 0.62, s.z), q, new THREE.Vector3(s.h * 0.22, s.h * 0.3, s.h * 0.22)));
-      crownsC.setColorAt(iC++, c);
-    } else {
-      crownsL.setMatrixAt(iL, m.compose(new THREE.Vector3(s.x, y0 + s.h * 0.62, s.z), q, new THREE.Vector3(s.h * 0.36, s.h * 0.3, s.h * 0.36)));
-      crownsL.setColorAt(iL++, c);
-    }
-  });
-  crownsL.count = iL; crownsC.count = iC;
-  for (const im of [crownsL, crownsC, trunks]) { im.frustumCulled = false; g.add(im); }
+  for (const [k, im] of Object.entries(kinds)) {
+    im.count = n[k];
+    im.frustumCulled = false;
+    if (im.instanceColor) im.instanceColor.needsUpdate = true;
+    g.add(im);
+  }
   return g;
 }

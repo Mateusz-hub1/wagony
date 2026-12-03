@@ -224,7 +224,10 @@ export async function setup({ viewer, find, builders, perf }) {
     return t;
   };
   const face = (s, p, t, dir) => s.to(p.yaw, t, t + 0.4, Math.atan2(dir.x, dir.z), 'inOut');
-  const work = (s, p, t0, t1) => { p.w.play(s.start + t0, 'work'); p.w.play(s.start + t1, 'idle'); };
+  // sięganie ręką (R / L) albo obiema rękami ('both') do punktu – Vector3 albo funkcja czasu → Vector3
+  const reach = (s, p, t0, t1, target, side = 'R') => p.w.reach(s.start + t0, s.start + t1, target, side);
+  // punkt na obiekcie sceny (świat), liczony w chwili pozy
+  const on = (obj, local = V(0, 0, 0)) => () => { obj.updateWorldMatrix(true, false); return obj.localToWorld(local.clone()); };
   const crouch = (s, p, t0, t1) => { p.w.crouch(s.start + t0, 1); p.w.crouch(s.start + t1, 0); };
   const A = WORKERS ? person(people[0], V(2.4, 0, 3.3), 'pracownik A') : null;
   const B = WORKERS ? person(people[1], V(11.6, 0, 3.45), 'pracownik B') : null;
@@ -259,13 +262,15 @@ export async function setup({ viewer, find, builders, perf }) {
     if (B) {
       s.set(B.vis, 0, true);
       walkTo(s, B, 0, [V(12.4, 0, 2.75)]);
-      work(s, B, 1.6, 3.4);
-      walkTo(s, B, 8, [V(9.2, 0, 2.0), V(7.75, 0, 0.15)]);
-      face(s, B, 10.9, V(-1, 0, 0));
-      work(s, B, 11.4, 15.6);
-      const t = walkTo(s, B, 15.8, [V(7.8, 0, 1.95), V(-0.7, 0, 1.95)]);
-      face(s, B, t, V(-0.5, 0, -1));
-      work(s, B, t + 0.3, t + 1.8);
+      face(s, B, 1.1, V(0.6, 0, -0.4));
+      reach(s, B, 1.5, 3.2, on(sign.object, V(0, 0.75, 0)), 'both');      // stawia tablicę
+      walkTo(s, B, 8, [V(9.2, 0, 2.0), V(7.25, 0, 0.15)]);
+      face(s, B, 10.8, V(-1, 0, -0.2));
+      reach(s, B, 11.4, 13.9, on(coupling, V(0.55, 0, 0)), 'both');      // zawiesza sprzęg na wieszaku
+      reach(s, B, 14.5, 15.9, on(cockHandles[0], V(-0.05, 0.03, 0)), 'R'); // zamyka kurek końcowy
+      const t = walkTo(s, B, 16.2, [V(7.8, 0, 1.95), V(-0.95, 0, 1.9)]);
+      face(s, B, t - 0.2, V(-0.4, 0, -1));
+      reach(s, B, 23.6, 25.6, on(relRings.find((m) => m.position.z > 0)), 'R'); // ciągnie za cięgło luzownika
     }
     // sprzęg śrubowy na wieszak, kurek nr 1 zamknięty (rękojeść w poprzek przewodu)
     s.to(hlCoupling, 11.2, 11.8, 1); s.to(hlCoupling, 14.0, 14.6, 0);
@@ -277,15 +282,17 @@ export async function setup({ viewer, find, builders, perf }) {
     const tA = [4.6, 10.0];
     if (A) {
       s.set(A.vis, 0, true);
-      walkTo(s, A, 0, [V(0.8, 0, 2.6), V(-3.0, 0, 1.95)]);
-      face(s, A, 4.2, V(0, 0, -1));
-      crouch(s, A, 4.3, 6.2);
-      walkTo(s, A, 6.6, [V(-5.85, 0, 1.95)]);
-      face(s, A, 8.9, V(0, 0, -1));
-      crouch(s, A, 9.0, 11.0);
-      walkTo(s, A, 11.4, [V(-7.6, 0, 1.95), V(-7.75, 0, -0.1)]);
-      face(s, A, 14.3, V(1, 0, 0));
-      work(s, A, 14.6, 16.2);
+      walkTo(s, A, 0, [V(0.8, 0, 2.6), V(-2.9, 0, 1.95), V(-3.2, 0, 1.62)]);
+      face(s, A, 4.1, V(-0.15, 0, -1));
+      crouch(s, A, 4.2, 6.3);
+      reach(s, A, 4.6, 5.9, on(chocks[0].obj, V(-0.12, 0.1, 0)), 'both');   // dosuwa klin do koła
+      walkTo(s, A, 6.6, [V(-3.2, 0, 1.95), V(-5.8, 0, 1.95), V(-5.6, 0, 1.62)]);
+      face(s, A, 9.1, V(0.15, 0, -1));
+      crouch(s, A, 9.2, 11.3);
+      reach(s, A, 9.9, 11.0, on(chocks[2].obj, V(-0.12, 0.1, 0)), 'both');
+      walkTo(s, A, 11.6, [V(-5.8, 0, 1.95), V(-7.6, 0, 1.95), V(-7.25, 0, -0.15)]);
+      face(s, A, 14.6, V(1, 0, 0.2));
+      reach(s, A, 15.0, 16.3, on(cockHandles[1], V(-0.05, 0.03, 0)), 'R');
     }
     chocks.forEach((c, i) => {
       const t = tA[Math.floor(i / 2)] + (c.s > 0 ? 0 : 0.6);
@@ -298,27 +305,27 @@ export async function setup({ viewer, find, builders, perf }) {
     s.to(hlBeams, 24.4, 24.9, 1); s.to(hlBeams, 26.2, 26.8, 0);
     s.to(release, 24.5, 25.4, 1, 'inOut');
     // kamera: tablica → kliny (wózek nr 2) → sprzęg i kurek (koniec nr 1) → luzownik
-    s.cam(1.5, { pos: V(15.6, 2.4, 6.6), target: V(12.4, 0.9, 2.6) });
-    s.cam(3.6, { pos: V(15.0, 2.3, 6.4), target: V(12.6, 0.6, 2.4), stop: true });
-    s.cam(5.6, { pos: V(-0.6, 1.5, 4.5), target: V(-3.3, 0.05, 1.0) });
-    s.cam(8.0, { pos: V(-2.0, 1.4, 4.4), target: V(-4.5, 0.0, 0.9) });
-    s.cam(10.5, { pos: V(-3.5, 1.3, 3.9), target: V(-5.75, 0.0, 0.85), stop: true });
-    s.cam(12.6, { pos: V(9.9, 1.5, 2.9), target: V(6.9, 0.7, -0.15) });
-    s.cam(14.0, { pos: V(9.6, 1.35, 2.5), target: V(6.8, 0.65, -0.25), stop: true });
-    s.cam(15.6, { pos: V(7.45, 1.55, -0.25), target: V(6.45, 0.82, 0.3), stop: true });
-    s.cam(17.2, { pos: V(7.5, 1.6, -0.2), target: V(6.4, 0.82, 0.3) });
-    s.cam(19.6, { pos: V(3.4, 2.0, 5.6), target: V(0.0, 0.7, 1.4) });
-    s.cam(23.6, { pos: V(-3.0, 1.25, 3.5), target: V(-1.1, 0.75, 1.5), stop: true });
-    s.cam(27, { pos: V(-3.2, 1.15, 3.4), target: V(-1.6, 0.6, 1.0), stop: true });
+    s.cam(1.5, { pos: V(17.4, 2.8, 7.8), target: V(12.5, 0.9, 2.6) });
+    s.cam(3.6, { pos: V(17.0, 2.7, 7.6), target: V(12.6, 0.7, 2.4), stop: true });
+    s.cam(5.6, { pos: V(-0.3, 1.8, 5.0), target: V(-3.4, 0.1, 1.0) });
+    s.cam(8.0, { pos: V(-2.0, 1.8, 5.0), target: V(-4.5, 0.05, 0.9) });
+    s.cam(10.5, { pos: V(-3.2, 1.7, 4.8), target: V(-5.7, 0.05, 0.85), stop: true });
+    s.cam(12.6, { pos: V(10.6, 1.9, 3.3), target: V(6.9, 0.7, -0.15) });
+    s.cam(14.0, { pos: V(10.2, 1.8, 3.0), target: V(6.8, 0.65, -0.25), stop: true });
+    s.cam(15.6, { pos: V(6.62, 1.95, 1.05), target: V(6.45, 0.82, 0.3), stop: true });
+    s.cam(17.2, { pos: V(6.65, 2.0, 1.1), target: V(6.4, 0.82, 0.3) });
+    s.cam(20.0, { pos: V(3.6, 2.4, 6.2), target: V(0.0, 0.7, 1.4) });
+    s.cam(23.6, { pos: V(0.2, 2.0, 4.3), target: V(-1.2, 0.75, 1.45), stop: true });
+    s.cam(27, { pos: V(0.0, 1.9, 4.2), target: V(-1.6, 0.6, 1.0), stop: true });
   });
 
   // ---------- Krok 3: odłączenie wózka od pudła ----------
   tl.step('odlaczenie', 10, (s) => {
     if (B) {
-      walkTo(s, B, 0.2, [V(3.55, 0, 1.95)]);
-      face(s, B, 3.8, V(0.2, 0, -1));
-      crouch(s, B, 3.9, 7.2);
-      work(s, B, 4.0, 7.0);
+      walkTo(s, B, 0.2, [V(3.55, 0, 1.95), V(3.7, 0, 1.6)]);
+      face(s, B, 3.9, V(0.2, 0, -1));
+      crouch(s, B, 4.0, 7.3);
+      reach(s, B, 4.6, 6.6, on(pin), 'R');                                  // wyjmuje sworzeń
     }
     s.to(hlRod, 0.8, 1.4, 1); s.to(hlRod, 8.4, 9.0, 0);
     s.to(pinCh, 5.0, 6.2, [1, 1], 'inOut');
@@ -348,7 +355,7 @@ export async function setup({ viewer, find, builders, perf }) {
     if (B) {
       walkTo(s, B, 0.4, [V(4.62, 0, 2.88)]);
       face(s, B, 1.4, V(-1, 0, 0));
-      work(s, B, 3.6, 13.8);
+      reach(s, B, 3.6, 13.8, on(unit.object, V(0.36, 0.6, 0.08)), 'R');   // dźwignia zaworu agregatu
     }
     if (A) walkTo(s, A, 0.0, [V(-7.6, 0, -1.95), V(2.2, 0, -2.0)]);
     s.cam(2.2, { pos: V(11.0, 3.2, 3.6), target: V(4.6, 0.5, 0.8) });
