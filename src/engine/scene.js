@@ -157,6 +157,7 @@ export class Viewer {
 
   // Ustawia obszar, w którym liczone są cienie (mniejszy = ostrzejsze cienie)
   setShadowArea(center, radius) {
+    this.shadowArea = { center: center.clone(), radius }; // do przywrócenia po zrzucie (snapshot)
     const r = Math.max(radius, 0.5);
     const cam = this.sun.shadow.camera;
     cam.left = -r; cam.right = r; cam.top = r; cam.bottom = -r;
@@ -191,6 +192,69 @@ export class Viewer {
       this.fly = null;
       this.invalidate();
     }
+  }
+
+  // Zrzut widoku do obrazu (karta do druku): część (box) z kierunku bieżącej kamery,
+  // na białym tle, w zadanym rozmiarze, bez kostki orientacji. Rysowanie i odczyt w jednym kroku,
+  // więc nie trzeba preserveDrawingBuffer; potem wszystko wraca do stanu sprzed zrzutu.
+  // only – zbiór siatek do pokazania (sama część, bez zasłaniającego ją pudła, toru i podłoża); null = cała scena
+  snapshot(box, { width = 1600, height = 1000, only = null } = {}) {
+    if (box.isEmpty()) return null;
+    const r = this.renderer;
+    const size = r.getSize(new THREE.Vector2()), pr = r.getPixelRatio();
+    const theme = this.dark ? 'dark' : 'light';
+    const shadow = this.shadowArea;
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const cam = this.camera.clone();
+    cam.aspect = width / height;
+    // kadr dopasowany do pudełka części oglądanego z kierunku bieżącej kamery (ciaśniej niż kula)
+    const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+    cam.position.copy(sphere.center).addScaledVector(dir, 10);
+    cam.lookAt(sphere.center);
+    cam.updateMatrixWorld();
+    const inv = cam.matrixWorldInverse;
+    const center = sphere.center.clone().applyMatrix4(inv);
+    // każdy narożnik musi się zmieścić: odległość ≥ |x| / tan(pół kąta) + przesunięcie narożnika ku kamerze
+    const tanV = Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) / 1.08; // 8 % marginesu
+    const tanH = tanV * cam.aspect;
+    let dist = 0;
+    for (let i = 0; i < 8; i++) {
+      const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).applyMatrix4(inv).sub(center);
+      dist = Math.max(dist, Math.abs(p.x) / tanH + p.z, Math.abs(p.y) / tanV + p.z);
+    }
+    cam.position.copy(sphere.center).addScaledVector(dir, dist);
+    cam.lookAt(sphere.center);
+    cam.updateProjectionMatrix();
+    let url = null;
+    const hidden = [];
+    try {
+      if (only) {
+        this.scene.traverse((o) => {
+          // sama część na białym tle: bez reszty wagonu, toru, podłoża i siatki
+          if ((o.isMesh || o.isLine || o.isPoints) && o.visible && !only.has(o)) { o.visible = false; hidden.push(o); }
+        });
+      }
+      this.setTheme('light');
+      const white = new THREE.Color(0xffffff);
+      this.scene.background = white;
+      this.scene.fog.color = white;
+      this.scene.fog.near = dist * 1.25 + 1;
+      this.scene.fog.far = Math.min(dist * 3 + 12, 300);
+      this.setShadowArea(sphere.center, sphere.radius * 1.3);
+      r.shadowMap.needsUpdate = true;
+      r.setPixelRatio(1);
+      r.setSize(width, height, false);
+      r.render(this.scene, cam);
+      url = r.domElement.toDataURL('image/png');
+    } finally {
+      for (const o of hidden) o.visible = true;
+      r.setPixelRatio(pr);
+      r.setSize(size.x, size.y, false);
+      this.setTheme(theme);
+      if (shadow) this.setShadowArea(shadow.center, shadow.radius);
+      this.invalidate();
+    }
+    return url;
   }
 
   resetCamera(box, duration = 0.9) { this.flyToBox(box, { dir: DEFAULT_DIR, duration }); }

@@ -22,6 +22,7 @@ import { isNarrow } from './engine/device.js';
 import { MarkingsPanel } from './ui/markings.js';
 import { EvnDecoder } from './ui/evnDecoder.js';
 import { MARKING_TYPES } from './components/oznakowanie/index.js';
+import { printCard, fillPrintCard } from './ui/printCard.js';
 
 const $ = (s) => document.querySelector(s);
 let viewer = null;   // scena 3D (tworzona raz)
@@ -207,6 +208,27 @@ function showError(e) {
   l.textContent = msg;
 }
 
+// ---------- Karta do druku (src/ui/printCard.js) ----------
+// Dane karty: seria, link do części i zrzut widoku 3D części
+// (na zrzucie sama część – bez pudła i toru, które by ją zasłaniały; cały wagon – cała scena)
+function printOpts(node) {
+  let part = node;
+  let box = targetBox(part);
+  if (box.isEmpty()) { part = current.nav.focus; box = targetBox(part); } // część jeszcze niezbudowana (telefon) – bieżący poziom
+  const only = part === current.root ? null : new Set([...walk(part)].flatMap((n) => (skip(n) ? [] : n.meshes ?? [])));
+  return {
+    seria: current.wagon.seria,
+    link: `${location.origin}${location.pathname}${hashFor(node)}`,
+    image: viewer.snapshot(box, { only, width: 1860, height: 580 }), // proporcje ramki na karcie (186 × 58 mm)
+  };
+}
+// Ctrl+P w przeglądarce 3D drukuje kartę bieżącej części (przycisk wypełnia kartę sam, wcześniej)
+window.addEventListener('beforeprint', () => {
+  if (!current || document.body.classList.contains('print-card')) return;
+  const node = current.nav.selected ?? current.nav.focus;
+  fillPrintCard(node, printOpts(node));
+});
+
 // ---------- Otwieranie wagonu ----------
 async function openWagon(w) {
   $('#select-loading').hidden = true;
@@ -303,7 +325,7 @@ function onChange(kind) {
   updateMarkingsButton();
   if (markings.isOpen) markings.render(nav.selected);
   current.status.update(nav);
-  renderInfo($('#info-content'), nav.selected ?? nav.focus, nav, { onCopyLink: copyLink, onDecode: (n) => decoder.open(evnOf(n)) });
+  renderInfo($('#info-content'), nav.selected ?? nav.focus, nav, { onCopyLink: copyLink, onDecode: (n) => decoder.open(evnOf(n)), onPrint: (n) => printCard(n, printOpts(n)) });
   syncHash();
   renderBreadcrumb($('#breadcrumb'), nav);
   if (kind === 'focus' || kind === 'explode') viewer.flyToBox(targetBox(nav.focus));

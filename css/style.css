@@ -320,6 +320,9 @@ body.resizing canvas { pointer-events: none; }
 .tree li.is-selected > .row .label { color: var(--accent-text); }
 .tree li.is-hidden > .row .label, .tree li.is-removed > .row .label { opacity: .45; text-decoration: line-through; }
 
+/* karta do druku (src/ui/printCard.js) – na ekranie zawsze ukryta, wydruk: css/print.css */
+#print-card { display: none; }
+
 /* ---------- Panel opisu: karta techniczna ---------- */
 .sheet-head { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
 .sheet-head .kicker { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }

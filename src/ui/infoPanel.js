@@ -28,7 +28,8 @@ function saveClosed() {
 
 // onCopyLink – funkcja przycisku „Kopiuj link” (ustawiana w main.js)
 // onDecode – przycisk „Rozpisz ten numer” w karcie znaku z numerem wagonu (otwiera dekoder)
-export function renderInfo(el, node, nav, { onCopyLink, onDecode } = {}) {
+// onPrint – przycisk „Drukuj kartę” (karta A4 do druku / PDF, src/ui/printCard.js)
+export function renderInfo(el, node, nav, { onCopyLink, onDecode, onPrint } = {}) {
   if (!node) { el.innerHTML = ''; return; }
   const o = node.opis;
   // Plakietka statusu tylko przy „zweryfikowane”; przy każdym innym statusie nic się nie wyświetla.
@@ -41,6 +42,7 @@ export function renderInfo(el, node, nav, { onCopyLink, onDecode } = {}) {
       <span class="id" title="ID części: ${esc(node.path)}">${esc(node.id)}</span>${status}
       <span class="spacer"></span>
       <button class="btn sm" data-act="copylink" data-tip="Kopiuj link do tej części">${iconHTML('link')}Kopiuj link</button>
+      ${onPrint ? `<button class="btn sm" data-act="print" data-tip="Karta części na kartce A4 (druk albo „Zapisz jako PDF”)">${iconHTML('print')}Drukuj kartę</button>` : ''}
     </div>
     ${node.typ === 'znak_evn' && onDecode ? `<div class="sheet-actions"><button class="btn sm" data-act="decode" data-tip="Otwórz dekoder z numerem tego wagonu">${iconHTML('hash')}Rozpisz ten numer</button></div>` : ''}
     ${node.parent ? `<div class="path">${esc(pathNames(node))}</div>` : ''}
@@ -82,7 +84,32 @@ export function renderInfo(el, node, nav, { onCopyLink, onDecode } = {}) {
   });
   el.querySelector('[data-act="copylink"]')?.addEventListener('click', () => onCopyLink?.(node));
   el.querySelector('[data-act="decode"]')?.addEventListener('click', () => onDecode?.(node));
+  el.querySelector('[data-act="print"]')?.addEventListener('click', () => onPrint?.(node));
 }
+
+// Treść karty do druku: te same sekcje co w panelu, ale zawsze rozwinięte (<section> zamiast <details>)
+// i źródła bez klikalnych linków. Zwraca listę { key, label, html } – pustych pól nie ma.
+export function printSections(node) {
+  const o = node.opis;
+  const out = [];
+  for (const [key, label, kind] of FIELDS) {
+    if (isEmpty(o[key])) continue;
+    const v = o[key];
+    let html;
+    if (kind === 'limits') html = limitsTable(splitItems(v));
+    else if (kind === 'rules') html = rulesTable(splitItems(v, true));
+    else if (kind === 'items') { const rows = splitItems(v, true); html = rows.length > 1 ? `<ul>${rows.map((r) => `<li>${tech(r)}</li>`).join('')}</ul>` : text(v); }
+    else html = text(v);
+    out.push({ key, label, html });
+  }
+  if (!isEmpty(o.zrodla)) {
+    const items = o.zrodla.filter((x) => String(x ?? '').trim()).map((x) => `<li>${esc(x)}</li>`).join('');
+    out.push({ key: 'zrodla', label: 'Źródła', html: `<ul class="src-list">${items}</ul>` });
+  }
+  return out;
+}
+
+export { pathNames };
 
 function section(key, label, body, count = '') {
   return `<details class="sec" data-k="${key}"${closed.has(key) ? '' : ' open'}>

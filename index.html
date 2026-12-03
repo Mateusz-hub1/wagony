@@ -11,6 +11,8 @@
   <title>Atlas budowy wagonów towarowych</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
+  <!-- wydruk karty części (przycisk „Drukuj kartę”): src/ui/printCard.js -->
+  <link rel="stylesheet" href="./css/print.css" media="print">
   <!-- motyw kolorów ustawiany przed narysowaniem strony (zwykły skrypt z pliku, nie inline) -->
   <script src="./src/ui/theme.js"></script>
 
@@ -159,6 +161,9 @@
       <p class="note">Biblioteka Three.js (katalog vendor/three) – licencja MIT. Treści opracowane na podstawie publicznych źródeł; numery wagonów na modelach są fikcyjne.</p>
     </div>
   </div>
+
+  <!-- karta części do druku – widoczna tylko na wydruku (css/print.css) -->
+  <div id="print-card" aria-hidden="true"></div>
 
   <!-- wspólny dymek podpowiedzi (src/ui/tooltip.js) -->
   <div id="tip" role="tooltip" hidden></div>

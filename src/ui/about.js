@@ -36,10 +36,22 @@ dialog.addEventListener('keydown', (e) => {
 // klik w przyciemnione tło zamyka okno
 dialog.addEventListener('pointerdown', (e) => { if (e.target === dialog) close(); });
 
+// Autor i wersja (też do stopki karty do druku): { autor, wersja: "wersja z dnia 3.12.2026" | "wersja robocza", lata }
+let info = null;
+export async function versionInfo() {
+  const w = await loadJSON('./data/wersja.json');
+  const y0 = (w.powstanie ?? '').slice(0, 4);
+  const y1 = (w.wersja ?? '').slice(0, 4);
+  return { autor: w.autor, wersja: w.wersja ? `wersja z dnia ${plDate(w.wersja)}` : 'wersja robocza', lata: y1 && y1 !== y0 ? `${y0}–${y1}` : y0 };
+}
+// ostatnio wczytane dane (bez czekania – np. do druku skrótem Ctrl+P)
+export const versionNow = () => info;
+
 async function fill() {
   let w;
   try {
     w = await loadJSON('./data/wersja.json');
+    info = await versionInfo();
   } catch (e) {
     console.error(e);
     return; // zostają teksty zapasowe z index.html
