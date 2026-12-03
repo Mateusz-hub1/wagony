@@ -13,7 +13,10 @@ import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const HEIGHT = 1.78;       // wysokość postaci w pokazie (m) – SZACUNKOWE
-const FADE = 0.35;         // przejście między animacjami (s)
+const FADE = 0.3;          // przejście między animacjami (crossfade, s)
+export const WALK_SPEED = 1.35; // prędkość chodu w pokazie (m/s) – animacja chodu dostaje dopasowane tempo
+const CROUCH_DROP = 0.42;  // obniżenie bioder przy pełnym kucnięciu (m) – SZACUNKOWE
+const CROUCH_IN = 0.5;     // wejście w kucanie i wyjście (s)
 const REACH_FADE = 0.5;    // włączanie / wyłączanie sięgania (s)
 const CLIPS = { idle: 'Idle_Neutral', walk: 'Walk' };
 const HIVIS = new THREE.Color(0xf2ff3a);   // kamizelka: żółć fluorescencyjna
@@ -101,16 +104,59 @@ export async function createWorker({ shadows = true } = {}) {
     a.weight = 0;
     actions[key] = a;
   }
+  // Tempo animacji chodu: prędkość stopy stojącej na ziemi (w klipie „w miejscu” przesuwa się ona do tyłu
+  // względem bioder) mierzona z klipu; animacja dostaje takie tempo, żeby ta prędkość = WALK_SPEED.
+  // Dzięki temu stopa oparta o ziemię nie ślizga się, gdy postać idzie z prędkością WALK_SPEED.
+  // Chód: z klipu (w miejscu) – położenia stóp w układzie postaci, fazy podparcia (stopa na ziemi) i tempo.
+  // Tempo: średnia prędkość stopy w fazie podparcia = WALK_SPEED. Blokada stopy (pose): w fazie podparcia
+  // stopa stoi tam, gdzie postawiła ją postać w chwili kontaktu – bez ślizgania.
+  const N = 120;
+  let walkRate = 1;
+  const gait = { L: null, R: null };
+  if (actions.walk) {
+    const a = actions.walk, d = a.getClip().duration;
+    for (const x of Object.values(actions)) x.weight = 0;
+    a.weight = 1;
+    const samp = { L: [], R: [] };
+    for (let i = 0; i < N; i++) {
+      a.time = (d * i) / N;
+      mixer.update(0);
+      root.updateMatrixWorld(true);
+      for (const side of ['L', 'R']) samp[side].push(root.worldToLocal(bone(`Foot.${side}`).getWorldPosition(new THREE.Vector3())));
+    }
+    let dist = 0, time = 0;
+    for (const side of ['L', 'R']) {
+      const pts = samp[side];
+      const ground = Math.min(...pts.map((p) => p.y));
+      const on = pts.map((p) => p.y < ground + 0.03);
+      // początek każdej fazy podparcia (indeks), z zawinięciem cyklu
+      const startOf = new Array(N).fill(-1), endOf = new Array(N).fill(-1);
+      for (let i = 0; i < N; i++) {
+        if (!on[i]) continue;
+        let k = i;
+        while (on[(k - 1 + N) % N] && (k - 1 + N) % N !== i) k = (k - 1 + N) % N;
+        startOf[i] = k;
+        let e = i;
+        while (on[(e + 1) % N] && (e + 1) % N !== i) e = (e + 1) % N;
+        endOf[i] = e;
+      }
+      gait[side] = { pts, on, startOf, endOf };
+      for (let i = 1; i < N; i++) if (on[i] && on[i - 1]) { dist += Math.abs(pts[i].z - pts[i - 1].z); time += d / N; }
+    }
+    walkRate = THREE.MathUtils.clamp(WALK_SPEED / (time > 0 ? dist / time : WALK_SPEED), 0.6, 1.8);
+    a.weight = 0;
+  }
   const legs = ['UpperLeg.L', 'UpperLeg.R', 'LowerLeg.L', 'LowerLeg.R', 'Foot.L', 'Foot.R', 'Hips', 'Abdomen'].map(bone);
+  const shinEnd = { L: bone('LowerLeg.L_end'), R: bone('LowerLeg.R_end') };
   const arms = { L: ['UpperArm.L', 'LowerArm.L', 'Wrist.L'].map(bone), R: ['UpperArm.R', 'LowerArm.R', 'Wrist.R'].map(bone) };
-  // długość uda (≈ goleni) w metrach – do obniżenia bioder przy kucaniu
-  const LEG = legs[0] && legs[2] ? legs[0].getWorldPosition(new THREE.Vector3()).distanceTo(legs[2].getWorldPosition(new THREE.Vector3())) : 0.42;
   const baseY = model.position.y;
   const LATERAL = new THREE.Vector3(1, 0, 0);   // oś poprzeczna postaci (przód = +z, lewa strona = +x modelu)
   const qw = new THREE.Quaternion(), qp = new THREE.Quaternion(), tmpS = new THREE.Vector3(), q = new THREE.Quaternion();
 
-  // kości zmieniane przez kucanie i sięganie – przed każdą pozą wracają do pozy spoczynkowej
-  // (nie wszystkie mają klucze w animacjach, np. Abdomen – bez tego zmiany by się sumowały z klatki na klatkę)
+  // Kości zmieniane przez kucanie, sięganie i blokadę stóp. AnimationMixer zapisuje do kości tylko wartości,
+  // które zmieniły się od poprzedniej klatki – dlatego przed każdą pozą kości wracają do ostatnich wartości
+  // z animacji (zapamiętanych zaraz po mixer.update), a nie do pozy spoczynkowej. Bez tego poprawki z poprzedniej
+  // klatki zostawały w kościach (stopa przeskakiwała, tułów pochylał się narastająco).
   const touched = [...legs, ...arms.L, ...arms.R].filter(Boolean).map((b) => ({ b, q: b.quaternion.clone(), p: b.position.clone() }));
   const track = [{ t: -1e9, clip: 'idle' }];  // kolejne animacje: { t – początek (czas pokazu), clip }
   const crouchCh = [{ t: -1e9, k: 0 }];       // kucanie: { t, k } z płynnym przejściem
@@ -151,8 +197,37 @@ export async function createWorker({ shadows = true } = {}) {
     up.updateMatrixWorld(true);
   }
 
-  return {
+  // IK nogi: stopa (osobna kość – cel IK modelu) i kostka goleni w punkcie "target" (świat), kolano do przodu;
+  // w – siła (0..1, płynne przejście od pozy z animacji)
+  function legTo(side, target, w) {
+    const [up, low] = side === 'L' ? [legs[0], legs[2]] : [legs[1], legs[3]];
+    const foot = side === 'L' ? legs[4] : legs[5], end = shinEnd[side];
+    if (!up || !low || !end || !foot) return;
+    const fw = wp(foot);
+    const goal = fw.clone().lerp(target, w);
+    const pq = foot.parent.getWorldQuaternion(qp).clone().invert();
+    const ps = foot.parent.getWorldScale(tmpS).y;
+    foot.position.add(goal.clone().sub(fw).divideScalar(ps).applyQuaternion(pq));
+    root.updateMatrixWorld(true);
+    const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(root.getWorldQuaternion(qw));
+    const H = wp(up), K = wp(low), A = wp(end);
+    const l1 = H.distanceTo(K), l2 = K.distanceTo(A);
+    const t = goal.clone().add(A.clone().sub(fw)); // kostka goleni względem stopy jak w animacji
+    const dd = t.clone().sub(H);
+    const dist = THREE.MathUtils.clamp(dd.length(), Math.abs(l1 - l2) + 1e-3, l1 + l2 - 1e-3);
+    dd.normalize();
+    const n = fwd.clone().sub(dd.clone().multiplyScalar(fwd.dot(dd))).normalize();
+    const cosA = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist);
+    const knee = H.clone().addScaledVector(dd, l1 * cosA).addScaledVector(n, l1 * Math.sqrt(Math.max(0, 1 - cosA * cosA)));
+    aim(up, low, knee);
+    aim(low, end, t);
+  }
+
+  const api = {
     object: root,
+    // położenie postaci w chwili T (świat): { pos, yaw } – podaje scenariusz (do blokady stóp)
+    rootAt: null,
+    walkSpeed: WALK_SPEED,
     // zaplanuj animację od chwili t (czas pokazu, s): 'idle' | 'walk'
     play(t, clip) { track.push({ t, clip }); track.sort((a, b) => a.t - b.t); },
     crouch(t, k) { crouchCh.push({ t, k }); crouchCh.sort((a, b) => a.t - b.t); },
@@ -168,42 +243,81 @@ export async function createWorker({ shadows = true } = {}) {
         const d = a.getClip().duration;
         a.weight = key === cur.clip ? w : prev && key === prev.clip ? 1 - w : 0;
         const start = key === cur.clip ? cur.t : prev && key === prev.clip ? prev.t : 0;
-        a.time = ((T - start) % d + d) % d;
+        const rate = key === 'walk' ? walkRate : 1;
+        a.time = (((T - start) * rate) % d + d) % d;
       }
       for (const r of touched) { r.b.quaternion.copy(r.q); r.b.position.copy(r.p); }
       mixer.update(0);
-      // kucanie (0..1) ponad animacją: biodra niżej, uda do przodu, kolana zgięte
+      for (const r of touched) { r.q.copy(r.b.quaternion); r.p.copy(r.b.position); }
+      root.updateMatrixWorld(true);
+      // blokada stóp przy chodzie: w fazie podparcia stopa w miejscu postawienia
+      const ww = actions.walk ? actions.walk.weight : 0;
+      if (ww > 0.01 && api.rootAt && gait.L) {
+        const seg = cur.clip === 'walk' ? cur : prev;
+        const d = actions.walk.getClip().duration;
+        const phase = (((T - seg.t) * walkRate) % d + d) % d;
+        const i = Math.floor((phase / d) * N) % N;
+        for (const side of ['L', 'R']) {
+          const g = gait[side];
+          if (!g.on[i]) continue;
+          // chwila postawienia stopy (nie wcześniej niż początek chodu) i położenie postaci w tej chwili
+          let back = ((i - g.startOf[i] + N) % N) / N * d / walkRate;
+          const Tc = Math.max(seg.t, T - back);
+          const k0 = Tc === seg.t ? Math.floor(((((Tc - seg.t) * walkRate) % d) / d) * N) % N : g.startOf[i];
+          const r = api.rootAt(Tc);
+          const target = g.pts[k0].clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), r.yaw).add(r.pos);
+          // pod koniec podparcia (unoszenie pięty) blokada płynnie puszcza – bez przeskoku stopy
+          const left = ((g.endOf[i] - i + N) % N + 1) / N * d / walkRate;
+          legTo(side, target, ww * THREE.MathUtils.smoothstep(left, 0, 0.16));
+        }
+        root.updateMatrixWorld(true);
+      }
+      // kucanie (0..1) ponad animacją: biodra opadają, stopy zostają na ziemi (IK nóg: udo + goleń,
+      // kolano do przodu), plecy pochylają się lekko; wejście i wyjście płynne (CROUCH_IN)
       let j = 0;
       while (j < crouchCh.length - 1 && crouchCh[j + 1].t <= T) j++;
       const c0 = crouchCh[j];
-      const from = crouchCh[j - 1]?.k ?? 0;   // przejście 0,6 s od poprzedniej wartości
-      const kk = THREE.MathUtils.lerp(from, c0.k, THREE.MathUtils.smoothstep(T - c0.t, 0, 0.6));
+      const from = crouchCh[j - 1]?.k ?? 0;
+      const kk = THREE.MathUtils.lerp(from, c0.k, THREE.MathUtils.smoothstep(T - c0.t, 0, CROUCH_IN));
       model.position.y = baseY;
       root.updateMatrixWorld(true);
       if (kk > 0.001) {
-        // obrót kości wokół poprzecznej osi postaci (w układzie rodzica kości – niezależnie od osi kości modelu)
-        const th = 1.05 * kk;                          // kąt uda (rad)
-        const bend = (b, ang) => {
-          if (!b) return;
-          b.parent.updateMatrixWorld(true);
-          const axis = LATERAL.clone().applyQuaternion(root.getWorldQuaternion(qw)).applyQuaternion(b.parent.getWorldQuaternion(qp).invert());
-          b.quaternion.premultiply(q.setFromAxisAngle(axis.normalize(), ang));
-        };
         const [ulL, ulR, llL, llR, fL, fR, , abdomen] = legs;
-        bend(ulL, -th); bend(ulR, -th);
-        bend(llL, 2 * th); bend(llR, 2 * th);
-        bend(abdomen, -0.45 * kk);                    // pochylenie tułowia do przodu
-        // biodra niżej tyle, żeby stopy zostały na ziemi: 2 · długość nogi · (1 − cos θ)
-        const drop = 2 * LEG * (1 - Math.cos(th));
+        // kostki przed obniżeniem (z animacji) – tu stopy mają zostać
+        const ankles = { L: wp(shinEnd.L ?? fL), R: wp(shinEnd.R ?? fR) };
+        const drop = CROUCH_DROP * kk;
         model.position.y = baseY - drop;
-        // stopy w tym modelu to osobne kości (cele IK przy Root), nie dzieci goleni – podnosimy je
-        // o tyle samo w górę (w układzie ich rodzica), żeby zostały na ziemi
         model.updateMatrixWorld(true);
+        // stopy w tym modelu to osobne kości (cele IK przy Root) – wracają na swoje miejsce
         for (const f of [fL, fR]) {
           if (!f) continue;
-          const pq = f.parent.getWorldQuaternion(qp).invert();
+          const pq = f.parent.getWorldQuaternion(qp).clone().invert();
           const ps = f.parent.getWorldScale(tmpS).y;
           f.position.add(new THREE.Vector3(0, drop / ps, 0).applyQuaternion(pq));
+        }
+        root.updateMatrixWorld(true);
+        // IK nóg: kolano do przodu postaci
+        const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(root.getWorldQuaternion(qw));
+        for (const [side, up, low] of [['L', ulL, llL], ['R', ulR, llR]]) {
+          const end = shinEnd[side];
+          if (!up || !low || !end) continue;
+          const H = wp(up), K = wp(low), A = wp(end);
+          const l1 = H.distanceTo(K), l2 = K.distanceTo(A);
+          const t = ankles[side];
+          const dd = t.clone().sub(H);
+          const dist = THREE.MathUtils.clamp(dd.length(), Math.abs(l1 - l2) + 1e-3, l1 + l2 - 1e-3);
+          dd.normalize();
+          const n = fwd.clone().sub(dd.clone().multiplyScalar(fwd.dot(dd))).normalize();
+          const cosA = (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist);
+          const knee = H.clone().addScaledVector(dd, l1 * cosA).addScaledVector(n, l1 * Math.sqrt(Math.max(0, 1 - cosA * cosA)));
+          aim(up, low, knee);
+          aim(low, end, t);
+        }
+        // plecy: tylko lekkie pochylenie
+        if (abdomen) {
+          abdomen.parent.updateMatrixWorld(true);
+          const axis = LATERAL.clone().applyQuaternion(root.getWorldQuaternion(qw)).applyQuaternion(abdomen.parent.getWorldQuaternion(qp).clone().invert());
+          abdomen.quaternion.premultiply(q.setFromAxisAngle(axis.normalize(), 0.22 * kk));
         }
         root.updateMatrixWorld(true);
       }
@@ -222,4 +336,5 @@ export async function createWorker({ shadows = true } = {}) {
       }
     },
   };
+  return api;
 }

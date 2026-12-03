@@ -41,13 +41,13 @@ const SET_OUT = 1.6;                   // wytoczenie zestawu spod ramy (m) – k
 const BED_OLD = -5.45, BED_NEW = -3.5; // położenia zestawów na skrzyni (x w układzie samochodu, między podkładkami)
 const WHEEL_R = 0.46;
 
-// Wysokość terenu pod stopami (podsypka, podkłady, pobocze)
+// Wysokość terenu pod stopami (podkłady, podsypka, pobocze) – ciągła, bez skoków na krawędziach
+// (skok wysokości przy końcu podkładów dawał przeskakiwanie postaci)
 function groundY(z) {
   const a = Math.abs(z);
-  if (a <= 1.3) return SLEEPER_TOP;
-  if (a <= 1.75) return BALLAST_TOP;
-  if (a <= 2.4) return THREE.MathUtils.lerp(BALLAST_TOP, GROUND_Y, (a - 1.75) / 0.65);
-  return GROUND_Y + 0.02;
+  const s1 = THREE.MathUtils.smoothstep(a, 1.22, 1.45);        // z podkładów na podsypkę
+  const s2 = THREE.MathUtils.smoothstep(a, 1.75, 2.4);         // skarpa podsypki do pobocza
+  return THREE.MathUtils.lerp(THREE.MathUtils.lerp(SLEEPER_TOP, BALLAST_TOP, s1), GROUND_Y + 0.02, s2);
 }
 
 export async function setup({ viewer, find, builders, perf }) {
@@ -210,22 +210,26 @@ export async function setup({ viewer, find, builders, perf }) {
     const pos = tl.channel(start.clone(), (v) => w.object.position.set(v.x, groundY(v.z), v.z), `${name}.pos`);
     const yaw = tl.channel(0, (a) => { w.object.rotation.y = a; }, `${name}.yaw`);
     const vis = tl.channel(false, (v) => { w.object.visible = v; }, `${name}.vis`);
+    // położenie postaci w dowolnej chwili – do blokady stóp przy chodzie (src/show/props/workerGlb.js)
+    w.rootAt = (T) => { const v = tl.valueAt(pos, T); return { pos: V(v.x, groundY(v.z), v.z), yaw: tl.valueAt(yaw, T) }; };
     return { w, pos, yaw, vis, at: start.clone() };
   };
-  // Przejście po punktach (prędkość 1,35 m/s); zwraca czas końca (względem kroku)
+  // Przejście po punktach z prędkością chodu postaci (WALK_SPEED – animacja ma do niej dopasowane tempo,
+  // więc stopa na ziemi się nie ślizga); zwraca czas końca (względem kroku)
   const walkTo = (s, p, t0, points) => {
     let t = t0;
     p.w.play(s.start + t0, 'walk');
+    const speed = p.w.walkSpeed;
     for (const q of points) {
       const d = q.clone().sub(p.at);
-      const dur = Math.max(0.3, d.length() / 1.35);
+      const dur = Math.max(0.3, d.length() / speed);
       const yaw = Math.atan2(d.x, d.z); // model patrzy w +z
       s.to(p.yaw, t, t + 0.35, yaw, 'inOut');
       s.to(p.pos, t, t + dur, q, 'linear');
       p.at.copy(q);
       t += dur;
     }
-    p.w.play(s.start + t, 'idle');
+    p.w.play(s.start + t - 0.15, 'idle'); // przejście do stania zaczyna się tuż przed dojściem
     return t;
   };
   const face = (s, p, t, dir) => s.to(p.yaw, t, t + 0.4, Math.atan2(dir.x, dir.z), 'inOut');

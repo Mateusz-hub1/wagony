@@ -260,9 +260,10 @@ function buildCab(g) {
 
   // wnętrze kabiny (widoczne przez szyby): ciemna wykładzina, deska rozdzielcza, fotele, kierownica
   const IN = P.interior, SEAT = P.seat;
-  const lining = new THREE.Mesh(new THREE.BoxGeometry(x1 - 0.22 - (x0 + 0.07), 0.92, 2 * CAB_Z - 0.1), IN.clone());
+  // wyściółka odsunięta 1–2 cm od ścian, dachu i podłogi (bez tego z-fighting – ukośna „kratka” na ścianach)
+  const lining = new THREE.Mesh(new THREE.BoxGeometry(x1 - 0.24 - (x0 + 0.09), 0.86, 2 * CAB_Z - 0.14), IN.clone());
   lining.material.side = THREE.BackSide; // widać tylko wewnętrzne ściany
-  lining.position.set((x1 - 0.22 + x0 + 0.07) / 2, 2.46, 0);
+  lining.position.set((x1 - 0.24 + x0 + 0.09) / 2, 2.45, 0);
   lining.receiveShadow = true;
   cab.add(lining);
   boxFromTo([x0 + 0.07, x1 - 0.06], [1.995, 2.005], [-CAB_Z + 0.05, CAB_Z - 0.05], IN, { r: 0.002, parent: cab }); // podłoga na linii okien
@@ -282,6 +283,17 @@ function buildCab(g) {
   cylinder(0.05, 0.05, IN, { axis: 'z', parent: wheel, seg: 16 });
   cab.add(wheel);
   mesh(rodGeom([2.42, 2.3, 0.58], [2.66, 2.12, 0.58], 0.03), IN, { parent: cab }); // kolumna kierownicy
+  // górna część kabiny (cienkie, dwustronne panele: słupki, boki nad linią okien, ściana tylna, dach) bez
+  // odbierania cieni – od środka (przez szyby) dawały „kratki” cienia (shadow acne); cień rzucają nadal
+  for (const m of cab.children) {
+    if (!m.isMesh || m.material !== P.cab) continue;
+    m.geometry.computeBoundingBox();
+    if (m.geometry.boundingBox.min.y > 1.9 || m.position.y > 1.9) m.receiveShadow = false;
+  }
+  // wnętrze za szybą bez cieni (cienkie, drobne elementy dawały „kratki” cienia – shadow acne)
+  for (const o of [lining, wheel, ...cab.children.filter((c) => c.isMesh && (c.material === IN || c.material === SEAT))]) {
+    o.traverse((m) => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = false; } });
+  }
   for (const z of [-0.55, 0.45]) mesh(rodGeom([x1 - 0.02, 2.04, z], [x1 - 0.07, 2.34, z + 0.45], 0.008), P.chassis, { parent: cab });
   // osłona przeciwsłoneczna nad szybą
   mesh(plateGeom([[-1.2, 0], [1.2, 0], [1.16, 0.22], [-1.16, 0.22]], 0, 0.03, (u, v, w) => [x1 - 0.24 + v, 3.01 - 0.12 * v + w, u]), P.chassis, { parent: cab });
