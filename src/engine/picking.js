@@ -19,6 +19,7 @@ export class Picker {
     this.multiTouch = false;
     this.lastTap = null;      // poprzednie tapnięcie palcem (do wykrycia podwójnego)
     this.lastPointer = 'mouse';
+    this.enabled = true;      // false w trybie pokazu (części nie da się klikać)
 
     el.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return; // palec nie „najeżdża” na części
@@ -47,7 +48,7 @@ export class Picker {
     el.addEventListener('pointerup', (e) => {
       const wasMulti = touchEnd(e);
       // klik = puszczenie przycisku prawie w tym samym miejscu (inaczej to był obrót kamery)
-      if (!this.down || this.down.button !== 0) return;
+      if (!this.enabled || !this.down || this.down.button !== 0) return;
       const touch = e.pointerType === 'touch';
       const moved = Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y);
       this.down = null;
@@ -62,7 +63,7 @@ export class Picker {
       this.nav.select(node);
     });
     el.addEventListener('dblclick', (e) => {
-      if (this.lastPointer === 'touch') return; // dotyk obsługujemy sami (isDoubleTap)
+      if (!this.enabled || this.lastPointer === 'touch') return; // dotyk obsługujemy sami (isDoubleTap)
       this.setMouse(e);
       const node = this.pick();
       if (node) this.onDoubleClick(node);
@@ -70,7 +71,7 @@ export class Picker {
 
     // najechanie sprawdzamy raz na klatkę, nie przy każdym ruchu myszy
     viewer.frameCallbacks.push(() => {
-      if (!this.mouseMoved || !this.inside) return;
+      if (!this.enabled || !this.mouseMoved || !this.inside) return;
       this.mouseMoved = false;
       this.nav.hover(this.pick());
     });

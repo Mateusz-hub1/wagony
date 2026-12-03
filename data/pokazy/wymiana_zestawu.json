@@ -1,0 +1,78 @@
+{
+  "_opis_pol": "Treść pokazu (podpisy kroków). wagon – id z data/wagons.json, modul – scenariusz z ruchami i kamerą (kroki po id, lista STEP_IDS). Kroki: tytul, opis (1–2 zdania). status całego pokazu; zrodla. Bez nazw firm i marek (sprawdza check-data).",
+  "id": "wymiana_zestawu",
+  "tytul": "Pokaz: wymiana zestawu kołowego",
+  "wagon": "eaos",
+  "modul": "./src/show/scenarios/wymianaZestawu.js",
+  "status": "zweryfikowane",
+  "zrodla": [
+    "Przebieg pracy opisany i potwierdzony przez mechaników serwisu mobilnego wagonów towarowych (3.12.2026)"
+  ],
+  "kroki": [
+    {
+      "id": "wstep",
+      "tytul": "Wagon Eaos na bocznicy",
+      "opis": "Naprawa w terenie przez serwis mobilny: wymiana jednego zestawu kołowego w wózku nr 1. Wagon stoi na torze bocznicy."
+    },
+    {
+      "id": "dojazd",
+      "tytul": "Dojazd samochodu z żurawiem HDS",
+      "opis": "Samochód z żurawiem podjeżdża drogą wzdłuż toru z nowym zestawem kołowym na skrzyni i rozkłada podpory."
+    },
+    {
+      "id": "zabezpieczenie",
+      "tytul": "Zabezpieczenie stanowiska",
+      "opis": "Kliny pod koła, oznakowanie miejsca pracy, zamknięcie kurków końcowych i odluźnienie hamulca. Sprzęg śrubowy zawieszony na wieszaku przy belce czołowej."
+    },
+    {
+      "id": "odlaczenie",
+      "tytul": "Odłączenie wózka od pudła",
+      "opis": "Odłączenie cięgła hamulcowego od dźwigni wózka i pozostałych połączeń wózka z pudłem."
+    },
+    {
+      "id": "podniesienie",
+      "tytul": "Podniesienie pudła na podnośnikach",
+      "opis": "Dwa podnośniki hydrauliczne w punktach podnoszenia (znaki ▼) przy wózku nr 1. Pudło podnosi się tylko z tej strony i lekko przechyla wokół czopu skrętu wózka nr 2 – tyle, żeby czop wyszedł z gniazda, a wózek przeszedł pod czołem."
+    },
+    {
+      "id": "wytoczenie",
+      "tytul": "Wytoczenie wózka nr 1",
+      "opis": "Wózek wytaczany wzdłuż toru na zewnątrz, spod czoła wagonu."
+    },
+    {
+      "id": "wyjecie_zestawu",
+      "tytul": "Wyjęcie starego zestawu z wózka Y25",
+      "opis": "Zdjęcie elementów mocujących maźnice, podniesienie ramy wózka żurawiem i wytoczenie starego zestawu."
+    },
+    {
+      "id": "przeladunek",
+      "tytul": "Przeładunek zestawów żurawiem",
+      "opis": "Stary zestaw na zawiesiach trafia na skrzynię samochodu, nowy zestaw ze skrzyni na tor."
+    },
+    {
+      "id": "montaz_zestawu",
+      "tytul": "Montaż nowego zestawu",
+      "opis": "Maźnice nowego zestawu w prowadnice ramy, opuszczenie ramy wózka, montaż elementów mocujących."
+    },
+    {
+      "id": "wtoczenie",
+      "tytul": "Wtoczenie wózka i opuszczenie pudła",
+      "opis": "Wózek wraca pod pudło, pudło opuszcza się na czop skrętu, podnośniki zostają zdjęte."
+    },
+    {
+      "id": "podlaczenie_hamulca",
+      "tytul": "Podłączenie hamulca i cięgieł, regulacja",
+      "opis": "Podłączenie cięgła hamulcowego i połączeń wózka, otwarcie kurków, regulacja."
+    },
+    {
+      "id": "proba_hamulca",
+      "tytul": "Szczegółowa próba hamulca",
+      "opis": "Urządzenie do próby podłączone do przewodu głównego: napełnienie, hamowanie (klocki dociśnięte, kontrola skoku tłoka), luzowanie, kontrola szczelności – według procedury producenta zaworu rozrządczego."
+    },
+    {
+      "id": "pomiary_odjazd",
+      "tytul": "Pomiary, znaki i odjazd",
+      "opis": "Pomiary zestawu kołowego i znaki na wagonie, zdjęcie zabezpieczeń stanowiska. Żuraw składa się, samochód chowa podpory i odjeżdża."
+    }
+  ]
+}

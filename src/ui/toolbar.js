@@ -19,6 +19,7 @@ export class Toolbar {
     this.onKey = (e) => {
       if (e.target.closest?.('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
       if (document.body.classList.contains('dialog-open')) return; // otwarte okno (dekoder) ma własne klawisze
+      if (document.body.classList.contains('show-mode')) return;   // pokaz ma własne klawisze (src/show/ui.js)
       if (e.key === 'Escape') { actions.up(); return; }
       const act = KEYS[e.key.toLowerCase()];
       if (act && this.btn[act] && !this.btn[act].disabled) { e.preventDefault(); actions[act](); }

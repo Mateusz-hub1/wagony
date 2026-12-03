@@ -42,7 +42,7 @@ export class Search {
     // F = szukaj (gdy nie piszemy w innym polu i wyszukiwarka jest dostępna)
     window.addEventListener('keydown', (e) => {
       if (e.key.toLowerCase() !== 'f' || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.target.closest?.('input, textarea, select') || box.hidden) return;
+      if (e.target.closest?.('input, textarea, select') || box.hidden || document.body.classList.contains('show-mode')) return;
       e.preventDefault();
       this.open();
     });

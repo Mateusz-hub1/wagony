@@ -23,6 +23,9 @@
 //      każdy opis w data/components/oznakowanie.json ma status
 //      hamulec ręczny obsługiwany z ziemi (typ hamulec_reczny_z_ziemi) ma znak hamulca ręcznego z "z_ziemi": true,
 //      a hamulec ręczny na ścianie czołowej (typ hamulec_reczny) – bez "z_ziemi"
+//  14. pokazy (data/pokazy/<id>.json, src/show/): każdy pokaz z data/wagons.json ("pokazy") ma plik,
+//      pola id, tytul, wagon, modul (istnieje), status, kroki z id / tytul / opis; każdy krok scenariusza
+//      (STEP_IDS w module) ma podpis; bez nazw firm i marek w tekstach pokazu
 //  13. wyszukiwanie numerów (src/lib/gcu.js): rozpoznawanie źródła (GCU Zał. 9 / Zał. 10 / TSI / EN),
 //      „4.2” w trybie domyślnym nie zwraca punktów TSI ani Zał. 10, kody 1.8.3 i 6.1.1.5 są w danych
 import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
@@ -362,6 +365,41 @@ function checkMarkings(w, root, walkFn) {
 }
 
 // ---------- wynik ----------
+// ---------- 14. pokazy ----------
+{
+  const MARKI = /knorr|faiveley|wabtec|hiab|palfinger|fassi|\bhmf\b|scania|volvo|mercedes|\bdaf\b|iveco|\bman\b/i;
+  const STATUS = ['do weryfikacji', 'zweryfikowane'];
+  for (const w of wagons) {
+    for (const id of w.pokazy ?? []) {
+      const key = `pokazy/${id}.json`;
+      const p = data.get(key);
+      if (!p) { err(`[pokaz] ${w.id}: brak pliku data/${key}`); continue; }
+      if (p.id !== id) err(`[pokaz] data/${key}: pole id "${p.id}" inne niż nazwa pliku`);
+      if (p.wagon !== w.id) err(`[pokaz] data/${key}: pole wagon "${p.wagon}" inne niż wagon "${w.id}"`);
+      if (!p.tytul) err(`[pokaz] data/${key}: brak tytułu`);
+      if (!STATUS.includes(p.status)) err(`[pokaz] data/${key}: status musi być jednym z: ${STATUS.join(', ')}`);
+      const modPath = join(ROOT, p.modul ?? '');
+      if (!p.modul || !existsSync(modPath)) { err(`[pokaz] data/${key}: brak modułu scenariusza ${p.modul}`); continue; }
+      const ids = new Set();
+      for (const k of p.kroki ?? []) {
+        if (!k.id || !k.tytul || !k.opis) err(`[pokaz] data/${key}: krok ${k.id ?? '?'} bez id, tytułu lub opisu`);
+        if (ids.has(k.id)) err(`[pokaz] data/${key}: powtórzony krok ${k.id}`);
+        ids.add(k.id);
+      }
+      const txt = JSON.stringify(p.kroki ?? []) + p.tytul;
+      const m = txt.match(MARKI);
+      if (m) err(`[pokaz] data/${key}: nazwa firmy lub marki w tekście („${m[0]}”) – pokaz ma być bez marek`);
+      // kroki scenariusza (lista STEP_IDS w module) muszą mieć podpisy
+      const src = readFileSync(modPath, 'utf8');
+      const list = src.match(/export const STEP_IDS = \[([^\]]*)\]/)?.[1];
+      if (!list) { err(`[pokaz] ${p.modul}: brak listy STEP_IDS`); continue; }
+      for (const sid of list.match(/'([^']+)'/g)?.map((s) => s.slice(1, -1)) ?? []) {
+        if (!ids.has(sid)) err(`[pokaz] ${p.modul}: krok "${sid}" nie ma podpisu w data/${key}`);
+      }
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`Znaleziono błędy (${errors.length}):`);
   for (const e of errors) console.error(' - ' + e);

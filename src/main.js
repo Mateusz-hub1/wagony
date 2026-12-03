@@ -29,6 +29,7 @@ let viewer = null;   // scena 3D (tworzona raz)
 let picker = null;   // obsługa myszki (tworzona raz)
 let viewcube = null; // kostka orientacji widoku (tworzona raz)
 let current = null;  // otwarty wagon: { root, nav, animator, tree, toolbar, status, model }
+let activeShow = null; // trwający pokaz (src/show/mode.js): { exit }
 
 // ---------- Routing: #eaos otwiera wagon, pusty adres = wybór wagonu ----------
 window.addEventListener('hashchange', route);
@@ -63,6 +64,12 @@ onNarrowChange(() => { if (current) renderBreadcrumb($('#breadcrumb'), current.n
 route();
 
 async function route() {
+  // zmiana adresu w trakcie pokazu (np. przycisk Wstecz przeglądarki) kończy pokaz
+  if (activeShow && !location.hash.startsWith('#pokaz/')) {
+    const s = activeShow;
+    activeShow = null;
+    s.exit();
+  }
   let list;
   // komunikat na ekranie wyboru, dopóki lista wagonów się wczytuje
   $('#select-loading').hidden = false;
@@ -78,6 +85,8 @@ async function route() {
     [id, ...partPath] = decodeURIComponent(location.hash.slice(1)).split('/');
   } catch { id = ''; partPath = []; } // uszkodzony adres – ekran wyboru
   partPath = partPath.filter(Boolean).join('/');
+  // #pokaz/<id> – pokaz (animacja) na wagonie, np. #pokaz/wymiana_zestawu
+  if (id === 'pokaz') { await routeShow(list, partPath); return; }
   // w trybie ?debug można otworzyć też wagon jeszcze nieaktywny (do sprawdzania w trakcie budowy)
   const debug = new URLSearchParams(location.search).has('debug');
   const w = list.wagony.find((x) => x.id === id && (x.aktywny || (debug && x.modul)));
@@ -90,6 +99,60 @@ async function route() {
     if (node) goToPart(node);
     else { toast('Nie znaleziono części z linku – pokazuję cały wagon.'); syncHash(); }
   }
+}
+
+// ---------- Pokazy (src/show/) ----------
+// Przycisk na ekranie wyboru i w pasku narzędzi; pełny ekran prosimy od razu w obsłudze kliknięcia
+$('#btn-show-select').addEventListener('click', (e) => {
+  requestFullscreen();
+  location.hash = `pokaz/${e.currentTarget.dataset.show}`;
+});
+$('#btn-show').addEventListener('click', () => { if (current?.wagon.pokazy?.length) launchShow(current.wagon.pokazy[0]); });
+function requestFullscreen() {
+  const d = document.documentElement;
+  if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+}
+function launchShow(id) {
+  if (activeShow || !current) return;
+  requestFullscreen();
+  // po pokazie wracamy do tej samej części
+  showReturn = hashFor(current.nav.selected ?? current.nav.focus);
+  location.hash = `pokaz/${id}`;
+}
+let showReturn = null;
+async function routeShow(list, id) {
+  const { loadShowDef, startShow } = await import('./show/mode.js');
+  const def = await loadShowDef(id).catch(() => null);
+  const w = def && list.wagony.find((x) => x.id === def.wagon && x.aktywny && x.pokazy?.includes(id));
+  if (!w) { showSelect(list); return; }
+  if (activeShow) return; // już trwa
+  if (current?.wagon.id !== w.id) await openWagon(w);
+  if (!current || current.wagon.id !== w.id) return;
+  const back = showReturn ?? `#${w.id}`;
+  showReturn = null;
+  closeTransientUI();
+  try {
+    activeShow = await startShow(id, {
+      viewer, cur: current, picker,
+      onExit: () => {
+        const wasActive = activeShow;
+        activeShow = null;
+        closeWagon(); // wagon budowany od nowa – atlas wraca do stanu sprzed pokazu
+        if (!wasActive) return; // wyjście przez zmianę adresu – route() otworzy właściwy widok
+        if (location.hash === back) route(); else location.hash = back;
+      },
+    });
+  } catch (e) {
+    console.error(e);
+    toast(`Nie udało się uruchomić pokazu: ${e.message}`, 6000);
+  }
+}
+// przed pokazem: zamknięte menu, wyszukiwarka, lista znaków, zaznaczenie
+function closeTransientUI() {
+  document.body.classList.remove('tree-open');
+  markings.hide();
+  search.close?.();
+  current.nav.select(null);
 }
 
 // Część o ścieżce (bez nazwy wagonu na początku), np. "wozek_1/zestaw_1/maznica_1"
@@ -139,6 +202,7 @@ function showSelect(list) {
   $('#screen-select').hidden = false;
   $('#btn-home').hidden = true;
   $('#btn-tree').hidden = $('#btn-back').hidden = true;
+  $('#btn-show').hidden = true;
   // wyszukiwarka zostaje: na ekranie wyboru szuka tylko numerów GCU we wszystkich wagonach
   $('#search').hidden = $('#btn-search').hidden = false;
   search.setRoot(null);
@@ -267,6 +331,8 @@ async function openWagon(w) {
     const toolbar = new Toolbar($('#toolbar'), nav, makeActions(nav), { back: $('#btn-back') });
     const status = new StatusBar($('#statusbar'), w.seria, root);
     $('#tree-count').textContent = `${status.total} części`;
+    // przycisk pokazu tylko przy wagonach, które mają pokaz (data/wagons.json → pokazy)
+    $('#btn-show').hidden = !w.pokazy?.length;
     current = { wagon: w, root, nav, animator, tree, toolbar, status, model, builders: mod.builders, flyAfterBuild: null };
     search.setRoot(root);
     markings.setRoot(root);
@@ -495,7 +561,7 @@ function skip(n) {
 
 // Animacja rozkładania – co klatkę
 function frame(dt) {
-  if (!current) return;
+  if (!current || current.showActive) return; // w pokazie ruchem części steruje scenariusz
   // dopóki coś się rusza, rysujemy każdą klatkę (rysowanie na żądanie, patrz scene.js)
   if (current.animator.isMoving()) viewer.invalidate();
   if (current.animator.update(dt)) applyVisibility(current.nav);
