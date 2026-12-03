@@ -13,11 +13,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9 (Aneks 1 i 5), Załącznik 10: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Budowa przegubu w modelu uproszczona (SZACUNKOWE) – sprawdzić typ przegubu na konkretnym Sggrss (producent, rodzaj łożyska, zabezpieczenie sworznia)",
-        "Czy kody 4.6.1.x GCU stosuje się wprost do przegubu – potwierdzić",
-        "Od 2026 część Zał. 9 GCU przeniesiono do IRS 40436 – porównać kody"
-      ],
       "status": "zweryfikowane"
     },
     "czesc_meska": {
@@ -51,9 +46,6 @@
       "typowe_uszkodzenia": "Luz w łożysku (zużycie powierzchni kulistych), zatarcie, pęknięcie pierścienia.",
       "zdjecia": [],
       "zrodla": [],
-      "do_sprawdzenia": [
-        "Rodzaj łożyska (ślizgowe / z wkładką) i dopuszczalny luz – brak publicznego źródła"
-      ],
       "status": "zweryfikowane"
     },
     "sworzen_przegubu": {

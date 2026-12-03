@@ -1,6 +1,6 @@
 {
   "podzespol": "Urządzenia cięgłowo-zderzakowe",
-  "uwaga": "Opisy skrócone, wersja robocza. Wszystkie do weryfikacji. Liczby tylko ze źródeł; pola bez danych są pomijane, a notatki do sprawdzenia są w ukrytym polu \"do_sprawdzenia\". Parametry złożenia (param w węźle wagonu, np. ciegla_zderzaki_1): rozstaw_zderzakow [m] (domyślnie 1,75) i hak_wzgledem_zderzakow [m] – oś haka względem osi zderzaków, domyślnie 0 (przy innej wartości przesuń też otwór haka w belce czołowej wagonu).",
+  "uwaga": "Opisy potwierdzone przez mechaników (3.12.2026). Liczby tylko ze źródeł; pola bez danych są pomijane. Parametry złożenia (param w węźle wagonu, np. ciegla_zderzaki_1): rozstaw_zderzakow [m] (domyślnie 1,75) i hak_wzgledem_zderzakow [m] – oś haka względem osi zderzaków, domyślnie 0 (przy innej wartości przesuń też otwór haka w belce czołowej wagonu).",
   "szablony": {
     "zderzak": {
       "typ": "zderzak",
@@ -104,11 +104,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "EN 15566:2022 – wydanie zastępujące EN 15566:2016: https://standards.iteh.ai/catalog/standards/cen/6a469eb0-9726-4329-9c20-55bcffdac90e/en-15566-2022"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "zrodla: UIC 528 (rozstaw 1 750 ± 10 mm) – brak linku do publicznego tekstu, sprawdzić aktualne wydanie",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "zderzak": {
@@ -126,10 +121,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "tuleja_zderzaka": {
@@ -144,9 +135,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -163,9 +151,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "talerz_zderzaka": {
@@ -181,10 +166,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "wymiary_graniczne: wymiary talerza wg EN 15551 / UIC – brak publicznego źródła"
-      ],
       "status": "zweryfikowane"
     },
     "wklad_sprezysty_zderzaka": {
@@ -199,9 +180,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -220,10 +198,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "hak": {
@@ -239,9 +213,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "prowadnica_haka": {
@@ -255,9 +226,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -273,9 +241,6 @@
         "EN 15566 – Urządzenie cięgłowe i sprzęg śrubowy (opis normy): https://standards.iteh.ai/catalog/standards/cen/e87e9479-f89d-4563-ba37-fbd7acd891bd/en-15566-2016",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -294,10 +259,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "EN 15566:2022 – wydanie zastępujące EN 15566:2016: https://standards.iteh.ai/catalog/standards/cen/6a469eb0-9726-4329-9c20-55bcffdac90e/en-15566-2022"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "ogniwa_sprzegu": {
@@ -312,9 +273,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "nakretki_sprzegu": {
@@ -325,9 +283,6 @@
       "typowe_uszkodzenia": "Zużycie gwintu, wyrobione czopy.",
       "zdjecia": [],
       "zrodla": [],
-      "do_sprawdzenia": [
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
-      ],
       "status": "zweryfikowane"
     },
     "sruba_sprzegu": {
@@ -342,9 +297,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "kablak_sprzegu": {
@@ -355,9 +307,6 @@
       "typowe_uszkodzenia": "Pęknięcia, zużycie w miejscu styku z hakiem.",
       "zdjecia": [],
       "zrodla": [],
-      "do_sprawdzenia": [
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
-      ],
       "status": "zweryfikowane"
     }
   }

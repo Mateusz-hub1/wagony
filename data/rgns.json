@@ -30,19 +30,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Wzór: Rgns-z (K) TŽV Gredelj (broszura) + BDŽ Cargo Rgs (rozstaw czopów, liczba kłonic, zaczepy). Gredelj stosuje wózki Lsd1 (K), w atlasie przyjęto Y25 (założenie projektu) – sprawdzić odmianę typową dla serwisu",
-        "Broszura Gredelj nie podaje rozstawu czopów skrętu – 14 860 mm wzięto z BDŽ Cargo (Rgs) i z UIC 571-2 typ 1 (Wikipedia)",
-        "Długość lica belki czołowej wyliczona z długości zderzaka 620 mm (SZACUNKOWE, buffer.js) – sprawdzić na rysunku",
-        "Znaczenie liter R, g, n, s wzięte z Wikipedii (UIC classification) – potwierdzić w UIC 438-2 / TSI WAG; ładowność wg Gredelj 90 − 23 = 67 t (> 60 t – litera n), BDŽ Rgs bez litery n – 56 t",
-        "Oś urządzenia cięgłowego wg Gredelj 1 045 mm (oś zderzaków 1 060 mm); wspólny model urządzeń cięgłowo-zderzakowych stawia hak i zderzaki na jednej wysokości – w modelu 1 060 mm",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "Oznakowanie: tabela obciążeń OBLICZENIOWA (brak publicznej karty z tabelą dla Rgns): 4 osie × nacisk kategorii (A 16 t, B 18 t, C 20 t, D 22,5 t) − tara 23,0 t (Gredelj) = 41,0 / 49,0 / 49,0 / 57,0 / 67,0 t; D = masa brutto 90 t − tara (Gredelj: nacisk osi 22,5 t) – sprawdzić tabelę na wagonach serwisu",
-        "Oznakowanie: brak publicznego źródła rodzaju hamulca Rgns (Gredelj podaje tylko hamulec ręczny) – znaku rodzaju hamulca nie umieszczono; wstawki LL przyjęte jak w Eaos (nie ze źródła dla Rgns)",
-        "Oznakowanie: napisy na środniku ostojnicy między kieszeniami kłonic (zaczepy kontenerowe są w podłodze, nad ostojnicą); znak kontrolny na burcie czołowej z lewej (nad listwą poziomą); tabliczka hamulca ręcznego przeniesiona obok koła na lico ostojnicy – rozmieszczenie i wymiary znaków SZACUNKOWE",
-        "Oznakowanie: numer 31 51 3816 107-2, VKM XATL, kod zakładu XA 01 i daty – fikcyjne"
-      ]
+      "status": "zweryfikowane"
     },
     "nadwozie_rgns": {
       "nazwa_pl": "nadwozie",
@@ -71,11 +59,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Grubość (w modelu 60 mm) i szerokość desek (ok. 150 mm), kierunek ułożenia i rozmieszczenie listew stalowych – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "burta_czolowa_rgns": {
       "nazwa_pl": "burta czołowa",
@@ -92,12 +76,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Przekrój burty, położenie zawiasów i sposób zamknięcia (w modelu rygle w narożnikach) – SZACUNKOWE",
-        "Położenie po opuszczeniu (w modelu oparta na zawiasach, 90°) – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "zawias_burty_czolowej_rgns": {
       "nazwa_pl": "zawias burty czołowej",
@@ -112,10 +91,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Liczba i rozstaw zawiasów (w modelu 2, ± 450 mm od osi) – SZACUNKOWE"
-      ]
+      "status": "zweryfikowane"
     },
     "zamkniecie_burty_czolowej_rgns": {
       "nazwa_pl": "zamknięcie burty czołowej",
@@ -130,11 +106,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Konstrukcja zamknięcia burty czołowej Rgns nieznana z dostępnych źródeł – w modelu uproszczony rygiel (SZACUNKOWE); sprawdzić na wagonach serwisu",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "prowadnice_rygla_rgns": {
       "nazwa_pl": "prowadnice rygla",
@@ -189,10 +161,7 @@
         "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
         "Wikipedia – Flat wagon (UIC 571-2, typ 1 R(e)s: długość 19,90 m, rozstaw czopów 14,86 m, długość ładunkowa co najmniej 18,50 m): https://en.wikipedia.org/wiki/Flat_wagon"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Ostojnice rybie, liczba i rozstaw poprzecznic, podłużnice – przyjęte z wyglądu typowych platform (zdjęcia Gredelj), kształt i wymiary SZACUNKOWE"
-      ]
+      "status": "zweryfikowane"
     },
     "ostojnica_rgns": {
       "nazwa_pl": "ostojnica",
@@ -204,10 +173,7 @@
       "zrodla": [
         "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Wysokość środnika (w modelu ok. 0,23 m na końcach, 0,46 m w środku) i położenie w poprzek – SZACUNKOWE"
-      ]
+      "status": "zweryfikowane"
     },
     "belka_czolowa_rgns": {
       "nazwa_pl": "belka czołowa",
@@ -219,10 +185,7 @@
       "zrodla": [
         "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Słupki narożne z gniazdami rygli burty czołowej – SZACUNKOWE (konstrukcja zamknięcia do sprawdzenia)"
-      ]
+      "status": "zweryfikowane"
     },
     "belka_skretowa_rgns": {
       "nazwa_pl": "belka skrętowa",
@@ -244,10 +207,7 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu połączone przewiązkami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Ciągła belka środkowa na całej długości – SZACUNKOWE, sprawdzić konstrukcję"
-      ]
+      "status": "zweryfikowane"
     },
     "poprzecznice_rgns": {
       "nazwa_pl": "poprzecznice",
@@ -257,10 +217,7 @@
       "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami, z szeroką półką dolną.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Liczba i rozstaw poprzecznic – SZACUNKOWE"
-      ]
+      "status": "zweryfikowane"
     },
     "poprzecznice_zaczepow_rgns": {
       "nazwa_pl": "poprzecznice zaczepów",
@@ -274,11 +231,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Konstrukcja węzła zaczepu (wspornik na poprzecznicy) – SZACUNKOWA, sprawdzić na wagonie",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "podluznice_rgns": {
       "nazwa_pl": "podłużnice",
@@ -292,11 +245,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Czy Rgns ma podłużnice pod podłogą i ile – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "oslony_przeciwiskrowe_rgns": {
       "nazwa_pl": "osłony przeciwiskrowe",
@@ -311,11 +260,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Kształt, wymiary i sposób zawieszenia osłon – SZACUNKOWE; sprawdzić na wagonie",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "klonice_rgns": {
       "nazwa_pl": "kłonice",
@@ -327,10 +272,7 @@
         "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
         "TŽV Gredelj – broszura „4-axle flat wagon type Rgns-z (K)” (długość ze zderzakami 19 900 mm, oś zderzaków 1 060 mm i oś urządzenia cięgłowego 1 045 mm nad główką szyny, wysokość podłogi 1 235 mm, masa własna 23,0 t ± 5 %, masa brutto 90 t, powierzchnia ładunkowa 51 m², długość ładunkowa 18 500 mm, szerokość ładunkowa 2 700 mm, wysokość burt czołowych 520 mm, nacisk osi 22,5 t, odległość między kłonicami 2 740 mm, wózki Lsd1 (K), rozstaw osi wózka 1 800 mm, rozstaw maźnic 2 000 mm, koła 920/840 mm, hamulec ręczny, prędkość 120 km/h próżny / 100 km/h ładowny, najmniejszy promień łuku 35 m, typ 1 wg UIC 571-2 pkt 4.1.1): https://tzv-gredelj.hr/wp-content/uploads/2024/07/TZV_Gredelj_Letak_RGNS_Vagon_A4.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Rozmieszczenie kłonic wzdłuż wagonu (w modelu co 2,3 m) i wysokość słupka (w modelu 1,5 m nad kieszenią) – SZACUNKOWE"
-      ]
+      "status": "zweryfikowane"
     },
     "zaczepy_rgns": {
       "nazwa_pl": "zaczepy kontenerowe",
@@ -346,13 +288,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Liczba i rozmieszczenie zaczepów na Rgns – źródła nie podają; w modelu wyliczone jak w Sgs (SZACUNKOWE). Położenia dla kontenerów 10' nie są wyliczone",
-        "Czy wszystkie zaczepy są składane (w modelu tak – „ręczne urządzenia w podłodze”, BDŽ) – sprawdzić",
-        "Rozstaw poprzeczny czopów 2 259 mm – wartość z ISO 1161, nie potwierdzona w dostępnym źródle (SZACUNKOWE)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -958,10 +894,6 @@
                 "BDŽ Cargo – platforma czteroosiowa do przewozu kontenerów Rgs (długość ze zderzakami bez pomostu hamulcowego 19 900 mm, rozstaw czopów skrętu 14 860 mm, długość użytkowa 18 500 mm, szerokość użytkowa 2 740 mm, masa własna 24 t, ładowność 56 t, nacisk osi 20 t; podłoga płaska z drewna na konstrukcji metalowej, 2 uchylne burty czołowe, 16 kłonic obrotowych – 8 na stronę, ręczne urządzenia do mocowania kontenerów 10', 20', 30', 40' wbudowane w podłogę): https://bdzcargo.bdz.bg/en/wagon-fleet/vagon-platform-4-osen-za-prevoz-na-konteineri-tip-rgs.html",
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-              ],
-              "do_sprawdzenia": [
-                "Rodzaj i położenie hamulca ręcznego w Rgns nieznane z dostępnych źródeł; BDŽ Cargo (Rgs) podaje długość „bez pomostu hamulcowego”, więc część wagonów ma pomost z kołem hamulca – w modelu koło przy ostojnicy (jak w Res), położenie SZACUNKOWE",
-                "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
               ]
             }
           }

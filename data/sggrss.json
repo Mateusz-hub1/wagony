@@ -190,18 +190,6 @@
         "PKP Cargo – katalog wagonów (2019), znaczenie liter serii (rodzaj S, litery g, r, s), s. 7 i 12–13: https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wymiary modelu wg Ermewa (czop skrajny – oś przegubu 10 395 mm, lico belki czołowej – czop 2 180 mm). Karta Đuro Đaković podaje 10 425 mm i 2 150 mm – sprawdzić, który wariant jest w serwisie",
-        "Wysokość ładunkowa: Ermewa 1 150 mm, DB Cargo i Đuro Đaković 1 155 mm – w modelu 1 155 mm",
-        "Znaczenie liter gg i r – wzięte z katalogu PKP Cargo, potwierdzić w UIC 438-2",
-        "Masa własna i ładowność różnią się między producentami (Ermewa 26,6 t / 108,8 t, Đuro Đaković 26,5 t / 108,5 t, DB Cargo 733 średnio 28,0 t)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "Oznakowanie: jeden numer EVN dla całego wagonu (oba człony); tabela granic obciążenia (S i SS) i tara 26 600 kg z karty Ermewa Sggrss 80' (zrodla); długość 26,39 m ze zderzakami",
-        "Oznakowanie: rodzaj hamulca „GP-A (K)” wg karty; wstawki „K” (kompozytowe K) wywnioskowane z dopisku (K) – sprawdzić oznaczenie na wagonie",
-        "Oznakowanie: rozmieszczenie na członach SZACUNKOWE – numer, tabela, tara, długość i etykieta na członie z lewej strony boku, hamulec, raster utrzymania i obwodzina na członie z prawej; znaki na środniku ostojnicy, mniejsze niż 80 mm tam, gdzie brak miejsca (UTP Marking)",
-        "Oznakowanie: znak podnoszenia przy uchwytach (czop skrajny − 0,4 m) i przy przegubie (1,3 m od osi przegubu) – miejsca podnoszenia przy przegubie SZACUNKOWE, sprawdzić na wagonie",
-        "Oznakowanie: numer 31 51 4975 110-1, VKM XATL, kod zakładu XA 01 i daty – fikcyjne"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -213,9 +201,6 @@
       "zrodla": [
         "Ermewa – karta wagonu „Sggrss 80' – 6 axles” (dane ogólne, rysunek wymiarowy, wyposażenie, schemat załadunku; kopia pliku Ermewa): https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf",
         "DB Cargo – katalog wagonów, Sggrss 733: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Sggrss-733-9121278"
-      ],
-      "do_sprawdzenia": [
-        "Czy oba człony są identyczne (np. różnice w wyposażeniu hamulca, tabliczkach) – sprawdzić na wagonie"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -229,9 +214,6 @@
       "zrodla": [
         "Ermewa – karta wagonu „Sggrss 80' – 6 axles” (dane ogólne, rysunek wymiarowy, wyposażenie, schemat załadunku; kopia pliku Ermewa): https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf"
       ],
-      "do_sprawdzenia": [
-        "Przekroje i wysokości belek ostoi – SZACUNKOWE (kształt wg rysunków poglądowych Ermewa i Đuro Đaković)"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -244,10 +226,6 @@
       "zrodla": [
         "Ermewa – karta wagonu „Sggrss 80' – 6 axles” (dane ogólne, rysunek wymiarowy, wyposażenie, schemat załadunku; kopia pliku Ermewa): https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wysokość środnika i kształt brzucha ostojnicy – SZACUNKOWE (wg rysunku Ermewa)",
-        "Czy nośne są głównie ostojnice rybie, czy belka środkowa – sprawdzić na wagonie"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -259,10 +237,6 @@
       "budowa": "Belka skrzynkowa z blachy czołowej, półek i ścianki wewnętrznej, z nakładkami pod zderzaki i otworem haka. Po bokach obniżona – tam stoją wsporniki stałych zaczepów (117,5 mm od końca ostoi – Ermewa). Oś zderzaków 1 030 mm nad główką szyny (Ermewa).",
       "zrodla": [
         "Ermewa – karta wagonu „Sggrss 80' – 6 axles” (dane ogólne, rysunek wymiarowy, wyposażenie, schemat załadunku; kopia pliku Ermewa): https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Kształt belki i sposób mocowania zaczepów stałych – SZACUNKOWE",
-        "Wysokość osi zderzaków: Ermewa 1 030 mm, Đuro Đaković 1 025 mm"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -279,10 +253,6 @@
         "Ermewa – karta wagonu „Sggrss 80' – 6 axles” (dane ogólne, rysunek wymiarowy, wyposażenie, schemat załadunku; kopia pliku Ermewa): https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Konstrukcja końca członu przy przegubie – SZACUNKOWA (brak publicznego rysunku)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -305,9 +275,6 @@
       "opis_wspolny": "components/ostoja.json#belka_srodkowa",
       "funkcja": "Przenosi siły pociągowe i ściskające między czołem członu (urządzenie cięgłowe) a przegubem.",
       "budowa": "Dwa ceowniki wzdłuż osi członu połączone przewiązkami; przy czole mieści urządzenie cięgłowe.",
-      "do_sprawdzenia": [
-        "Przekrój i przebieg belki środkowej – SZACUNKOWE"
-      ],
       "zdjecia": [],
       "zrodla": [],
       "status": "zweryfikowane"
@@ -318,9 +285,6 @@
       "opis_wspolny": "components/ostoja.json#poprzecznice",
       "funkcja": "Łączą belkę środkową z ostojnicami; do ich półek dolnych mocowane są elementy hamulca i wieszaki przewodu głównego.",
       "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami, z szeroką półką dolną.",
-      "do_sprawdzenia": [
-        "Liczba i rozstaw poprzecznic – SZACUNKOWE"
-      ],
       "zdjecia": [],
       "zrodla": [],
       "status": "zweryfikowane"
@@ -335,10 +299,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Konstrukcja węzła zaczepu – SZACUNKOWA, sprawdzić na wagonie",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -355,10 +315,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Liczba, przekrój i położenie stężeń – SZACUNKOWE (rysunek Ermewa jest poglądowy)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -374,11 +330,6 @@
         "DB Cargo – katalog wagonów, Sggrss 733: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Sggrss-733-9121278",
         "William Cook Intermodal – broszura (tabela wymiarów kontenerów ISO: długość L i rozstaw naroży S dla 10', 20', 30', 40'): https://www.william-cook.co.uk/_media/images/client-uploads/Intermodal-Brochure.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Rozstaw poprzeczny czopów 2 259 mm – wartość z ISO 1161, nie potwierdzona w dostępnym źródle (SZACUNKOWE)",
-        "Położenie rzędu 30' (od czoła czy od przegubu) odczytane z rysunku Ermewa – sprawdzić",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"

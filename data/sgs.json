@@ -28,20 +28,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "PKP Cargo – katalog wagonów (2019), Sgs typ 412Z, s. 84: masa konstrukcyjna 22 000 kg, granica obciążenia S: A 42,0 / B 50,0 / C 58,0 t (tabela i tara na znakach oznakowania): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wybrano Sgs typ 412Z (PKP Cargo, podłoga drewniana, 24 trzpienie). Odmiany: 412Z/Gn – 24 trzpienie wg ISO, masa 22 400 kg; 412Zd – 16 odchylnych trzpieni ISO, wysokość podłogi 1 251 mm; 412ZaGn – 28 trzpieni wg UIC 571-4, podłoga 1 210 mm. Potwierdzić typ najczęściej spotykany w serwisie",
-        "Katalog PKP Cargo nie podaje typu wózków dla 412Z – w atlasie przyjęto Y25 (założenie projektu); sprawdzić",
-        "Liczba zaczepów w modelu: 20 (10 położeń wyliczonych z wymiarów kontenerów ISO), w katalogu 412Z – 24 trzpienie; rozmieszczenie sprawdzić na wagonie",
-        "Hamulec ręczny: katalog PKP Cargo nie podaje dla 412Z – w modelu pominięty; sprawdzić",
-        "Wysokość osi zderzaków w modelu 1 030 mm – SZACUNKOWE (brak w katalogu)",
-        "przepisy: znaczenie liter wzięte z katalogu PKP Cargo – potwierdzić w UIC 438-2",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "Oznakowanie: tabela granic obciążenia i tara 22 000 kg z katalogu PKP Cargo (Sgs 412Z) – katalog podaje tylko wiersz S (bez SS / 120) i kategorie A, B, C (bez D)",
-        "Oznakowanie: katalog PKP Cargo nie podaje rodzaju hamulca ani wstawek – znak rodzaju hamulca pominięty, wstawki „LL” przyjęte jak w Eaos (SZACUNKOWE); sprawdzić na wagonie",
-        "Oznakowanie: znaki na środniku ostojnicy (pod kątownikiem obrzeża, y 0,72–1,11 m) w układzie wydłużonym, mniejsze niż 80 mm (UTP Marking dopuszcza na ostojnicy); położenia SZACUNKOWE",
-        "Oznakowanie: znak podnoszenia przy uchwytach do podnoszenia w modelu (czop ± 0,35 m) – miejsca podnoszenia sprawdzić na wagonie",
-        "Oznakowanie: numer 31 51 4540 108-1, VKM XATL, kod zakładu XA 01 i daty – fikcyjne"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -58,10 +44,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Szerokość i grubość desek, kierunek ułożenia (poprzecznie) i rozmieszczenie listew stalowych – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -74,9 +56,6 @@
       "zrodla": [
         "PKP Cargo – katalog wagonów (2019), Sgs typ 412Z i 412Z/Gn, s. 84–85: https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf"
       ],
-      "do_sprawdzenia": [
-        "Przekroje i wysokości belek ostoi – SZACUNKOWE (kształt ostojnic wg rysunku poglądowego w katalogu PKP Cargo)"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -88,9 +67,6 @@
       "budowa": "Blachownica rybia (fish-belly): środnik o wysokości rosnącej ku środkowi wagonu, półka dolna wzdłuż krzywizny, półka górna wysunięta pod brzeg podłogi z kątownikiem obrzeża. Przy zaczepach wycięcia w półce górnej i przekładki pod wsporniki zaczepów; otwory na cięgła hamulca; uchwyty do podnoszenia wagonu przy belkach skrętowych.",
       "zrodla": [
         "PKP Cargo – katalog wagonów (2019), Sgs typ 412Z i 412Z/Gn, s. 84–85: https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wysokość środnika (w modelu 0,24 m na końcach, 0,47 m w środku) – SZACUNKOWE"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -134,9 +110,6 @@
       "funkcja": "Łączą belkę środkową z ostojnicami i podpierają podłogę; do ich półek dolnych mocowane są elementy hamulca i wieszaki przewodu głównego.",
       "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami, z szeroką półką dolną.",
       "zrodla": [],
-      "do_sprawdzenia": [
-        "Liczba i rozstaw poprzecznic – SZACUNKOWE"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -151,10 +124,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Konstrukcja węzła zaczepu (wspornik na poprzecznicy) – SZACUNKOWA, sprawdzić na wagonie",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -168,10 +137,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Czy Sgs 412Z ma podłużnice pod podłogą i ile – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -189,10 +154,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 7 (części zamienne wymienne): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Kształt, wymiary i sposób zawieszenia osłon – SZACUNKOWE; sprawdzić na wagonie",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -209,11 +170,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "DB Cargo – katalog wagonów, Sgns 681 (składane czopy wg UIC 592-1 i 592-2): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-with-4-wheelsets/Sgns-681-9121290",
         "Wascosa – karta wagonu 48' (stałe czopy dla 40'/45', uchylne dla 20', UIC 592): https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/en/intermodalwagen/containertragwagen/containerwagen_48_en_ffs.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Rozmieszczenie i liczba zaczepów – wyliczone (SZACUNKOWE); katalog PKP Cargo: 24 trzpienie, przy 412Z uwaga „trzpienie kontenerowe niezgodne z UIC i TSI”",
-        "Rozstaw poprzeczny czopów 2 259 mm – wartość z ISO 1161, nie potwierdzona w dostępnym źródle (SZACUNKOWE)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"

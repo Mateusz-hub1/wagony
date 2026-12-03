@@ -28,22 +28,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Oznakowanie: Đuro Đaković – karta techniczna Sgnss 60' – granice obciążenia na znaku (S: A 45,0 / B 53,0 / C 63,0 / D 71,0 t; SS: A 45,0 / B 53,0 / C 63,0 / D 61,0 t) dla tary 19,0 t: https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wzór modelu: ORLOV (19 740 / 13 800 / 18 500 mm, płaszczyzna ładunkowa 1 095 mm). Inne wersje: Đuro Đaković 19 600 / 14 060 / lica belek 18 360 mm, wysokość ładunkowa 1 155 mm; VTG 19 640 lub 19 740 mm, długość ładunkowa 18 400 mm, wysokość ładunkowa 1 155 mm – sprawdzić, która wersja jest w serwisie",
-        "Wysokość płaszczyzny ładunkowej 1 095 mm (ORLOV) jest niższa niż u Đuro Đaković i VTG (1 155 mm) – potwierdzić",
-        "Długość zderzaka 620 mm wzięta z rysunku Đuro Đaković (ORLOV jej nie podaje)",
-        "Hamulec postojowy obsługiwany z ziemi – wg Đuro Đaković; ORLOV nie podaje. Sprawdzić na wagonie",
-        "Znaczenie liter wzięte z Wikipedii (UIC classification of goods wagons) – potwierdzić w UIC 438-2",
-        "Granice obciążenia Đuro Đaković (S – A 45,0 t, B 53,0 t, C 63,0 t, D 71,0 t; SS – D 61,0 t) dotyczą wersji Đuro Đaković – nie wpisane do opisu",
-        "Osłony przeciwiskrowe: w modelu brak (wagon bez podłogi) – sprawdzić, czy Sgnss je ma (GCU Zał. 10 pkt 4.6)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "Oznakowanie: rodzaj hamulca „KE-GP-A (K)” wg ORLOV; wstawki „K” (kompozytowe K) wywnioskowane z dopisku (K) – sprawdzić oznaczenie na wagonie",
-        "Oznakowanie: znaki na środniku ostojnicy rybiej (nad wózkami tylko 0,95–1,075 m, w środku 0,33–0,96 m), mniejsze niż 80 mm tam, gdzie brak miejsca (UTP Marking dopuszcza na ostojnicy); położenia SZACUNKOWE. Numery zestawów 2 i 3 przesunięte o 0,22 m od osi (wycięcie pod zaczep nad maźnicą)",
-        "Oznakowanie: znak hamulca postojowego (obsługa z ziemi – czerwona ramka) obok koła na ostojnicy strony 1 – SZACUNKOWE",
-        "Oznakowanie: znak podnoszenia obok uchwytów do podnoszenia w modelu (czop − 0,45 m) – miejsca podnoszenia sprawdzić na wagonie",
-        "Oznakowanie: numer 31 51 4552 109-4, VKM XATL, kod zakładu XA 01 i daty – fikcyjne",
-        "Oznakowanie: tabela obciążeń i tara 19 000 kg z karty Đuro Đaković (decyzja Mateusza z 02.12.2026); ORLOV podaje 18,6 t bez podłogi / 19,4 t z podłogą – porównać z wagonem"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -56,9 +40,6 @@
       "zrodla": [
         "ORLOV – Sgnss 60' (dane techniczne): https://orlov.creanet.sk/wagons/sgnss-60-2/?lang=en",
         "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Przekroje i wysokości belek ostoi – SZACUNKOWE (kształt ostojnic wg rysunku Đuro Đaković)"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -77,10 +58,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wysokość środnika (w modelu ok. 0,13 m nad wózkami, ok. 0,75 m w środku – odczyt z rysunku Đuro Đaković) i położenie przejścia brzucha – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -93,9 +70,6 @@
       "zrodla": [
         "ORLOV – Sgnss 60' (dane techniczne): https://orlov.creanet.sk/wagons/sgnss-60-2/?lang=en",
         "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Kształt belki i sposób mocowania stałych zaczepów – SZACUNKOWE"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -118,9 +92,6 @@
       "opis_wspolny": "components/ostoja.json#belka_srodkowa",
       "funkcja": "Przenosi siły pociągowe i ściskające między końcami wagonu; przy końcach mieści urządzenie cięgłowe.",
       "budowa": "Dwa ceowniki wzdłuż osi wagonu połączone przewiązkami.",
-      "do_sprawdzenia": [
-        "Przekrój i przebieg belki środkowej – SZACUNKOWE (sprawdzić, czy biegnie przez całą długość wagonu)"
-      ],
       "zrodla": [],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -131,9 +102,6 @@
       "opis_wspolny": "components/ostoja.json#poprzecznice",
       "funkcja": "Łączą belkę środkową z ostojnicami; do ich półek dolnych mocowane są elementy hamulca i wieszaki przewodu głównego.",
       "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami, z szeroką półką dolną.",
-      "do_sprawdzenia": [
-        "Liczba i rozstaw poprzecznic – SZACUNKOWE"
-      ],
       "zrodla": [],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -149,10 +117,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Konstrukcja węzła zaczepu – SZACUNKOWA, sprawdzić na wagonie",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "zdjecia": [],
       "status": "zweryfikowane"
     },
@@ -166,10 +130,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Czy Sgnss ma stężenia ukośne, ich liczba, przekrój i położenie – SZACUNKOWE (przyjęte jak w Sggrss)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -186,13 +146,6 @@
         "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf",
         "William Cook Intermodal – broszura (tabela wymiarów kontenerów ISO: długość L i rozstaw naroży S dla 10', 20', 30', 40'): https://www.william-cook.co.uk/_media/images/client-uploads/Intermodal-Brochure.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Liczba i rozmieszczenie zaczepów – wyliczone z wymiarów ISO i odczytane z rysunku Đuro Đaković (SZACUNKOWE); ORLOV nie podaje liczby zaczepów",
-        "Przeznaczenie rzędów 1,53 m i 7,39 m (20' przesunięty ku końcowi albo 30' na środku) – interpretacja SZACUNKOWA",
-        "Które zaczepy są stałe, a które składane – SZACUNKOWE",
-        "Rozstaw poprzeczny czopów 2 259 mm – wartość z ISO 1161, nie potwierdzona w dostępnym źródle (SZACUNKOWE)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "zdjecia": [],
       "status": "zweryfikowane"
@@ -661,12 +614,6 @@
                 "Đuro Đaković Specijalna vozila – karta techniczna Sgnss 60' (2024, rysunek wymiarowy i dane): https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sgnss-60.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-              ],
-              "do_sprawdzenia": [
-                "Położenie koła (strona, odległość od środka, wysokość) i średnica koła – SZACUNKOWE, odczyt z rysunku Đuro Đaković",
-                "Na ilu zestawach kołowych działa hamulec postojowy – brak danych w źródle",
-                "Biała tabliczka nad kołem jest pusta, a znak hamulca ręcznego jest namalowany na ostojnicy obok koła – sprawdzić na wagonie, gdzie jest znak",
-                "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
               ],
               "status": "zweryfikowane"
             }

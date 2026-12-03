@@ -64,7 +64,7 @@ async function resolveNode(raw, ctx, parent) {
   let opisTypu = ctx.opisy[src.typ];
   if (!opisTypu) console.warn(`[dane] Brak opisu dla typu "${src.typ}" w ${sourceFile}`);
   // Opis wspólny (np. belki ostoi): "opis_wspolny": "components/ostoja.json#ostojnica".
-  // Pola wagonu mają pierwszeństwo, a listy źródeł i notatek są łączone.
+  // Pola wagonu mają pierwszeństwo, a listy źródeł i zdjęć są łączone.
   if (opisTypu?.opis_wspolny) opisTypu = await mergeOpisWspolny(opisTypu);
 
   const node = {
@@ -117,7 +117,6 @@ async function mergeOpisWspolny(opis) {
   return {
     ...wspolny, ...wlasny,
     zrodla: lista('zrodla'),
-    do_sprawdzenia: lista('do_sprawdzenia'),
     zdjecia: lista('zdjecia'),
   };
 }

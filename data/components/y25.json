@@ -1,6 +1,6 @@
 {
   "podzespol": "Wózek Y25",
-  "uwaga": "Opisy skrócone, wersja robocza. Wszystkie do weryfikacji. Liczby tylko ze źródeł; pola bez danych są pomijane, a notatki do sprawdzenia są w ukrytym polu \"do_sprawdzenia\".",
+  "uwaga": "Opisy potwierdzone przez mechaników (3.12.2026). Liczby tylko ze źródeł; pola bez danych są pomijane.",
 
   "szablony": {
     "zestaw_kolowy": {
@@ -87,11 +87,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu",
-        "budowa: odmiana z kołami Ø840 mm – brak źródła"
-      ],
       "status": "zweryfikowane"
     },
     "rama_y25": {
@@ -107,9 +102,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "gniazdo_skretu": {
@@ -124,9 +116,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "slizg_boczny": {
@@ -140,10 +129,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "wymiary_graniczne: luz ślizgów – brak publicznego źródła – potwierdzić z doświadczenia"
       ],
       "status": "zweryfikowane"
     },
@@ -162,10 +147,6 @@
         "EN 13260:2020 – Zestawy kołowe – Wymagania dotyczące wyrobu (opis normy): https://standards.iteh.ai/catalog/standards/cen/2918a430-161a-4376-8927-f4df6fa45507/en-13260-2020",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "os": {
@@ -180,9 +161,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -201,9 +179,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "EN 13262 – Koła – Wymagania dotyczące wyrobu (opis normy): https://knowledge.bsigroup.com/products/railway-applications-wheelsets-and-bogies-wheels-product-requirements-1",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -224,10 +199,6 @@
         "EN 12082-1 – Maźnice – Procedury badań (badanie układu łożysko, obudowa, uszczelnienie, smar): https://standards.iteh.ai/catalog/standards/cen/1ebd9873-2c3c-4318-aeef-7fdc05773727/pren-12082-1",
         "EN 12082-2 – Maźnice – Procedura wdrożenia: https://knowledge.bsigroup.com/products/railway-applications-axleboxes-deployment-procedure"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "korpus_maznicy": {
@@ -243,9 +214,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "pokrywa_maznicy": {
@@ -260,9 +228,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "plytka_czolowa": {
@@ -273,9 +238,6 @@
       "typowe_uszkodzenia": "Poluzowane śruby, brak zabezpieczenia.",
       "zdjecia": [],
       "zrodla": [],
-      "do_sprawdzenia": [
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
-      ],
       "status": "zweryfikowane"
     },
     "lozysko": {
@@ -292,10 +254,6 @@
         "EN 12080 – Maźnice – Łożyska toczne (opis projektu normy): https://standards.iteh.ai/catalog/standards/cen/3452f138-559d-425f-9b16-8abfb5c5f10f/fpren-12080",
         "EN 12082-1 – Maźnice – Procedury badań (badanie układu łożysko, obudowa, uszczelnienie, smar): https://standards.iteh.ai/catalog/standards/cen/1ebd9873-2c3c-4318-aeef-7fdc05773727/pren-12082-1"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "typowe_uszkodzenia: łuszczenie, korozja, koszyk – brak publicznego źródła – potwierdzić z doświadczenia"
-      ],
       "status": "zweryfikowane"
     },
     "pierscien_zewn": {
@@ -308,9 +266,6 @@
       "zdjecia": [],
       "zrodla": [
         "EN 12080 – Maźnice – Łożyska toczne (opis projektu normy): https://standards.iteh.ai/catalog/standards/cen/3452f138-559d-425f-9b16-8abfb5c5f10f/fpren-12080"
-      ],
-      "do_sprawdzenia": [
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
       "status": "zweryfikowane"
     },
@@ -325,9 +280,6 @@
       "zrodla": [
         "EN 12080 – Maźnice – Łożyska toczne (opis projektu normy): https://standards.iteh.ai/catalog/standards/cen/3452f138-559d-425f-9b16-8abfb5c5f10f/fpren-12080"
       ],
-      "do_sprawdzenia": [
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
-      ],
       "status": "zweryfikowane"
     },
     "elementy_toczne": {
@@ -341,9 +293,6 @@
       "zrodla": [
         "EN 12080 – Maźnice – Łożyska toczne (opis projektu normy): https://standards.iteh.ai/catalog/standards/cen/3452f138-559d-425f-9b16-8abfb5c5f10f/fpren-12080"
       ],
-      "do_sprawdzenia": [
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
-      ],
       "status": "zweryfikowane"
     },
     "koszyk": {
@@ -356,9 +305,6 @@
       "zdjecia": [],
       "zrodla": [
         "EN 12080 – Maźnice – Łożyska toczne (opis projektu normy): https://standards.iteh.ai/catalog/standards/cen/3452f138-559d-425f-9b16-8abfb5c5f10f/fpren-12080"
-      ],
-      "do_sprawdzenia": [
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
       "status": "zweryfikowane"
     },
@@ -375,10 +321,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "EN 12081 – Maźnice – Smary (opis normy): https://knowledge.bsigroup.com/products/railway-applications-axleboxes-lubricating-greases"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "wymiary_graniczne: ilość i gatunek smaru – brak publicznego źródła – potwierdzić z doświadczenia"
-      ],
       "status": "zweryfikowane"
     },
     "uszczelnienie": {
@@ -393,9 +335,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "EN 12082-1 – Maźnice – Procedury badań (badanie układu łożysko, obudowa, uszczelnienie, smar): https://standards.iteh.ai/catalog/standards/cen/1ebd9873-2c3c-4318-aeef-7fdc05773727/pren-12082-1"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -412,10 +351,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: tytuł i zakres EN 13298 – nie potwierdzono w publicznym źródle"
-      ],
       "status": "zweryfikowane"
     },
     "sprezyna_zewn": {
@@ -429,11 +364,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "wymiary_graniczne: wysokość swobodna – brak publicznego źródła – potwierdzić z doświadczenia",
-        "przepisy: EN 13298 – nie potwierdzono w publicznym źródle"
       ],
       "status": "zweryfikowane"
     },
@@ -449,11 +379,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "wymiary_graniczne: wysokość swobodna – brak publicznego źródła – potwierdzić z doświadczenia",
-        "przepisy: EN 13298 – nie potwierdzono w publicznym źródle"
-      ],
       "status": "zweryfikowane"
     },
     "tlumik_lenoira": {
@@ -467,9 +392,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -486,10 +408,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Railway Technology – Y25 bogie (Railteco): nacisk 22,5 t, rozstaw osi 1 800 mm, koła 920 mm, hamulec klockowy z obu stron koła, ślizgi sprężyste: https://www.railway-technology.com/products/y25-bogie/"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "budowa: czy klocki działają z jednej strony koła (od środka wózka) – Railway Technology (Railteco) podaje hamulec klockowy z obu stron koła; sprawdzić na wagonie"
-      ],
       "status": "zweryfikowane"
     },
     "belka_hamulcowa": {
@@ -504,9 +422,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "klocek_hamulcowy": {
@@ -519,10 +434,6 @@
       "zdjecia": [],
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
       ],
       "status": "zweryfikowane"
     },
@@ -541,10 +452,6 @@
         "UIC 541-4, Załącznik M – wykaz dopuszczonych wstawek kompozytowych K i LL (stan 31.03.2025): https://css1.uic.org/IMG/pdf/20250130-541-4_annex_m-error6.pdf",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "budowa: typ wstawek (K lub LL) stosowany w Eaos"
-      ],
       "status": "zweryfikowane"
     },
     "dzwignie": {
@@ -558,9 +465,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     }

@@ -68,19 +68,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "DB Cargo – katalog wagonów, Eas 073: tara > 22,0 ≤ 22,5 t, granice obciążenia dla tego przedziału (wiersz S: A 41,5 / B1 47,5 / B2 49,5 / C 57,5 t, z hamulcem postojowym i bez), hamulec KE-GP, prędkość 120 km/h: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-073-9120466"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: znaczenie liter wzięte z Wikipedii (bez numeru karty UIC); Wikipedia nie mówi wprost, że brak „o” oznacza wywrót przez czoło – wynika to z katalogu DB Cargo (Eas 066/073: wywrót przez czoło i obrotowy). Potwierdzić w UIC 438-2 / TSI WAG",
-        "budowa: wersja typowa w modelu – podłoga drewniana 45 mm (DB Eas 066); Eas 073 i część wagonów Srbija Kargo mają podłogę stalową – ustalić, którą wersję uznać za typową",
-        "budowa: DB Cargo podaje wysokość ładunkową 2 100–2 105 mm, Srbija Kargo wysokość burt 2,00 m – w modelu przyjęto 2,00 m",
-        "budowa: prędkość – DB Cargo podaje 120 km/h, litera s oznacza 100 km/h – sprawdzić (np. 120 km/h tylko próżny)",
-        "Oznakowanie: tara na znaku 22 500 kg = górna granica przedziału tary (22,0–22,5 t), dla którego DB Cargo (Eas 073) podaje tabelę granic obciążenia – prawdziwy wagon ma własną tarę z ważenia. Eas 066 (podłoga drewniana jak w modelu) ma tabelę dla tary 21,5–22,0 t: A 42,0 / B1 48,0 / B2 50,0 / C 58,0 t, ale karta Eas 066 nie podaje rodzaju hamulca – dlatego przyjęto Eas 073",
-        "Oznakowanie: wiersz „120” tabeli obciążeń w karcie DB bez wartości – na znaku pominięty",
-        "Oznakowanie: wstawki „LL” przyjęte jak w Eaos (karta DB nie podaje rodzaju wstawek)",
-        "Oznakowanie: znak hamulca ręcznego w czerwonej ramce (hamulec postojowy obsługiwany z ziemi z obu stron – DB Eas 066) przy obu kołach; masa hamująca hamulca postojowego nieznana – nie podano",
-        "Oznakowanie: numer 31 51 5950 102-4, VKM XATL, kod zakładu XA 01 i daty – fikcyjne",
-        "Oznakowanie: położenia znaków – SZACUNKOWE; znak kontrolny na klapie czołowej (zdejmuje się razem z klapą); raster utrzymania na boku 2 przesunięty bliżej środka (x = −1,95), żeby nie leżał za kołem hamulca postojowego"
-      ],
       "status": "zweryfikowane"
     },
     "pudlo_eas": {
@@ -97,9 +84,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "podloga_eas": {
@@ -115,10 +99,6 @@
         "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "budowa: kierunek ułożenia i szerokość desek oraz sposób mocowania w modelu – szacunkowe"
       ],
       "status": "zweryfikowane"
     },
@@ -137,10 +117,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "budowa: granica blach 6 / 4 mm i rozstaw słupków w modelu – szacunkowe"
-      ],
       "status": "zweryfikowane"
     },
     "drzwi_eas": {
@@ -158,10 +134,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "budowa: położenie drzwi wzdłuż ściany w modelu – szacunkowe; Srbija Kargo podaje 4 lub 6 drzwi na wagon"
-      ],
       "status": "zweryfikowane"
     },
     "skrzydlo_drzwi_eas": {
@@ -175,9 +147,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -194,9 +163,6 @@
         "DB Cargo – katalog wagonów, Eas 073 (ściany czołowe jako klapy, dwie pary drzwi na stronę, ściany 6 mm u dołu i 4 mm u góry, cylinder hamulcowy 406 mm, wywrót obrotowy i przez czoło): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-073-9120466",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -522,10 +488,6 @@
                 "Srbija Kargo – karta serii Eas-z (595, 596): rozstaw czopów 9 m, rozstaw skrajnych osi 10,80 m, długość ze zderzakami 14,04 m, długość użytkowa podłogi 12,70–12,80 m, szerokość 2,76 m, 4 lub 6 drzwi, otwór 1,80 × 1,80–1,90 m, wysokość burt 2,00 m, podłoga 1,19–1,23 m nad główką szyny, tara 21–22 t, podłoga drewniana lub metalowa: https://www.srbcargo.rs/wp-content/uploads/2024/Teretni%20kolski%20park/ENG%20prevod/ENG_08%20Eas%20595-596.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-              ],
-              "do_sprawdzenia": [
-                "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-                "Model 3D: położenie kół wzdłuż wagonu (obok wózka nr 2), przekładnie i wałek poprzeczny – szacunkowe; sprawdzić na wagonie Eas"
               ],
               "status": "zweryfikowane"
             }

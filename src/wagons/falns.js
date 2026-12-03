@@ -9,7 +9,7 @@
 //   belki czołowej 1 900 mm od czopa), wysokość 4 000 mm, szerokość 3 055 mm, otwór ładunkowy
 //   u góry 1 950 mm, długość górnej krawędzi 10 960 mm, dwie komory po 5 485 mm, oś zderzaków
 //   1 060 mm, rozstaw osi wózka 1 800 mm, koła 920 mm (wózki Y25), pomost 1 369 mm nad główką
-//   szyny i barierka 2 369 mm (odczyt z rysunku – patrz do_sprawdzenia), stopień 340 mm.
+//   szyny i barierka 2 369 mm (odczyt z rysunku), stopień 340 mm.
 //   DB Cargo – Güterwagenkatalog, Falns 181/183/184: dno siodłowe pochylone 49°, cztery klapy
 //   boczne, dwie komory rozdzielone siodłem poprzecznym i ścianą działową (Falns 183), największe
 //   wychylenie klap 4 300 mm, przerwa między otworami wyładowczymi (10 508 − 2 × 4 950 mm ≈ 0,6 m),

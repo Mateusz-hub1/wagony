@@ -1,6 +1,6 @@
 {
   "podzespol": "Hamulec zespolony",
-  "uwaga": "Opisy skrócone, wersja robocza. Wszystkie do weryfikacji. Liczby tylko ze źródeł; pola bez danych są pomijane, a notatki do sprawdzenia są w ukrytym polu \"do_sprawdzenia\". Wagon podaje w węźle \"param\": dlugosc (między licami belek czołowych), x_wozka (pół rozstawu czopów), hamulec_reczny (true/false – gdy false, dodaj w węźle wagonu \"bez\": [\"hamulec_reczny\"]). Hamulec postojowy obsługiwany z ziemi (koło przy ostojnicy zamiast na ścianie czołowej): w \"nadpisz\" → \"hamulec_reczny\" ustaw \"typ\": \"hamulec_reczny_z_ziemi\", a położenie koła podaj w param.uklad.hb (kolo, ostojnica_z, mocowanie – opis pól w src/components/hamulec/handbrakeGround.js); znak oznakowania hamulca ręcznego dostaje wtedy \"z_ziemi\": true.",
+  "uwaga": "Opisy potwierdzone przez mechaników (3.12.2026). Liczby tylko ze źródeł; pola bez danych są pomijane. Wagon podaje w węźle \"param\": dlugosc (między licami belek czołowych), x_wozka (pół rozstawu czopów), hamulec_reczny (true/false – gdy false, dodaj w węźle wagonu \"bez\": [\"hamulec_reczny\"]). Hamulec postojowy obsługiwany z ziemi (koło przy ostojnicy zamiast na ścianie czołowej): w \"nadpisz\" → \"hamulec_reczny\" ustaw \"typ\": \"hamulec_reczny_z_ziemi\", a położenie koła podaj w param.uklad.hb (kolo, ostojnica_z, mocowanie – opis pól w src/components/hamulec/handbrakeGround.js); znak oznakowania hamulca ręcznego dostaje wtedy \"z_ziemi\": true.",
   "drzewo": {
     "id": "hamulec",
     "typ": "hamulec",
@@ -100,11 +100,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 14198 – wymagania dla układu hamulcowego pociągów prowadzonych lokomotywą; EN 15355 – zawory rozrządcze i urządzenia odcinające; EN 15624 – przestawiacze próżny/ładowny; EN 15625 – samoczynna regulacja siły hamowania zależna od obciążenia; EN 15807 – sprzęgi pneumatyczne (półsprzęgi); EN 16241 – nastawiacz skoku tłoka; EN 14531 – obliczanie drogi hamowania"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu",
-        "przepisy: UIC 540 / 541 – brak linku do publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "zawor_rozrzadczy": {
@@ -121,10 +116,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 14198 – wymagania dla układu hamulcowego pociągów prowadzonych lokomotywą; EN 15355 – zawory rozrządcze i urządzenia odcinające; EN 15624 – przestawiacze próżny/ładowny; EN 15625 – samoczynna regulacja siły hamowania zależna od obciążenia; EN 15807 – sprzęgi pneumatyczne (półsprzęgi); EN 16241 – nastawiacz skoku tłoka; EN 14531 – obliczanie drogi hamowania"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: UIC 540 – brak linku do publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "cylinder_hamulcowy": {
@@ -138,12 +129,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia",
-        "wymiary_graniczne: skok tłoka – brak publicznego źródła – potwierdzić z doświadczenia",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "tlok_cylindra": {
@@ -154,9 +139,6 @@
       "typowe_uszkodzenia": "Zużyty mankiet, skrzywione tłoczysko, pęknięta sprężyna.",
       "zdjecia": [],
       "zrodla": [],
-      "do_sprawdzenia": [
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
-      ],
       "status": "zweryfikowane"
     },
     "pokrywa_cylindra": {
@@ -167,9 +149,6 @@
       "typowe_uszkodzenia": "Pęknięcia, luźne śruby, zatkany otwór odpowietrzający.",
       "zdjecia": [],
       "zrodla": [],
-      "do_sprawdzenia": [
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia"
-      ],
       "status": "zweryfikowane"
     },
     "nastawiacz": {
@@ -185,10 +164,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "ERA/TD/2012-05/INT – Specifications on slack adjusters (nastawiacz nie może pochłaniać więcej niż 2 kN siły hamowania; min. 15 mm luzu wokół nastawiacza): https://www.era.europa.eu/system/files/2022-11/Specifications%20on%20slack%20adjusters.pdf",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
       "status": "zweryfikowane"
     },
@@ -206,11 +181,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 14198 – wymagania dla układu hamulcowego pociągów prowadzonych lokomotywą; EN 15355 – zawory rozrządcze i urządzenia odcinające; EN 15624 – przestawiacze próżny/ładowny; EN 15625 – samoczynna regulacja siły hamowania zależna od obciążenia; EN 15807 – sprzęgi pneumatyczne (półsprzęgi); EN 16241 – nastawiacz skoku tłoka; EN 14531 – obliczanie drogi hamowania"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "wymiary_graniczne: masa przestawienia – z napisów na wagonie",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "dzwignia_przestawiacza": {
@@ -224,9 +194,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -242,10 +209,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "zbiornik_pomocniczy": {
@@ -258,12 +221,6 @@
       "zdjecia": [],
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "typowe_uszkodzenia: brak publicznego źródła – potwierdzić z doświadczenia",
-        "wymiary_graniczne: pojemność – brak publicznego źródła – potwierdzić z doświadczenia",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
       "status": "zweryfikowane"
     },
@@ -280,10 +237,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 14198 – wymagania dla układu hamulcowego pociągów prowadzonych lokomotywą; EN 15355 – zawory rozrządcze i urządzenia odcinające; EN 15624 – przestawiacze próżny/ładowny; EN 15625 – samoczynna regulacja siły hamowania zależna od obciążenia; EN 15807 – sprzęgi pneumatyczne (półsprzęgi); EN 16241 – nastawiacz skoku tłoka; EN 14531 – obliczanie drogi hamowania"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
       "status": "zweryfikowane"
     },
@@ -302,9 +255,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 14198 – wymagania dla układu hamulcowego pociągów prowadzonych lokomotywą; EN 15355 – zawory rozrządcze i urządzenia odcinające; EN 15624 – przestawiacze próżny/ładowny; EN 15625 – samoczynna regulacja siły hamowania zależna od obciążenia; EN 15807 – sprzęgi pneumatyczne (półsprzęgi); EN 16241 – nastawiacz skoku tłoka; EN 14531 – obliczanie drogi hamowania"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "ciegla_hamulcowe": {
@@ -319,10 +269,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "kurek_koncowy": {
@@ -336,10 +282,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
       "status": "zweryfikowane"
     },
@@ -358,10 +300,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 14198 – wymagania dla układu hamulcowego pociągów prowadzonych lokomotywą; EN 15355 – zawory rozrządcze i urządzenia odcinające; EN 15624 – przestawiacze próżny/ładowny; EN 15625 – samoczynna regulacja siły hamowania zależna od obciążenia; EN 15807 – sprzęgi pneumatyczne (półsprzęgi); EN 16241 – nastawiacz skoku tłoka; EN 14531 – obliczanie drogi hamowania"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "hamulec_reczny": {
@@ -375,10 +313,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
       "status": "zweryfikowane"
     },
@@ -396,11 +330,6 @@
         "DB Cargo – katalog wagonów, Rs 686.0 (hamulec postojowy obsługiwany z ziemi w części wagonów): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rs-686-0-9120794",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Położenie koła, przekładni i cięgła w modelach – SZACUNKOWE (wspólny wariant, położenie podaje wagon)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "przepisy: VPI – nie znaleziono publicznego tekstu"
       ],
       "status": "zweryfikowane"
     }

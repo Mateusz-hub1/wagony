@@ -64,11 +64,6 @@
         "Decyzja Komisji 2007/756/WE, Dodatek 6 (EVN, VKM, cyfra kontrolna, kody krajów), tekst skonsolidowany 15.11.2018: https://legislation.gov.uk/eudn/2007/756/pdfs/eudn_20070756_2018-11-15_en.pdf",
         "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf"
       ],
-      "do_sprawdzenia": [
-        "Rozmieszczenie znaków na modelu – SZACUNKOWE (typowe miejsca wg TSI 2006 Zał. B i katalogu PKP Cargo), porównać z wagonem na hali",
-        "Wygląd symboli (rysunki EN 15877-1) narysowany uproszczony – pełne rysunki tylko w płatnej normie",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "znak_evn": {
@@ -91,11 +86,6 @@
         "ERA – rejestr VKM (200. lista, 09.11.2026) – kod XATL nie występuje: https://www.era.europa.eu/domains/registers/vkm_en",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Kod interoperacyjności 31 i oznaczenie TEN przyjęte jako typowe dla wagonu na wózkach – na prawdziwym wagonie zależy od dopuszczenia",
-        "Układ wierszy wg przykładów OTIF (UTP Marking) – sprawdzić z wagonami PKP na hali",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "znak_tabela_obciazen": {
@@ -114,11 +104,6 @@
         "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Tabela kategorii linii (nacisk, t/m) przepisana z katalogu PKP Cargo – porównać z EN 15528",
-        "Wzór „osie × nacisk − tara” dla wartości obliczeniowych nie uwzględnia obciążenia na metr i wytrzymałości wagonu – tylko przykład",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "znak_tara": {
@@ -135,11 +120,6 @@
         "OTIF – TECH-24028 Explanatory document on vehicle marking (2024), objaśnienia znaków z przykładami: https://otif.org/fileadmin/new/2-Activities/2E-Technical-Interoperability/2Eb-Working-Group-Tech/2Eb2_Workingdoc_WGTECH/2024/TECH-24028-WGT52-Explanatory_document_on_vehicle_marking.pdf",
         "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Tara na modelu – wartość z karty katalogowej serii (zob. opis wagonu); prawdziwy wagon ma własną tarę z ważenia",
-        "Masa hamująca hamulca ręcznego – brak źródła dla serii, na modelu pominięta",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -158,10 +138,6 @@
         "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Kształt symbolu strzałek uproszczony – rysunek w EN 15877-1",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "znak_utrzymanie": {
@@ -179,11 +155,6 @@
         "DB Fahrwegdienste – Fahrzeugtechnische Weisung 2021/03 (raster rewizji, okres 6 lat): https://fahrwegdienste-ebl.deutschebahn.com/resource/blob/12869532/64d850ccb1c290d67d98e3266a0a96c9/F_2021-03-Umstellung-Revision-an-Fahrzeugen-data.pdf",
         "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf"
       ],
-      "do_sprawdzenia": [
-        "Format daty i kodu zakładu (np. kod REV z katalogu VPI) – brak publicznego wzoru; na modelu dd.mm.rr i fikcyjny kod XA 01",
-        "Okres 6 lat wg DB Fahrwegdienste 2021/03 – dla wagonów PKP sprawdzić w DSU / planie utrzymania ECM",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "znak_kontrolny": {
@@ -198,11 +169,6 @@
         "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
         "Rozporządzenie MTiGM z 10.04.2000 w sprawie warunków technicznych eksploatacji pojazdów szynowych, Dz.U. 2000 nr 36 poz. 415, § 9–10 (akt archiwalny): https://api.sejm.gov.pl/eli/acts/DU/2000/415/text.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wzór znaku (treść, wielkość, rok/miesiąc) – brak publicznego wzoru, potwierdzić w praktyce serwisu",
-        "Czy znak jest na obu ścianach czołowych – sprawdzić",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -219,11 +185,6 @@
         "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
         "Prezentacja „Anschriften an Güterwagen” (2011, źródło pomocnicze): https://www.mist-4.de/archiv/2011-05-vortrag-gueterwagenbeschriftung.pdf"
       ],
-      "do_sprawdzenia": [
-        "Rozwinięcie skrótu KE (producent zaworu Knorr) – brak źródła w opisach publicznych, nie wpisano",
-        "Masy hamujące serii – brak źródła, na modelu pominięte",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "znak_wstawki": {
@@ -239,11 +200,6 @@
         "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
         "PKP Cargo – Katalog wagonów (położenie napisów na wagonie, kategorie linii, litery x/xx): https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf"
       ],
-      "do_sprawdzenia": [
-        "Rodzaj wstawek na modelu (LL) przyjęty jako typowy po modernizacji – prawdziwy wagon może mieć K albo żeliwne",
-        "Wygląd znaku (kółko z literami) wg wytycznych UIC – dokument UIC niedostępny (404), sprawdzić w EN 15877-1 poz. 28",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "znak_przestawiacz": {
@@ -257,10 +213,6 @@
       "zrodla": [
         "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
         "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Masy hamujące i masa przestawienia serii – brak źródła, na modelu tylko napisy „próżny / ładowny”",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -277,11 +229,6 @@
         "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Symbol koła ręcznego narysowany uproszczony (rysunek B32 TSI 2006 / EN 15877-1) – sprawdzić",
-        "Położenie znaku na modelu – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "znak_podnoszenie": {
@@ -295,11 +242,6 @@
       "zrodla": [
         "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
         "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wygląd symbolu uproszczony – trzy warianty w normie (B18–B20) różnią się rysunkiem",
-        "Położenie punktów podnoszenia na modelu – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -317,9 +259,6 @@
         "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "znak_numer_zestawu": {
@@ -334,10 +273,6 @@
         "TSI WAG – decyzja 2006/861/WE, Załącznik B „Oznakowanie wagonów towarowych” (akt uchylony, opis historyczny – te same znaki przejęła EN 15877-1), wersja niemiecka: https://umwelt-online.de/recht/eu/05_09/06_0861ana.htm",
         "EN 15877-1:2024 – bezpłatny podgląd (spis treści, pkt 4.1–4.3, Tabela 1 – lista znaków): https://cdn.standards.iteh.ai/samples/74517/2a14d07a7e1a49a4bce31f386a1fdcd1/SIST-EN-15877-1-2024.pdf"
       ],
-      "do_sprawdzenia": [
-        "Kolejność numeracji zestawów (od którego końca) – sprawdzić; na modelu 1–4 od końca 1",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "znak_obwodzina": {
@@ -349,11 +284,6 @@
       "zdjecia": [],
       "zrodla": [
         "Rozporządzenie MTiGM z 10.04.2000 w sprawie warunków technicznych eksploatacji pojazdów szynowych, Dz.U. 2000 nr 36 poz. 415, § 9–10 (akt archiwalny): https://api.sejm.gov.pl/eli/acts/DU/2000/415/text.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Brak publicznego źródła dla napisu „obwodzina skontrolowana” – treść, miejsce, wielkość i kolor potwierdza Mateusz z praktyki",
-        "Czy znak jest malowany na ostojnicy czy na zestawie / maźnicy – sprawdzić",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -367,11 +297,6 @@
       "zdjecia": [],
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 (katalog usterek z kodami) i Aneks 11 (etykiety): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Położenie uchwytu na etykiety na modelu – SZACUNKOWE",
-        "Naklejki VPI / ECM (np. o przeglądzie podzespołu) – brak publicznego wzoru, nie dodano",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     }

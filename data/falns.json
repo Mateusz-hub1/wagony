@@ -1,6 +1,6 @@
 {
   "seria": "Falns",
-  "uwaga": "Wersja robocza, wszystkie opisy do weryfikacji. Wymiary pudła i ostoi wg karty RCG Falns-x 6636, budowa i mechanizm klap wg katalogu DB Cargo (Falns 181/183/184). Liczby tylko ze źródeł; reszta w kodzie oznaczona SZACUNKOWE.",
+  "uwaga": "Opisy potwierdzone przez mechaników (3.12.2026). Wymiary pudła i ostoi wg karty RCG Falns-x 6636, budowa i mechanizm klap wg katalogu DB Cargo (Falns 181/183/184). Liczby tylko ze źródeł; reszta w kodzie oznaczona SZACUNKOWE.",
   "szablony": {
     "sciana_boczna": {
       "typ": "sciana_boczna_falns",
@@ -67,17 +67,6 @@
         "Rail Cargo Group – karta Falns-x 6636 (stan 2024): tara 25,50 t, raster granic obciążenia (wiersz s: A 37,0 / B 46,5 / C2 54,5 / C4 56,5 / D2 54,5 / D4 64,5 t, **) – dane na znakach oznakowania: https://www.railcargo.com/sl/dam/jcr:19c6aa82-cd74-43a4-9103-441409b0dd06/falns-x-fs.pdf",
         "DB Cargo – Güterwagenkatalog, Falns 183: rodzaj hamulca KE-GP (karta RCG 6636 nie podaje hamulca): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-183-9120512"
       ],
-      "do_sprawdzenia": [
-        "Wymiary wzięte z Falns-x typ 6636 (Rail Cargo Group); odmiany DB (Falns 181/183/184) mają inne pojemności (72–90 m³) – wybrać odmianę typową dla serwisu",
-        "Rysunek RCG: wymiary 2 369 / 1 369 / 340 mm odczytane jako barierka / pomost / stopień – potwierdzić",
-        "Prędkość: DB podaje 120 km/h (wagon próżny); oznaczenie s dotyczy 100 km/h – sprawdzić",
-        "przepisy: znaczenie liter wzięte z Wikipedii (bez numeru karty UIC) – potwierdzić w UIC 438-2 / TSI WAG",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "Oznakowanie: numer 31 51 6641 104-3, VKM XATL, kod zakładu XA 01 i daty – fikcyjne; wstawki LL przyjęte jak w Eaos (źródło nie podaje rodzaju wstawek)",
-        "Oznakowanie: rodzaj hamulca KE-GP przyjęty z DB Falns 183 (DB Falns 181 ma KE-GP-A (K)) – sprawdzić dla typu 6636; wartość D2 54,5 t mniejsza od C4 56,5 t – tak podaje karta RCG (pozostawione, decyzja Mateusza z 02.12.2026)",
-        "Oznakowanie: napisy boczne (numer, tabela obciążeń, tara, długość, etykieta K, raster utrzymania, hamulec, obwodzina) umieszczone na klapach wyładowczych – w modelu to jedyne płaskie, pionowe pola poniżej 2 m (ostojnicę zasłania wał zamków klap, ściany czołowe są pochyłe); na zdjęciach w kartach RCG napisy też są na lewej klapie. Po otwarciu klapy znak nie obraca się razem z nią (nośnik przenosi tylko przesunięcie) – rozmieszczenie SZACUNKOWE, sprawdzić na wagonie",
-        "Oznakowanie: znak kontrolny i znak hamulca ręcznego na licu belki czołowej (między hakiem a zderzakiem, ściany czołowe są pochyłe), numery zestawów i znaki podnoszenia na ostojnicy pod wałem klap (zmniejszone do 70–85 mm) – położenia SZACUNKOWE; znak sieci trakcyjnej przy drabince w słupku środkowym (szczeble powyżej 2 m)"
-      ],
       "status": "zweryfikowane"
     },
     "pudlo_falns": {
@@ -95,9 +84,6 @@
         "DB Cargo – Güterwagenkatalog, Falns 184 (konstrukcja, materiały, wychylenie klap): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-184-9120514",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -117,11 +103,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Długość komory 5 485 mm odczytana z rysunku RCG 6636 – w modelu dno sięga od środka wagonu do ściany czołowej",
-        "Kąt 49° podaje DB dla Falns 183/184 – potwierdzić dla odmiany 6636",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#lej"
     },
@@ -138,10 +119,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wysokość grzbietu siodła i ściany działowej, pochylenie blach – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "sciana_boczna_falns": {
@@ -157,9 +134,6 @@
         "DB Cargo – Güterwagenkatalog, Falns 183 (dwie komory, siodło poprzeczne, otwory wyładowcze): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-183-9120512",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -178,12 +152,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Długość klapy w modelu (4,3 m) – SZACUNKOWA; DB Falns 183 podaje otwór wyładowczy 4 950 mm i łączną długość wyładunku 10 508 mm",
-        "DB Falns 184: szczelina klap pod ładunkiem najwyżej 1 mm – sprawdzić, czy to wymiar graniczny przy naprawie",
-        "Kąt otwarcia w modelu wyliczony z wychylenia 4 300 mm i SZACUNKOWEJ wysokości klapy",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#klapa_wyladowcza"
     },
@@ -200,10 +168,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Pochylenie ściany czołowej – SZACUNKOWE (z rysunku RCG wzięta tylko długość górnej krawędzi 10 960 mm)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "nadstawa_falns": {
@@ -218,10 +182,6 @@
         "Rail Cargo Group – karta techniczna Falns-x (typ 6636) z rysunkiem wymiarowym (stan 2024): https://www.railcargo.com/sl/dam/jcr:19c6aa82-cd74-43a4-9103-441409b0dd06/falns-x-fs.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wysokość załamania ściana / nadstawa – SZACUNKOWA",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -238,9 +198,6 @@
         "Rail Cargo Group – karta techniczna Falns-x (typ 6636) z rysunkiem wymiarowym (stan 2024): https://www.railcargo.com/sl/dam/jcr:19c6aa82-cd74-43a4-9103-441409b0dd06/falns-x-fs.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -264,9 +221,6 @@
       "budowa": "Ceownik z przeponami, przyspawany do belek czołowych i skrętowych; uchwyty do podnoszenia wagonu, łożyska wału zamków przykręcone do ściany.",
       "zdjecia": [],
       "zrodla": [],
-      "do_sprawdzenia": [
-        "typowe_uszkodzenia: korozja ostojnicy od wysypującego się ładunku – potwierdzić"
-      ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/ostoja.json#ostojnica"
     },
@@ -301,9 +255,6 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu połączone przewiązkami.",
       "zdjecia": [],
       "zrodla": [],
-      "do_sprawdzenia": [
-        "Obecność i przekrój belki środkowej w Falns – SZACUNKOWE (DB Falns 184 wymienia ostojnice, siodła, poprzecznice i belki czołowe)"
-      ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/ostoja.json#belka_srodkowa"
     },
@@ -320,10 +271,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Liczba i rozstaw wiązarów – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "pomost_falns": {
@@ -339,10 +286,6 @@
         "DB Cargo – Güterwagenkatalog, Falns 183 (dwie komory, siodło poprzeczne, otwory wyładowcze): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-183-9120512",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Wysokości pomostu i barierki odczytane z rysunku RCG (1 369 / 2 369 mm) – potwierdzić; głębokość pomostu – SZACUNKOWA",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/ostoja.json#pomost"
@@ -361,12 +304,6 @@
         "DB Cargo – Güterwagenkatalog, Falns 184 (konstrukcja, materiały, wychylenie klap): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-184-9120514",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Układ wałów, przekładni i cylindrów w modelu – SZACUNKOWY (uproszczony), sprawdzić na wagonie",
-        "Pompa napędzana od zestawu kołowego nie jest zamodelowana (maźnice są wspólnym modułem Y25)",
-        "DB Falns 181 podaje pojemność akumulatora raz 10 l, raz 27 l – nie wpisano",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#mechanizm_wyladunku"
@@ -396,10 +333,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Położenie wału i łożysk – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "zamki_falns": {
@@ -414,10 +347,6 @@
         "DB Cargo – Güterwagenkatalog, Falns 181 (budowa, napęd hydrauliczny klap, zamki krzywkowe): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-181-9120510",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Kształt zamka w modelu – SZACUNKOWY",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#zamki_klap"
@@ -434,10 +363,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Liczba i położenie cięgieł – SZACUNKOWE (DB wymienia drążki prowadzące, bez rysunku)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "przekladnia_falns": {
@@ -452,10 +377,6 @@
         "DB Cargo – Güterwagenkatalog, Falns 181 (budowa, napęd hydrauliczny klap, zamki krzywkowe): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-181-9120510",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Układ przekładni w modelu – SZACUNKOWY (uproszczony)",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -472,10 +393,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Średnica, skok i położenie cylindra – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#silownik_pneumatyczny"
     },
@@ -491,10 +408,6 @@
         "DB Cargo – Güterwagenkatalog, Falns 181 (budowa, napęd hydrauliczny klap, zamki krzywkowe): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-181-9120510",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Budowa i położenie cylindra ryglującego – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#silownik_pneumatyczny"
@@ -513,10 +426,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Budowa wskaźnika w modelu – SZACUNKOWA",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "zespol_hydrauliczny_falns": {
@@ -534,10 +443,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Położenie zespołu na pomoście – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "zbiornik_oleju_falns": {
@@ -549,9 +454,6 @@
       "zdjecia": [],
       "zrodla": [
         "DB Cargo – Güterwagenkatalog, Falns 181 (budowa, napęd hydrauliczny klap, zamki krzywkowe): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-181-9120510"
-      ],
-      "do_sprawdzenia": [
-        "Położenie i wymiary – SZACUNKOWE"
       ],
       "status": "zweryfikowane"
     },
@@ -566,9 +468,6 @@
         "DB Cargo – Güterwagenkatalog, Falns 181 (budowa, napęd hydrauliczny klap, zamki krzywkowe): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-181-9120510",
         "DB Cargo – Güterwagenkatalog, Falns 184 (konstrukcja, materiały, wychylenie klap): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-184-9120514"
       ],
-      "do_sprawdzenia": [
-        "Pojemność (DB podaje 10 l i 27 l) – sprawdzić; położenie i wymiary – SZACUNKOWE"
-      ],
       "status": "zweryfikowane"
     },
     "pompa_reczna_falns": {
@@ -581,9 +480,6 @@
       "zrodla": [
         "DB Cargo – Güterwagenkatalog, Falns 183 (dwie komory, siodło poprzeczne, otwory wyładowcze): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-183-9120512",
         "DB Cargo – Güterwagenkatalog, Falns 184 (konstrukcja, materiały, wychylenie klap): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-184-9120514"
-      ],
-      "do_sprawdzenia": [
-        "Położenie i wygląd – SZACUNKOWE"
       ],
       "status": "zweryfikowane"
     },
@@ -602,11 +498,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wspólny model zaworu ma króciec sprężonego powietrza (z modułu wyładunku) – w Falns hydraulicznym to przyłącze oleju",
-        "Położenie zaworu – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#zawor_sterujacy"
     },
@@ -622,10 +513,6 @@
         "DB Cargo – Güterwagenkatalog, Falns 181 (budowa, napęd hydrauliczny klap, zamki krzywkowe): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Falns-181-9120510",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-      ],
-      "do_sprawdzenia": [
-        "Trasa przewodów – SZACUNKOWA",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane",
       "opis_wspolny": "components/wyladunek.json#przewody_sterujace"

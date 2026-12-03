@@ -13,10 +13,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i Aneks 5; Załącznik 10: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "DB Cargo – katalog wagonów, Sgns 681 (składane czopy wg UIC 592-1 i 592-2): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-with-4-wheelsets/Sgns-681-9121290"
       ],
-      "do_sprawdzenia": [
-        "Kształt i wymiary czopu w modelu – SZACUNKOWE; sprawdzić z UIC 592 / ISO 1161 (otwór dolnego naroża kontenera)",
-        "Od 2026 część Zał. 9 GCU przeniesiono do IRS 40436 – porównać kody"
-      ],
       "status": "zweryfikowane"
     },
     "zaczep_kontenerowy_skladany": {
@@ -32,7 +28,6 @@
         "DB Cargo – katalog wagonów, Sgns 681: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-with-4-wheelsets/Sgns-681-9121290",
         "Wascosa – karta wagonu 48' (stałe czopy dla 40'/45', uchylne dla 20', UIC 592): https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/en/intermodalwagen/containertragwagen/containerwagen_48_en_ffs.pdf"
       ],
-      "do_sprawdzenia": [],
       "status": "zweryfikowane"
     },
     "wspornik_zaczepu": {
@@ -83,10 +78,6 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załączniki 7, 9 (Aneks 1 i 5), 10 i 11: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Przekrój i wysokość słupka w modelu – SZACUNKOWE (UIC 578 – brak publicznego tekstu)",
-        "Od 2026 część Zał. 9 GCU przeniesiono do IRS 40436 – porównać kody"
-      ],
       "status": "zweryfikowane"
     },
     "kieszen_klonicy": {
@@ -123,10 +114,6 @@
       "typowe_uszkodzenia": "Urwany lub pęknięty wspornik, wytarty albo rozgięty pierścień, pęknięte spoiny.",
       "zdjecia": [],
       "zrodla": [],
-      "do_sprawdzenia": [
-        "Brak osobnego kodu usterki w katalogu GCU Zał. 9 (szukano w wydaniu 2022) – potwierdzić, pod jaki kod się to zalicza",
-        "Wytrzymałość uchwytów mocujących – sprawdzić w normie EN 12663-2 / wytycznych załadunku UIC"
-      ],
       "status": "zweryfikowane"
     }
   },

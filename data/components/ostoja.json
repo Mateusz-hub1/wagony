@@ -29,9 +29,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "stopien_manewrowy": {
@@ -49,11 +46,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "wymiary_graniczne: wymiar „a” jest zdefiniowany na rysunku w GCU Zał. 9 – sprawdzić, co dokładnie mierzy (Zał. 10 podaje 20 mm)",
-        "zrodla: UIC 535-2 / EN 16116-2 – wymiary stopni – brak publicznego tekstu"
       ],
       "status": "zweryfikowane"
     },
@@ -73,10 +65,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "zrodla: UIC 535-2 / EN 16116-2 – wymiary poręczy – brak publicznego tekstu"
-      ],
       "status": "zweryfikowane"
     },
     "ostoja": {
@@ -91,9 +79,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -110,9 +95,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "belka_czolowa": {
@@ -127,9 +109,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },
@@ -146,9 +125,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "belka_srodkowa": {
@@ -164,9 +140,6 @@
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ],
       "status": "zweryfikowane"
     },
     "poprzecznice": {
@@ -181,9 +154,6 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Lista norm zharmonizowanych (BAV, wg (UE) 2016/797, zm. (UE) 2025/424) – tytuły norm EN: https://www.bav.admin.ch/dam/fr/sd-web/zRspOx5XGvj8/Liste%20der%20Harmonisierten%20Normen%20(nach%20(EU)%202016_797-%20zuletzt%20ge%C3%A4ndert%20durch%20(EU)%202025_424).pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
-      ],
-      "do_sprawdzenia": [
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
       ],
       "status": "zweryfikowane"
     },

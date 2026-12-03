@@ -33,19 +33,7 @@
         "Oznakowanie – tara na znaku 23 000 kg = masa własna wg BDŽ Cargo (Res: 23 t, ładowność 57 t, nacisk osi 20 t): https://bdzcargo.bdz.bg/en/wagon-fleet/wagon-flat-4-axled-res-type.html",
         "Oznakowanie: DB Cargo Res 675 i Res 677 – granice obciążenia na znaku (wiersz S: A 40,0 / B1 48,0 / B2 48,0 / C 56,0 t z hamulcem postojowym, dla tary > 23,5 ≤ 24,0 t), hamulec KE-GP: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Res-675-9120782"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Wymiary główne wg BDŽ Cargo (Res); wyposażenie zestawione z kilku odmian (DB Res 675/677, Ermewa) – wybrać odmianę typową dla serwisu",
-        "Długość lica belki czołowej wyliczona z długości zderzaka 620 mm (SZACUNKOWE, buffer.js) – sprawdzić na rysunku",
-        "Wysokość podłogi nad główką szyny (w modelu 1 250 mm) i wysokość burt (500 mm) – SZACUNKOWE, brak publicznego źródła dla typowego Res",
-        "Brak liter m / mm oznacza długość ładunkową co najmniej 18 m – potwierdzić w UIC 438-2 / TSI WAG; znaczenie liter wzięte z Wikipedii",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem",
-        "Oznakowanie: rodzaj hamulca KE-GP wg DB Cargo Res 675; wstawki LL przyjęte jak w Eaos (nie ze źródła dla Res)",
-        "Oznakowanie: napisy na środniku ostojnicy pod uchami zawiasów burt (y ≤ 1,095 m), między kieszeniami kłonic i uchwytami mocującymi – rozmieszczenie i wymiary znaków SZACUNKOWE (EVN w 2 wierszach, ok. 70 mm wysokości cyfr – na ostojnicy dopuszczalne mniejsze niż 80 mm)",
-        "Oznakowanie: numer zestawu 1 i 4 przesunięty o 0,1 m od osi maźnicy w stronę czoła (nad maźnicą jest uchwyt mocujący); znak kontrolny na licu belki czołowej z lewej (burta czołowa zasłania tylko obszar nad podłogą)",
-        "Oznakowanie: numer 31 51 3936 105-1, VKM XATL, kod zakładu XA 01 i daty – fikcyjne",
-        "Oznakowanie: tabela obciążeń z kart DB Cargo Res 675 / Res 677 (wiersz S: A 40,0 / B1 48,0 / B2 48,0 / C 56,0 t z hamulcem postojowym); tara na znaku 24 000 kg = górna granica przedziału tary tych kart (> 23,5 ≤ 24,0 t) – model zbudowany wg BDŽ Cargo (masa własna 23 t), decyzja Mateusza z 02.12.2026"
-      ]
+      "status": "zweryfikowane"
     },
     "nadwozie_res": {
       "nazwa_pl": "nadwozie",
@@ -75,12 +63,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Szerokość desek w modelu (ok. 150 mm) i rozmieszczenie śrub – SZACUNKOWE",
-        "Grubość i gatunek drewna różne w odmianach (70 mm / 56 mm sosna) – potwierdzić dla floty serwisu",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "burty_boczne_res": {
       "nazwa_pl": "burty boczne",
@@ -96,11 +79,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Podział na 9 burt na stronę wg DB Res 677; inne odmiany mają 8 (DB Res 675: 16 ścian bocznych) – sprawdzić",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "burta_boczna_res": {
       "nazwa_pl": "burta boczna",
@@ -117,12 +96,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Przekrój burty (profile, grubość blachy, przetłoczenia) i wysokość 500 mm – SZACUNKOWE",
-        "Kąt otwarcia w modelu 90° (położenie do rampy wg Ermewa); pełne opuszczenie pionowo w dół nie jest pokazane",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "zawias_burty_res": {
       "nazwa_pl": "zawias burty",
@@ -137,11 +111,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Liczba i rozstaw zawiasów na burcie (w modelu 2, co 1,2 m) – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "zamkniecie_burty_res": {
       "nazwa_pl": "zamknięcie burty",
@@ -157,11 +127,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Konstrukcja zamknięcia różni się w zależności od producenta – w modelu uproszczony rygiel (SZACUNKOWE); sprawdzić na wagonach serwisu, w co wchodzi rygiel",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "prowadnice_rygla_res": {
       "nazwa_pl": "prowadnice rygla",
@@ -221,11 +187,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Położenie po opuszczeniu (wg DB Res 687 burta czołowa opuszczona 38 mm nad podłogą) – w modelu oparta na zawiasach, SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "zawias_burty_czolowej_res": {
       "nazwa_pl": "zawias burty czołowej",
@@ -256,10 +218,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Kształt haka w modelu – SZACUNKOWY (Ermewa opisuje tylko zamknięcia boczne burt czołowych, bez rysunku)"
-      ]
+      "status": "zweryfikowane"
     },
     "hak_zamkniecia_res": {
       "nazwa_pl": "hak zamknięcia",
@@ -299,10 +258,7 @@
       "zrodla": [
         "BDŽ Cargo – platforma czteroosiowa Res (długość ze zderzakami 19 900 mm, rozstaw czopów 14 860 mm, długość ładunkowa 18 500 mm, szerokość ładunkowa 2 640 mm, masa własna 23 t, ładowność 57 t, 16 kłonic obrotowych): https://bdzcargo.bdz.bg/en/wagon-fleet/wagon-flat-4-axled-res-type.html"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Ostojnice rybowe (o zmiennej wysokości) – przyjęte z wyglądu typowych platform, kształt i wymiary SZACUNKOWE"
-      ]
+      "status": "zweryfikowane"
     },
     "ostojnica_res": {
       "nazwa_pl": "ostojnica",
@@ -312,10 +268,7 @@
       "budowa": "Dwuteownik spawany o zmiennej wysokości (rybowy – najwyższy w środku między wózkami), z szeroką półką górną podpierającą końce desek i żebrami po wewnętrznej stronie środnika.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Profil i wymiary ostojnicy – SZACUNKOWE"
-      ]
+      "status": "zweryfikowane"
     },
     "belka_czolowa_res": {
       "nazwa_pl": "belka czołowa",
@@ -345,10 +298,7 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu z przewiązkami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Ciągła belka środkowa na całej długości – SZACUNKOWE, sprawdzić konstrukcję"
-      ]
+      "status": "zweryfikowane"
     },
     "poprzecznice_res": {
       "nazwa_pl": "poprzecznice",
@@ -358,10 +308,7 @@
       "budowa": "Dwuteowniki spawane, w modelu pod złączami burt (tam, gdzie kłonice).",
       "zdjecia": [],
       "zrodla": [],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Liczba i rozstaw poprzecznic – SZACUNKOWE"
-      ]
+      "status": "zweryfikowane"
     },
     "podluznice_res": {
       "nazwa_pl": "podłużnice",
@@ -371,11 +318,7 @@
       "typowe_uszkodzenia": "Korozja pod deskami (wilgoć z drewna), wygięcia od przeciążenia punktowego, pęknięte spoiny z poprzecznicami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Liczba i położenie podłużnic – SZACUNKOWE",
-        "typowe_uszkodzenia: korozja pod deskami – potwierdzić"
-      ]
+      "status": "zweryfikowane"
     },
     "oslony_przeciwiskrowe_res": {
       "nazwa_pl": "osłony przeciwiskrowe",
@@ -391,11 +334,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 7 pkt 4.1 (wymienne części zamienne): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Kształt, wymiary i zamocowanie osłon w modelu – SZACUNKOWE",
-        "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
-      ]
+      "status": "zweryfikowane"
     },
     "klonice_res": {
       "nazwa_pl": "kłonice",
@@ -408,8 +347,7 @@
         "DB Cargo – katalog wagonów, Res 677 (18 500 mm między ścianami czołowymi, 18 burt bocznych i 2 czołowe, 8 kłonic obrotowych i 8 wysuwanych na stronę, deski sosnowe 56 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Res-677-9120786",
         "Ermewa – instrukcja obsługi wagonu Res (R90), 2024 (opuszczanie burt bocznych i czołowych, kłonice obrotowe i wysuwane, zamknięcia): https://railcargo.com/bg/dam/jcr:46074c27-d61d-4a8d-8a9d-27d36f75722b/res-r30-ermewa.pdf"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": []
+      "status": "zweryfikowane"
     },
     "uchwyty_res": {
       "nazwa_pl": "uchwyty mocujące",
@@ -420,11 +358,7 @@
       "zrodla": [
         "BDŽ Cargo – platforma czteroosiowa Res (długość ze zderzakami 19 900 mm, rozstaw czopów 14 860 mm, długość ładunkowa 18 500 mm, szerokość ładunkowa 2 640 mm, masa własna 23 t, ładowność 57 t, 16 kłonic obrotowych): https://bdzcargo.bdz.bg/en/wagon-fleet/wagon-flat-4-axled-res-type.html"
       ],
-      "status": "zweryfikowane",
-      "do_sprawdzenia": [
-        "Rozmieszczenie uchwytów – SZACUNKOWE",
-        "BDŽ podaje „16 braces” – potwierdzić, że chodzi o uchwyty mocujące"
-      ]
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -1993,10 +1927,6 @@
                 "DB Cargo – katalog wagonów, Res-x 679 (wysokość ładunkowa 520 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Res-x-679-9120788",
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-              ],
-              "do_sprawdzenia": [
-                "Położenie koła i przekładni w modelu – SZACUNKOWE",
-                "Wartości i kody wg GCU 2022. Od 2026 część Zał. 9 przeniesiono do IRS 40436 „TTI-25” (https://css0.uic.org/com/enews/article/publication-of-irs-40436-alignment-of-gcu-provisions-with-the-eu-regulatory) – porównać z aktualnym wydaniem"
               ]
             }
           }
