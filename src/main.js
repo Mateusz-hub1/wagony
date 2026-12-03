@@ -40,6 +40,11 @@ const search = new Search({
   box: $('#search'), input: $('#search-input'), results: $('#search-results'),
   openBtn: $('#btn-search'), closeBtn: $('#search-close'),
   onPick: (node) => goToPart(node),
+  // trafienie numeru GCU (dowolny wagon): link do części – route() otwiera wagon i część
+  onPickCode: (wagonId, path) => {
+    const h = `#${wagonId}${path ? `/${path}` : ''}`;
+    if (location.hash === h) route(); else location.hash = h;
+  },
 });
 // dekoder numeru wagonu (ekran wyboru i pasek górny) – liczy tylko w przeglądarce
 const decoder = new EvnDecoder({
@@ -133,7 +138,9 @@ function showSelect(list) {
   $('#screen-select').hidden = false;
   $('#btn-home').hidden = true;
   $('#btn-tree').hidden = $('#btn-back').hidden = true;
-  $('#search').hidden = $('#btn-search').hidden = true;
+  // wyszukiwarka zostaje: na ekranie wyboru szuka tylko numerów GCU we wszystkich wagonach
+  $('#search').hidden = $('#btn-search').hidden = false;
+  search.setRoot(null);
   clearBreadcrumb($('#breadcrumb'));
   $('#select-loading').hidden = true;
   const active = list.wagony.filter((w) => w.aktywny).length;

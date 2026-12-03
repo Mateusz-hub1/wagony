@@ -1,25 +1,35 @@
 // Wyszukiwarka części w pasku górnym: podpowiedzi po nazwie polskiej, angielskiej i ID części.
 // Porównanie bez polskich znaków i wielkości liter („maznica” znajdzie „maźnica”).
 // Skrót F otwiera pole (komputer), na telefonie lupa w pasku górnym.
-import { displayName, walk } from '../engine/dataLoader.js';
+// Numer z przepisów (np. 1.8.3, „GCU 1.8”, „Zał. 10 pkt 4.2”) szuka we WSZYSTKICH wagonach
+// po kodach w opisach (src/lib/gcu.js); indeks budowany przy pierwszym takim wyszukiwaniu.
+// Na ekranie wyboru wagonu działa tylko wyszukiwanie numerów.
+import { displayName, walk, loadWagonList, loadWagonData } from '../engine/dataLoader.js';
+import { parseCodeQuery, buildIndex, searchCodes, snippet, sourceLabel } from '../lib/gcu.js';
 import { esc } from './tree.js';
 import { isNarrow } from '../engine/device.js';
 
-const MAX = 12; // tyle podpowiedzi pokazujemy
+const MAX = 12;       // tyle podpowiedzi pokazujemy (nazwy)
+const MAX_CODES = 80; // tyle trafień numerów pokazujemy
+const ALL_KEY = 'atlas.allNumbering'; // przełącznik „Wszystkie numeracje” zapamiętany w przeglądarce
 
 // Znak po znaku: bez ogonków i małymi literami (długość tekstu się nie zmienia – ważne dla podświetlenia)
 const fold = (s) => [...String(s ?? '')].map((c) => (c === 'ł' || c === 'Ł' ? 'l' : c.normalize('NFD')[0].toLowerCase())).join('');
 
 export class Search {
-  // onPick(node) – wybór części z listy
-  constructor({ box, input, results, openBtn, closeBtn, onPick }) {
+  // onPick(node) – wybór części z listy; onPickCode(wagonId, path) – wybór trafienia numeru
+  constructor({ box, input, results, openBtn, closeBtn, onPick, onPickCode }) {
     this.box = box;
     this.input = input;
     this.results = results;
     this.onPick = onPick;
-    this.items = [];     // indeks części otwartego wagonu
-    this.shown = [];     // części na liście podpowiedzi
+    this.onPickCode = onPickCode;
+    this.items = [];     // indeks części otwartego wagonu (pusty na ekranie wyboru)
+    this.hasWagon = false;
+    this.shown = [];     // pozycje na liście podpowiedzi
     this.active = 0;     // podświetlona pozycja (strzałki)
+    this.codeIndex = null; // indeks numerów wszystkich wagonów (Promise), wczytywany przy pierwszej potrzebie
+    try { this.all = localStorage.getItem(ALL_KEY) === '1'; } catch { this.all = false; }
 
     input.addEventListener('input', () => this.update());
     input.addEventListener('focus', () => { if (input.value.trim()) this.update(); });
@@ -38,9 +48,12 @@ export class Search {
     });
   }
 
-  // Nowy wagon: budujemy indeks wszystkich części
+  // Nowy wagon: budujemy indeks wszystkich części (root = null – ekran wyboru, tylko numery)
   setRoot(root) {
-    this.items = [...walk(root)].map((node) => {
+    this.hasWagon = !!root;
+    this.input.placeholder = root ? 'Szukaj części lub kodu GCU (np. 1.8.3)' : 'Szukaj kodu usterki GCU (np. 1.8.3)';
+    this.input.setAttribute('aria-label', this.input.placeholder);
+    this.items = !root ? [] : [...walk(root)].map((node) => {
       const pl = displayName(node);
       return {
         node, pl,
@@ -72,8 +85,18 @@ export class Search {
 
   // Wyszukanie i lista podpowiedzi
   update() {
-    const q = fold(this.input.value.trim());
+    const raw = this.input.value.trim();
+    const code = parseCodeQuery(raw);
+    if (code) { this.updateCodes(raw, code); return; }
+    this.results.classList.remove('codes');
+    const q = fold(raw);
     if (!q) { this.closeList(); return; }
+    if (!this.hasWagon) {
+      this.shown = [];
+      this.results.innerHTML = '<li class="empty">Wpisz kod usterki GCU, np. 1.8.3 albo GCU 6.1. Części po nazwie szukasz po otwarciu wagonu.</li>';
+      this.results.hidden = false;
+      return;
+    }
     const words = q.split(/\s+/);
     const scored = [];
     for (const it of this.items) {
@@ -107,11 +130,7 @@ export class Search {
           <div class="r-path">${esc(it.path)}</div>
         </li>`).join('')
         + (total > this.shown.length ? `<li class="empty">… i ${total - this.shown.length} więcej – dopisz więcej liter</li>` : '');
-      r.querySelectorAll('li[data-i]').forEach((li) => {
-        li.addEventListener('pointerdown', (e) => e.preventDefault()); // pole nie traci fokusu
-        li.addEventListener('click', () => this.pick(+li.dataset.i));
-        li.addEventListener('pointermove', () => this.setActive(+li.dataset.i));
-      });
+      this.bindItems();
     }
     r.hidden = false;
   }
@@ -137,7 +156,82 @@ export class Search {
     const it = this.shown[i];
     if (!it) return;
     this.close();
-    this.onPick(it.node);
+    if (it.wagon) this.onPickCode(it.wagon.id, it.path);
+    else this.onPick(it.node);
+  }
+
+  // ---------- Numery z przepisów (wszystkie wagony) ----------
+  async updateCodes(raw, code) {
+    const r = this.results;
+    r.classList.add('codes');
+    if (!this.codeIndex) {
+      r.innerHTML = '<li class="empty">Wczytywanie indeksu kodów ze wszystkich wagonów…</li>';
+      r.hidden = false;
+      this.codeIndex = loadWagonList()
+        .then((list) => buildIndex(list.wagony, loadWagonData, walk))
+        .catch((e) => { this.codeIndex = null; throw e; });
+    }
+    let index;
+    try { index = await this.codeIndex; } catch (e) {
+      console.error(e);
+      r.innerHTML = '<li class="empty">Nie udało się wczytać indeksu kodów.</li>';
+      return;
+    }
+    if (this.input.value.trim() !== raw) return; // w międzyczasie wpisano coś innego
+    const hits = searchCodes(index, code, { all: this.all });
+    // ile trafień w innych numeracjach (podpowiedź, gdy domyślnie nic nie ma)
+    const other = !this.all && !code.src ? searchCodes(index, code, { all: true }).length - hits.length : 0;
+    this.shown = hits.slice(0, MAX_CODES);
+    this.active = 0;
+    this.renderCodes(code, hits.length, other);
+  }
+
+  renderCodes(code, total, other) {
+    const r = this.results;
+    const scope = code.src ? sourceLabel(code.src) : this.all ? 'wszystkie numeracje' : 'kody usterek GCU Zał. 9';
+    let html = `<li class="r-opts">
+      <span class="r-scope">${esc(scope)}</span>
+      <label class="r-toggle"${code.src ? ' hidden' : ''}><input type="checkbox" id="search-all"${this.all ? ' checked' : ''}> Wszystkie numeracje</label>
+    </li>`;
+    if (!this.shown.length) {
+      html += `<li class="empty">Brak części z kodem ${esc(code.code)}${other ? ` w kodach usterek – włącz „Wszystkie numeracje” (${other} trafień w innych numeracjach)` : ''}</li>`;
+    }
+    let lastWagon = null;
+    this.shown.forEach((it, i) => {
+      if (it.wagon.id !== lastWagon) {
+        lastWagon = it.wagon.id;
+        const n = this.shown.filter((x) => x.wagon.id === lastWagon).length;
+        html += `<li class="r-group"><span>${esc(it.wagon.seria)}</span><span class="count">${n}</span></li>`;
+      }
+      const h = it.hits[0];
+      const sn = snippet(it.text, h);
+      const srcs = [...new Set(it.hits.map((x) => x.src))];
+      html += `<li role="option" data-i="${i}"${i === this.active ? ' class="active"' : ''}>
+        <div class="r-name"><span class="r-pl">${esc(displayName(it.node))}</span>${it.count > 1 ? `<span class="r-count">×${it.count}</span>` : ''}<span class="r-field">${esc(it.label)}</span></div>
+        <div class="r-snip">${this.all || code.src ? srcs.map((x) => `<span class="r-src">${esc(sourceLabel(x))}</span>`).join('') : ''}${esc(sn.before)}<mark>${esc(sn.hit)}</mark>${esc(sn.after)}</div>
+        <div class="r-path">${esc(it.path)}</div>
+      </li>`;
+    });
+    if (total > this.shown.length) html += `<li class="empty">… i ${total - this.shown.length} więcej – wpisz dokładniejszy kod</li>`;
+    r.innerHTML = html;
+    const cb = r.querySelector('#search-all');
+    cb?.closest('label').addEventListener('pointerdown', (e) => e.preventDefault()); // pole wyszukiwania nie traci fokusu
+    cb?.addEventListener('change', () => {
+      this.all = cb.checked;
+      try { localStorage.setItem(ALL_KEY, this.all ? '1' : '0'); } catch { /* bez zapamiętania */ }
+      this.input.focus();
+      this.update();
+    });
+    this.bindItems();
+    r.hidden = false;
+  }
+
+  bindItems() {
+    this.results.querySelectorAll('li[data-i]').forEach((li) => {
+      li.addEventListener('pointerdown', (e) => e.preventDefault()); // pole nie traci fokusu
+      li.addEventListener('click', () => this.pick(+li.dataset.i));
+      li.addEventListener('pointermove', () => this.setActive(+li.dataset.i));
+    });
   }
 }
 

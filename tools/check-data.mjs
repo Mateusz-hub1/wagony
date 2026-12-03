@@ -23,6 +23,8 @@
 //      każdy opis w data/components/oznakowanie.json ma status
 //      hamulec ręczny obsługiwany z ziemi (typ hamulec_reczny_z_ziemi) ma znak hamulca ręcznego z "z_ziemi": true,
 //      a hamulec ręczny na ścianie czołowej (typ hamulec_reczny) – bez "z_ziemi"
+//  13. wyszukiwanie numerów (src/lib/gcu.js): rozpoznawanie źródła (GCU Zał. 9 / Zał. 10 / TSI / EN),
+//      „4.2” w trybie domyślnym nie zwraca punktów TSI ani Zał. 10, kody 1.8.3 i 6.1.1.5 są w danych
 import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, relative, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -294,6 +296,35 @@ for (const w of wagons) {
 }
 console.warn = origWarn;
 
+// ---------- 13. wyszukiwanie numerów z przepisów (src/lib/gcu.js) ----------
+let gcuEntries = 0;
+{
+  const gcu = await import(pathToFileURL(join(ROOT, 'src/lib/gcu.js')).href);
+  const codesOf = (text, field = 'przepisy') => gcu.extractCodes(text, field).map((c) => `${c.code}:${c.src}`);
+  const expect = (cond, msg) => { if (!cond) err(`[gcu] ${msg}`); };
+  // rozpoznawanie numerów i ich źródła
+  expect(!codesOf('GCU (wydanie 1.01.2022), ważne do 05.2031, wymiar 1.463').length, 'daty i liczby nie mogą być kodami');
+  expect(codesOf('GCU Zał. 9 usterki 6.1.6.1–6.1.6.6').includes('6.1.6.3:gcu9'), 'zakres 6.1.6.1–6.1.6.6 powinien zawierać 6.1.6.3');
+  const mix = codesOf('GCU Zał. 9 usterki 4.1.2, 6.7.1; GCU Zał. 10 pkt 4.2–4.3.');
+  expect(['4.1.2:gcu9', '6.7.1:gcu9', '4.2:gcu10', '4.3:gcu10'].every((x) => mix.includes(x)), `źródła w „GCU Zał. 9 … ; GCU Zał. 10 …”: ${mix.join(', ')}`);
+  expect(codesOf('TSI WAG pkt 4.2.3; EN 13715 pkt 4.2.1').join() === '4.2.3:tsi,4.2.1:en', 'punkty TSI i normy EN rozpoznane po kontekście');
+  expect(codesOf('gorąca maźnica (1.8.3)', 'typowe_uszkodzenia').join() === '1.8.3:gcu9', 'kod w nawiasie w typowych uszkodzeniach to kod usterki GCU');
+  // zapytania
+  expect(gcu.parseCodeQuery('GCU 1.8')?.code === '1.8' && gcu.parseCodeQuery('6.1.1.5')?.code === '6.1.1.5', 'zapytania „GCU 1.8” i „6.1.1.5”');
+  expect(!gcu.parseCodeQuery('maznica') && !gcu.parseCodeQuery('4'), 'zwykły tekst i sama liczba to nie kod');
+  expect(gcu.matches('1.8.3', '1.8') && !gcu.matches('1.80', '1.8'), 'prefiks 1.8 łapie 1.8.3, ale nie 1.80');
+  // indeks z prawdziwych danych
+  const index = await gcu.buildIndex(wagons, loadWagonData, walk);
+  gcuEntries = index.length;
+  const tsiTest = [{ codes: gcu.extractCodes('Wymagania TSI WAG pkt 4.2.3.5, 4.2.1', 'przepisy') }];
+  for (const [name, idx] of [['dane', index], ['zdanie testowe TSI', tsiTest]]) {
+    const bad = gcu.searchCodes(idx, '4.2').filter((e) => e.hits.some((h) => h.src !== 'gcu9'));
+    expect(!bad.length, `„4.2” w trybie domyślnym zwraca punkty spoza GCU Zał. 9 (${name})`);
+  }
+  expect(gcu.searchCodes(tsiTest, '4.2', { all: true }).length === 1, '„4.2” z „Wszystkie numeracje” powinno znaleźć punkt TSI');
+  for (const q of ['1.8.3', '6.1.1.5']) expect(gcu.searchCodes(index, q).length > 0, `brak części z kodem usterki ${q} w danych`);
+}
+
 // ---------- 11. oznakowanie ----------
 function checkMarkings(w, root, walkFn) {
   const all = [...walkFn(root)];
@@ -336,4 +367,4 @@ if (errors.length) {
   for (const e of errors) console.error(' - ' + e);
   process.exit(1);
 }
-console.log(`OK: ${data.size} plików JSON, ${wagons.length} wagonów, ${builderChecked} części sprawdzonych z builderami.`);
+console.log(`OK: ${data.size} plików JSON, ${wagons.length} wagonów, ${builderChecked} części sprawdzonych z builderami, ${gcuEntries} opisów z numerami przepisów.`);

@@ -146,6 +146,29 @@ kbd {
 #search-results .status { margin-left: auto; flex: none; font-size: 10px; padding: 0 4px; align-self: center; }
 #search-results mark { background: none; color: var(--accent-text); }
 #search-results .empty { color: var(--muted); cursor: default; }
+/* wyniki numerów GCU (wszystkie wagony): szersza lista, grupy wg wagonu, fragment opisu */
+#search-results.codes { left: auto; right: 0; width: min(600px, calc(100vw - 24px)); max-height: min(560px, 75vh); }
+#search-results li.r-opts { display: flex; align-items: center; gap: 8px; cursor: default; padding: 4px 10px 6px; border-bottom: 1px solid var(--line); }
+#search-results .r-scope { color: var(--muted); font-size: 12px; }
+#search-results .r-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+#search-results .r-toggle input { accent-color: var(--accent); margin: 0; }
+#search-results li.r-group {
+  display: flex; gap: 8px; align-items: baseline; cursor: default;
+  padding: 6px 10px 3px; margin-top: 2px; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--text);
+}
+#search-results li.r-group:first-of-type { border-top: 0; }
+#search-results li.r-group .count, #search-results .r-count { color: var(--faint); font-weight: 400; font-family: var(--mono); font-size: 11px; }
+#search-results .r-field { margin-left: auto; flex: none; color: var(--muted); font-size: 11px; }
+#search-results .r-snip {
+  font-size: 12px; color: var(--muted); line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+#search-results .r-snip mark { font-family: var(--mono); font-weight: 600; }
+#search-results .r-src {
+  font-family: var(--mono); font-size: 10px; color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 2px; padding: 0 3px; margin-right: 5px;
+}
 
 /* ---------- Ekran wyboru wagonu ---------- */
 #screen-select { flex: 1; min-height: 0; overflow: auto; padding: 24px 24px 32px; }
@@ -393,7 +416,7 @@ html, body { overscroll-behavior: none; }
   body.search-open #search { display: flex !important; align-items: center; gap: 2px; position: absolute; inset: env(safe-area-inset-top) 4px 0 4px; z-index: 5; background: var(--panel); flex: none; min-width: 0; }
   body.search-open .search-box { flex: 1; height: 40px; font-size: 16px; }
   body.search-open #search-input { font-size: 16px; } /* 16 px: iPhone nie przybliża strony przy pisaniu */
-  #search-results { top: calc(100% + 2px); max-height: 60dvh; }
+  #search-results, #search-results.codes { top: calc(100% + 2px); max-height: 60dvh; left: 0; right: 0; width: auto; }
   #search-results li { padding: 9px 12px; }
 
   /* ekran wyboru wagonu: jedna kolumna */
