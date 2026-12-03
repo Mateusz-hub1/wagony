@@ -152,22 +152,45 @@ export function objectChannels(tl, obj, name = obj.name) {
   };
 }
 
-// Podświetlenie części (kolor akcentu, emissive) – 0 = brak, 1 = pełne
+// Podświetlenie części: materiał części zostaje, dochodzi delikatna pulsująca poświata konturu
+// w kolorze akcentu (krawędzie bryły widziane pod kątem świecą – efekt Fresnela). 0 = brak, 1 = pełne.
+// Ta sama siatka może być w kilku podświetleniach – na materiał liczy się największa wartość.
 const ACCENT = new THREE.Color(0xff7a1a);
+function rimUniform(mat) {
+  if (mat.userData.rim) return mat.userData.rim;
+  const u = { value: 0 };
+  mat.userData.rim = u;
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uRim = u;
+    sh.uniforms.uRimColor = { value: ACCENT };
+    sh.fragmentShader = sh.fragmentShader
+      .replace('void main() {', 'uniform float uRim;\nuniform vec3 uRimColor;\nvoid main() {')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        float rimF = 1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0);
+        totalEmissiveRadiance += uRimColor * uRim * (0.12 + 1.6 * pow(rimF, 2.2));`);
+  };
+  mat.customProgramCacheKey = () => 'rim';
+  mat.needsUpdate = true;
+  return u;
+}
 export function highlightChannel(tl, nodesOrObjects) {
-  const meshes = [];
+  const mats = new Set();
   for (const n of nodesOrObjects) {
     const o = n.object ?? n;
-    o.traverse((m) => { if (m.isMesh && m.material?.emissive) meshes.push(m); });
+    o.traverse((m) => { if (m.isMesh && m.material?.emissive && !m.material.isMeshBasicMaterial) mats.add(m.material); });
   }
-  const base = meshes.map((m) => ({ c: m.material.emissive.clone(), i: m.material.emissiveIntensity }));
-  return tl.channel(0, (k) => {
-    meshes.forEach((m, i) => {
-      if (k <= 0.001) { m.material.emissive.copy(base[i].c); m.material.emissiveIntensity = base[i].i; return; }
-      m.material.emissive.copy(ACCENT).multiplyScalar(0.55 * k);
-      m.material.emissiveIntensity = 1;
+  const rec = { k: 0, uniforms: [...mats].map(rimUniform) };
+  if (!tl.rim) {
+    // raz na oś czasu: wartości wszystkich podświetleń → poświata materiałów (puls ok. 0,9 Hz)
+    tl.rim = [];
+    tl.hooks.push((T) => {
+      const pulse = 0.6 + 0.4 * Math.sin(T * Math.PI * 2 * 0.9);
+      for (const r of tl.rim) for (const u of r.uniforms) u.value = 0;
+      for (const r of tl.rim) if (r.k > 0) for (const u of r.uniforms) u.value = Math.max(u.value, r.k * pulse);
     });
-  }, 'highlight');
+  }
+  tl.rim.push(rec);
+  return tl.channel(0, (k) => { rec.k = k; }, 'highlight');
 }
 
 // ---------- Odtwarzacz ----------

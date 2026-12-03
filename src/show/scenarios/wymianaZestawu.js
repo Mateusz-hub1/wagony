@@ -806,7 +806,9 @@ export async function setup({ viewer, find, builders, perf }) {
     s.cam(14.0, { pos: V(-0.8, 2.0, -5.2), target: V(-4.0, 0.2, -0.8) });
     s.cam(20.0, { pos: V(16.0, 4.5, -12.0), target: V(8.0, 1.2, 2.0) });
     s.cam(30.0, { pos: V(19.0, 5.0, -13.5), target: V(10.0, 1.3, 3.0) });
-    s.cam(36, { pos: V(16.0, 6.5, -16.0), target: V(6.0, 1.2, 2.0), stop: true });
+    s.cam(33.0, { pos: V(14.0, 6.0, -16.0), target: V(8.0, 1.3, 2.0) });
+    // na końcu ujęcie ogólne (pod planszą zakończenia)
+    s.cam(36, { pos: V(-2.0, 10.0, -25.0), target: V(0.5, -3.2, 0.0), stop: true }); // wagon nad planszą zakończenia
   });
 
   return {
