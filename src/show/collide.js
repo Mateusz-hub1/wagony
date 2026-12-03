@@ -32,6 +32,13 @@ export async function checkCollisions({ player, show, viewer }, { step = 0.25, f
   addGroup('agregat', unit.object, (m) => (m.geometry.type === 'TubeGeometry' ? 'wąż' : 'agregat'));
   chocks.forEach((c, i) => addGroup(`klin ${i + 1}`, c.obj, () => `klin ${i + 1}`));
   addGroup('tablica', sign.object, () => 'tablica');
+  const { oldSet, newSet, trestles = [] } = show.parts;
+  if (oldSet) addGroup('zestaw stary', oldSet, () => 'zestaw stary');
+  if (newSet) addGroup('zestaw nowy', newSet, () => 'zestaw nowy');
+  // nowy zestaw zamontowany w wózku: części nazwane jak w zestawie wagonu (wozek_1/zestaw_1/...), żeby
+  // styki istniejące w modelu (np. wstawki klocków przy kołach) były rozpoznane jak w pierwszej klatce
+  if (show.parts.newInBogie) addGroup('wozek_1 zestawy', show.parts.newInBogie, (m) => (m.userData.owner?.path ?? 'zestaw').replace(/^pokaz_zestaw_1/, 'wozek_1/zestaw_1'));
+  trestles.forEach((t, i) => addGroup(`kozioł ${i + 1}`, t, () => `kozioł ${i + 1}`));
   // szyny toru (z terenu pokazu)
   viewer.scene.traverse((o) => { if (o.name === 'tor') o.children.filter((r) => r.isGroup).forEach((r) => addGroup('szyny', r, () => 'szyna')); });
   // hak wieszaka należy do pudła (jest na belce czołowej)
@@ -51,7 +58,8 @@ export async function checkCollisions({ player, show, viewer }, { step = 0.25, f
       const a = live[i], b = live[j];
       if (a.group === b.group || !a.box.intersectsBox(b.box)) continue;
       if (a.group === 'szyny' && b.group === 'szyny') continue;
-      if (a.group.startsWith('szyny') && b.group.endsWith('zestawy')) continue; // koło na szynie
+      const wheels = (g) => g.endsWith('zestawy') || g.startsWith('zestaw ');
+      if ((a.group === 'szyny' && wheels(b.group)) || (b.group === 'szyny' && wheels(a.group))) continue; // koło na szynie
       inter.copy(a.box).intersect(b.box).getSize(size);
       if (Math.min(size.x, size.y, size.z) <= tolT) continue;
       const [pa, pb] = a.part < b.part ? [a.part, b.part] : [b.part, a.part];

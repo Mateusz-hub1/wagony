@@ -100,7 +100,9 @@ export function buildHDS() {
 
   // Ustawienie żurawia tak, żeby gardziel haka była w punkcie target (świat).
   // b – kąt ramienia składanego względem poziomu (rad), długość ramienia z teleskopów (IK 2D).
-  function reach(target, { b = -0.05, rope = state.rope } = {}) {
+  // Poza żurawia (bez ustawiania), przy której gardziel haka jest w punkcie target (świat); null – poza zasięgiem.
+  // Kąt obrotu kolumny w zakresie 0..2π (ciągły przy przejściu od złożenia nad skrzynią do pracy nad torem).
+  function solve(target, { b = -0.05, rope = state.rope } = {}) {
     g.updateMatrixWorld(true);
     const t = g.worldToLocal(target.clone());
     const slew = Math.atan2(-t.z, t.x);
@@ -120,15 +122,20 @@ export function buildHDS() {
         if (ext < 0 || ext > TELE_MAX) continue;
         const a = Math.atan2(dy - Lo * sb, dx - Lo * cb) - LK_ANG;
         if (a < -0.1 || a > 1.5) continue;
-        best = { slew, a, b: bb, ext, rope };
+        best = { slew: (slew + 2 * Math.PI) % (2 * Math.PI), a, b: bb, ext, rope };
         break;
       }
     }
+    return best;
+  }
+  function reach(target, opts) {
+    const best = solve(target, opts);
     if (!best) return false;
     Object.assign(state, best);
     apply();
     return true;
   }
+  function setPose(p) { Object.assign(state, p); apply(); }
 
   // Pozycja transportowa: ramię główne pionowo, ramię składane złożone w dół wzdłuż niego, nad skrzynią
   const FOLD = { slew: Math.PI, a: 1.5, b: 1.5 - Math.PI + 0.04, ext: 0, rope: 0.3 };
@@ -141,7 +148,7 @@ export function buildHDS() {
   setSlings(null);
   noPick(g);
   return {
-    object: g, state, apply, reach, fold, roll, setSlings,
+    object: g, state, apply, reach, solve, setPose, fold, roll, setSlings,
     foldPose: FOLD,
     hookWorld: () => g.localToWorld(hookPoint()),
     setOutriggers(outrig, leg) { state.outrig = outrig; state.leg = leg; apply(); },

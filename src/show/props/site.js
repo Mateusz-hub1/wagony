@@ -46,3 +46,22 @@ export function buildSign({ text = ['WAGON', 'W NAPRAWIE'] } = {}) {
   noPick(g);
   return { object: g };
 }
+
+// Kozioł podporowy (stalowa podpora z regulacją wysokości) – rama wózka czeka na nim na nowy zestaw.
+// Początek: środek stopy na podłożu; height – od stopy do wierzchu nakładki. Wymiary SZACUNKOWE.
+export function buildTrestle({ height = 1.1 } = {}) {
+  const g = new THREE.Group();
+  g.name = 'kozioł';
+  const steel = P.jack;
+  boxFromTo([-0.13, 0.13], [0, 0.02], [-0.1, 0.1], steel, { r: 0.004, parent: g });              // stopa
+  // cztery nogi rozstawione (rura) i kolumna z wysuwem
+  for (const [sx, sz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) mesh(rodGeom([sx * 0.11, 0.02, sz * 0.08], [sx * 0.035, height * 0.55, sz * 0.03], 0.012), steel, { parent: g });
+  boxFromTo([-0.04, 0.04], [height * 0.5, height - 0.12], [-0.035, 0.035], steel, { r: 0.006, parent: g });
+  boxFromTo([-0.028, 0.028], [height - 0.14, height - 0.03], [-0.025, 0.025], M.steelMachined, { r: 0.004, parent: g });
+  mesh(rodGeom([-0.07, height * 0.62, 0], [0.07, height * 0.62, 0], 0.008), M.steelMachined, { parent: g }); // sworzeń regulacji
+  // siodło z nakładką gumową
+  boxFromTo([-0.1, 0.1], [height - 0.03, height - 0.012], [-0.05, 0.05], steel, { r: 0.003, parent: g });
+  boxFromTo([-0.09, 0.09], [height - 0.012, height], [-0.045, 0.045], P.rubber, { r: 0.003, parent: g });
+  noPick(g);
+  return { object: g };
+}

@@ -109,6 +109,9 @@ export async function createWorker({ shadows = true } = {}) {
   const LATERAL = new THREE.Vector3(1, 0, 0);   // oś poprzeczna postaci (przód = +z, lewa strona = +x modelu)
   const qw = new THREE.Quaternion(), qp = new THREE.Quaternion(), tmpS = new THREE.Vector3(), q = new THREE.Quaternion();
 
+  // kości zmieniane przez kucanie i sięganie – przed każdą pozą wracają do pozy spoczynkowej
+  // (nie wszystkie mają klucze w animacjach, np. Abdomen – bez tego zmiany by się sumowały z klatki na klatkę)
+  const touched = [...legs, ...arms.L, ...arms.R].filter(Boolean).map((b) => ({ b, q: b.quaternion.clone(), p: b.position.clone() }));
   const track = [{ t: -1e9, clip: 'idle' }];  // kolejne animacje: { t – początek (czas pokazu), clip }
   const crouchCh = [{ t: -1e9, k: 0 }];       // kucanie: { t, k } z płynnym przejściem
   const reaches = [];                          // sięganie: { t0, t1, side: 'L'|'R'|'both', target }
@@ -167,6 +170,7 @@ export async function createWorker({ shadows = true } = {}) {
         const start = key === cur.clip ? cur.t : prev && key === prev.clip ? prev.t : 0;
         a.time = ((T - start) % d + d) % d;
       }
+      for (const r of touched) { r.b.quaternion.copy(r.q); r.b.position.copy(r.p); }
       mixer.update(0);
       // kucanie (0..1) ponad animacją: biodra niżej, uda do przodu, kolana zgięte
       let j = 0;

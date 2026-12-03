@@ -17,22 +17,26 @@ function cloneNode(n, parent = null) {
 const RUST = new THREE.Color(0x4a2a17);
 const GRIME = new THREE.Color(0x2a2520);
 
+// Wygląd zużytego zestawu (brud, nalot rdzy, mniej połysku) – także dla zestawu w wagonie
+export function weatherObject(obj) {
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = o.material;
+    m.color.lerp(m.metalness > 0.8 && m.roughness < 0.3 ? GRIME : RUST, m.metalness > 0.8 ? 0.35 : 0.3);
+    m.roughness = Math.min(1, m.roughness + 0.2);
+  });
+}
+
 export async function buildWheelsetProp(node, builders, { worn = false } = {}) {
   const copy = cloneNode(node);
   const obj = await buildModel(copy, builders, { lazy: false });
-  obj.traverse((o) => {
+  if (worn) weatherObject(obj); // stary: brud i nalot rdzy, mniej połysku
+  else obj.traverse((o) => {
     if (!o.isMesh) return;
-    const m = o.material; // własny materiał (sklonowany przez buildModel)
-    if (worn) {
-      // stary: brud i nalot rdzy, mniej połysku
-      m.color.lerp(m.metalness > 0.8 && m.roughness < 0.3 ? GRIME : RUST, m.metalness > 0.8 ? 0.35 : 0.3);
-      m.roughness = Math.min(1, m.roughness + 0.2);
-    } else {
-      // nowy: bez zabrudzeń z kolorów wierzchołków
-      m.vertexColors = false;
-      m.color.offsetHSL(0, 0, 0.03);
-      m.needsUpdate = true;
-    }
+    // nowy: bez zabrudzeń z kolorów wierzchołków
+    o.material.vertexColors = false;
+    o.material.color.offsetHSL(0, 0, 0.03);
+    o.material.needsUpdate = true;
   });
   obj.name = worn ? 'zestaw_stary' : 'zestaw_nowy';
   noPick(obj);

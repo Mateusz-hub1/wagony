@@ -6,9 +6,9 @@ import * as THREE from 'three';
 import { Timeline, highlightChannel } from '../player.js';
 import { buildTerrain, GROUND_Y } from '../props/terrain.js';
 import { buildHDS } from '../props/hds.js';
-import { buildWheelsetProp } from '../props/wheelset.js';
+import { buildWheelsetProp, weatherObject } from '../props/wheelset.js';
 import { buildJack } from '../props/jack.js';
-import { buildChock, buildSign } from '../props/site.js';
+import { buildChock, buildSign, buildTrestle } from '../props/site.js';
 import { buildPowerUnit } from '../props/powerUnit.js';
 import { createWorker } from '../props/workerGlb.js';
 import { hungQuaternion, buildCouplingHanger } from '../couplingHang.js';
@@ -17,7 +17,7 @@ import { tiltMatrix } from '../lift.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // Kolejność kroków (id jak w JSON). Kroki jeszcze niezbudowane są pomijane.
-export const STEP_IDS = ['wstep', 'dojazd', 'zabezpieczenie', 'odlaczenie', 'podniesienie', 'wytoczenie'];
+export const STEP_IDS = ['wstep', 'dojazd', 'zabezpieczenie', 'odlaczenie', 'podniesienie', 'wytoczenie', 'wyjecie_zestawu', 'przeladunek', 'montaz_zestawu'];
 
 // Pracownicy w pokazie (model .glb, assets/models/pracownik.glb) – do decyzji, czy zostają
 export const WORKERS = true;
@@ -34,6 +34,9 @@ const BALLAST_TOP = SLEEPER_TOP - 0.17;
 const RAIL_Z = 0.7535;                 // oś szyny
 const JACK = { x: 4.8, z: 1.365, contactY: 0.904 }; // pod znakiem ▼, spód ostojnicy (model Eaos)
 const ROLL_OUT = 4.5;                  // droga wytaczania wózka nr 1 (m)
+const FRAME_UP = 0.45;                 // podniesienie ramy wózka żurawiem nad maźnice (SZACUNKOWE)
+const SET_OUT = 1.6;                   // wytoczenie zestawu spod ramy (m) – koło przechodzi pod końcem ramy
+const BED_OLD = -5.45, BED_NEW = -3.5; // położenia zestawów na skrzyni (x w układzie samochodu, między podkładkami)
 const WHEEL_R = 0.46;
 
 // Wysokość terenu pod stopami (podsypka, podkłady, pobocze)
@@ -58,7 +61,7 @@ export async function setup({ viewer, find, builders, perf }) {
   hds.object.position.set(TRUCK.startX, GROUND_Y + 0.02, TRUCK.z);
   add(hds.object);
   const fresh = await buildWheelsetProp(find('wozek_1/zestaw_1'), builders, { worn: false });
-  fresh.object.position.set(-3.5, hds.dims.bedY + 0.1 + 0.46, 0);
+  fresh.object.position.set(BED_NEW, hds.dims.bedY + 0.1 + 0.46, 0);
   hds.object.add(fresh.object);
 
   // ---------- Rekwizyty stanowiska ----------
@@ -380,10 +383,227 @@ export async function setup({ viewer, find, builders, perf }) {
     s.cam(11, { pos: V(12.8, 2.2, 3.3), target: V(8.6, 0.7, 0.0), stop: true });
   });
 
+
+  // =================== Kroki 7–9: żuraw, wymiana zestawu ===================
+  // Stary zestaw: wagonowy zestaw_1 ma od początku wygląd zużytego; przy wytaczaniu spod ramy zastępuje go
+  // identyczny rekwizyt w scenie (przenoszony żurawiem). Nowy zestaw: na skrzyni (dziecko samochodu) →
+  // w scenie (przenoszony) → w wózku (dziecko wózka, toczy się razem z nim w kroku 10).
+  const z1 = find('wozek_1/zestaw_1');
+  weatherObject(z1.object);
+  const oldSet = await buildWheelsetProp(z1, builders, { worn: true });
+  const newWorld = await buildWheelsetProp(z1, builders, { worn: false });
+  const newInBogie = await buildWheelsetProp(z1, builders, { worn: false });
+  for (const o of [oldSet.object, newWorld.object]) { o.visible = false; add(o); }
+  newInBogie.object.visible = false;
+  newInBogie.object.position.copy(z1.object.position);
+  add(newInBogie.object, bogie1);
+  const spinParts = (o) => o.children.filter((c) => /os|kolo/.test(c.name.split('/').pop()) || /\/(os|kolo_\d)$/.test(c.name)).map((c) => ({ o: c, q: c.quaternion.clone() }));
+  const oldSpin = spinParts(oldSet.object), newSpin = spinParts(newWorld.object);
+  rolling.push(...spinParts(newInBogie.object));
+  const spin = (parts, a) => { const q = new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), a); for (const r of parts) r.o.quaternion.copy(r.q).premultiply(q); };
+  // położenia w świecie (wózek po wytoczeniu)
+  const BX = bogieBaseX + ROLL_OUT;                 // środek wózka nr 1
+  const SET_X = BX + 0.9;                           // zestaw_1 w wózku
+  const truckW = (lx, ly = 0) => V(TRUCK.x + lx, GROUND_Y + 0.02 + ly, TRUCK.z);
+  const BED_Y = hds.dims.bedY + 0.1 + WHEEL_R;      // środek zestawu na podkładkach na skrzyni (układ samochodu)
+  const oldCh = tl.channel({ p: V(SET_X, WHEEL_R, 0), a: -ROLL_OUT / WHEEL_R, v: 0 }, ({ p, a, v }) => {
+    oldSet.object.position.copy(p); spin(oldSpin, a); oldSet.object.visible = v > 0.5; z1.object.visible = v < 0.5;
+  }, 'zestaw stary');
+  const newCh = tl.channel({ p: truckW(BED_NEW, BED_Y), a: 0, v: 0 }, ({ p, a, v }) => {
+    newWorld.object.position.copy(p); spin(newSpin, a);
+    newWorld.object.visible = v > 0.5 && v < 1.5; fresh.object.visible = v < 0.5; newInBogie.object.visible = v > 1.5;
+  }, 'zestaw nowy'); // v: 0 – na skrzyni, 1 – w scenie, 2 – w wózku
+  // rama wózka nr 1 z usprężynowaniem i hamulcem wózka – podnoszona żurawiem
+  const frameParts = ['rama', 'gniazdo_skretu', 'slizg_1', 'slizg_2', 'usprezynowanie_1', 'usprezynowanie_2', 'usprezynowanie_3', 'usprezynowanie_4', 'hamulec_wozka']
+    .map((id) => find(`wozek_1/${id}`).object).map((o) => ({ o, y: o.position.y }));
+  const frameUp = tl.channel(0, (u) => frameParts.forEach((f) => { f.o.position.y = f.y + u; }), 'rama w górę');
+  const frame = find('wozek_1/rama').object;
+  // kozły pod ramą (cztery, pod środkową częścią ostojnic ramy)
+  const TRESTLE_H = 0.5 + FRAME_UP - SLEEPER_TOP;   // spód ostojnicy ramy (0,50 m) podniesiony – od wierzchu podkładu
+  const trestles = [];
+  for (const dx of [-0.45, 0.45]) for (const sz of [1, -1]) {
+    const t = buildTrestle({ height: TRESTLE_H });
+    t.object.visible = false;
+    add(t.object);
+    trestles.push({ obj: t.object, final: V(BX + dx, SLEEPER_TOP, sz * 1.0), sz });
+  }
+  const trestleCh = trestles.map((t, i) => tl.channel([0, 0], ([k, v]) => { t.obj.visible = v > 0.5; t.obj.position.copy(t.final).add(V(0, 0, t.sz * 1.1 * (1 - k))); }, `kozioł${i}`));
+  // żuraw: płynnie od złożenia (k = 0) do pozy, w której gardziel haka jest w punkcie hook (k = 1)
+  const fold = { ...hds.foldPose };
+  let lastIK = null;
+  const crane = tl.channel({ k: 0, hook: V(BX, 2.4, 0.5), b: -0.05 }, ({ k, hook, b }) => {
+    const ik = hds.solve(hook, { b }) ?? lastIK;
+    if (!ik) return;
+    lastIK = ik;
+    const pose = {};
+    for (const key of ['slew', 'a', 'b', 'ext', 'rope']) pose[key] = fold[key] + (ik[key] - fold[key]) * k;
+    hds.setPose(pose);
+  }, 'żuraw');
+  // zawiesie: do czego przypięte (punkty zaczepu w świecie, liczone w chwili pozy)
+  const world = (o, p) => { o.updateWorldMatrix(true, false); return o.localToWorld(p.clone()); };
+  const slingTo = {
+    rama: () => [world(frame, V(0.05, 0.82, 1.0)), world(frame, V(0.05, 0.82, -1.0))],
+    stary: () => [world(oldSet.object, V(0, 0.08, 0.5)), world(oldSet.object, V(0, 0.08, -0.5))],
+    nowy: () => [world(newWorld.object, V(0, 0.08, 0.5)), world(newWorld.object, V(0, 0.08, -0.5))],
+  };
+  const sling = tl.channel('', (mode) => hds.setSlings(slingTo[mode]?.() ?? null), 'zawiesie');
+  const hlBoxes = hl(['wozek_1/zestaw_1/maznica_1', 'wozek_1/zestaw_1/maznica_2']);
+  const hlGuides = hl(['wozek_1/rama']);
+  // gardziel haka nad punktem zaczepu: rama – nad środkiem (zawiesie ok. 1,1 m), zestaw – nad osią (ok. 1,0 m)
+  const hookOverFrame = (up) => V(BX + 0.05, 0.82 + up + 1.15, 0);
+  const hookOverSet = (p) => V(p.x, p.y + 0.08 + 1.0, p.z);
+  const LIFT_Y = 1.95;                                  // środek zestawu przy przenoszeniu (nad burtami skrzyni)
+  const VIA = V(7.9, LIFT_Y, 2.7);                      // punkt pośredni: za czołem wagonu, przed skrzynią
+  const OLD_ON_TRACK = V(SET_X + SET_OUT, WHEEL_R, 0);
+  const OLD_ON_BED = truckW(BED_OLD, BED_Y), NEW_ON_BED = truckW(BED_NEW, BED_Y);
+  const NEW_ON_TRACK = V(SET_X + SET_OUT, WHEEL_R, 0);
+  const rollA = (dx) => -dx / WHEEL_R;
+
+  // ---------- Krok 7: wyjęcie starego zestawu z wózka Y25 ----------
+  tl.step('wyjecie_zestawu', 24, (s) => {
+    // pracownicy: elementy mocujące maźnice (obie strony), potem z dala od ładunku; kozły pod ramę
+    if (B) {
+      walkTo(s, B, 0.0, [V(8.0, 0, 2.6), V(SET_X, 0, 1.75)]);
+      face(s, B, 4.2, V(0, 0, -1)); crouch(s, B, 4.3, 6.6);
+      reach(s, B, 4.8, 6.2, () => world(z1.object, V(0, 0.1, 1.0)), 'both');
+      walkTo(s, B, 7.0, [V(BX - 1.4, 0, 2.6)]);
+      walkTo(s, B, 16.4, [V(BX + 0.45, 0, 1.75)]);
+      face(s, B, 17.4, V(0, 0, -1)); crouch(s, B, 17.4, 19.6);
+      reach(s, B, 17.8, 19.2, () => trestles[0].obj.position.clone().add(V(0, 0.6, 0.1)), 'both');
+      walkTo(s, B, 20.0, [V(BX + 2.2, 0, 2.6)]);
+    }
+    if (A) {
+      walkTo(s, A, 0.0, [V(SET_X, 0, -1.75)]);
+      face(s, A, 0.5, V(0, 0, 1));
+      s.to(A.yaw, 0.5, 0.9, 0, 'inOut');
+      crouch(s, A, 4.3, 6.6);
+      reach(s, A, 4.8, 6.2, () => world(z1.object, V(0, 0.1, -1.0)), 'both');
+      walkTo(s, A, 7.0, [V(BX - 1.4, 0, -2.6)]);
+      walkTo(s, A, 16.4, [V(BX - 0.45, 0, -1.75)]);
+      face(s, A, 17.4, V(0, 0, 1)); crouch(s, A, 17.4, 19.6);
+      reach(s, A, 17.8, 19.2, () => trestles[3].obj.position.clone().add(V(0, 0.6, -0.1)), 'both');
+      walkTo(s, A, 20.0, [V(BX - 2.2, 0, -2.6)]);
+    }
+    s.to(hlBoxes, 4.3, 4.8, 1); s.to(hlBoxes, 6.4, 7.0, 0);
+    // żuraw rozkłada się nad ramę, zawiesie na ramę, rama w górę (z usprężynowaniem i hamulcem wózka)
+    s.to(crane, 2.0, 7.0, { k: 1, hook: hookOverFrame(0).add(V(0, 0.8, 0)), b: -0.05 }, 'inOut');
+    s.to(crane, 7.0, 8.4, { k: 1, hook: hookOverFrame(0), b: -0.05 }, 'inOut');
+    s.set(sling, 8.6, 'rama');
+    s.to(crane, 9.2, 11.4, { k: 1, hook: hookOverFrame(FRAME_UP), b: -0.05 }, 'inOut');
+    s.to(frameUp, 9.2, 11.4, FRAME_UP, 'inOut');
+    // stary zestaw wytaczany spod ramy (koło przechodzi pod końcem ramy)
+    s.set(oldCh, 11.6, { p: V(SET_X, WHEEL_R, 0), a: -ROLL_OUT / WHEEL_R, v: 1 });
+    s.to(oldCh, 11.8, 15.8, { p: OLD_ON_TRACK, a: -ROLL_OUT / WHEEL_R + rollA(SET_OUT), v: 1 }, 'inOut');
+    // kozły pod ramę, rama oparta na kozłach, zawiesie odpięte, hak w górę
+    trestles.forEach((t, i) => { s.set(trestleCh[i], 16.6 + i * 0.3, [0, 1]); s.to(trestleCh[i], 16.6 + i * 0.3, 18.2 + i * 0.3, [1, 1], 'out'); });
+    s.to(crane, 20.0, 20.6, { k: 1, hook: hookOverFrame(FRAME_UP - 0.04), b: -0.05 }, 'inOut');
+    s.set(sling, 20.8, '');
+    s.to(crane, 21.2, 23.6, { k: 1, hook: hookOverFrame(FRAME_UP + 0.9), b: -0.05 }, 'inOut');
+    // kamera
+    s.cam(2.2, { pos: V(13.0, 1.9, -4.2), target: V(SET_X, 0.5, -0.3) });
+    s.cam(4.6, { pos: V(12.6, 1.8, -3.9), target: V(SET_X, 0.5, -0.4), stop: true });
+    s.cam(7.6, { pos: V(14.5, 6.0, -11.0), target: V(BX + 0.5, 1.8, 1.5) });
+    s.cam(10.6, { pos: V(14.0, 2.8, -6.0), target: V(BX + 0.3, 1.1, 0.0) });
+    s.cam(13.6, { pos: V(12.6, 1.0, -3.6), target: V(SET_X + 0.9, 0.55, 0.0) });
+    s.cam(16.0, { pos: V(13.6, 1.3, -3.8), target: V(SET_X + 1.3, 0.55, 0.0), stop: true });
+    s.cam(18.4, { pos: V(12.8, 2.3, -5.0), target: V(BX, 0.6, -0.3) });
+    s.cam(24, { pos: V(14.2, 3.4, -7.0), target: V(BX + 1.0, 1.0, 0.4), stop: true });
+  });
+
+  // ---------- Krok 8: przeładunek zestawów żurawiem ----------
+  tl.step('przeladunek', 30, (s) => {
+    const k1 = (hook, b = -0.05) => ({ k: 1, hook, b });
+    // hak nad stary zestaw, zawiesie na oś, podniesienie nad burty, przez punkt pośredni na skrzynię
+    s.to(crane, 0.0, 2.8, k1(hookOverSet(OLD_ON_TRACK).add(V(0, 0.6, 0))), 'inOut');
+    s.to(crane, 2.8, 3.8, k1(hookOverSet(OLD_ON_TRACK)), 'inOut');
+    s.set(sling, 4.0, 'stary');
+    const up = OLD_ON_TRACK.clone().setY(LIFT_Y);
+    s.to(crane, 4.4, 6.2, k1(hookOverSet(up)), 'inOut');
+    s.to(oldCh, 4.4, 6.2, { p: up, a: -ROLL_OUT / WHEEL_R + rollA(SET_OUT), v: 1 }, 'inOut');
+    const over = OLD_ON_BED.clone().setY(LIFT_Y);
+    s.to(crane, 6.4, 9.2, k1(hookOverSet(VIA)), 'inOut');
+    s.to(oldCh, 6.4, 9.2, { p: VIA, a: -ROLL_OUT / WHEEL_R + rollA(SET_OUT), v: 1 }, 'inOut');
+    s.to(crane, 9.2, 12.0, k1(hookOverSet(over)), 'inOut');
+    s.to(oldCh, 9.2, 12.0, { p: over, a: -ROLL_OUT / WHEEL_R + rollA(SET_OUT), v: 1 }, 'inOut');
+    s.to(crane, 12.2, 13.8, k1(hookOverSet(OLD_ON_BED)), 'inOut');
+    s.to(oldCh, 12.2, 13.8, { p: OLD_ON_BED, a: -ROLL_OUT / WHEEL_R + rollA(SET_OUT), v: 1 }, 'inOut');
+    s.set(sling, 14.0, '');
+    // hak nad nowy zestaw (na skrzyni), zawiesie, przeniesienie na tor
+    s.to(crane, 14.2, 15.6, k1(hookOverSet(OLD_ON_BED).add(V(0, 0.5, 0))), 'inOut');
+    s.to(crane, 15.6, 17.2, k1(hookOverSet(NEW_ON_BED)), 'inOut');
+    s.set(newCh, 17.3, { p: NEW_ON_BED, a: 0, v: 1 });
+    s.set(sling, 17.4, 'nowy');
+    const upN = NEW_ON_BED.clone().setY(LIFT_Y);
+    s.to(crane, 17.8, 19.4, k1(hookOverSet(upN)), 'inOut');
+    s.to(newCh, 17.8, 19.4, { p: upN, a: 0, v: 1 }, 'inOut');
+    s.to(crane, 19.6, 22.6, k1(hookOverSet(VIA)), 'inOut');
+    s.to(newCh, 19.6, 22.6, { p: VIA, a: 0, v: 1 }, 'inOut');
+    const overT = NEW_ON_TRACK.clone().setY(LIFT_Y);
+    s.to(crane, 22.6, 25.4, k1(hookOverSet(overT)), 'inOut');
+    s.to(newCh, 22.6, 25.4, { p: overT, a: 0, v: 1 }, 'inOut');
+    s.to(crane, 25.6, 27.6, k1(hookOverSet(NEW_ON_TRACK)), 'inOut');
+    s.to(newCh, 25.6, 27.6, { p: NEW_ON_TRACK, a: 0, v: 1 }, 'inOut');
+    s.set(sling, 27.8, '');
+    s.to(crane, 28.0, 30.0, k1(hookOverSet(NEW_ON_TRACK).add(V(0, 0.8, 0))), 'inOut');
+    // kamera: szeroko, za hakiem
+    s.cam(3.0, { pos: V(16.5, 4.0, -7.5), target: V(OLD_ON_TRACK.x - 0.3, 0.9, 0.0) });
+    s.cam(8.0, { pos: V(15.5, 7.5, -12.5), target: V(8.6, 1.6, 2.6) });
+    s.cam(13.0, { pos: V(6.0, 13.0, -9.0), target: V(5.0, 1.4, 4.6) });
+    s.cam(17.0, { pos: V(7.5, 13.0, -9.0), target: V(6.4, 1.5, 4.4) });
+    s.cam(22.0, { pos: V(15.5, 7.5, -12.5), target: V(8.8, 1.6, 2.4) });
+    s.cam(27.6, { pos: V(15.8, 2.6, -5.5), target: V(NEW_ON_TRACK.x - 0.5, 0.7, -0.2) });
+    s.cam(30, { pos: V(15.6, 2.7, -5.7), target: V(NEW_ON_TRACK.x - 0.6, 0.8, -0.2), stop: true });
+  });
+
+  // ---------- Krok 9: montaż nowego zestawu ----------
+  tl.step('montaz_zestawu', 22, (s) => {
+    const k1 = (hook) => ({ k: 1, hook, b: -0.05 });
+    // zawiesie na ramę, rama lekko w górę z kozłów, kozły odstawione
+    s.to(crane, 0.0, 2.4, k1(hookOverFrame(FRAME_UP)), 'inOut');
+    s.set(sling, 2.6, 'rama');
+    s.to(crane, 2.8, 3.6, k1(hookOverFrame(FRAME_UP + 0.04)), 'inOut');
+    s.to(frameUp, 2.8, 3.6, FRAME_UP + 0.04, 'inOut');
+    trestles.forEach((t, i) => s.to(trestleCh[i], 4.0 + i * 0.25, 5.6 + i * 0.25, [0, 1], 'in'));
+    trestles.forEach((t, i) => s.set(trestleCh[i], 5.8 + i * 0.25, [0, 0]));
+    // nowy zestaw wtaczany pod ramę (maźnice wchodzą między prowadnice)
+    s.to(newCh, 6.0, 10.0, { p: V(SET_X, WHEEL_R, 0), a: rollA(-SET_OUT), v: 1 }, 'inOut');
+    s.set(newCh, 10.05, { p: V(SET_X, WHEEL_R, 0), a: rollA(-SET_OUT), v: 2 });
+    // rama opuszczana na maźnice (prowadnice obejmują maźnice), zawiesie odpięte, żuraw składa się
+    s.to(hlGuides, 10.2, 10.8, 1); s.to(hlGuides, 13.4, 14.0, 0);
+    s.to(crane, 10.4, 13.4, k1(hookOverFrame(0)), 'inOut');
+    s.to(frameUp, 10.4, 13.4, 0, 'inOut');
+    s.set(sling, 13.6, '');
+    s.to(crane, 14.0, 15.4, k1(hookOverFrame(0).add(V(0, 0.9, 0))), 'inOut');
+    s.to(crane, 15.6, 21.6, { k: 0, hook: hookOverFrame(0).add(V(0, 0.9, 0)), b: -0.05 }, 'inOut');
+    // pracownicy: kozły odsunięte, montaż elementów mocujących maźnice
+    if (B) {
+      walkTo(s, B, 3.4, [V(BX + 0.45, 0, 1.9)]);
+      face(s, B, 4.0, V(0, 0, -1)); crouch(s, B, 4.0, 5.6);
+      reach(s, B, 4.2, 5.4, () => trestles[0].obj.position.clone().add(V(0, 0.6, 0.1)), 'both');
+      walkTo(s, B, 13.8, [V(SET_X, 0, 1.75)]);
+      face(s, B, 15.0, V(0, 0, -1)); crouch(s, B, 15.0, 18.0);
+      reach(s, B, 15.4, 17.6, () => world(newInBogie.object, V(0, 0.1, 1.0)), 'both');
+    }
+    if (A) {
+      walkTo(s, A, 3.4, [V(BX - 0.45, 0, -1.9)]);
+      face(s, A, 4.0, V(0, 0, 1)); crouch(s, A, 4.0, 5.6);
+      reach(s, A, 4.2, 5.4, () => trestles[3].obj.position.clone().add(V(0, 0.6, -0.1)), 'both');
+      walkTo(s, A, 13.8, [V(SET_X, 0, -1.75)]);
+      face(s, A, 15.0, V(0, 0, 1)); crouch(s, A, 15.0, 18.0);
+      reach(s, A, 15.4, 17.6, () => world(newInBogie.object, V(0, 0.1, -1.0)), 'both');
+    }
+    s.cam(3.0, { pos: V(13.8, 2.4, -5.0), target: V(BX + 0.4, 0.9, -0.3) });
+    s.cam(8.0, { pos: V(13.4, 1.1, -3.4), target: V(SET_X + 0.5, 0.55, 0.0) });
+    s.cam(10.6, { pos: V(11.4, 1.05, -2.5), target: V(SET_X, 0.7, -0.9), stop: true });
+    s.cam(13.4, { pos: V(11.5, 1.0, -2.5), target: V(SET_X, 0.62, -0.95), stop: true });
+    s.cam(16.2, { pos: V(13.6, 2.3, -4.8), target: V(BX + 0.5, 0.7, -0.2) });
+    s.cam(22, { pos: V(17.5, 5.0, -10.5), target: V(BX, 1.4, 1.5), stop: true });
+  });
+
   return {
     tl,
     // do sprawdzania kolizji (src/show/collide.js, ?debug)
-    parts: { root, hds, jacks, unit, chocks, sign, hanger, people, pivot },
+    parts: { root, hds, jacks, unit, chocks, sign, hanger, people, pivot, oldSet: oldSet.object, newSet: newWorld.object, newInBogie: newInBogie.object, trestles: trestles.map((t) => t.obj) },
     dispose() {
       for (const o of added) {
         o.removeFromParent();
