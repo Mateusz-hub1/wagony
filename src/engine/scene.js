@@ -146,6 +146,7 @@ export class Viewer {
     const w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
+    this.composer?.setSize(w, h); // pokaz: rysowanie z efektami (src/show/environment.js)
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.invalidate();
@@ -280,7 +281,8 @@ export class Viewer {
     if (!(this.dirty || flying || moved)) return; // nic się nie zmieniło – nie rysujemy
     this.dirty = false;
     this.updateFog();
-    this.renderer.render(this.scene, this.camera);
+    if (this.composer) this.composer.render(); // pokaz na komputerze: z cieniowaniem otoczenia (SSAO)
+    else this.renderer.render(this.scene, this.camera);
     for (const cb of this.afterRender) cb();
   }
 }

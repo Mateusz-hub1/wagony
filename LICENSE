@@ -7,5 +7,9 @@ ani wykorzystywać w innych projektach (poza oglądaniem strony i repozytorium).
 
 Copyright © 2026 Mateusz Połacik. All rights reserved.
 
-Wyjątek: biblioteka Three.js w katalogu vendor/three jest objęta licencją MIT
-(© 2010-2024 three.js authors) – treść licencji w pliku vendor/three/LICENSE.
+Wyjątki (zasoby zewnętrzne, na własnych licencjach):
+- biblioteka Three.js w katalogu vendor/three – licencja MIT
+  (© 2010-2024 three.js authors) – treść licencji w pliku vendor/three/LICENSE;
+- model postaci assets/models/pracownik.glb („Worker”, autor: Quaternius,
+  https://quaternius.com, źródło: https://poly.pizza/m/Yg2bQZO6Hj) – CC0 1.0
+  Universal (domena publiczna), https://creativecommons.org/publicdomain/zero/1.0/

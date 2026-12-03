@@ -220,27 +220,61 @@ function buildCab(g) {
   cab.name = 'kabina';
   g.add(cab);
   const [x0, x1] = CAB_X;
-  // bryła kabiny: profil boczny (x–y) wyciągnięty na szerokość, z fazą na krawędziach
-  const prof = [
-    [x0, 1.12], [x1 - 0.06, 1.12], [x1, 1.2],                 // spód, dolna krawędź przodu
-    [x1, 1.92],                                              // przód pod szybą (atrapa)
-    [x1 - 0.04, 2.0], [x1 - 0.17, 2.92],                     // szyba przednia pochylona do tyłu
-    [x1 - 0.32, 3.06], [x0 + 0.1, 3.08],                     // dach
-    [x0, 2.98],
-  ];
-  const sh = new THREE.Shape(prof.map(([x, y]) => new THREE.Vector2(x, y)));
-  const bev = 0.06;
-  const geo = new THREE.ExtrudeGeometry(sh, { depth: 2 * CAB_Z - 2 * bev, bevelEnabled: true, bevelSize: bev, bevelOffset: -bev, bevelThickness: bev, bevelSegments: 4, curveSegments: 4 }); // faza do wewnątrz obrysu
-  geo.translate(0, 0, -CAB_Z + bev);
-  mesh(geo, P.cab, { parent: cab });
+  // Bryła kabiny z otworami okiennymi (przez szyby widać wnętrze): dolna część i dach – profile
+  // boczne (x–y) wyciągnięte na szerokość z fazą do wewnątrz obrysu; nad linią okien – słupki, parapety, ściana tylna.
+  const bev = 0.05;
+  const ext = (pts, mat) => {
+    const geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))),
+      { depth: 2 * CAB_Z - 2 * bev, bevelEnabled: true, bevelSize: bev, bevelOffset: -bev, bevelThickness: bev, bevelSegments: 4, curveSegments: 4 });
+    geo.translate(0, 0, -CAB_Z + bev);
+    return mesh(geo, mat, { parent: cab });
+  };
+  ext([[x0, 1.12], [x1 - 0.06, 1.12], [x1, 1.2], [x1, 1.92], [x1 - 0.04, 2.0], [x0, 2.0]], P.cab);          // dół (pod oknami)
+  ext([[x0, 2.89], [x1 - 0.16, 2.89], [x1 - 0.175, 2.94], [x1 - 0.32, 3.06], [x0 + 0.1, 3.08], [x0, 2.98]], P.cab); // dach
+  boxFromTo([x0, x0 + 0.07], [1.96, 2.95], [-CAB_Z + 0.03, CAB_Z - 0.03], P.cab, { r: 0.02, parent: cab }); // ściana tylna
+  for (const s of [1, -1]) {
+    const zr = lr(s * (CAB_Z - 0.05), s * (CAB_Z - 0.002));
+    boxFromTo([x0 + 0.02, 1.52], [1.98, 2.92], zr, P.cab, { r: 0.012, parent: cab });   // bok za oknem
+    boxFromTo([1.5, 2.67], [1.98, 2.1], zr, P.cab, { r: 0.01, parent: cab });           // parapet okna
+    boxFromTo([1.5, 2.63], [2.84, 2.92], zr, P.cab, { r: 0.01, parent: cab });          // nadproże
+    // słupek A: między oknem bocznym a szybą przednią (pochyły)
+    mesh(plateGeom([[2.66, 1.98], [x1 - 0.035, 1.98], [x1 - 0.165, 2.93], [2.6, 2.93], [2.62, 2.84], [2.68, 2.1]], zr[0], zr[1], (u, v, w) => [u, v, w]), P.cab, { parent: cab });
+  }
 
-  // szyba przednia z ramką (uszczelką) – płaszczyzna pochylona jak przód kabiny
+  // szyba przednia: płaszczyzna pochylona jak przód kabiny; słupki A z przodu i uszczelka wokół szyby
   const ws = (u, v, w) => [x1 - 0.04 - 0.13 * v + w, 2.0 + 0.92 * v, u]; // u – w poprzek, v – 0..1 w górę szyby
   const rake = (outline, w0, w1, mat) => mesh(plateGeom(outline, w0, w1, (u, v, w) => ws(u, v, w)), mat, { parent: cab });
-  rake([[-1.16, 0.02], [1.16, 0.02], [1.16, 0.98], [-1.16, 0.98]], 0.004, 0.02, P.rubber);
-  rake([[-1.1, 0.06], [1.1, 0.06], [1.1, 0.94], [-1.1, 0.94]], 0.018, 0.026, P.glass);
-  // słupek środkowy szyby i wycieraczki (dwie, odstawione w dół)
-  rake([[-0.02, 0.06], [0.02, 0.06], [0.02, 0.94], [-0.02, 0.94]], 0.02, 0.03, P.chassis);
+  // słupki A z przodu (po bokach szyby)
+  for (const sg of [1, -1]) rake([[sg * 1.12, 0], [sg * CAB_Z, 0], [sg * CAB_Z, 1], [sg * 1.12, 1]], -0.05, 0.012, P.cab);
+  rake([[-1.12, -0.01], [1.12, -0.01], [1.12, 0.045], [-1.12, 0.045]], 0.0, 0.016, P.rubber);
+  rake([[-1.12, 0.955], [1.12, 0.955], [1.12, 1.0], [-1.12, 1.0]], 0.0, 0.016, P.rubber);
+  for (const sg of [1, -1]) rake([[sg * 1.08, 0.04], [sg * 1.12, 0.04], [sg * 1.12, 0.96], [sg * 1.08, 0.96]], 0.0, 0.016, P.rubber);
+  rake([[-1.1, 0.04], [1.1, 0.04], [1.1, 0.96], [-1.1, 0.96]], 0.008, 0.014, P.glass);
+
+  // wnętrze kabiny (widoczne przez szyby): ciemna wykładzina, deska rozdzielcza, fotele, kierownica
+  const IN = P.interior, SEAT = P.seat;
+  const lining = new THREE.Mesh(new THREE.BoxGeometry(x1 - 0.22 - (x0 + 0.07), 0.92, 2 * CAB_Z - 0.1), IN.clone());
+  lining.material.side = THREE.BackSide; // widać tylko wewnętrzne ściany
+  lining.position.set((x1 - 0.22 + x0 + 0.07) / 2, 2.46, 0);
+  lining.receiveShadow = true;
+  cab.add(lining);
+  boxFromTo([x0 + 0.07, x1 - 0.06], [1.995, 2.005], [-CAB_Z + 0.05, CAB_Z - 0.05], IN, { r: 0.002, parent: cab }); // podłoga na linii okien
+  mesh(plateGeom([[2.56, 2.0], [x1 - 0.06, 2.0], [x1 - 0.1, 2.16], [2.66, 2.22], [2.56, 2.16]], -CAB_Z + 0.06, CAB_Z - 0.06, (u, v, w) => [u, v, w]), IN, { parent: cab }); // deska rozdzielcza
+  boxFromTo([2.58, 2.68], [2.18, 2.26], lr(0.38, 0.8), IN, { r: 0.02, parent: cab });   // osłona zegarów (przed kierowcą, lewa strona)
+  for (const z of [0.58, -0.58]) {
+    // fotel: oparcie z zagłówkiem (siedzisko poniżej linii okien)
+    mesh(plateGeom([[-0.25, 0], [0.25, 0], [0.23, 0.6], [-0.23, 0.6]], 1.68, 1.8, (u, v, w) => [w + v * 0.12, 2.0 + v, z + u]), SEAT, { parent: cab });
+    boxFromTo([1.79, 1.9], [2.64, 2.82], [z - 0.13, z + 0.13], SEAT, { r: 0.03, parent: cab });
+  }
+  // kierownica przed fotelem kierowcy (lewa strona, +z), pochylona do kierowcy
+  const wheel = new THREE.Group();
+  wheel.position.set(2.42, 2.3, 0.58);
+  wheel.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(-0.55, 0.83, 0).normalize());
+  mesh(new THREE.TorusGeometry(0.21, 0.017, 10, 36), IN, { parent: wheel });
+  for (const a of [0, 2.1, 4.2]) mesh(rodGeom([0, 0, 0], [Math.cos(a) * 0.2, Math.sin(a) * 0.2, 0], 0.012), IN, { parent: wheel });
+  cylinder(0.05, 0.05, IN, { axis: 'z', parent: wheel, seg: 16 });
+  cab.add(wheel);
+  mesh(rodGeom([2.42, 2.3, 0.58], [2.66, 2.12, 0.58], 0.03), IN, { parent: cab }); // kolumna kierownicy
   for (const z of [-0.55, 0.45]) mesh(rodGeom([x1 - 0.02, 2.04, z], [x1 - 0.07, 2.34, z + 0.45], 0.008), P.chassis, { parent: cab });
   // osłona przeciwsłoneczna nad szybą
   mesh(plateGeom([[-1.2, 0], [1.2, 0], [1.16, 0.22], [-1.16, 0.22]], 0, 0.03, (u, v, w) => [x1 - 0.24 + v, 3.01 - 0.12 * v + w, u]), P.chassis, { parent: cab });
@@ -281,7 +315,7 @@ function buildCab(g) {
     mesh(rodGeom([x1 - 0.12, 2.72, zA], [x1 + 0.05, 2.7, s * (CAB_Z + 0.24)], 0.014), P.chassis, { parent: cab });
     mesh(rodGeom([x1 - 0.08, 2.18, zA], [x1 + 0.05, 2.2, s * (CAB_Z + 0.24)], 0.014), P.chassis, { parent: cab });
     boxFromTo([x1 + 0.02, x1 + 0.1], [2.28, 2.74], lr(s * (CAB_Z + 0.2), s * (CAB_Z + 0.4)), P.chassis, { r: 0.02, parent: cab });
-    boxFromTo([x1 + 0.015, x1 + 0.025], [2.31, 2.71], lr(s * (CAB_Z + 0.215), s * (CAB_Z + 0.385)), P.glass, { r: 0.004, parent: cab });
+    boxFromTo([x1 + 0.015, x1 + 0.025], [2.31, 2.71], lr(s * (CAB_Z + 0.215), s * (CAB_Z + 0.385)), P.mirror, { r: 0.004, parent: cab });
     boxFromTo([x1 + 0.02, x1 + 0.1], [2.0, 2.2], lr(s * (CAB_Z + 0.22), s * (CAB_Z + 0.38)), P.chassis, { r: 0.02, parent: cab });
   }
   // kogut (światło ostrzegawcze) na belce na dachu

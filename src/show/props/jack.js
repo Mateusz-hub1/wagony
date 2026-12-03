@@ -12,7 +12,8 @@ const BLOCK_H = 0.15;    // jedna warstwa podkładek
 // podkładek i wkładką dystansową na tłoczysku, tak żeby siodło było tuż pod ostojnicą)
 // pack – podkładka wyrównująca pod zewnętrzną częścią stosu (gdy stos wystaje poza końce podkładów
 // toru i opiera się tam na tłuczniu): { x0 – od którego miejsca (lokalne x, na zewnątrz = +x), h – grubość }
-export function buildJack({ height = 1.3, pack = null } = {}) {
+// inletSide – z której strony (lokalne z: +1 / −1) jest przyłącze węża z agregatu hydraulicznego
+export function buildJack({ height = 1.3, pack = null, inletSide = 1 } = {}) {
   const g = new THREE.Group();
   g.name = 'podnosnik';
   // stos podkładek: warstwy na krzyż
@@ -62,6 +63,10 @@ export function buildJack({ height = 1.3, pack = null } = {}) {
   // wkładka gumowa / drewniana na siodle (nie uszkadza ostojnicy)
   boxFromTo([-0.1, 0.1], [0.04, 0.06], [-0.08, 0.08], P.rubber, { r: 0.006, parent: saddle });
   bolts([[-0.08, 0.04, 0.07], [0.08, 0.04, 0.07], [-0.08, 0.04, -0.07], [0.08, 0.04, -0.07]].map((pos) => ({ pos })), 0.012, M.bolt, { parent: saddle, stick: 0 });
+  // przyłącze węża hydraulicznego (z agregatu) – szybkozłączka na korpusie
+  const inlet = new THREE.Vector3(0, 0.12, inletSide * 0.2);
+  cylinder(0.022, 0.08, M.steelMachined, { axis: 'z', pos: [0, 0.12, inletSide * 0.165], parent: jack, seg: 16 });
+  boxFromTo([-0.04, 0.04], [0.07, 0.17], inletSide > 0 ? [0.1, 0.13] : [-0.13, -0.1], P.jack, { r: 0.008, parent: jack });
   // tabliczka znamionowa bez nazwy (pusta plakietka)
   boxFromTo([-0.05, 0.05], [0.3, 0.36], [0.131, 0.134], P.white, { r: 0.002, parent: jack });
 
@@ -72,10 +77,11 @@ export function buildJack({ height = 1.3, pack = null } = {}) {
     closedHeight: closed,
     stroke: STROKE,
     lever,
-    // wysuw tłoczyska (m) i ruch dźwigni pompy (faza 0..1)
-    set(ext, pump = 0) {
+    // przyłącze węża w układzie świata
+    inletWorld: () => jack.localToWorld(inlet.clone()),
+    // wysuw tłoczyska (m); dźwignia pompy ręcznej stoi (zasilanie z agregatu)
+    set(ext) {
       ram.position.y = BODY_H + Math.min(Math.max(ext, 0), STROKE);
-      lever.rotation.z = -0.35 * Math.sin(pump * Math.PI * 2);
     },
   };
 }

@@ -22,7 +22,7 @@ export async function startShow(id, { viewer, cur, picker, onExit }) {
   cur.showActive = true;                 // wstrzymuje animację rozkładania w main.js
   if (picker) picker.enabled = false;    // części nie da się klikać
   document.body.classList.add('show-mode');
-  const exitDaylight = enterDaylight(viewer);
+  const exitDaylight = enterDaylight(viewer, { ssao: !perf.staticShadows }); // SSAO tylko na komputerze
   viewer.resize();
 
   const find = (p) => {

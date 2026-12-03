@@ -106,7 +106,9 @@ zmienia status wszystkich opisów w pliku (także w `nadpisz`) na „zweryfikowa
 - `css/style.css` – wygląd (kolory obu motywów jako zmienne na początku pliku), `assets/icons.svg` – ikony,
 - `src/components/` – wspólne podzespoły 3D (w tym `oznakowanie/` – znaki rysowane na canvas), `src/wagons/` – poszczególne wagony,
 - `src/lib/evn.js` – obliczenia numeru EVN (cyfra kontrolna, rozpisanie cyfr), tabele kodów w `data/components/evn_kody.json`,
-- `data/` – opisy części w plikach JSON (drzewo części z polem `children`); `data/components/` – opisy wspólnych podzespołów.
+- `data/` – opisy części w plikach JSON (drzewo części z polem `children`); `data/components/` – opisy wspólnych podzespołów,
+- `src/show/` – pokazy (animacje krok po kroku, np. wymiana zestawu kołowego): silnik scenariuszy, rekwizyty, scenariusze; treść podpisów w `data/pokazy/`,
+- `assets/models/` – gotowe modele `.glb` z zewnętrznych źródeł (licencje w sekcji „Zasoby zewnętrzne”), ładowane tylko w trybie pokazu.
 
 Treść opisów jest oddzielona od kodu 3D, więc opisy można poprawiać bez zmian w kodzie.
 
@@ -126,6 +128,13 @@ i wpisać wynik w `script-src` w `index.html` (sprawdzenie w GitHub Actions zgł
 
 Opracowano na podstawie publicznych źródeł (GCU, karty UIC, normy EN). Wartości graniczne należy potwierdzić w aktualnych przepisach. Źródła każdej części są podane w jej opisie. Wymiary, których nie udało się potwierdzić w źródłach, są w modelu szacunkowe.
 
+## Zasoby zewnętrzne (uznanie autorstwa)
+
+| Plik | Co to jest | Autor | Licencja | Źródło |
+|---|---|---|---|---|
+| `vendor/three/` | biblioteka Three.js 0.170.0 (`build/three.module.js` i używane dodatki `examples/jsm/`, pobrane z paczki npm `three@0.170.0`, integralność sha512 zgodna z rejestrem npm) | three.js authors | MIT ([vendor/three/LICENSE](vendor/three/LICENSE)) | https://github.com/mrdoob/three.js |
+| `assets/models/pracownik.glb` | postać pracownika „Worker” (szkielet, animacje Idle, Walk, Interact i inne), używana w pokazie; kask, kamizelka i rękawice dopasowane w kodzie (`src/show/props/workerGlb.js`) | Quaternius | CC0 1.0 (domena publiczna, uznanie autorstwa nie jest wymagane) | https://poly.pizza/m/Yg2bQZO6Hj (plik pobrany 3.12.2026, sha256 `9c28614f465b7dc105f908c20c22fc045f4b07caf8c5ef0e9f8049eceb6dd38d`); autor: https://quaternius.com |
+
 ## Autor i licencja
 
-Autor: Mateusz Połacik. © 2026. Wszelkie prawa zastrzeżone – szczegóły w pliku [LICENSE](LICENSE). Biblioteka Three.js (`vendor/three/`) jest na licencji MIT.
+Autor: Mateusz Połacik. © 2026. Wszelkie prawa zastrzeżone – szczegóły w pliku [LICENSE](LICENSE). Biblioteka Three.js (`vendor/three/`) jest na licencji MIT, model postaci `assets/models/pracownik.glb` (Quaternius) – CC0 1.0 (patrz „Zasoby zewnętrzne”).

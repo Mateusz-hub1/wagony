@@ -16,7 +16,12 @@ export const P = {
   timber: M.woodWorn,                              // podkładki drewniane
   red: M.paintRed,
   white: M.paintWhite,
-  glass: new THREE.MeshStandardMaterial({ color: 0x0b1116, metalness: 0.3, roughness: 0.08, envMapIntensity: 0.55 }),
+  // szkło szyb: lekko przyciemnione, przezierne, z odbiciem nieba (environment pokazu)
+  glass: new THREE.MeshPhysicalMaterial({ color: 0x22313a, metalness: 0, roughness: 0.03, transparent: true, opacity: 0.38, depthWrite: false,
+    clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.8, side: THREE.DoubleSide }),
+  mirror: new THREE.MeshStandardMaterial({ color: 0xb9c1c7, metalness: 1, roughness: 0.04 }),
+  interior: paint(0x2a2d31, { rust: 0, edges: false }),    // wnętrze kabiny: tworzywo
+  seat: paint(0x333a46, { rust: 0, edges: false }),        // tapicerka foteli
   lamp: new THREE.MeshStandardMaterial({ color: 0xff8a1f, emissive: 0xff6a00, emissiveIntensity: 0.6, roughness: 0.3, transparent: true, opacity: 0.9 }),
   lens: new THREE.MeshStandardMaterial({ color: 0xe8edf0, emissive: 0x2a2e30, roughness: 0.1, metalness: 0.2 }),
   jack: paint(0x2f5d8a, { rust: 0.3 }),            // podnośnik – niebieska farba

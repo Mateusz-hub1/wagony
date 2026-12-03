@@ -10,7 +10,8 @@ import { buildJack } from './props/jack.js';
 import { buildChock, buildSign } from './props/site.js';
 import { buildBrakeTester } from './props/brakeTester.js';
 import { buildWheelsetProp } from './props/wheelset.js';
-import { buildWorker } from './props/worker.js';
+import { createWorker } from './props/workerGlb.js';
+import { buildPowerUnit } from './props/powerUnit.js';
 import { hungQuaternion, buildCouplingHanger } from './couplingHang.js';
 import { enterDaylight } from './environment.js';
 
@@ -66,7 +67,7 @@ export async function installPreview(cur, viewer, params) {
   w1.object.add(old.object);
 
   // --- teren zamiast zwykłego toru i siatki ---
-  enterDaylight(viewer);
+  enterDaylight(viewer, { ssao: !params.has('bez_ssao') });
   const terrain = buildTerrain();
   viewer.scene.add(terrain);
 
@@ -74,10 +75,10 @@ export async function installPreview(cur, viewer, params) {
   const contactY = 0.904;   // spód ostojnicy przy znaku (z modelu Eaos)
   const jacks = [];
   for (const s of [1, -1]) {
-    const j = buildJack({ height: contactY - SLEEPER_TOP, pack: { x0: 1.31 - 1.365, h: SLEEPER_TOP - BALLAST_TOP } });
+    const j = buildJack({ height: contactY - SLEEPER_TOP, pack: { x0: 1.31 - 1.365, h: SLEEPER_TOP - BALLAST_TOP }, inletSide: s });
     j.object.position.set(4.8, SLEEPER_TOP, s * 1.365);
     j.object.rotation.y = -s * Math.PI / 2; // pompa i dźwignia na zewnątrz toru
-    j.set((4.8 - pivot.x) * Math.sin(angle), 0.15);
+    j.set((4.8 - pivot.x) * Math.sin(angle));
     viewer.scene.add(j.object);
     jacks.push(j);
   }
@@ -123,15 +124,29 @@ export async function installPreview(cur, viewer, params) {
   tester.setHoseEnd(end, { minY: tester.object.worldToLocal(new THREE.Vector3(0, 0.1, 0)).y });
   tester.set({ supply: 8, pipe: 5, handle: 0 });
 
-  // pracownik przy podnośniku (strona +z), dłoń na końcu dźwigni pompy
-  const worker = buildWorker();
-  worker.object.position.set(4.8, GROUND_Y + 0.01, 2.62);
-  worker.object.rotation.y = Math.PI / 2; // przodem do toru (−z)
-  viewer.scene.add(worker.object);
-  const lever = jacks[0].lever;
-  lever.updateMatrixWorld(true);
-  worker.set({ lean: 0.4, crouch: 0.05, feet: { l: new THREE.Vector3(0.22, 0.09, 0.14), r: new THREE.Vector3(-0.2, 0.09, -0.12) }, hands: { r: lever.localToWorld(new THREE.Vector3(0.55, 0.28, 0)), l: null } });
-  if (params.get('props') === 'bez_postaci') worker.object.visible = false;
+  // agregat hydrauliczny na poboczu, węże do obu podnośników (wąż do dalszego przez tor za wózkiem nr 1)
+  const unit = buildPowerUnit();
+  unit.object.position.set(3.85, GROUND_Y + 0.01, 2.95);
+  viewer.scene.add(unit.object);
+  unit.set(1, 0);
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const inNear = jacks[0].inletWorld(), inFar = jacks[1].inletWorld();
+  unit.routeHose(0, [V(4.35, -0.42, 2.75), V(4.45, -0.36, 1.95), V(4.5, -0.32, 1.5), inNear.clone().add(V(-0.15, -0.02, 0)), inNear]);
+  unit.routeHose(1, [V(3.9, -0.43, 2.55), V(2.85, -0.42, 2.25), V(2.7, -0.34, 1.6), V(2.7, -0.16, 1.15), V(2.7, 0.04, 0.75), V(2.7, -0.16, 0.2),
+    V(2.7, -0.16, -0.2), V(2.7, 0.04, -0.75), V(2.7, -0.16, -1.15), V(3.1, -0.33, -1.5), V(4.1, -0.32, -1.52), inFar.clone().add(V(-0.15, -0.02, 0)), inFar]);
+
+  // pracownik (model .glb) przy podnośniku i agregacie – praca rękami przy zaworach
+  let worker = null;
+  try {
+    worker = await createWorker();
+    worker.object.position.set(4.22, GROUND_Y + 0.01, 2.62);
+    worker.object.rotation.y = +(params.get('obrot') ?? -2.2); // przodem do zaworów agregatu
+    viewer.scene.add(worker.object);
+    worker.play(0, params.get('anim') ?? 'work');
+    worker.crouch(0, +(params.get('kucanie') ?? 0));
+    worker.pose(+(params.get('t') ?? 0.6));
+    if (params.get('props') === 'bez_postaci') worker.object.visible = false;
+  } catch (e) { console.error('[pokaz] postać', e); }
 
   viewer.setShadowArea(new THREE.Vector3(2, 0, 2), 14);
   viewer.invalidate();

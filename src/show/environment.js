@@ -1,17 +1,25 @@
 // Otoczenie trybu pokazu: światło dzienne. Atlas poza pokazem się nie zmienia –
-// enter() zapamiętuje ustawienia sceny, a exit() je przywraca.
+// enterDaylight() zapamiętuje ustawienia sceny, a zwrócona funkcja exit() je przywraca.
 //  - niebo: kopuła z gradientem (zenit → horyzont), bez tekstur,
+//  - odbicia (environment) liczone z tego nieba – szyby i metal odbijają niebo, nie pokój,
 //  - słońce cieplejsze i niżej (dłuższe cienie), światło rozproszone z nieba (HemisphereLight),
-//  - mgła w kolorze horyzontu, daleko (teren zanika w oddali).
+//  - mgła w kolorze horyzontu (teren i drzewa znikają w oddali),
+//  - na komputerze cieniowanie otoczenia SSAO (GTAO) z wygładzaniem krawędzi; na telefonie bez.
 import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const SKY = { zenith: 0x5b8fc9, horizon: 0xcfdbe4, ground: 0x8d8a7c };
+// do oświetlenia i odbić: niebo mniej nasycone (inaczej cienie są niebieskie)
+const ENV = { zenith: 0x9db3c8, horizon: 0xdfe2e2, ground: 0x9b9483 };
 const SUN = { color: 0xffe0b5, intensity: 2.4, dir: new THREE.Vector3(-5, 7.5, 9) }; // ok. 30° nad horyzontem
 
-function buildSky() {
-  const mat = new THREE.ShaderMaterial({
+function skyMaterial(c = SKY) {
+  return new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { uZenith: { value: new THREE.Color(SKY.zenith) }, uHorizon: { value: new THREE.Color(SKY.horizon) }, uGround: { value: new THREE.Color(SKY.ground) } },
+    uniforms: { uZenith: { value: new THREE.Color(c.zenith) }, uHorizon: { value: new THREE.Color(c.horizon) }, uGround: { value: new THREE.Color(c.ground) } },
     vertexShader: `
       varying vec3 vDir;
       void main() {
@@ -29,7 +37,10 @@ function buildSky() {
         #include <colorspace_fragment>
       }`,
   });
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(350, 32, 16), mat);
+}
+
+function buildSky() {
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(350, 32, 16), skyMaterial());
   sky.name = 'niebo';
   sky.renderOrder = -100;
   sky.frustumCulled = false;
@@ -37,35 +48,81 @@ function buildSky() {
   return sky;
 }
 
-export function enterDaylight(viewer) {
+// Mapa odbić z nieba (raz na wejście w pokaz): niebo + jasny „grunt” od dołu
+function skyEnvironment(renderer) {
+  const envScene = new THREE.Scene();
+  envScene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), skyMaterial(ENV)));
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const rt = pmrem.fromScene(envScene, 0.02);
+  pmrem.dispose();
+  envScene.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
+  return rt;
+}
+
+// SSAO (GTAO) przez EffectComposer: render sceny do bufora z MSAA, AO, wyjście z tone mappingiem
+function buildComposer(viewer) {
+  const r = viewer.renderer;
+  const size = r.getSize(new THREE.Vector2());
+  const target = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 4 });
+  const composer = new EffectComposer(r, target);
+  composer.setPixelRatio(r.getPixelRatio());
+  composer.setSize(size.x, size.y);
+  composer.addPass(new RenderPass(viewer.scene, viewer.camera));
+  const ao = new GTAOPass(viewer.scene, viewer.camera, size.x, size.y);
+  // delikatnie: małe zagłębienia i styki (koło–szyna, rama–ziemia), bez ciemnych obwódek
+  ao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1.0, scale: 1.0, samples: 16 });
+  ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+  ao.blendIntensity = 0.75;
+  composer.addPass(ao);
+  composer.addPass(new OutputPass());
+  return composer;
+}
+
+export function enterDaylight(viewer, { ssao = false } = {}) {
   const s = viewer.scene;
   const saved = {
-    background: s.background, fog: s.fog, envInt: s.environmentIntensity,
+    background: s.background, fog: s.fog, env: s.environment, envInt: s.environmentIntensity,
     sunColor: viewer.sun.color.clone(), sunInt: viewer.sun.intensity, sunOffset: viewer.sunOffset.clone(),
     exposure: viewer.renderer.toneMappingExposure, far: viewer.camera.far,
+    bias: viewer.sun.shadow.bias, normalBias: viewer.sun.shadow.normalBias,
     visible: [viewer.track.visible, viewer.grid.visible, viewer.ground.visible],
   };
   const sky = buildSky();
-  const hemi = new THREE.HemisphereLight(SKY.zenith, SKY.ground, 0.55);
+  const hemi = new THREE.HemisphereLight(ENV.zenith, ENV.ground, 0.35);
   s.add(sky, hemi);
+  const envRT = skyEnvironment(viewer.renderer);
+  s.environment = envRT.texture;
+  s.environmentIntensity = 0.7;
   s.background = new THREE.Color(SKY.horizon);
   s.fog = new THREE.Fog(SKY.horizon, 45, 190); // grunt znika w kolorze horyzontu
-  s.environmentIntensity = 0.55;
   viewer.fogLock = true;
   viewer.sun.color.set(SUN.color);
   viewer.sun.intensity = SUN.intensity;
   viewer.sunOffset.copy(SUN.dir);
+  // niskie słońce: bez przesunięcia wzdłuż normalnej (cienkie blachy mają normalne do środka –
+  // przesunięcie dawało plamy cienia na ścianach), za to trochę większy zwykły bias
+  viewer.sun.shadow.normalBias = 0;
+  viewer.sun.shadow.bias = -0.0006;
   viewer.renderer.toneMappingExposure = 1.0;
   viewer.camera.far = 600;
   viewer.camera.updateProjectionMatrix();
   viewer.track.visible = viewer.grid.visible = viewer.ground.visible = false;
+  if (ssao) viewer.composer = buildComposer(viewer);
   viewer.invalidate();
   return function exit() {
+    if (viewer.composer) {
+      viewer.composer.passes.forEach((p) => p.dispose?.());
+      viewer.composer.dispose();
+      viewer.composer = null;
+    }
     s.remove(sky, hemi);
     sky.geometry.dispose(); sky.material.dispose();
-    s.background = saved.background; s.fog = saved.fog; s.environmentIntensity = saved.envInt;
+    envRT.dispose();
+    s.environment = saved.env; s.environmentIntensity = saved.envInt;
+    s.background = saved.background; s.fog = saved.fog;
     viewer.fogLock = false;
     viewer.sun.color.copy(saved.sunColor); viewer.sun.intensity = saved.sunInt; viewer.sunOffset.copy(saved.sunOffset);
+    viewer.sun.shadow.bias = saved.bias; viewer.sun.shadow.normalBias = saved.normalBias;
     viewer.renderer.toneMappingExposure = saved.exposure;
     viewer.camera.far = saved.far; viewer.camera.updateProjectionMatrix();
     [viewer.track.visible, viewer.grid.visible, viewer.ground.visible] = saved.visible;
