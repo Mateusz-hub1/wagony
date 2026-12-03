@@ -9,11 +9,13 @@
 //   ?debug&open=a/b,c/d             – zdejmij / otwórz części
 //   ?debug&explode                  – rozłóż bieżący poziom
 //   ?debug&cam=x,y,z,tx,ty,tz       – ustaw kamerę (pozycja i punkt, na który patrzy)
+//   ?debug&props                   – podgląd rekwizytów pokazu (src/show/preview.js), &angle=3.5 – kąt podniesienia
 //   ?debug&mobile&lazy              – profil telefonu z leniwym budowaniem szczegółów
 import * as THREE from 'three';
 import { walk } from './dataLoader.js';
 
-export function installDebug({ root, nav, animator }, viewer, params) {
+export async function installDebug(cur, viewer, params) {
+  const { root, nav, animator } = cur;
   const find = (path) => {
     for (const n of walk(root)) if (n.path === `${root.id}/${path}` || n.path === path) return n;
     console.warn(`[debug] Brak części ${path}`);
@@ -29,6 +31,8 @@ export function installDebug({ root, nav, animator }, viewer, params) {
   }
   // Chrome bez okna rysuje mało klatek – kończymy animacje od razu, żeby zrzut pokazał stan końcowy
   settle(nav, animator, viewer);
+  // podgląd rekwizytów pokazu (src/show/preview.js), przed ustawieniem kamery z adresu
+  if (params.has('props')) await (await import('../show/preview.js')).installPreview(cur, viewer, params);
   if (params.has('cam')) {
     const [x, y, z, tx, ty, tz] = params.get('cam').split(',').map(Number);
     // po animacji kamery z flyToBox

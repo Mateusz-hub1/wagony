@@ -39,6 +39,7 @@ export class Viewer {
     this.sun.shadow.normalBias = 0.02;
     this.sun.shadow.radius = perf.shadowRadius;
     this.scene.add(this.sun, this.sun.target);
+    this.sunOffset = new THREE.Vector3(6, 14, 8); // kierunek do słońca (pokaz zmienia go na niższe słońce)
     this.setShadowArea(new THREE.Vector3(), 9);
 
     // Podłoże: tylko cienie (ShadowMaterial) – samo ma kolor tła, więc nie ma widocznej krawędzi
@@ -129,6 +130,7 @@ export class Viewer {
   // Mgła i zanikanie siatki zależnie od odległości kamery od punktu, na który patrzy:
   // blisko (maźnica) mgła zaczyna się tuż za częścią, daleko (cały wagon) – za wagonem.
   updateFog() {
+    if (this.fogLock) return; // pokaz ustawia mgłę sam (src/show/environment.js)
     const d = this.camera ? this.camera.position.distanceTo(this.controls.target) : 20;
     const fog = this.scene.fog;
     fog.near = d * 1.25 + 1;
@@ -161,10 +163,11 @@ export class Viewer {
     const r = Math.max(radius, 0.5);
     const cam = this.sun.shadow.camera;
     cam.left = -r; cam.right = r; cam.top = r; cam.bottom = -r;
-    cam.near = 0.1; cam.far = 60;
+    const far = Math.max(60, r * 4);
+    cam.near = 0.1; cam.far = far;
     cam.updateProjectionMatrix();
     this.sun.target.position.copy(center);
-    this.sun.position.copy(center).add(new THREE.Vector3(6, 14, 8).setLength(25));
+    this.sun.position.copy(center).add(this.sunOffset.clone().setLength(far / 2));
     this.invalidate();
   }
 
