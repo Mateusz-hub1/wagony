@@ -708,3 +708,29 @@ body.show-mode #callouts { display: none !important; }
 #callouts .co.hot { border-color: var(--accent); color: var(--accent-text); }
 #callouts .co.sel { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 #callouts .co-probe { visibility: hidden; pointer-events: none; }
+
+/* ---------- Lista części w karcie zespołu (src/ui/infoPanel.js → partsTable) ---------- */
+.sheet-meta .pos { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--muted); }
+.tbl.parts { table-layout: fixed; }
+.tbl.parts th, .tbl.parts td { padding-left: 5px; padding-right: 5px; }
+.tbl.parts td { vertical-align: middle; }
+.tbl.parts .c-nr { width: 32px; }
+.tbl.parts .c-id { width: 24%; }
+.tbl.parts .c-qty { width: 36px; }
+.tbl.parts .c-gcu { width: 30%; }
+.tbl.parts .nr { text-align: center; }
+.tbl.parts .nrb {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; padding: 0 3px; border: 1px solid var(--co-line); border-radius: 10px;
+  font: 600 11px/1 var(--mono); color: var(--text);
+}
+.tbl.parts .nm { line-height: 1.35; }
+.tbl.parts .nm { overflow-wrap: anywhere; }
+.tbl.parts td.idc { text-align: left; overflow: hidden; text-overflow: ellipsis; }
+.tbl.parts .qty { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.tbl.parts td.gcu { line-height: 1.9; }
+.tbl.parts .gcu .tag { font-size: 10.5px; padding: 0 3px; }
+.tbl.parts .none { color: var(--faint); }
+.tbl.parts .more { color: var(--muted); cursor: help; }
+.tbl.parts tr.hot td { background: var(--hover); }
+.tbl.parts tr.hot .nrb { border-color: var(--accent); color: var(--accent-text); }

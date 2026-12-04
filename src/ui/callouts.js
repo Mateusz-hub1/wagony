@@ -151,7 +151,8 @@ export class Callouts {
         model.t = Math.min(model.t, p.y); model.b = Math.max(model.b, p.y);
       }
       const a = proj(tmp.copy(it.anchor ?? it.local.getCenter(tmp)).applyMatrix4(m));
-      if (a) pts.push({ it, x: a.x, y: a.y });
+      // część poza kadrem (np. przy zbliżeniu) – bez numeru
+      if (a && a.x >= 0 && a.x <= w && a.y >= 0 && a.y <= h) pts.push({ it, x: a.x, y: a.y });
     }
     // widok się zmienił – po chwili bez ruchu szukamy widocznych punktów części
     if (sig !== this.lastSig) {

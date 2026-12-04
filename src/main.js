@@ -9,7 +9,7 @@ import { Animator, setOpenRotation, applyCarrier, carrierOf } from './engine/exp
 import { applyVisibility, applyHighlight } from './engine/visibility.js';
 import { Picker } from './engine/picking.js';
 import { TreeView } from './ui/tree.js';
-import { renderInfo } from './ui/infoPanel.js';
+import { renderInfo, markPartRows } from './ui/infoPanel.js';
 import { renderBreadcrumb, clearBreadcrumb } from './ui/breadcrumb.js';
 import { Toolbar } from './ui/toolbar.js';
 import { StatusBar } from './ui/statusbar.js';
@@ -382,6 +382,7 @@ function onChange(kind) {
     applyHighlight(nav);
     viewer.canvas.style.cursor = nav.hovered ? 'pointer' : '';
     callouts.updateHot();
+    markPartRows($('#info-content'), nav);
     return;
   }
   // wyjście z grupy oznakowania (np. Esc, inny poziom) kończy tryb „Oznakowanie”

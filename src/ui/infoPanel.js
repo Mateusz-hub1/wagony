@@ -8,6 +8,7 @@
 import { displayName } from '../engine/dataLoader.js';
 import { esc } from './tree.js';
 import { iconHTML } from './icons.js';
+import { partsList, positionOf, shortCodes } from '../lib/partsList.js';
 
 // Sekcje karty: klucz pola, nagłówek, sposób wyświetlania
 const FIELDS = [
@@ -34,12 +35,14 @@ export function renderInfo(el, node, nav, { onCopyLink, onDecode, onPrint } = {}
   const o = node.opis;
   // Plakietka statusu tylko przy „zweryfikowane”; przy każdym innym statusie nic się nie wyświetla.
   const status = o.status === 'zweryfikowane' ? '<span class="status ok">zweryfikowane</span>' : '';
+  // numer pozycji części na liście jej zespołu (ten sam co numer w widoku 3D)
+  const pos = node.parent ? positionOf(partsList(node.parent), node) : null;
 
   let html = `<div class="sheet-head">
     <h2>${esc(displayName(node))}</h2>
     ${o.nazwa_en ? `<div class="en">${esc(o.nazwa_en)}</div>` : ''}
     <div class="sheet-meta">
-      <span class="id" title="ID części: ${esc(node.path)}">${esc(node.id)}</span>${status}
+      ${pos ? `<span class="pos" data-tip="Numer pozycji na rysunku zespołu (przycisk „Numery”)">poz. ${pos}</span>` : ''}<span class="id" title="ID części: ${esc(node.path)}">${esc(node.id)}</span>${status}
       <span class="spacer"></span>
       <button class="btn sm" data-act="copylink" data-tip="Kopiuj link do tej części">${iconHTML('link')}Kopiuj link</button>
       ${onPrint ? `<button class="btn sm" data-act="print" data-tip="Karta części na kartce A4 (druk albo „Zapisz jako PDF”)">${iconHTML('print')}Drukuj kartę</button>` : ''}
@@ -47,6 +50,10 @@ export function renderInfo(el, node, nav, { onCopyLink, onDecode, onPrint } = {}
     ${node.typ === 'znak_evn' && onDecode ? `<div class="sheet-actions"><button class="btn sm" data-act="decode" data-tip="Otwórz dekoder z numerem tego wagonu">${iconHTML('hash')}Rozpisz ten numer</button></div>` : ''}
     ${node.parent ? `<div class="path">${esc(pathNames(node))}</div>` : ''}
   </div>`;
+
+  // lista części zespołu (jak w katalogu): nr · nazwa · ID · szt. · kody GCU – zaraz pod nagłówkiem
+  const parts = node.children.length ? partsList(node) : null;
+  if (parts) html += section('sklad', 'Lista części', partsTable(parts, { interactive: true }), parts.length);
 
   for (const [key, label, kind] of FIELDS) {
     if (isEmpty(o[key])) continue;
@@ -59,11 +66,7 @@ export function renderInfo(el, node, nav, { onCopyLink, onDecode, onPrint } = {}
     html += section(key, label, body, count);
   }
 
-  if (node.children.length) {
-    const rows = node.children.map((c, i) =>
-      `<tr class="link" data-i="${i}"><td>${esc(displayName(c))}</td><td class="idc">${esc(c.id)}</td></tr>`).join('');
-    html += section('sklad', 'Składa się z', `<table class="tbl"><tbody>${rows}</tbody></table>`, node.children.length);
-  }
+
   if (node.zdejmowalny) {
     html += section('uwaga', 'Uwaga', node.object?.userData.opens
       ? '<p>Tę część można otworzyć przyciskiem „Otwórz” (X).</p>'
@@ -73,9 +76,15 @@ export function renderInfo(el, node, nav, { onCopyLink, onDecode, onPrint } = {}
   if (!isEmpty(o.zrodla)) html += section('zrodla', 'Źródła', `<div class="src-list">${list(o.zrodla)}</div>`, o.zrodla.length);
 
   el.innerHTML = html;
+  el._parts = parts; // do podświetlania wierszy przy najechaniu w 3D (markPartRows)
   el.querySelectorAll('tr.link').forEach((tr) => {
-    tr.addEventListener('click', () => nav.select(node.children[+tr.dataset.i]));
+    const g = parts[+tr.dataset.nr - 1];
+    tr.addEventListener('click', () => nav.select(g.nodes[0]));
+    tr.addEventListener('dblclick', () => nav.enter(g.nodes[0]));
+    tr.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') nav.hoverGroup(g.nodes); });
+    tr.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') nav.hoverGroup(null); });
   });
+  markPartRows(el, nav);
   el.querySelectorAll('details.sec').forEach((d) => {
     d.addEventListener('toggle', () => {
       if (d.open) closed.delete(d.dataset.k); else closed.add(d.dataset.k);
@@ -85,6 +94,38 @@ export function renderInfo(el, node, nav, { onCopyLink, onDecode, onPrint } = {}
   el.querySelector('[data-act="copylink"]')?.addEventListener('click', () => onCopyLink?.(node));
   el.querySelector('[data-act="decode"]')?.addEventListener('click', () => onDecode?.(node));
   el.querySelector('[data-act="print"]')?.addEventListener('click', () => onPrint?.(node));
+}
+
+// Tabela listy części (panel opisu i karta do druku – te same kolumny i numery)
+// interactive – wiersze klikalne (panel); na wydruku zwykła tabela
+export function partsTable(list, { interactive = false } = {}) {
+  const rows = list.map((g) => {
+    const name = g.szt === 1 ? displayName(g.nodes[0]) : g.nazwa;
+    const ids = g.ids.length > 1 ? `${esc(g.ids[0])}<span class="more" title="${esc(g.ids.join(', '))}">…</span>` : esc(g.ids[0]);
+    const k = shortCodes(g.kody, 4);
+    const codes = g.kody.length
+      ? `${k.text.split(', ').map((c) => `<span class="tag">${esc(c)}</span>`).join(' ')}${k.more ? ` <span class="more" title="${esc(g.kody.join(', '))}">+${k.more}</span>` : ''}`
+      : '<span class="none">–</span>';
+    return `<tr${interactive ? ' class="link"' : ''} data-nr="${g.nr}">
+      <td class="nr"><span class="nrb">${g.nr}</span></td>
+      <td class="nm">${esc(name)}</td>
+      <td class="idc"${g.ids.length > 1 ? ` title="${esc(g.ids.join(', '))}"` : ''}>${ids}</td>
+      <td class="qty">${g.szt}</td>
+      <td class="gcu"${g.kody.length ? ` title="${esc(g.kody.join(', '))}"` : ''}>${codes}</td></tr>`;
+  }).join('');
+  return `<table class="tbl parts"><colgroup><col class="c-nr"><col class="c-nm"><col class="c-id"><col class="c-qty"><col class="c-gcu"></colgroup><thead><tr><th class="nr">Nr</th><th>Nazwa</th><th class="idc">ID</th><th class="qty">Szt.</th><th class="gcu" title="Kody usterek GCU Zał. 9 z opisu części">Kody GCU</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// Podświetlenie wierszy listy części według części pod kursorem / zaznaczonej w 3D (bez przebudowy panelu)
+export function markPartRows(el, nav) {
+  const list = el._parts;
+  if (!list) return;
+  const hot = new Set(nav.hoverNodes ?? (nav.hovered ? [nav.hovered] : []));
+  el.querySelectorAll('tr[data-nr]').forEach((tr) => {
+    const g = list[+tr.dataset.nr - 1];
+    if (!g) return;
+    tr.classList.toggle('hot', g.nodes.some((n) => hot.has(n)));
+  });
 }
 
 // Treść karty do druku: te same sekcje co w panelu, ale zawsze rozwinięte (<section> zamiast <details>)
