@@ -28,6 +28,9 @@
 //      (STEP_IDS w module) ma podpis; bez nazw firm i marek w tekstach pokazu
 //  13. wyszukiwanie numerów (src/lib/gcu.js): rozpoznawanie źródła (GCU Zał. 9 / Zał. 10 / TSI / EN),
 //      „4.2” w trybie domyślnym nie zwraca punktów TSI ani Zał. 10, kody 1.8.3 i 6.1.1.5 są w danych
+//  15. lista części poziomu (src/lib/partsList.js – numery w 3D, tabela, karta do druku): powtarzające się
+//      części jako jedna pozycja z liczbą sztuk (2 koła w zestawie), numery 1..n bez luk w każdym zespole,
+//      w kolumnie kodów tylko kody usterek GCU Zał. 9
 import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, relative, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -361,6 +364,36 @@ function checkMarkings(w, root, walkFn) {
     for (const n of signs) if (!n.param?.z_ziemi) err(`[${w.id}] ${n.path}: hamulec obsługiwany z ziemi – znak musi mieć "z_ziemi": true`);
   } else if (hb) {
     for (const n of signs) if (n.param?.z_ziemi) err(`[${w.id}] ${n.path}: "z_ziemi": true, a hamulec ręczny jest na ścianie czołowej (typ hamulec_reczny)`);
+  }
+}
+
+// ---------- 15. lista części poziomu (src/lib/partsList.js) ----------
+{
+  const pl = await import(pathToFileURL(join(ROOT, 'src/lib/partsList.js')).href);
+  const expect = (cond, msg) => { if (!cond) err(`[lista części] ${msg}`); };
+  const w = wagons.find((x) => x.id === 'eaos');
+  if (w) {
+    const root = await loadWagonData(w.plik);
+    const byPath = new Map([...walk(root)].map((n) => [n.path, n]));
+    const zestaw = byPath.get('eaos/wozek_1/zestaw_1');
+    const lz = zestaw ? pl.partsList(zestaw) : [];
+    const kola = lz.find((g) => g.typ === 'kolo');
+    expect(kola?.szt === 2 && kola.ids.join() === 'kolo_1,kolo_2', 'zestaw kołowy: 2 koła powinny być jedną pozycją z liczbą sztuk 2');
+    expect(lz.length === 3, `zestaw kołowy: oczekiwane 3 pozycje (oś, koło, maźnica), jest ${lz.length}`);
+    const lw = pl.partsList(byPath.get('eaos/wozek_1'));
+    expect(lw.find((g) => g.typ === 'usprezynowanie')?.szt === 4, 'wózek Y25: 4 usprężynowania jako jedna pozycja');
+    // numery 1..n bez luk i każde dziecko dokładnie raz – we wszystkich zespołach wagonu
+    for (const n of walk(root)) {
+      if (!n.children.length) continue;
+      const l = pl.partsList(n);
+      expect(l.every((g, i) => g.nr === i + 1), `${n.path}: numery pozycji z lukami`);
+      expect(l.reduce((s, g) => s + g.szt, 0) === n.children.length, `${n.path}: suma sztuk różna od liczby części`);
+    }
+    // kody: tylko Zał. 9 (zdanie z Zał. 10 i TSI nie może dać kodu)
+    const fake = { opis: { przepisy: 'GCU Zał. 10 pkt 4.2; TSI WAG pkt 4.2.3', typowe_uszkodzenia: ['gorąca maźnica (1.8.3)', 'pęknięcie (1.10.1)', 'luz (1.8.10)'] } };
+    expect(pl.gcuCodes(fake).join() === '1.8.3,1.8.10,1.10.1', `kody GCU: oczekiwane 1.8.3,1.8.10,1.10.1, jest ${pl.gcuCodes(fake).join()}`);
+    const maz = byPath.get('eaos/wozek_1/zestaw_1/maznica_1');
+    expect(maz && pl.gcuCodes(maz).length > 0, 'maźnica: brak kodów usterek GCU Zał. 9 w kolumnie kodów');
   }
 }
 
