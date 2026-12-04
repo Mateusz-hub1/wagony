@@ -19,7 +19,9 @@ import { partsList } from '../lib/partsList.js';
 const SVG = 'http://www.w3.org/2000/svg';
 const KEY = 'atlas.callouts';
 const SETTLE_MS = 160;   // po tylu ms bez ruchu szukamy widocznych punktów części
-const MAX_SAMPLES = 8;   // punktów próbnych na część (środek + wierzchołki)
+const MAX_SAMPLES = 7;   // punktów próbnych na część (środek + wierzchołki)
+const SLICE_MS = 6;      // najdłuższa porcja liczenia promieni naraz
+const MAX_TRIES = 4;     // tyle punktów próbnych sprawdzamy, zanim uznamy część za zasłoniętą
 
 // Czy część jest teraz widoczna (nieukryta, niezdjęta, w izolacji)
 export function partVisible(node, nav) {
@@ -58,6 +60,9 @@ export class Callouts {
     this.lastSig = '';     // stan widoku przy ostatnim szukaniu punktów
     this.ray = new THREE.Raycaster();
     viewer.afterRender.push(() => this.update());
+    // zmiana wysokości karty opisu (telefon) albo panelu zmienia wolne miejsce na numery – ułożenie od nowa
+    const sheet = document.getElementById('info-panel');
+    if (sheet && window.ResizeObserver) new ResizeObserver(() => { if (this.active) viewer.invalidate(); }).observe(sheet);
   }
 
   // Nowy wagon (albo null przy zamknięciu)
@@ -135,6 +140,9 @@ export class Callouts {
 
     // punkty zaczepienia na ekranie i obrys zespołu
     const proj = projector(cam, w, h);
+    const insets = this.insets(size);
+    // widoczny obszar: bez dołu zasłoniętego kartą opisu (telefon) i bez prawego brzegu pod kartą (telefon poziomo)
+    const visW = w - (insets.right > 8 ? insets.right : 0), visH = h - (insets.bottom > 8 ? insets.bottom : 0);
     const model = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity };
     const tmp = new THREE.Vector3();
     let sig = `${cam.matrixWorld.elements.map((x) => x.toFixed(3)).join()}|${w}x${h}`;
@@ -152,10 +160,11 @@ export class Callouts {
       }
       const a = proj(tmp.copy(it.anchor ?? it.local.getCenter(tmp)).applyMatrix4(m));
       // część poza kadrem (np. przy zbliżeniu) – bez numeru
-      if (a && a.x >= 0 && a.x <= w && a.y >= 0 && a.y <= h) pts.push({ it, x: a.x, y: a.y });
+      if (a && a.x >= 0 && a.x <= visW && a.y >= 0 && a.y <= visH) pts.push({ it, x: a.x, y: a.y });
     }
     // widok się zmienił – po chwili bez ruchu szukamy widocznych punktów części
     if (sig !== this.lastSig) {
+      this.job = null; // widok się rusza – przerwane liczenie zacznie się od nowa po zatrzymaniu
       clearTimeout(this.settleTimer);
       this.settleTimer = setTimeout(() => this.settle(sig), SETTLE_MS);
     }
@@ -175,7 +184,6 @@ export class Callouts {
       item.ax = item.pts.reduce((s, p) => s + p.x, 0) / item.pts.length;
       item.ay = item.pts.reduce((s, p) => s + p.y, 0) / item.pts.length;
     }
-    const insets = this.insets(size);
     const pos = layoutLabels([...items.values()], model, { w, h }, { size, ...insets });
 
     // etykiety (przyciski) – tworzone raz na klucz, potem tylko przesuwane
@@ -233,44 +241,62 @@ export class Callouts {
     b.textContent = String(nr);
     const g = () => this.list[nr - 1];
     b.setAttribute('aria-label', `Pozycja ${nr}: ${g()?.nazwa ?? ''}`);
-    b.addEventListener('pointerenter', () => this.nav?.hoverGroup(g()?.nodes ?? null));
-    b.addEventListener('pointerleave', () => this.nav?.hoverGroup(null));
+    // palec nie „najeżdża” – na telefonie tylko dotknięcie (zaznaczenie)
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') this.nav?.hoverGroup(g()?.nodes ?? null); });
+    b.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') this.nav?.hoverGroup(null); });
     b.addEventListener('click', () => { const n = g()?.nodes[0]; if (n) this.nav.select(n); });
     b.addEventListener('dblclick', () => { const n = g()?.nodes[0]; if (n) this.onDoubleClick?.(n); });
     this.layer.appendChild(b);
     return b;
   }
 
-  // Widok stoi: dla każdej sztuki pierwszy punkt próbny widoczny z kamery
+  // Widok stoi: dla każdej sztuki pierwszy punkt próbny widoczny z kamery.
+  // Promienie są liczone porcjami (najwyżej SLICE_MS na raz, potem przerwa na klatkę), żeby przy dużym
+  // poziomie (np. oznakowanie na całym wagonie) obraz się nie zacinał. Ruch kamery przerywa liczenie.
   settle(sig) {
     if (!this.active || sig === this.lastSig) return;
     this.lastSig = sig;
+    const job = { sig, i: 0, k: 0, changed: false };
+    this.job = job;
     const cam = this.viewer.camera;
     const camPos = cam.getWorldPosition(new THREE.Vector3());
     const dir = new THREE.Vector3(), wp = new THREE.Vector3();
-    let changed = false;
-    for (const it of this.inst) {
-      if (!it.samples.length) { const fresh = makeInstance(it.node, it.g); Object.assign(it, fresh); }
-      if (!it.samples.length) continue;
-      const m = it.node.object.matrixWorld;
-      const inv = new THREE.Matrix4().copy(m).invert();
-      let found = null;
-      for (const s of it.samples) {
-        wp.copy(s).applyMatrix4(m);
-        const dist = dir.subVectors(wp, camPos).length();
-        this.ray.set(camPos, dir.normalize());
-        this.ray.far = dist + 0.05;
-        const hit = this.ray.intersectObjects(pickables, false)[0];
-        if (hit && isInsideNode(hit.object.userData.owner, it.node)) { found = hit.point.clone().applyMatrix4(inv); break; }
-        if (!hit) { found = s.clone(); break; } // nic po drodze (wierzchołek na krawędzi)
+    const step = () => {
+      if (this.job !== job || !this.active) return;
+      const t0 = performance.now();
+      // jeden promień na krok pętli: job.i – sztuka, job.k – numer punktu próbnego
+      while (job.i < this.inst.length && performance.now() - t0 < SLICE_MS) {
+        const it = this.inst[job.i];
+        if (job.k === 0 && !it.samples.length) Object.assign(it, makeInstance(it.node, it.g));
+        const tries = Math.min(it.samples.length, MAX_TRIES);
+        let found = null;
+        if (job.k < tries) {
+          const m = it.node.object.matrixWorld;
+          const s = it.samples[job.k++];
+          wp.copy(s).applyMatrix4(m);
+          const dist = dir.subVectors(wp, camPos).length();
+          this.ray.set(camPos, dir.normalize());
+          this.ray.far = dist + 0.05;
+          const hit = this.ray.intersectObjects(pickables, false)[0];
+          if (hit && isInsideNode(hit.object.userData.owner, it.node)) found = hit.point.clone().applyMatrix4(new THREE.Matrix4().copy(m).invert());
+          else if (!hit) found = s.clone(); // nic po drodze (wierzchołek na krawędzi)
+          if (!found && job.k < tries) continue; // następny punkt próbny tej sztuki
+        }
+        // koniec sztuki: znaleziony punkt albo wszystkie próby zasłonięte
+        if (it.samples.length) {
+          const hidden = !found;
+          const anchor = found ?? it.samples[0];
+          if (hidden !== it.hidden || !it.anchor || !anchor.equals(it.anchor)) job.changed = true;
+          it.hidden = hidden;
+          it.anchor = anchor;
+        }
+        job.i++; job.k = 0;
       }
-      const hidden = !found;
-      const anchor = found ?? it.samples[0];
-      if (hidden !== it.hidden || !it.anchor || !anchor.equals(it.anchor)) changed = true;
-      it.hidden = hidden;
-      it.anchor = anchor;
-    }
-    if (changed) this.viewer.invalidate();
+      if (job.i < this.inst.length) { setTimeout(step, 0); return; }
+      this.job = null;
+      if (job.changed) this.viewer.invalidate();
+    };
+    step();
   }
 }
 

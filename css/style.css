@@ -734,3 +734,16 @@ body.show-mode #callouts { display: none !important; }
 .tbl.parts .more { color: var(--muted); cursor: help; }
 .tbl.parts tr.hot td { background: var(--hover); }
 .tbl.parts tr.hot .nrb { border-color: var(--accent); color: var(--accent-text); }
+
+/* telefon: numery większe (wygodne dotknięcie), tabela listy części węższa */
+@media (max-width: 760px), (max-height: 520px) {
+  #callouts { --co-size: 28px; }
+  #callouts .co { font-size: 14px; }
+  .tbl.parts { font-size: 13px; }
+  .tbl.parts .c-nr { width: 30px; }
+  .tbl.parts .c-id { width: 22%; }
+  .tbl.parts .c-qty { width: 30px; }
+  .tbl.parts .c-gcu { width: 30%; }
+  .tbl.parts td.idc { font-size: 11px; }
+  .tbl.parts tr.link td { padding-top: 8px; padding-bottom: 8px; }
+}

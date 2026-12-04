@@ -21,7 +21,7 @@ export async function installDebug(cur, viewer, params) {
     console.warn(`[debug] Brak części ${path}`);
     return null;
   };
-  window.atlas = { root, nav, viewer, find, overlaps: (o) => overlaps(root, o) };
+  window.atlas = { root, nav, viewer, find, overlaps: (o) => overlaps(root, o), callouts: cur.callouts };
 
   if (params.has('focus')) { const n = find(params.get('focus')); if (n) nav.enter(n) || nav.select(n); }
   if (params.has('explode')) nav.explodeCurrent();

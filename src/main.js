@@ -337,6 +337,7 @@ async function openWagon(w) {
     // przycisk pokazu tylko przy wagonach, które mają pokaz (data/wagons.json → pokazy)
     $('#btn-show').hidden = !w.pokazy?.length;
     current = { wagon: w, root, nav, animator, tree, toolbar, status, model, builders: mod.builders, flyAfterBuild: null };
+    current.callouts = callouts; // numery pozycji (też do sprawdzania w ?debug: atlas.callouts)
     search.setRoot(root);
     markings.setRoot(root);
     nav.highlightSet = null;
