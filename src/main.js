@@ -23,7 +23,8 @@ import { MarkingsPanel } from './ui/markings.js';
 import { EvnDecoder } from './ui/evnDecoder.js';
 import { MARKING_TYPES } from './components/oznakowanie/index.js';
 import { printCard, fillPrintCard } from './ui/printCard.js';
-import { Callouts } from './ui/callouts.js';
+import { Callouts, drawCallouts } from './ui/callouts.js';
+import { partsList } from './lib/partsList.js';
 
 const $ = (s) => document.querySelector(s);
 let viewer = null;   // scena 3D (tworzona raz)
@@ -281,11 +282,21 @@ function printOpts(node) {
   let part = node;
   let box = targetBox(part);
   if (box.isEmpty()) { part = current.nav.focus; box = targetBox(part); } // część jeszcze niezbudowana (telefon) – bieżący poziom
-  const only = part === current.root ? null : new Set([...walk(part)].flatMap((n) => (skip(n) ? [] : n.meshes ?? [])));
+  const meshes = [...walk(part)].flatMap((n) => (skip(n) ? [] : n.meshes ?? []));
+  const only = part === current.root ? null : new Set(meshes);
+  // karta zespołu (część z dziećmi): większy rysunek z numerami pozycji i lista części pod nim
+  const parts = part === node && node.children.length ? partsList(node) : null;
+  const overlay = parts && callouts.enabled
+    ? (ctx, cam, w, h) => drawCallouts(ctx, cam, w, h, { nav: current.nav, list: parts, meshes, px: 10 })
+    : null;
   return {
     seria: current.wagon.seria,
     link: `${location.origin}${location.pathname}${hashFor(node)}`,
-    image: viewer.snapshot(box, { only, width: 1860, height: 580 }), // proporcje ramki na karcie (186 × 58 mm)
+    parts,
+    // proporcje ramki na karcie: 186 × 58 mm, karta zespołu 186 × 115 mm (10 px na mm)
+    image: parts
+      ? viewer.snapshot(box, { only, width: 1860, height: 1150, margin: 1.3, overlay })
+      : viewer.snapshot(box, { only, width: 1860, height: 580 }),
   };
 }
 // Ctrl+P w przeglądarce 3D drukuje kartę bieżącej części (przycisk wypełnia kartę sam, wcześniej)

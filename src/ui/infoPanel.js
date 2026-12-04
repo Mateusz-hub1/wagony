@@ -97,11 +97,11 @@ export function renderInfo(el, node, nav, { onCopyLink, onDecode, onPrint } = {}
 }
 
 // Tabela listy części (panel opisu i karta do druku – te same kolumny i numery)
-// interactive – wiersze klikalne (panel); na wydruku zwykła tabela
-export function partsTable(list, { interactive = false } = {}) {
+// interactive – wiersze klikalne (panel); na wydruku zwykła tabela z pełną listą ID (print)
+export function partsTable(list, { interactive = false, print = false } = {}) {
   const rows = list.map((g) => {
     const name = g.szt === 1 ? displayName(g.nodes[0]) : g.nazwa;
-    const ids = g.ids.length > 1 ? `${esc(g.ids[0])}<span class="more" title="${esc(g.ids.join(', '))}">…</span>` : esc(g.ids[0]);
+    const ids = print ? esc(g.ids.join(', ')) : g.ids.length > 1 ? `${esc(g.ids[0])}<span class="more" title="${esc(g.ids.join(', '))}">…</span>` : esc(g.ids[0]);
     const k = shortCodes(g.kody, 4);
     const codes = g.kody.length
       ? `${k.text.split(', ').map((c) => `<span class="tag">${esc(c)}</span>`).join(' ')}${k.more ? ` <span class="more" title="${esc(g.kody.join(', '))}">+${k.more}</span>` : ''}`
@@ -109,7 +109,7 @@ export function partsTable(list, { interactive = false } = {}) {
     return `<tr${interactive ? ' class="link"' : ''} data-nr="${g.nr}">
       <td class="nr"><span class="nrb">${g.nr}</span></td>
       <td class="nm">${esc(name)}</td>
-      <td class="idc"${g.ids.length > 1 ? ` title="${esc(g.ids.join(', '))}"` : ''}>${ids}</td>
+      <td class="idc"${g.ids.length > 1 && !print ? ` title="${esc(g.ids.join(', '))}"` : ''}>${ids}</td>
       <td class="qty">${g.szt}</td>
       <td class="gcu"${g.kody.length ? ` title="${esc(g.kody.join(', '))}"` : ''}>${codes}</td></tr>`;
   }).join('');

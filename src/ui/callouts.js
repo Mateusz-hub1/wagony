@@ -170,20 +170,7 @@ export class Callouts {
     }
     if (!pts.length || model.l === Infinity) { this.clear(); this.layer.classList.add('on'); return; }
 
-    // jedna etykieta na pozycję i stronę (np. koło 1 z lewej, koło 2 z prawej – dwa numery „2”)
-    const cx = (model.l + model.r) / 2;
-    const items = new Map();
-    for (const p of pts) {
-      const side = p.x < cx ? 'L' : 'R';
-      const key = `${p.it.g.nr}|${side}`;
-      let item = items.get(key);
-      if (!item) { item = { key, nr: p.it.g.nr, side, ax: 0, ay: 0, pts: [] }; items.set(key, item); }
-      item.pts.push(p);
-    }
-    for (const item of items.values()) {
-      item.ax = item.pts.reduce((s, p) => s + p.x, 0) / item.pts.length;
-      item.ay = item.pts.reduce((s, p) => s + p.y, 0) / item.pts.length;
-    }
+    const items = groupItems(pts, model);
     const pos = layoutLabels([...items.values()], model, { w, h }, { size, ...insets });
 
     // etykiety (przyciski) – tworzone raz na klucz, potem tylko przesuwane
@@ -301,6 +288,106 @@ export class Callouts {
 }
 
 // ---------- Pomocnicze ----------
+
+// Jedna etykieta na pozycję i stronę (np. koło 1 z lewej, koło 2 z prawej – dwa numery „2”)
+// pts: [{ it, x, y }] – punkty zaczepienia na ekranie; wynik: Map klucz → { key, nr, side, ax, ay, pts }
+function groupItems(pts, model) {
+  const cx = (model.l + model.r) / 2;
+  const items = new Map();
+  for (const p of pts) {
+    const side = p.x < cx ? 'L' : 'R';
+    const key = `${p.it.g.nr}|${side}`;
+    let item = items.get(key);
+    if (!item) { item = { key, nr: p.it.g.nr, side, ax: 0, ay: 0, pts: [] }; items.set(key, item); }
+    item.pts.push(p);
+  }
+  for (const item of items.values()) {
+    item.ax = item.pts.reduce((s, p) => s + p.x, 0) / item.pts.length;
+    item.ay = item.pts.reduce((s, p) => s + p.y, 0) / item.pts.length;
+  }
+  return items;
+}
+
+// ---------- Numery na zrzucie do druku (karta zespołu, src/ui/printCard.js) ----------
+// Rysuje numery i linie odnośników czarno na białym na kanwie 2D zrzutu (Viewer.snapshot → overlay).
+// cam – kamera zrzutu, w × h – rozmiar obrazu w pikselach, list – partsList zespołu,
+// meshes – siatki widoczne na zrzucie (do sprawdzania, czy punkt części nie jest zasłonięty),
+// px – pikseli na milimetr wydruku (rozmiar numerów i grubość linii w mm).
+export function drawCallouts(ctx, cam, w, h, { nav, list, meshes, px = 10 }) {
+  const proj = projector(cam, w, h);
+  const camPos = cam.getWorldPosition(new THREE.Vector3());
+  const ray = new THREE.Raycaster();
+  const dir = new THREE.Vector3(), wp = new THREE.Vector3(), tmp = new THREE.Vector3();
+  const model = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity };
+  const pts = [];
+  for (const g of list) {
+    for (const node of g.nodes) {
+      if (!partVisible(node, nav)) continue;
+      const it = makeInstance(node, g);
+      if (it.local.isEmpty()) continue;
+      const m = node.object.matrixWorld;
+      for (let i = 0; i < 8; i++) {
+        tmp.set(i & 1 ? it.local.max.x : it.local.min.x, i & 2 ? it.local.max.y : it.local.min.y, i & 4 ? it.local.max.z : it.local.min.z).applyMatrix4(m);
+        const p = proj(tmp);
+        if (!p) continue;
+        model.l = Math.min(model.l, p.x); model.r = Math.max(model.r, p.x);
+        model.t = Math.min(model.t, p.y); model.b = Math.max(model.b, p.y);
+      }
+      // pierwszy punkt próbny widoczny z kamery zrzutu
+      let found = null;
+      for (const s of it.samples.slice(0, MAX_TRIES)) {
+        wp.copy(s).applyMatrix4(m);
+        const dist = dir.subVectors(wp, camPos).length();
+        ray.set(camPos, dir.normalize());
+        ray.far = dist + 0.05;
+        const hit = ray.intersectObjects(meshes, false)[0];
+        if (hit && isInsideNode(hit.object.userData.owner, node)) { found = hit.point; break; }
+        if (!hit) { found = wp.clone(); break; }
+      }
+      it.hidden = !found;
+      const a = proj(found ?? wp.copy(it.samples[0]).applyMatrix4(m));
+      if (a && a.x >= 0 && a.x <= w && a.y >= 0 && a.y <= h) pts.push({ it, x: a.x, y: a.y });
+    }
+  }
+  if (!pts.length) return;
+  const size = 6 * px; // średnica numeru 6 mm
+  const pad = 2 * px;
+  const items = groupItems(pts, model);
+  const pos = layoutLabels([...items.values()], model, { w, h }, { size, gap: 4 * px, left: pad, right: pad, top: pad, bottom: pad });
+  ctx.save();
+  ctx.strokeStyle = '#000';
+  ctx.fillStyle = '#000';
+  ctx.lineWidth = Math.max(1, 0.25 * px);
+  for (const item of items.values()) {
+    const at = pos.get(item.key);
+    if (!at) continue;
+    for (const p of item.pts) {
+      const dx = p.x - at.x, dy = p.y - at.y, d = Math.hypot(dx, dy);
+      ctx.setLineDash(p.it.hidden ? [0.8 * px, 0.6 * px] : []);
+      if (d > size / 2) {
+        ctx.beginPath();
+        ctx.moveTo(at.x + (dx / d) * (size / 2), at.y + (dy / d) * (size / 2));
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 0.45 * px, 0, Math.PI * 2);
+      if (p.it.hidden) { ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); ctx.fillStyle = '#000'; } else ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(at.x, at.y, size / 2, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#000';
+    ctx.font = `700 ${Math.round(3.6 * px)}px ui-monospace, Menlo, Consolas, monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(item.nr), at.x, at.y + 0.2 * px);
+  }
+  ctx.restore();
+}
 
 function isInsideNode(owner, node) {
   for (let n = owner; n; n = n.parent) if (n === node) return true;

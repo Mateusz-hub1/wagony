@@ -7,7 +7,7 @@
 // Tekst z JSON tylko przez esc() / tech() (patrz infoPanel.js).
 import { displayName } from '../engine/dataLoader.js';
 import { esc } from './tree.js';
-import { printSections, pathNames } from './infoPanel.js';
+import { printSections, pathNames, partsTable } from './infoPanel.js';
 import { versionInfo, versionNow } from './about.js';
 
 const box = () => document.getElementById('print-card');
@@ -15,13 +15,18 @@ let savedTitle = null;
 
 // Wypełnia kartę (bez czekania – nadaje się też do zdarzenia beforeprint)
 // seria – nazwa serii wagonu, link – adres części, image – zrzut 3D (data URL) albo null
-export function fillPrintCard(node, { seria, link, image }) {
+// parts – lista części zespołu (src/lib/partsList.js): karta zespołu jak strona katalogu części –
+// rysunek z numerami pozycji, pod nim tabela „Lista części”, dalej opis
+export function fillPrintCard(node, { seria, link, image, parts = null }) {
   const o = node.opis;
   const v = versionNow();
-  const rows = printSections(node).map((s) => `<tr><td><section class="pc-sec pc-${s.key}"><h2>${esc(s.label)}</h2>${s.html}</section></td></tr>`).join('');
+  const list = parts?.length
+    ? `<tr><td><section class="pc-sec pc-parts"><h2>Lista części</h2>${partsTable(parts, { print: true })}</section></td></tr>`
+    : '';
+  const rows = list + printSections(node).map((s) => `<tr><td><section class="pc-sec pc-${s.key}"><h2>${esc(s.label)}</h2>${s.html}</section></td></tr>`).join('');
   box().innerHTML = `<table class="pc">
     <thead><tr><td><div class="pc-head">
-      <div class="pc-kicker">Atlas budowy wagonów towarowych · karta części · ${esc(seria)}</div>
+      <div class="pc-kicker">Atlas budowy wagonów towarowych · ${parts?.length ? 'karta zespołu' : 'karta części'} · ${esc(seria)}</div>
       <h1>${esc(displayName(node))}</h1>
       ${o.nazwa_en ? `<div class="pc-en">${esc(o.nazwa_en)}</div>` : ''}
     </div></td></tr></thead>
@@ -34,7 +39,7 @@ export function fillPrintCard(node, { seria, link, image }) {
         <div><span class="pc-k">ID części</span><span class="pc-id">${esc(node.id)}</span>${o.status === 'zweryfikowane' ? '<span class="pc-status">zweryfikowane</span>' : ''}</div>
         <div><span class="pc-k">Ścieżka</span>${esc(pathNames(node))}</div>
       </div>
-      ${image ? `<figure class="pc-img"><img src="${esc(image)}" alt="Widok 3D: ${esc(displayName(node))}"></figure>` : ''}</td></tr>
+      ${image ? `<figure class="pc-img${parts?.length ? ' pc-img-asm' : ''}"><img src="${esc(image)}" alt="Widok 3D: ${esc(displayName(node))}"></figure>` : ''}</td></tr>
       ${rows}
     </tbody>
   </table>`;

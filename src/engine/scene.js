@@ -202,7 +202,9 @@ export class Viewer {
   // na białym tle, w zadanym rozmiarze, bez kostki orientacji. Rysowanie i odczyt w jednym kroku,
   // więc nie trzeba preserveDrawingBuffer; potem wszystko wraca do stanu sprzed zrzutu.
   // only – zbiór siatek do pokazania (sama część, bez zasłaniającego ją pudła, toru i podłoża); null = cała scena
-  snapshot(box, { width = 1600, height = 1000, only = null } = {}) {
+  // margin – zapas wokół części (1.08 = 8 %; karta zespołu – więcej, na numery po bokach)
+  // overlay(ctx, cam, width, height) – rysowanie na gotowym obrazie (numery pozycji na karcie zespołu)
+  snapshot(box, { width = 1600, height = 1000, only = null, margin = 1.08, overlay = null } = {}) {
     if (box.isEmpty()) return null;
     const r = this.renderer;
     const size = r.getSize(new THREE.Vector2()), pr = r.getPixelRatio();
@@ -219,7 +221,7 @@ export class Viewer {
     const inv = cam.matrixWorldInverse;
     const center = sphere.center.clone().applyMatrix4(inv);
     // każdy narożnik musi się zmieścić: odległość ≥ |x| / tan(pół kąta) + przesunięcie narożnika ku kamerze
-    const tanV = Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) / 1.08; // 8 % marginesu
+    const tanV = Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) / margin;
     const tanH = tanV * cam.aspect;
     let dist = 0;
     for (let i = 0; i < 8; i++) {
@@ -249,7 +251,15 @@ export class Viewer {
       r.setPixelRatio(1);
       r.setSize(width, height, false);
       r.render(this.scene, cam);
-      url = r.domElement.toDataURL('image/png');
+      if (overlay) {
+        // obraz sceny na zwykłą kanwę 2D (w tym samym kroku co rysowanie) i nakładka na nim
+        const c2 = document.createElement('canvas');
+        c2.width = width; c2.height = height;
+        const ctx = c2.getContext('2d');
+        ctx.drawImage(r.domElement, 0, 0, width, height);
+        overlay(ctx, cam, width, height);
+        url = c2.toDataURL('image/png');
+      } else url = r.domElement.toDataURL('image/png');
     } finally {
       for (const o of hidden) o.visible = true;
       r.setPixelRatio(pr);
