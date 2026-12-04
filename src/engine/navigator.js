@@ -10,6 +10,7 @@ export class Navigator extends EventTarget {
     this.selected = null;   // zaznaczona część
     this.hovered = null;    // część pod kursorem
     this.isolated = null;   // „pokaż tylko tę”
+    this.hoverNodes = null; // sztuki pozycji z listy części pod kursorem (np. oba koła)
   }
 
   emit(kind) { this.dispatchEvent(new CustomEvent('change', { detail: { kind } })); }
@@ -80,8 +81,17 @@ export class Navigator extends EventTarget {
   }
 
   hover(node) {
-    if (node === this.hovered) return;
+    if (node === this.hovered && !this.hoverNodes) return;
     this.hovered = node;
+    this.hoverNodes = null;
+    this.emit('hover');
+  }
+
+  // Najechanie na pozycję listy części (wiersz tabeli, numer w 3D): podświetlenie wszystkich sztuk naraz
+  hoverGroup(nodes) {
+    if (!nodes && !this.hoverNodes) return;
+    this.hoverNodes = nodes?.length ? nodes : null;
+    this.hovered = null;
     this.emit('hover');
   }
 

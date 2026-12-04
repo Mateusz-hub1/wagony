@@ -94,6 +94,8 @@ export function applyHighlight(nav) {
   for (const n of nav.highlightSet ?? []) paint(n, SELECT, 0.16);
   paint(nav.selected, SELECT, 0.35);
   if (nav.hovered && nav.hovered !== nav.selected) paint(nav.hovered, HOVER, 0.22);
+  // pozycja listy części (wiersz tabeli / numer): wszystkie sztuki
+  for (const n of nav.hoverNodes ?? []) if (n !== nav.selected) paint(n, HOVER, 0.22);
 }
 
 function paint(node, color, intensity) {

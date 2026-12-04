@@ -15,7 +15,7 @@ export class Toolbar {
     this.back?.addEventListener('click', () => actions.up(), { signal });
     // Skróty klawiszowe (gdy nie piszemy w polu tekstowym): Esc = poziom wyżej,
     // litery jak w dymkach przycisków (data-key w index.html)
-    const KEYS = { e: 'explode', c: 'collapse', h: 'hide', i: 'isolate', a: 'showall', x: 'remove', r: 'reset', o: 'markings' };
+    const KEYS = { e: 'explode', c: 'collapse', h: 'hide', i: 'isolate', a: 'showall', x: 'remove', r: 'reset', o: 'markings', n: 'callouts' };
     this.onKey = (e) => {
       if (e.target.closest?.('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
       if (document.body.classList.contains('dialog-open')) return; // otwarte okno (dekoder) ma własne klawisze

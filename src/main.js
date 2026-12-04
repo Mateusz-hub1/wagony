@@ -23,11 +23,13 @@ import { MarkingsPanel } from './ui/markings.js';
 import { EvnDecoder } from './ui/evnDecoder.js';
 import { MARKING_TYPES } from './components/oznakowanie/index.js';
 import { printCard, fillPrintCard } from './ui/printCard.js';
+import { Callouts } from './ui/callouts.js';
 
 const $ = (s) => document.querySelector(s);
 let viewer = null;   // scena 3D (tworzona raz)
 let picker = null;   // obsługa myszki (tworzona raz)
 let viewcube = null; // kostka orientacji widoku (tworzona raz)
+let callouts = null; // numery pozycji przy częściach (tworzone raz, src/ui/callouts.js)
 let current = null;  // otwarty wagon: { root, nav, animator, tree, toolbar, status, model }
 let activeShow = null; // trwający pokaz (src/show/mode.js): { exit }
 
@@ -311,6 +313,7 @@ async function openWagon(w) {
       viewer.frameCallbacks.push(frame);
       viewcube = new ViewCube(viewer, $('#viewcube'), { onPick: (dir) => viewFrom(dir) });
       viewer.afterRender.push(() => viewcube.render());
+      callouts = new Callouts(viewer, $('#callouts'), { onDoubleClick: (n) => onDoubleClick(n) });
       applyTheme(document.documentElement.dataset.theme);
     }
     viewer.resize();
@@ -337,6 +340,7 @@ async function openWagon(w) {
     search.setRoot(root);
     markings.setRoot(root);
     nav.highlightSet = null;
+    callouts.attach(current);
 
     picker ??= new Picker(viewer, nav, { onDoubleClick: (n) => onDoubleClick(n) });
     picker.nav = nav;
@@ -358,6 +362,7 @@ function closeWagon() {
   if (!current) return;
   current.toolbar.destroy();
   markings.hide();
+  callouts?.attach(null);
   viewer.scene.remove(current.model);
   current.model.traverse((o) => {
     if (!o.isMesh) return;
@@ -376,6 +381,7 @@ function onChange(kind) {
   if (kind === 'hover') {
     applyHighlight(nav);
     viewer.canvas.style.cursor = nav.hovered ? 'pointer' : '';
+    callouts.updateHot();
     return;
   }
   // wyjście z grupy oznakowania (np. Esc, inny poziom) kończy tryb „Oznakowanie”
@@ -389,6 +395,8 @@ function onChange(kind) {
   tree.update();
   toolbar.update();
   updateMarkingsButton();
+  callouts.refresh();
+  updateCalloutsButton();
   if (markings.isOpen) markings.render(nav.selected);
   current.status.update(nav);
   renderInfo($('#info-content'), nav.selected ?? nav.focus, nav, { onCopyLink: copyLink, onDecode: (n) => decoder.open(evnOf(n)), onPrint: (n) => printCard(n, printOpts(n)) });
@@ -417,6 +425,7 @@ function makeActions(nav) {
     remove: () => nav.toggleRemoved(nav.selected),
     reset: () => nav.reset(),
     // telefon: lista zwinięta po wyborze znaku – przycisk najpierw ją rozwija
+    callouts: () => { callouts.setEnabled(!callouts.enabled); updateCalloutsButton(); },
     markings: () => (markings.isOpen && !markings.expanded ? markings.show() : setMarkings(!markings.isOpen)),
   };
 }
@@ -449,6 +458,14 @@ function updateMarkingsButton() {
   b.disabled = !markings.available;
   b.classList.toggle('on', markings.isOpen);
   b.setAttribute('aria-pressed', String(markings.isOpen));
+}
+
+// Przycisk „Numery” (N): stan włączony / wyłączony
+function updateCalloutsButton() {
+  const b = $('#toolbar [data-act="callouts"]');
+  if (!b) return;
+  b.classList.toggle('on', callouts.enabled);
+  b.setAttribute('aria-pressed', String(callouts.enabled));
 }
 
 // Wybór znaku (lista, wyszukiwarka, link): tryb oznakowania, zaznaczenie, kamera na wprost znaku
@@ -523,6 +540,7 @@ function buildDetails() {
   Promise.all(todo.map((n) => materialize(n, cur.builders))).then(() => {
     if (current !== cur) return; // w międzyczasie otwarto inny wagon
     applyVisibility(cur.nav);
+    callouts.refresh(); // części mają już siatki – punkty zaczepienia numerów od nowa
     viewer.invalidate();
     // część wybrana z wyszukiwarki dopiero teraz ma model – kamera leci do niej
     if (cur.flyAfterBuild) { viewer.flyToBox(padded(targetBox(cur.flyAfterBuild))); cur.flyAfterBuild = null; }

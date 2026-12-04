@@ -93,6 +93,7 @@
           <button class="btn tool" data-act="remove" data-tip="Zdejmij / załóż część (np. pokrywę maźnicy) albo otwórz / zamknij (np. klapę)" data-key="X"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-remove"></use></svg><span class="lbl">Zdejmij</span></button>
         </div>
         <div class="group">
+          <button class="btn tool" data-act="callouts" data-tip="Numery: numery pozycji przy częściach bieżącego poziomu (jak w katalogu części)" data-key="N" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-callout"></use></svg><span class="lbl">Numery</span></button>
           <button class="btn tool" data-act="markings" data-tip="Oznakowanie: wyróżnij wszystkie znaki na wagonie i pokaż ich listę" data-key="O" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="./assets/icons.svg#i-tag"></use></svg><span class="lbl">Oznakowanie</span></button>
         </div>
         <div class="group">
@@ -106,6 +107,8 @@
         <div id="viewcube" title="Widok: kliknij ścianę kostki"></div>
         <div id="hint">1 palec: obrót · 2 palce: zoom i przesuwanie · dotknij: zaznacz · dotknij 2×: rozłóż</div>
         <div id="loading">Wczytywanie…</div>
+        <!-- numery pozycji przy częściach bieżącego poziomu (src/ui/callouts.js) -->
+        <div id="callouts"></div>
         <div id="toast" hidden></div>
         <!-- tryb „Oznakowanie”: lista znaków (src/ui/markings.js) -->
         <div id="markings-panel" hidden>
