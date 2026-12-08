@@ -1,15 +1,199 @@
 {
   "seria": "Sggmrss",
-  "uwagi": "SZKIELET etapu 17 (do rozbudowy przez agenta serii). Wzór wymiarów: Sggmrss 90' wg Đuro Đaković. Przegub i zaczepy kontenerowe – wspólne moduły (components/przegub.json, components/ladunek.json).",
+  "uwagi": "Wagon przegubowy 90' wg Đuro Đaković (karta Sggmrss 90') i instrukcji NYMWAG Sggmrs 90'. Dwa człony budowane od zera (ostoja szkieletowa 45'), przegub i zaczepy kontenerowe – wspólne moduły (components/przegub.json, components/ladunek.json). Parametry hamulca (dlugosc, x_wozka, x_wozka_2, x_konca_2, koniec_2, ciegla_wozek_2, uklad) są w węźle hamulca członu – człony różnią się tym, że wózek środkowy hamuje człon 1, a hamulec ręczny (z ziemi) ma tylko człon 1. Przegub: ramie_1/ramie_2 = 0,355 m (połowa przerwy między członami – SZACUNKOWE), waz.a/b – kołnierze przewodów głównych członów w układzie przegubu.",
   "szablony": {},
   "opisy": {
     "sggmrss": {
       "nazwa_pl": "Sggmrss",
       "nazwa_en": "Sggmrss 90' articulated container wagon",
-      "funkcja": "Sześcioosiowy wagon przegubowy do przewozu kontenerów i nadwozi wymiennych: dwa człony po 45 stóp na trzech wózkach Y25 (środkowy pod przegubem), ładunek mocowany na zaczepach kontenerowych.",
+      "funkcja": "Sześcioosiowy wagon przegubowy do przewozu kontenerów ISO i nadwozi wymiennych: dwa człony po 45 stóp na trzech wózkach Y25 (środkowy pod przegubem). Kontenery 20', 30', 40' i 45' (oraz nadwozia wymienne) stawia się dźwignicą z góry na zaczepach kontenerowych, na każdym członie osobno.",
+      "budowa": "Dwa człony z ostojami szkieletowymi (bez podłogi): skrajne wózki Y25 pod belkami skrętowymi członów, środkowy wózek pod przegubem, który łączy oba człony. Na każdym członie zaczepy kontenerowe stałe (przy obu końcach ostoi) i składane (pośrednie rzędy). Urządzenia cięgłowo-zderzakowe tylko na skrajnych czołach; między członami przegub z przewodem hamulcowym. Hamulec zespolony GP-A (K) w każdym członie, hamulec ręczny obsługiwany z ziemi. Wymiary ze źródeł: długość ze zderzakami 29 590 mm, odległość czopa wózka skrajnego od osi przegubu 12 025 mm, rozstaw osi wózka 1 800 mm, wysokość ładunkowa 1 155 mm, masa własna 27,9 t, ładowność 107,1 t, masa całkowita 135 t, najmniejszy promień łuku 75 m. Granice obciążenia (Đuro Đaković, A / B / C / D): S – 68,1 / 80,1 / 92,1 / 107,1 t; SS – 68,1 / 80,1 / 92,1 t. Wózki Y25 Ls(s)(d)1-K, hamulec GP-A (K), wstawki 2× Bg, prędkość maks. 120 km/h (próżny i ładowny do 20 t/oś), 100 km/h przy 22,5 t/oś.",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2 (znaczenie liter wg katalogu PKP Cargo): S – wagon platforma specjalnej budowy na wózkach, gg – do transportu kontenerów o łącznej długości ponad 60 stóp, m – wagon o długości ładunkowej powyżej 90 stóp wg katalogu, r – wagon przegubowy, s / ss – przystosowany do jazdy z prędkością 100 / 120 km/h. Karta UIC 571-4 (wagony do transportu kombinowanego), UIC 592 (kontenery i pojemniki wymienne); urządzenia cięgłowe i sprzęg śrubowy wg EN 15566, zderzaki wg EN 15551 kat. A, skrajnia EN 15273-2 G1 (Đuro Đaković); GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu), 6.7 (urządzenia do mocowania jednostek ładunkowych), 7.7.2–7.7.3 (kontenery na czopach).",
       "zdjecia": [],
       "zrodla": [
-        "Đuro Đaković, karta techniczna Sggmrss 90' (03.01.2024): długość ze zderzakami 29 590 mm, odległość czopów 12 025 mm, masa własna 27,9 t, ładowność 107,1 t, nacisk 22,5 t, wózki Y25 Ls(s)(d)1-K (baza 1 800 mm), hamulec GP-A (K), wstawki 2× Bg, hamulec ręczny obsługiwany z ziemi, prędkość 120 km/h (próżny i ładowny do 20 t/oś), 100 km/h przy 22,5 t/oś, najmniejszy promień łuku 75 m, skrajnia G1: https://duro-dakovic.com/en/duro-dakovic-special-vehicles/transport/intermodal-wagons/sggmrss-90/ (karta PDF: https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sggmrss-90.pdf)"
+        "Đuro Đaković, karta techniczna Sggmrss 90' (03.01.2024): długość ze zderzakami 29 590 mm, odległość czopów 12 025 mm, masa własna 27,9 t, ładowność 107,1 t, nacisk 22,5 t, wózki Y25 Ls(s)(d)1-K (baza 1 800 mm), hamulec GP-A (K), wstawki 2× Bg, hamulec ręczny obsługiwany z ziemi, prędkość 120 km/h (próżny i ładowny do 20 t/oś), 100 km/h przy 22,5 t/oś, najmniejszy promień łuku 75 m, skrajnia G1: https://duro-dakovic.com/en/duro-dakovic-special-vehicles/transport/intermodal-wagons/sggmrss-90/ (karta PDF: https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sggmrss-90.pdf)",
+        "NYMWAG CS a.s., instrukcja obsługi wagonu Sggmrs 90' (typ 9-590.0, NA 03/2025-Nb z 26.09.2025) – ta sama rodzina wagonów: długość ze zderzakami 29 590 mm, długość między licami belek czołowych 28 350 mm, odległość czopów 2 × 12 025 mm, wysokość ładunkowa 1 155 mm, szerokość maks. 2 970 mm, koło Ø920 mm, zaczepy uchylne, stopnie manewrowe z poręczą składaną na obu końcach, punkty podnoszenia i holowania oznaczone piktogramami EN 15877-1: https://www.railcargo.com/bg/dam/jcr:6cd862ef-7ca8-4c7e-b2d4-5d524934ec0c/na-03_2025-nb(en)-operating-manual-sggmrs-90'-issue-02.pdf",
+        "PKP Cargo – katalog wagonów (2019), znaczenie liter serii (rodzaj S, litery g, r, s), s. 7 i 12–13: https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Znaczenie litery „m” w oznaczeniu serii – sprawdzić w katalogu / karcie wagonu (PKP Cargo nie opisuje serii Sggmrss).",
+        "Tabela obciążeń SS: karta Đuro Đaković podaje 3 wartości (68,1 / 80,1 / 92,1 t) – w oznakowaniu przyjęto 92,1 t dla C i D; sprawdzić na wagonie.",
+        "Hamulec ręczny: karta Đuro Đaković – obsługiwany z ziemi; instrukcja NYMWAG (Sggmrs 90') – z obu stron wagonu. Model ma jedno koło po stronie 1 członu 1.",
+        "Instrukcja NYMWAG opisuje też uchylną platformę środkową nad przegubem (dojście na drugą stronę wagonu) – nie ma jej w modelu."
+      ],
+      "status": "do weryfikacji"
+    },
+    "czlon_sggmrss": {
+      "nazwa_pl": "człon wagonu",
+      "nazwa_en": "wagon unit (platform)",
+      "funkcja": "Jedna z dwóch platform wagonu przegubowego. Przewozi kontenery o łącznej długości do 45 stóp (np. 1 × 45', 1 × 40', 1 × 30' albo 2 × 20'). Jednym końcem opiera się na własnym wózku skrajnym, drugim – przez przegub – na wspólnym wózku środkowym.",
+      "budowa": "Ostoja szkieletowa (ostojnice, belka czołowa, belka przegubowa, belka skrętowa, belka środkowa, poprzecznice), 12 zaczepów kontenerowych (4 stałe, 8 składanych) i własny hamulec zespolony. Człon 2 jest odwrócony – oba człony mają czoło ze zderzakami na zewnątrz wagonu. Długość członu od lica belki czołowej do osi przegubu 14 175 mm (długość między licami belek czołowych 28 350 mm – NYMWAG).",
+      "zdjecia": [],
+      "zrodla": [
+        "NYMWAG CS a.s., instrukcja obsługi wagonu Sggmrs 90' (typ 9-590.0, NA 03/2025-Nb z 26.09.2025) – ta sama rodzina wagonów: długość ze zderzakami 29 590 mm, długość między licami belek czołowych 28 350 mm, odległość czopów 2 × 12 025 mm, wysokość ładunkowa 1 155 mm, szerokość maks. 2 970 mm, koło Ø920 mm, zaczepy uchylne, stopnie manewrowe z poręczą składaną na obu końcach, punkty podnoszenia i holowania oznaczone piktogramami EN 15877-1: https://www.railcargo.com/bg/dam/jcr:6cd862ef-7ca8-4c7e-b2d4-5d524934ec0c/na-03_2025-nb(en)-operating-manual-sggmrs-90'-issue-02.pdf",
+        "ISO 668 / ISO 1161 – wymiary kontenerów serii 1 (długość 20' 6 058 mm, 30' 9 125 mm, 40' 12 192 mm, 45' 13 716 mm; rozstaw naroży w poprzek 2 259 mm) i rozstaw otworów w narożach; rozstawy otworów 20' / 30' / 40' (5 853 / 8 919 / 11 985 mm) wg rysunku Ermewa Sggrss 80'"
+      ],
+      "do_sprawdzenia": [
+        "Liczba i rozmieszczenie zaczepów na członie – SZACUNKOWE (brak publicznego rysunku załadunku Sggmrss 90')."
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostoja_sggmrss": {
+      "nazwa_pl": "ostoja członu",
+      "nazwa_en": "unit underframe",
+      "funkcja": "Nośna konstrukcja członu: przenosi masę kontenerów (przez zaczepy) na wózek skrajny i przegub oraz siły pociągowe i zderzakowe między czołem a przegubem.",
+      "budowa": "Spawana rama szkieletowa bez podłogi: dwie rybie ostojnice, belka środkowa, belka czołowa (koniec ze zderzakami), belka przegubowa (koniec przy przegubie), belka skrętowa nad wózkiem skrajnym, poprzecznice zwykłe i poprzecznice zaczepów; stopnie i poręcze manewrowe w narożnikach przy czole. Wysokość ładunkowa (płyty zaczepów) 1 155 mm nad główką szyny, maks. szerokość wagonu 2 970 mm (NYMWAG).",
+      "typowe_uszkodzenia": "Ostoja odkształcona pionowo lub poziomo – np. wysokość zderzaków poza tolerancją, widoczne odkształcenie (GCU 4.1.1); pęknięcia ostojnic, belek czołowych i poprzecznic obciążonych przez urządzenie cięgłowe oraz ich spoin (4.1.2); odkształcenia po uderzeniach kontenerem przy załadunku; korozja.",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "NYMWAG CS a.s., instrukcja obsługi wagonu Sggmrs 90' (typ 9-590.0, NA 03/2025-Nb z 26.09.2025) – ta sama rodzina wagonów: długość ze zderzakami 29 590 mm, długość między licami belek czołowych 28 350 mm, odległość czopów 2 × 12 025 mm, wysokość ładunkowa 1 155 mm, szerokość maks. 2 970 mm, koło Ø920 mm, zaczepy uchylne, stopnie manewrowe z poręczą składaną na obu końcach, punkty podnoszenia i holowania oznaczone piktogramami EN 15877-1: https://www.railcargo.com/bg/dam/jcr:6cd862ef-7ca8-4c7e-b2d4-5d524934ec0c/na-03_2025-nb(en)-operating-manual-sggmrs-90'-issue-02.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostojnica_sggmrss": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "solebar",
+      "funkcja": "Główna podłużna belka nośna po boku członu; przenosi zginanie od kontenerów między wózkiem skrajnym a przegubem.",
+      "budowa": "Blachownica rybia (fish-belly): środnik wyższy między wózkami, niższy nad wózkami, półka dolna wzdłuż krzywizny, półka górna przerwana przy zaczepach. Przy zaczepach składanych wycięcia w środniku na zawiasy, przy wszystkich zaczepach przekładki pod wsporniki; otwory na cięgła hamulca (luzownik, przestawiacz próżny/ładowny); uchwyty do podnoszenia wagonu przy belce skrętowej i przy przegubie. Na zewnętrznej ścianie środnika znaki i napisy wagonu.",
+      "typowe_uszkodzenia": "Pęknięcia półki lub środnika (GCU 4.1.2), w tym wzdłużne przy wspornikach usprężynowania; pęknięcia spoin z poprzecznicami (Zał. 10 pkt 4.3); odkształcenia; korozja półki dolnej; brak lub nieczytelne znaki i napisy (6.1.1).",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "NYMWAG CS a.s., instrukcja obsługi wagonu Sggmrs 90' (typ 9-590.0, NA 03/2025-Nb z 26.09.2025) – ta sama rodzina wagonów: długość ze zderzakami 29 590 mm, długość między licami belek czołowych 28 350 mm, odległość czopów 2 × 12 025 mm, wysokość ładunkowa 1 155 mm, szerokość maks. 2 970 mm, koło Ø920 mm, zaczepy uchylne, stopnie manewrowe z poręczą składaną na obu końcach, punkty podnoszenia i holowania oznaczone piktogramami EN 15877-1: https://www.railcargo.com/bg/dam/jcr:6cd862ef-7ca8-4c7e-b2d4-5d524934ec0c/na-03_2025-nb(en)-operating-manual-sggmrs-90'-issue-02.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Kształt rybiego dolnego pasa i wymiary przekrojów – SZACUNKOWE, sprawdzić na wagonie."
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_czolowa_sggmrss": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "funkcja": "Zamyka ostoję członu na skrajnym końcu wagonu; mocowane są do niej zderzaki, przechodzi przez nią hak cięgłowy; niesie stałe zaczepy kontenerowe.",
+      "budowa": "Belka skrzynkowa z blachy czołowej, półek i ścianki wewnętrznej, z nakładkami pod zderzaki i otworem haka. Po bokach obniżona – tam stoją wsporniki stałych zaczepów. Lico belki 14 175 mm od osi przegubu (długość między licami belek czołowych 28 350 mm – NYMWAG); zderzaki kat. A o skoku 105 mm, rozstaw osi zderzaków 1 750 mm (UIC 528).",
+      "typowe_uszkodzenia": "Odkształcenia po uderzeniach i najechaniach – zmieniona wysokość zderzaków (GCU 4.1.1, 5.1.2); pęknięcia półek i spoin, także przy mocowaniu zderzaków i haka (4.1.2); luz tulei zderzaka względem belki (5.4.4.1).",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "Đuro Đaković, karta techniczna Sggmrss 90' (03.01.2024): długość ze zderzakami 29 590 mm, odległość czopów 12 025 mm, masa własna 27,9 t, ładowność 107,1 t, nacisk 22,5 t, wózki Y25 Ls(s)(d)1-K (baza 1 800 mm), hamulec GP-A (K), wstawki 2× Bg, hamulec ręczny obsługiwany z ziemi, prędkość 120 km/h (próżny i ładowny do 20 t/oś), 100 km/h przy 22,5 t/oś, najmniejszy promień łuku 75 m, skrajnia G1: https://duro-dakovic.com/en/duro-dakovic-special-vehicles/transport/intermodal-wagons/sggmrss-90/ (karta PDF: https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sggmrss-90.pdf)",
+        "NYMWAG CS a.s., instrukcja obsługi wagonu Sggmrs 90' (typ 9-590.0, NA 03/2025-Nb z 26.09.2025) – ta sama rodzina wagonów: długość ze zderzakami 29 590 mm, długość między licami belek czołowych 28 350 mm, odległość czopów 2 × 12 025 mm, wysokość ładunkowa 1 155 mm, szerokość maks. 2 970 mm, koło Ø920 mm, zaczepy uchylne, stopnie manewrowe z poręczą składaną na obu końcach, punkty podnoszenia i holowania oznaczone piktogramami EN 15877-1: https://www.railcargo.com/bg/dam/jcr:6cd862ef-7ca8-4c7e-b2d4-5d524934ec0c/na-03_2025-nb(en)-operating-manual-sggmrs-90'-issue-02.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Wysokość osi zderzaków 1 060 mm – SZACUNKOWE, zmierzyć."
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_przegubowa_sggmrss": {
+      "nazwa_pl": "belka przegubowa",
+      "nazwa_en": "articulation end beam",
+      "funkcja": "Zamyka ostoję członu od strony przegubu; przyspawana jest do niej część przegubu, przez którą człon przekazuje siły pociągowe, hamowania i ciężar na wózek środkowy; niesie stałe zaczepy kontenerowe.",
+      "budowa": "Belka skrzynkowa w poprzek członu, płytsza od dołu (pod nią przechodzi przewód główny hamulca), z nakładką na licu pod ramię przegubu. Po bokach obniżona pod wsporniki stałych zaczepów.",
+      "typowe_uszkodzenia": "Pęknięcia spoin ramienia przegubu i spoin belki z ostojnicami oraz belką środkową (GCU 4.1.2, Zał. 10 pkt 4.3); odkształcenia po uderzeniach kontenerem przy załadunku; korozja.",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2, 4.6.1; GCU Zał. 10 pkt 4.1–4.3, 4.16–4.17.",
+      "zdjecia": [],
+      "zrodla": [
+        "NYMWAG CS a.s., instrukcja obsługi wagonu Sggmrs 90' (typ 9-590.0, NA 03/2025-Nb z 26.09.2025) – ta sama rodzina wagonów: długość ze zderzakami 29 590 mm, długość między licami belek czołowych 28 350 mm, odległość czopów 2 × 12 025 mm, wysokość ładunkowa 1 155 mm, szerokość maks. 2 970 mm, koło Ø920 mm, zaczepy uchylne, stopnie manewrowe z poręczą składaną na obu końcach, punkty podnoszenia i holowania oznaczone piktogramami EN 15877-1: https://www.railcargo.com/bg/dam/jcr:6cd862ef-7ca8-4c7e-b2d4-5d524934ec0c/na-03_2025-nb(en)-operating-manual-sggmrs-90'-issue-02.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Odległość lic belek przegubowych (przerwa między członami) – SZACUNKOWE; instrukcja NYMWAG opisuje rozbieranie przegubu (sworzeń M36×100), przerwy nie podaje."
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_skretowa_sggmrss": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "body bolster",
+      "funkcja": "Przenosi masę członu i ładunku z ostojnic na czop skrętu i ślizgi boczne wózka skrajnego.",
+      "budowa": "Belka skrzynkowa w poprzek członu nad wózkiem skrajnym, z żebrami; w środku czop skrętu, po bokach przeciwślizgi. Czop 12 025 mm od osi przegubu (Đuro Đaković), czyli ok. 2 150 mm od lica belki czołowej. Drugi koniec członu nie ma belki skrętowej – opiera się na wózku środkowym przez przegub.",
+      "typowe_uszkodzenia": "Pęknięcia spoin z ostojnicami (GCU Zał. 10 pkt 4.3); brak lub nieskuteczne zabezpieczenie czopa skrętu (Zał. 9 usterka 4.6.1.2); zużycie przeciwślizgów.",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "Đuro Đaković, karta techniczna Sggmrss 90' (03.01.2024): długość ze zderzakami 29 590 mm, odległość czopów 12 025 mm, masa własna 27,9 t, ładowność 107,1 t, nacisk 22,5 t, wózki Y25 Ls(s)(d)1-K (baza 1 800 mm), hamulec GP-A (K), wstawki 2× Bg, hamulec ręczny obsługiwany z ziemi, prędkość 120 km/h (próżny i ładowny do 20 t/oś), 100 km/h przy 22,5 t/oś, najmniejszy promień łuku 75 m, skrajnia G1: https://duro-dakovic.com/en/duro-dakovic-special-vehicles/transport/intermodal-wagons/sggmrss-90/ (karta PDF: https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sggmrss-90.pdf)",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_sggmrss": {
+      "nazwa_pl": "belka środkowa",
+      "nazwa_en": "centre sill",
+      "funkcja": "Przenosi siły pociągowe i ściskające między czołem członu (urządzenie cięgłowe) a przegubem.",
+      "budowa": "Dwa ceowniki wzdłuż osi członu połączone przewiązkami; przy czole mieści urządzenie cięgłowe.",
+      "typowe_uszkodzenia": "Pęknięcia i odkształcenia w rejonie urządzenia cięgłowego (GCU 4.1.2); pęknięte prowadnice urządzenia cięgłowego (Zał. 10 pkt 5.18).",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Układ belki środkowej i poprzecznic – SZACUNKOWY; sprawdzić, czy ostoja Sggmrss ma belkę środkową na całej długości."
+      ],
+      "status": "do weryfikacji"
+    },
+    "poprzecznice_sggmrss": {
+      "nazwa_pl": "poprzecznice",
+      "nazwa_en": "cross bearers",
+      "funkcja": "Łączą belkę środkową z ostojnicami; do ich półek dolnych mocowane są elementy hamulca i wieszaki przewodu głównego.",
+      "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami, z szeroką półką dolną.",
+      "typowe_uszkodzenia": "Pęknięcia poprzecznic obciążonych przez urządzenie cięgłowe (GCU 4.1.2), pęknięcia spoin z ostojnicami (Zał. 10 pkt 4.3), korozja.",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "poprzecznice_zaczepow_sggmrss": {
+      "nazwa_pl": "poprzecznice zaczepów",
+      "nazwa_en": "spigot cross bearers",
+      "funkcja": "Przenoszą na ostoję siły od kontenerów stojących na zaczepach składanych (ciężar, siły wzdłużne przy hamowaniu i uderzeniach).",
+      "budowa": "Blachownice spawane między belką środkową a ostojnicami; część zewnętrzna obniżona – na niej stoi wspornik zaczepu, przyspawany także do ostojnicy. Zaczepy stałe stoją na belce czołowej i przegubowej.",
+      "typowe_uszkodzenia": "Pęknięcia spoin przy wspornikach zaczepów i przy ostojnicach (GCU 4.1.2, Zał. 10 pkt 4.3); odkształcenia po uderzeniu kontenerem przy załadunku; korozja.",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.2, 6.7.1; GCU Zał. 10 pkt 4.2–4.3.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "zaczepy_sggmrss": {
+      "nazwa_pl": "zaczepy kontenerowe",
+      "nazwa_en": "container spigots",
+      "funkcja": "Ustalają położenie kontenerów na członie – czopy wchodzą w otwory dolnych naroży kontenerów. Zaczepy składane kładzie się na bok tam, gdzie przy danym układzie kontenerów nie stoi naroże.",
+      "budowa": "Na członie 12 zaczepów w 6 rzędach: rząd przy czole (stały), rzędy dla naroży 20' (5 853 mm od rzędu przy czole), drugiego 20' (7 658 mm), 30' (8 919 mm) i 40' (11 985 mm) – wszystkie składane – oraz rząd 45' przy przegubie (13 511 mm od rzędu przy czole, stały). Rozstaw poprzeczny 2 259 mm. Rozstawy wzdłużne odpowiadają rozstawowi naroży kontenerów ISO.",
+      "typowe_uszkodzenia": "Czop lub płyta oporowa odkształcone (GCU 6.7.1.3 – nieużywany, 6.7.1.4 – używany); ruchome części niezabezpieczone (6.7.5); naroża kontenerów nieosadzone na czopach (7.7.2); czopy płyt uchylnych ani podniesione, ani zabezpieczone (7.7.3).",
+      "przepisy": "GCU Zał. 9 Aneks 1 usterki 6.7.1, 6.7.5, 7.7.2, 7.7.3; GCU Zał. 10 kody prac CU61010–CU61012; UIC 571-4, UIC 592.",
+      "zdjecia": [],
+      "zrodla": [
+        "NYMWAG CS a.s., instrukcja obsługi wagonu Sggmrs 90' (typ 9-590.0, NA 03/2025-Nb z 26.09.2025) – ta sama rodzina wagonów: długość ze zderzakami 29 590 mm, długość między licami belek czołowych 28 350 mm, odległość czopów 2 × 12 025 mm, wysokość ładunkowa 1 155 mm, szerokość maks. 2 970 mm, koło Ø920 mm, zaczepy uchylne, stopnie manewrowe z poręczą składaną na obu końcach, punkty podnoszenia i holowania oznaczone piktogramami EN 15877-1: https://www.railcargo.com/bg/dam/jcr:6cd862ef-7ca8-4c7e-b2d4-5d524934ec0c/na-03_2025-nb(en)-operating-manual-sggmrs-90'-issue-02.pdf",
+        "ISO 668 / ISO 1161 – wymiary kontenerów serii 1 (długość 20' 6 058 mm, 30' 9 125 mm, 40' 12 192 mm, 45' 13 716 mm; rozstaw naroży w poprzek 2 259 mm) i rozstaw otworów w narożach; rozstawy otworów 20' / 30' / 40' (5 853 / 8 919 / 11 985 mm) wg rysunku Ermewa Sggrss 80'",
+        "Ermewa – karta wagonu „Sggrss 80' – 6 axles” (rysunek wymiarowy, schemat załadunku): https://leberek.github.io/EC_Application-Guide-1.0/Content/Resources/PDFSourceFiles/Container-Sggrss-80-3-bogies-3.pdf",
+        "William Cook Intermodal – broszura (tabela wymiarów kontenerów ISO: długość L i rozstaw naroży S dla 10', 20', 30', 40'): https://www.william-cook.co.uk/_media/images/client-uploads/Intermodal-Brochure.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "do_sprawdzenia": [
+        "Układ zaczepów (liczba rzędów, które są stałe, a które składane) – SZACUNKOWY; wzorowany na rysunku Ermewa Sggrss 80' i na rozstawach naroży ISO. Rozstaw 45' = 13 716 − 205 = 13 511 mm – obliczony, nie ze źródła. Sprawdzić na wagonie lub w rysunku załadunku producenta."
       ],
       "status": "do weryfikacji"
     }
@@ -19,19 +203,564 @@
     "typ": "sggmrss",
     "children": [
       {
+        "id": "czlon_1",
+        "typ": "czlon_sggmrss",
+        "dopisek": "nr 1",
+        "param": {
+          "dlugosc": 13.82
+        },
+        "children": [
+          {
+            "id": "ostoja",
+            "typ": "ostoja_sggmrss",
+            "param": {
+              "pol_dlugosci": 6.91,
+              "z_ostojnicy": 1.29,
+              "pol_szerokosci": 1.3,
+              "y_ostojnicy": 0.95,
+              "y_poreczy": 1.08,
+              "y_stopnia": 0.45,
+              "porecz_pionowa": "belka",
+              "y_poreczy_belka": [
+                0.86,
+                1.16
+              ]
+            },
+            "children": [
+              {
+                "id": "ostojnica_1",
+                "typ": "ostojnica_sggmrss",
+                "dopisek": "strona 1"
+              },
+              {
+                "id": "ostojnica_2",
+                "typ": "ostojnica_sggmrss",
+                "dopisek": "strona 2"
+              },
+              {
+                "id": "belka_czolowa",
+                "typ": "belka_czolowa_sggmrss"
+              },
+              {
+                "id": "belka_przegubowa",
+                "typ": "belka_przegubowa_sggmrss"
+              },
+              {
+                "id": "belka_skretowa",
+                "typ": "belka_skretowa_sggmrss",
+                "ukryj_otoczenie": true,
+                "children": [
+                  {
+                    "id": "czop_skretu",
+                    "ref": "components/ostoja.json#czop_skretu"
+                  }
+                ]
+              },
+              {
+                "id": "belka_srodkowa",
+                "typ": "belka_srodkowa_sggmrss"
+              },
+              {
+                "id": "poprzecznice",
+                "typ": "poprzecznice_sggmrss"
+              },
+              {
+                "id": "poprzecznice_zaczepow",
+                "typ": "poprzecznice_zaczepow_sggmrss"
+              },
+              {
+                "id": "stopien_manewrowy_1",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "dopisek": "narożnik 1",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "stopien_manewrowy_2",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "dopisek": "narożnik 2",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_1",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "dopisek": "narożnik 1",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_2",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "dopisek": "narożnik 2",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              }
+            ]
+          },
+          {
+            "id": "zaczepy",
+            "typ": "zaczepy_sggmrss",
+            "param": {
+              "kat_skladania": 90
+            },
+            "children": [
+              {
+                "id": "zaczep_1",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 1 – rząd przy czole (stały), strona 1"
+              },
+              {
+                "id": "zaczep_2",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 2 – rząd przy czole (stały), strona 2"
+              },
+              {
+                "id": "zaczep_3",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 3 – rząd 20' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_4",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 4 – rząd 20' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_5",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 5 – rząd 20' drugi (składany), strona 1"
+              },
+              {
+                "id": "zaczep_6",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 6 – rząd 20' drugi (składany), strona 2"
+              },
+              {
+                "id": "zaczep_7",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 7 – rząd 30' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_8",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 8 – rząd 30' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_9",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 9 – rząd 40' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_10",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 10 – rząd 40' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_11",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 11 – rząd 45' przy przegubie (stały), strona 1"
+              },
+              {
+                "id": "zaczep_12",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 12 – rząd 45' przy przegubie (stały), strona 2"
+              }
+            ]
+          },
+          {
+            "id": "hamulec",
+            "ref": "components/hamulec.json",
+            "param": {
+              "dlugosc": 13.82,
+              "x_wozka": 4.76,
+              "x_wozka_2": 7.265,
+              "x_konca_2": 6.91,
+              "koniec_2": "przegub",
+              "ciegla_wozek_2": true,
+              "hamulec_reczny": true,
+              "uklad": {
+                "pipeY": 0.93,
+                "pipeZ": 0.32,
+                "valve": [
+                  -1.0,
+                  0.75,
+                  0.6
+                ],
+                "reservoir": [
+                  -2.25,
+                  0.83,
+                  -0.62
+                ],
+                "cyl": [
+                  0.5,
+                  0.807,
+                  0.62
+                ],
+                "loadValve": [
+                  -0.55,
+                  0.9,
+                  0.62
+                ],
+                "release": [
+                  -1.5,
+                  0.86,
+                  -0.35
+                ],
+                "leverY": 0.807,
+                "lever1X": 1.3,
+                "lever2X": 0.0,
+                "leverZ": [
+                  0.3,
+                  1.0
+                ],
+                "rodZ": 0.95,
+                "slackX": [
+                  1.425,
+                  2.225
+                ],
+                "mountY": 1.05,
+                "sideZ": 1.37,
+                "plateZ": 1.292,
+                "pipeHangersX": [
+                  3.1,
+                  1.7,
+                  -4.4,
+                  -5.4
+                ],
+                "hb": {
+                  "leverZ": 0.8,
+                  "mocowanie": "wspornik",
+                  "kolo": [
+                    -3.9,
+                    0.64,
+                    1.37
+                  ],
+                  "ostojnica_z": 1.29,
+                  "wspornik_y": 0.98,
+                  "tabliczka": {
+                    "pos": [
+                      -3.62,
+                      0.85,
+                      1.293
+                    ],
+                    "wym": [
+                      0.15,
+                      0.15
+                    ]
+                  }
+                }
+              }
+            },
+            "bez": [
+              "kurek_koncowy_2",
+              "sprzeg_hamulcowy_2"
+            ],
+            "nadpisz": {
+              "hamulec_reczny": {
+                "typ": "hamulec_reczny_z_ziemi",
+                "dopisek": "postojowy, obsługiwany z ziemi",
+                "opis": {
+                  "budowa": "W wagonie Sggmrss: koło ręczne nisko przy ostojnicy członu 1 (obsługa z ziemi), wałek z przekładnią na wsporniku pod ostojnicą i cięgło do dźwigni stałej hamulca członu. Karta producenta podaje tylko, że hamulec ręczny jest obsługiwany z ziemi; położenie koła i budowa – układ typowy.",
+                  "zrodla": [
+                    "Đuro Đaković, karta techniczna Sggmrss 90' (03.01.2024): długość ze zderzakami 29 590 mm, odległość czopów 12 025 mm, masa własna 27,9 t, ładowność 107,1 t, nacisk 22,5 t, wózki Y25 Ls(s)(d)1-K (baza 1 800 mm), hamulec GP-A (K), wstawki 2× Bg, hamulec ręczny obsługiwany z ziemi, prędkość 120 km/h (próżny i ładowny do 20 t/oś), 100 km/h przy 22,5 t/oś, najmniejszy promień łuku 75 m, skrajnia G1: https://duro-dakovic.com/en/duro-dakovic-special-vehicles/transport/intermodal-wagons/sggmrss-90/ (karta PDF: https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sggmrss-90.pdf)",
+                    "NYMWAG CS a.s., instrukcja obsługi wagonu Sggmrs 90' (typ 9-590.0, NA 03/2025-Nb z 26.09.2025) – ta sama rodzina wagonów: długość ze zderzakami 29 590 mm, długość między licami belek czołowych 28 350 mm, odległość czopów 2 × 12 025 mm, wysokość ładunkowa 1 155 mm, szerokość maks. 2 970 mm, koło Ø920 mm, zaczepy uchylne, stopnie manewrowe z poręczą składaną na obu końcach, punkty podnoszenia i holowania oznaczone piktogramami EN 15877-1: https://www.railcargo.com/bg/dam/jcr:6cd862ef-7ca8-4c7e-b2d4-5d524934ec0c/na-03_2025-nb(en)-operating-manual-sggmrs-90'-issue-02.pdf",
+                    "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+                    "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+                  ],
+                  "do_sprawdzenia": [
+                    "Instrukcja NYMWAG (Sggmrs 90') opisuje hamulec ręczny obsługiwany z obu stron wagonu – sprawdzić, czy w Sggmrss jest jedno koło, czy dwa, i na którym członie."
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "czlon_2",
+        "typ": "czlon_sggmrss",
+        "dopisek": "nr 2",
+        "param": {
+          "dlugosc": 13.82
+        },
+        "children": [
+          {
+            "id": "ostoja",
+            "typ": "ostoja_sggmrss",
+            "param": {
+              "pol_dlugosci": 6.91,
+              "z_ostojnicy": 1.29,
+              "pol_szerokosci": 1.3,
+              "y_ostojnicy": 0.95,
+              "y_poreczy": 1.08,
+              "y_stopnia": 0.45,
+              "porecz_pionowa": "belka",
+              "y_poreczy_belka": [
+                0.86,
+                1.16
+              ]
+            },
+            "children": [
+              {
+                "id": "ostojnica_1",
+                "typ": "ostojnica_sggmrss",
+                "dopisek": "strona 1"
+              },
+              {
+                "id": "ostojnica_2",
+                "typ": "ostojnica_sggmrss",
+                "dopisek": "strona 2"
+              },
+              {
+                "id": "belka_czolowa",
+                "typ": "belka_czolowa_sggmrss"
+              },
+              {
+                "id": "belka_przegubowa",
+                "typ": "belka_przegubowa_sggmrss"
+              },
+              {
+                "id": "belka_skretowa",
+                "typ": "belka_skretowa_sggmrss",
+                "ukryj_otoczenie": true,
+                "children": [
+                  {
+                    "id": "czop_skretu",
+                    "ref": "components/ostoja.json#czop_skretu"
+                  }
+                ]
+              },
+              {
+                "id": "belka_srodkowa",
+                "typ": "belka_srodkowa_sggmrss"
+              },
+              {
+                "id": "poprzecznice",
+                "typ": "poprzecznice_sggmrss"
+              },
+              {
+                "id": "poprzecznice_zaczepow",
+                "typ": "poprzecznice_zaczepow_sggmrss"
+              },
+              {
+                "id": "stopien_manewrowy_1",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "dopisek": "narożnik 1",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "stopien_manewrowy_2",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "dopisek": "narożnik 2",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_1",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "dopisek": "narożnik 1",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_2",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "dopisek": "narożnik 2",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              }
+            ]
+          },
+          {
+            "id": "zaczepy",
+            "typ": "zaczepy_sggmrss",
+            "param": {
+              "kat_skladania": 90
+            },
+            "children": [
+              {
+                "id": "zaczep_1",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 1 – rząd przy czole (stały), strona 1"
+              },
+              {
+                "id": "zaczep_2",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 2 – rząd przy czole (stały), strona 2"
+              },
+              {
+                "id": "zaczep_3",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 3 – rząd 20' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_4",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 4 – rząd 20' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_5",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 5 – rząd 20' drugi (składany), strona 1"
+              },
+              {
+                "id": "zaczep_6",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 6 – rząd 20' drugi (składany), strona 2"
+              },
+              {
+                "id": "zaczep_7",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 7 – rząd 30' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_8",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 8 – rząd 30' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_9",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 9 – rząd 40' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_10",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 10 – rząd 40' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_11",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 11 – rząd 45' przy przegubie (stały), strona 1"
+              },
+              {
+                "id": "zaczep_12",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 12 – rząd 45' przy przegubie (stały), strona 2"
+              }
+            ]
+          },
+          {
+            "id": "hamulec",
+            "ref": "components/hamulec.json",
+            "param": {
+              "dlugosc": 13.82,
+              "x_wozka": 4.76,
+              "x_wozka_2": 7.265,
+              "x_konca_2": 6.91,
+              "koniec_2": "przegub",
+              "ciegla_wozek_2": false,
+              "hamulec_reczny": false,
+              "uklad": {
+                "pipeY": 0.93,
+                "pipeZ": 0.32,
+                "valve": [
+                  -1.0,
+                  0.75,
+                  0.6
+                ],
+                "reservoir": [
+                  -2.25,
+                  0.83,
+                  -0.62
+                ],
+                "cyl": [
+                  0.5,
+                  0.807,
+                  0.62
+                ],
+                "loadValve": [
+                  -0.55,
+                  0.9,
+                  0.62
+                ],
+                "release": [
+                  -1.5,
+                  0.86,
+                  -0.35
+                ],
+                "leverY": 0.807,
+                "lever1X": 1.3,
+                "lever2X": 0.0,
+                "leverZ": [
+                  0.3,
+                  1.0
+                ],
+                "rodZ": 0.95,
+                "slackX": [
+                  1.425,
+                  2.225
+                ],
+                "mountY": 1.05,
+                "sideZ": 1.37,
+                "plateZ": 1.292,
+                "pipeHangersX": [
+                  3.1,
+                  1.7,
+                  -4.4,
+                  -5.4
+                ]
+              }
+            },
+            "bez": [
+              "kurek_koncowy_2",
+              "sprzeg_hamulcowy_2",
+              "hamulec_reczny"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "przegub",
+        "ref": "components/przegub.json",
+        "param": {
+          "ramie_1": 0.355,
+          "ramie_2": 0.355,
+          "waz": {
+            "a": [
+              0.405,
+              -0.11,
+              0.32
+            ],
+            "b": [
+              -0.405,
+              -0.11,
+              -0.32
+            ]
+          }
+        }
+      },
+      {
         "id": "wozek_1",
         "ref": "components/y25.json",
-        "dopisek": "skrajny, nr 1"
+        "dopisek": "nr 1 – skrajny, pod członem 1"
       },
       {
         "id": "wozek_2",
         "ref": "components/y25.json",
-        "dopisek": "środkowy, nr 2"
+        "dopisek": "nr 2 – środkowy, pod przegubem"
       },
       {
         "id": "wozek_3",
         "ref": "components/y25.json",
-        "dopisek": "skrajny, nr 3"
+        "dopisek": "nr 3 – skrajny, pod członem 2"
       },
       {
         "id": "ciegla_zderzaki_1",
@@ -42,6 +771,814 @@
         "id": "ciegla_zderzaki_2",
         "ref": "components/ciegla_zderzaki.json",
         "dopisek": "koniec 2"
+      },
+      {
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
+        "param": {
+          "dane": {
+            "evn": "315149761126",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Sggmrss",
+            "tara_kg": 27900,
+            "dlugosc_m": 29.59,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "68,1",
+                  "80,1",
+                  "92,1",
+                  "107,1"
+                ],
+                [
+                  "SS",
+                  "68,1",
+                  "80,1",
+                  "92,1",
+                  "92,1"
+                ]
+              ],
+              "zrodlo": "karta"
+            },
+            "hamulec": {
+              "rodzaj": "GP-A (K)",
+              "wstawki": "K"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -4.265,
+                0.99,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                1.1,
+                0.2
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -8.815,
+                0.98,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.7,
+                0.27
+              ]
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -10.365,
+                1.0,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.46,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -10.865,
+                1.0,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.4,
+                0.11
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -11.315,
+                1.0,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                4.315,
+                0.9,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.36,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                4.765,
+                0.9,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                8.865,
+                0.85,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                10.565,
+                1.0,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, człon 1, czoło",
+            "param": {
+              "pos": [
+                11.625,
+                1.078,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, człon 1, przy przegubie",
+            "param": {
+              "pos": [
+                1.305,
+                1.04,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_3",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, człon 2, przy przegubie",
+            "param": {
+              "pos": [
+                -1.305,
+                1.04,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_4",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, człon 2, czoło",
+            "param": {
+              "pos": [
+                -11.625,
+                1.078,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 1",
+            "param": {
+              "pos": [
+                12.925,
+                1.04,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 1
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 2",
+            "param": {
+              "pos": [
+                11.125,
+                1.04,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 2
+            }
+          },
+          {
+            "id": "numer_zestawu_1_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 3",
+            "param": {
+              "pos": [
+                0.9,
+                1.04,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 3
+            }
+          },
+          {
+            "id": "numer_zestawu_1_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 4",
+            "param": {
+              "pos": [
+                -0.9,
+                1.04,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 4
+            }
+          },
+          {
+            "id": "numer_zestawu_1_5",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 5",
+            "param": {
+              "pos": [
+                -11.125,
+                1.04,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 5
+            }
+          },
+          {
+            "id": "numer_zestawu_1_6",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 6",
+            "param": {
+              "pos": [
+                -12.925,
+                1.04,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 6
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                4.265,
+                0.99,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                1.1,
+                0.2
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                8.815,
+                0.98,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.7,
+                0.27
+              ]
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                10.365,
+                1.0,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.46,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                10.865,
+                1.0,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.4,
+                0.11
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                11.315,
+                1.0,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -4.315,
+                0.9,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.36,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -4.765,
+                0.9,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -8.865,
+                0.85,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -10.565,
+                1.0,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, człon 1, czoło",
+            "param": {
+              "pos": [
+                11.625,
+                1.078,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, człon 1, przy przegubie",
+            "param": {
+              "pos": [
+                1.305,
+                1.04,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_3",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, człon 2, przy przegubie",
+            "param": {
+              "pos": [
+                -1.305,
+                1.04,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_4",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, człon 2, czoło",
+            "param": {
+              "pos": [
+                -11.625,
+                1.078,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 1",
+            "param": {
+              "pos": [
+                12.925,
+                1.04,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 1
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 2",
+            "param": {
+              "pos": [
+                11.125,
+                1.04,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 2
+            }
+          },
+          {
+            "id": "numer_zestawu_2_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 3",
+            "param": {
+              "pos": [
+                0.9,
+                1.04,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 3
+            }
+          },
+          {
+            "id": "numer_zestawu_2_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 4",
+            "param": {
+              "pos": [
+                -0.9,
+                1.04,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 4
+            }
+          },
+          {
+            "id": "numer_zestawu_2_5",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 5",
+            "param": {
+              "pos": [
+                -11.125,
+                1.04,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 5
+            }
+          },
+          {
+            "id": "numer_zestawu_2_6",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 6",
+            "param": {
+              "pos": [
+                -12.925,
+                1.04,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 6
+            }
+          },
+          {
+            "id": "przestawiacz_1",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "dopisek": "bok 1, człon 1",
+            "param": {
+              "pos": [
+                6.715,
+                0.98,
+                1.294
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "przestawiacz_2",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "dopisek": "bok 2, człon 2",
+            "param": {
+              "pos": [
+                -6.715,
+                0.98,
+                -1.294
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "hamulec_reczny",
+            "ref": "components/oznakowanie.json#hamulec_reczny",
+            "dopisek": "bok 1, człon 1",
+            "param": {
+              "pos": [
+                3.645,
+                0.85,
+                1.294
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/hamulec/hamulec_reczny",
+              "wym": [
+                0.12,
+                0.12
+              ],
+              "z_ziemi": true
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 1",
+            "param": {
+              "pos": [
+                14.175,
+                1.0,
+                0.37
+              ],
+              "kierunek": "+x",
+              "nosnik": "czlon_1/ostoja/belka_czolowa",
+              "wym": [
+                0.3,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 2",
+            "param": {
+              "pos": [
+                -14.175,
+                1.0,
+                -0.37
+              ],
+              "kierunek": "-x",
+              "nosnik": "czlon_2/ostoja/belka_czolowa",
+              "wym": [
+                0.3,
+                0.2
+              ]
+            }
+          }
+        ]
       }
     ]
   }
