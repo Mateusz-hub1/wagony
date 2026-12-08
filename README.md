@@ -29,8 +29,12 @@ Strona jest przeznaczona dla pracowników biurowych serwisu naprawy wagonów –
 | Rs | platforma z kłonicami obrotowymi i opuszczanymi burtami czołowymi, bez burt bocznych |
 | Rgns | platforma z kłonicami obrotowymi, burtami czołowymi i zaczepami do kontenerów |
 | Sgnss | platforma szkieletowa do kontenerów i nadwozi wymiennych 60 stóp, do 120 km/h |
+| Facns | wagon samowyładowczy do kruszyw z wyładunkiem sterowanym (zasuwy obrotowe, zsuwnie) |
+| Faccpp | wagon samowyładowczy do tłucznia z dozowanym wysypem na tor (zsuwnie środkowe i boczne) |
+| Rils | platforma z przesuwną plandeką na łukach i stałymi ścianami czołowymi |
+| Shimmns | wagon do kręgów blachy z korytami i pokrywami teleskopowymi |
 
-Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony, przegub, układ wyładunku, uchylna ściana czołowa, oznakowanie) są zbudowane raz i użyte we wszystkich wagonach.
+Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony, przegub, układ wyładunku z zsuwniami i zamknięciami, uchylna ściana czołowa, osłony przesuwne – plandeka i pokrywy teleskopowe, koryta na kręgi, oznakowanie) są zbudowane raz i użyte we wszystkich wagonach.
 
 ## Funkcje
 
