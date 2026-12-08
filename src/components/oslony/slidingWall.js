@@ -161,18 +161,19 @@ export function buildWallRollers(node) {
 export function buildWallLock(node) {
   const g = part('zamkniecie_sciany');
   const q = W(node), L = q.dlugosc, H = q.wysokosc;
-  const x = q.zamek * (L / 2 - 0.12), zr = q.wybrzuszenie * 0.3 + 0.05;
+  // drążek tuż nad poszyciem (płaskie zamknięcie – wystaje ok. 4 cm poza ścianę, SZACUNKOWE)
+  const x = q.zamek * (L / 2 - 0.12), zr = q.wybrzuszenie + SKIN_T + 0.016;
   const h = new THREE.Group();
   h.position.set(x, 0, zr);
   g.add(h);
-  mesh(cylGeom(0.016, H + 0.1, { seg: 12 }), M.steelRaw, { pos: [0, H / 2, 0], parent: h });
-  for (const y of [-0.03, H + 0.03]) box(0.05, 0.03, 0.08, M.steelRaw, { pos: [0, y, 0.03], r: 0.004, parent: h }); // zaczepy
-  // dźwignia (czerwona rękojeść) – w położeniu zamkniętym leży przy ścianie
-  box(0.04, 0.05, 0.05, M.paintDark, { pos: [0, 1.0, 0], r: 0.006, parent: h });
-  rod([0, 1.0, 0.02], [-q.zamek * 0.42, 1.0, 0.03], 0.013, M.paintRed, { parent: h });
-  // prowadniki drążka na słupku (nieruchome względem ściany)
+  mesh(cylGeom(0.012, H + 0.06, { seg: 12 }), M.steelRaw, { pos: [0, H / 2, 0], parent: h });
+  for (const y of [-0.02, H + 0.02]) box(0.05, 0.025, 0.024, M.steelRaw, { pos: [0, y, 0], r: 0.004, parent: h }); // zaczepy
+  // dźwignia (czerwona rękojeść) – w położeniu zamkniętym leży płasko na ścianie
+  box(0.04, 0.05, 0.024, M.paintDark, { pos: [0, 1.0, 0], r: 0.006, parent: h });
+  rod([0, 1.0, 0], [-q.zamek * 0.42, 1.0, 0.004], 0.011, M.paintRed, { parent: h });
+  // prowadniki drążka (nieruchome względem ściany): od poszycia do drążka
   const guides = [];
-  for (const y of [0.25, H / 2 + 0.3, H - 0.25]) guides.push(boxGeom(0.06, 0.04, zr + 0.02, [x, y, zr / 2 - 0.004], 0.003));
+  for (const y of [0.25, H / 2 + 0.3, H - 0.25]) guides.push(boxGeom(0.05, 0.035, zr - bulge(q, y) + 0.004, [x, y, (zr + bulge(q, y)) / 2], 0.003));
   merged(guides, M.paintDark, { parent: g });
   g.userData.onOpen = (t) => { h.rotation.y = q.zamek * (Math.PI / 2) * phase1(t); };
   return g;
