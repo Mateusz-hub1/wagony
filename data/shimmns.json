@@ -1,16 +1,183 @@
 {
   "seria": "Shimmns",
-  "uwagi": "SZKIELET etapu 16 (do rozbudowy przez agenta serii). Wzór wymiarów: Shimmns wg Tatravagónki (Y25 Ls1-K), pokrywy teleskopowe wg DB Shimmns 708. Węzły oslona (3 pokrywy teleskopowe, components/oslony.json) i koryto_1..5 (components/ladunek.json) – przykład wspólnych modułów.",
-  "szablony": {},
+  "uwaga": "Wagon do kręgów blachy: 5 koryt poprzecznych (components/ladunek.json) i 3 pokrywy teleskopowe (components/oslony.json). Hamulec ręczny na pomoście końca 2 (wariant na ścianie czołowej). Rozstaw koryt z karty zugrentals.",
+  "szablony": {
+    "belka_skretowa": {
+      "typ": "belka_skretowa_shimmns",
+      "ukryj_otoczenie": true,
+      "children": [
+        {
+          "id": "czop_skretu",
+          "ref": "components/ostoja.json#czop_skretu"
+        }
+      ]
+    }
+  },
   "opisy": {
     "shimmns": {
       "nazwa_pl": "Shimmns",
       "nazwa_en": "Shimmns coil wagon with telescopic hoods",
-      "funkcja": "Czteroosiowy wagon do przewozu kręgów blachy w korytach (muldach), osłoniętych pokrywami teleskopowymi; po przesunięciu pokryw załadunek z góry suwnicą.",
+      "funkcja": "Czteroosiowy wagon platforma do przewozu kręgów blachy (coils) w pięciu korytach poprzecznych, osłoniętych trzema pokrywami teleskopowymi; po przesunięciu pokryw załadunek z góry suwnicą.",
+      "budowa": "Spawana ostoja z pięcioma korytami (muldami) ułożonymi poprzecznie, stałe ściany czołowe, dwie belki boczne z prowadnicami pokryw, trzy stalowe pokrywy teleskopowe, kłonice przestawne (12 sztuk), pomosty na końcach; dwa wózki Y25, urządzenia cięgłowo-zderzakowe i hamulec zespolony z hamulcem ręcznym obsługiwanym z pomostu. Wzór wymiarów (Tatravagónka): długość ze zderzakami 12 040 mm, rozstaw czopów skrętu 7 000 mm, wysokość 4 272 mm, szerokość 3 008 mm, koło Ø920 mm, masa własna 22,0 t (z hamulcem ręcznym), masa całkowita 90 t, nacisk osi 22,5 t, prędkość 120 km/h próżny i 100 km/h ładowny. Średnice kręgów: koryta 1 i 5 – 1 000 / 2 200 mm (do 34 t), 2 i 4 – 800 / 1 650 mm (do 17 t), 3 – 1 000 / 2 650 mm (do 40 t). Na znakach oznakowania: tara 22 000 kg i granice obciążenia z karty DB Cargo (wiersz S, 120 km/h).",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2: S – platforma czteroosiowa specjalna, h – do kręgów blachy (oko w bok), mm – długość wewnętrzna poniżej 15 m, n – duża granica obciążenia (powyżej 60 t), s – dopuszczony do 100 km/h. GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu), 6.1.2 (tabliczka utrzymania), 6.6.2.1–6.6.2.2 (pokrywa teleskopowa); GCU Zał. 10 pkt 6.40; EN 12663-2 (wytrzymałość pudeł wagonów towarowych).",
       "zdjecia": [],
       "zrodla": [
-        "Tatravagónka Poprad – karta wagonu Shimmns (długość ze zderzakami 12 040 mm, rozstaw czopów 7 000 mm, długość ładunkowa 10 800 mm, wysokość 4 272 mm, szerokość 3 008 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, prędkość 120/100 km/h próżny/ładowny, 5 koryt, wózki Y25 Ls1-K): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf",
-        "DB Cargo, katalog wagonów – Shimmns 708 (trzy pokrywy teleskopowe otwierane w obie strony, długość ładunkowa 10 800 mm, pięć koryt): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
+        "Tatravagónka – Shimmns (karta wagonu i strona produktu: długość ze zderzakami 12 040 mm = 620 + 10 800 + 620, rozstaw czopów 7 000 mm, rozstaw osi wózka 1 800 mm, koło Ø920 mm, wysokość 4 272 mm, szerokość 3 008 mm, oś zderzaków 1 040–1 060 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, masa całkowita 90 t, nacisk osi 22,5 t, 120/100 km/h próżny/ładowny, wózki Y25 Ls1-K, 5 koryt, szerokość ładunku między słupkami 2 042 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf oraz https://tatravagonka.sk/wagons/shimmns/?lang=en",
+        "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950",
+        "zugrentals – karta Shimmns (Y25 Sls(s)d1; odstępy między korytami 2 220 i 1 912,5 mm): https://zugrentals.com/wp-content/uploads/200407-spec-sheet-Shimmns.pdf",
+        "Wikipedia – UIC classification of goods wagons (znaczenie liter S, h, mm, n, s): https://en.wikipedia.org/wiki/UIC_classification_of_goods_wagons",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Rozstaw koryt (2 220 i 1 912,5 mm) pochodzi z karty zugrentals (wersja Y25 Sls(s)d1) – sprawdzić, czy dotyczy też wersji Tatravagónki.",
+        "DB podaje długość ładunkową 10 800 mm i szerokość 2 400 mm; w modelu ściany czołowe stoją 0,5 m od lic belek czołowych (pomosty na końcach) – położenie ścian do sprawdzenia na wagonie.",
+        "Szerokości i głębokość koryt, położenie kłonic, wysokość ostoi i belek bocznych – SZACUNKOWE."
+      ]
+    },
+    "nadwozie_shimmns": {
+      "nazwa_pl": "nadwozie",
+      "nazwa_en": "body (side beams and end walls)",
+      "funkcja": "Część wagonu nad ostoją: belki boczne z prowadnicami pokryw, podesty boczne i stałe ściany czołowe ograniczające ładunek.",
+      "budowa": "Dwie belki boczne z prowadnicami, dwa podesty boczne (miejsce na kieszenie kłonic) i dwie stałe ściany czołowe; między ścianami koryta i pokrywy teleskopowe.",
+      "zdjecia": [],
+      "zrodla": [
+        "Tatravagónka – Shimmns (karta wagonu i strona produktu: długość ze zderzakami 12 040 mm = 620 + 10 800 + 620, rozstaw czopów 7 000 mm, rozstaw osi wózka 1 800 mm, koło Ø920 mm, wysokość 4 272 mm, szerokość 3 008 mm, oś zderzaków 1 040–1 060 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, masa całkowita 90 t, nacisk osi 22,5 t, 120/100 km/h próżny/ładowny, wózki Y25 Ls1-K, 5 koryt, szerokość ładunku między słupkami 2 042 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf oraz https://tatravagonka.sk/wagons/shimmns/?lang=en",
+        "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
+      ],
+      "status": "do weryfikacji"
+    },
+    "podest_boczny_shimmns": {
+      "nazwa_pl": "podest boczny",
+      "nazwa_en": "side deck",
+      "funkcja": "Wąski podest wzdłuż każdego boku między końcami koryt a belką boczną; na nim stoją kieszenie kłonic.",
+      "budowa": "Blacha ryflowana na poprzecznikach i półce ostojnicy; po stronie wnętrza kończy się przy końcach koryt (szerokość ładunku między słupkami 2 042 mm).",
+      "typowe_uszkodzenia": "Skorodowana lub pęknięta blacha, wygięte brzegi. Wg GCU: uszkodzenie elementów pudła 6.1.3.1 (K, kl. 3), z przekroczeniem skrajni – 6.1.3.2 (odstawić wagon, kl. 5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "Tatravagónka – Shimmns (karta wagonu i strona produktu: długość ze zderzakami 12 040 mm = 620 + 10 800 + 620, rozstaw czopów 7 000 mm, rozstaw osi wózka 1 800 mm, koło Ø920 mm, wysokość 4 272 mm, szerokość 3 008 mm, oś zderzaków 1 040–1 060 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, masa całkowita 90 t, nacisk osi 22,5 t, 120/100 km/h próżny/ładowny, wózki Y25 Ls1-K, 5 koryt, szerokość ładunku między słupkami 2 042 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf oraz https://tatravagonka.sk/wagons/shimmns/?lang=en",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Kształt i szerokość podestów – SZACUNKOWE (brak rysunku)."
+      ]
+    },
+    "belka_boczna_shimmns": {
+      "nazwa_pl": "belka boczna",
+      "nazwa_en": "side beam",
+      "funkcja": "Podłużna belka po każdej stronie wagonu, na której leżą prowadnice (szyny jezdne) pokryw teleskopowych.",
+      "budowa": "Profil zamknięty o przekroju schodkowym (prowadnica poziomu 1 – pokrywy skrajnej – leży niżej i dalej na zewnątrz niż poziomu 0 – pokrywy środkowej) na półce ostojnicy; na niej prowadnice osłony (część wspólnego zespołu osłony przesuwnej).",
+      "typowe_uszkodzenia": "Wgniecenia, wygięcia i pęknięte spoiny od uderzeń ładunkiem lub suwnicą – wg GCU uszkodzenie szkieletu pudła: 6.1.3.1 (K, kl. 3), z przekroczeniem skrajni – 6.1.3.2 (kl. 5); pokrywa zjechała z prowadnic – 6.6.2.2 (odstawić wagon, kl. 5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2, 6.6.2.2; GCU Zał. 10 pkt 6.40 (pokrywy muszą dać się zamknąć i zaryglować, trzymając się prowadnic).",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Przekrój belki bocznej – SZACUNKOWY."
+      ]
+    },
+    "sciana_czolowa_shimmns": {
+      "nazwa_pl": "ściana czołowa stała",
+      "nazwa_en": "fixed end wall",
+      "funkcja": "Zamyka ładunek od czoła wagonu i jest oporą dla skrajnej pokrywy teleskopowej; do niej ryglują się samoczynnie pokrywy skrajne.",
+      "budowa": "Rama z profili giętych pokryta blachą, ze wzmocnieniami z profili kapeluszowych (DB Shimmns 708); część spawanej konstrukcji nadwozia. Rama uszczelki wzdłuż obrysu pokrywy; w modelu obrys przekroju zgodny z pokrywą skrajną, wysokość wagonu 4 272 mm.",
+      "typowe_uszkodzenia": "Dziury i pęknięcia blachy, wygięte profile, uszkodzona uszczelka. Wg GCU: panel ściany dziurawy lub pęknięty – 6.1.4.1 (K, kl. 3), z ryzykiem utraty lub zawilgocenia ładunku – 6.1.4.2 (naprawić + K, jeśli się nie da – odstawić wagon, kl. 4).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.4.1–6.1.4.2; GCU Zał. 10 pkt 6.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wysokość i kształt górnej krawędzi ściany – SZACUNKOWE."
+      ]
+    },
+    "klonice_shimmns": {
+      "nazwa_pl": "kłonice przestawne",
+      "nazwa_en": "adjustable stanchions",
+      "funkcja": "Chronią kręgi przed niedopuszczalnym przesunięciem na boki; można je przestawiać do średnicy i szerokości kręgów.",
+      "budowa": "12 przestawnych ramion (DB: w uchwytach grzebieniowych), w modelu 6 na stronę – słupek wsuwany w kieszeń na podeście bocznym. Szerokość ładunku między słupkami maks. 2 042 mm (Tatravagónka).",
+      "zdjecia": [],
+      "zrodla": [
+        "Tatravagónka – Shimmns (karta wagonu i strona produktu: długość ze zderzakami 12 040 mm = 620 + 10 800 + 620, rozstaw czopów 7 000 mm, rozstaw osi wózka 1 800 mm, koło Ø920 mm, wysokość 4 272 mm, szerokość 3 008 mm, oś zderzaków 1 040–1 060 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, masa całkowita 90 t, nacisk osi 22,5 t, 120/100 km/h próżny/ładowny, wózki Y25 Ls1-K, 5 koryt, szerokość ładunku między słupkami 2 042 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf oraz https://tatravagonka.sk/wagons/shimmns/?lang=en",
+        "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Położenie kłonic na wagonie – SZACUNKOWE (DB podaje uchwyty grzebieniowe przy korytach; w modelu uproszczono do kieszeni na podestach bocznych)."
+      ]
+    },
+    "ostoja_shimmns": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja wagonu: przenosi masę kręgów na wózki oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama: dwie ostojnice rybowe, dwie belki czołowe, dwie belki skrętowe z czopami, belka środkowa, poprzeczniki pod korytami; pomosty na obu końcach, stopnie i poręcze manewrowe.",
+      "zdjecia": [],
+      "zrodla": [
+        "Tatravagónka – Shimmns (karta wagonu i strona produktu: długość ze zderzakami 12 040 mm = 620 + 10 800 + 620, rozstaw czopów 7 000 mm, rozstaw osi wózka 1 800 mm, koło Ø920 mm, wysokość 4 272 mm, szerokość 3 008 mm, oś zderzaków 1 040–1 060 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, masa całkowita 90 t, nacisk osi 22,5 t, 120/100 km/h próżny/ładowny, wózki Y25 Ls1-K, 5 koryt, szerokość ładunku między słupkami 2 042 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf oraz https://tatravagonka.sk/wagons/shimmns/?lang=en",
+        "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostojnica_shimmns": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "sole bar",
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "funkcja": "Główna podłużna belka nośna po boku wagonu; na jej półce leży belka boczna.",
+      "budowa": "Dwuteownik spawany o zmiennej wysokości (rybowy – najwyższy w środku między wózkami), z żebrami po wewnętrznej stronie środnika.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_czolowa_shimmns": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "funkcja": "Zamyka ostoję na końcu wagonu; mocowane są do niej zderzaki, przechodzi przez nią hak cięgłowy, a nad nią leży pomost.",
+      "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki pod zderzaki, otwór haka.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_skretowa_shimmns": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "body bolster",
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "funkcja": "Przenosi obciążenie z ostoi na wózek przez czop skrętu i ślizgi boczne.",
+      "budowa": "Belka skrzynkowa w poprzek ostoi z czopem skrętu i przeciwślizgami.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_shimmns": {
+      "nazwa_pl": "belka środkowa",
+      "nazwa_en": "centre sill",
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "funkcja": "Przenosi siły wzdłużne między belkami czołowymi; na końcach mieści urządzenie cięgłowe.",
+      "budowa": "Dwa ceowniki wzdłuż osi wagonu z przewiązkami.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "poprzeczniki_shimmns": {
+      "nazwa_pl": "poprzeczniki",
+      "nazwa_en": "cross bearers",
+      "opis_wspolny": "components/ostoja.json#poprzecznice",
+      "funkcja": "Łączą ostojnice z belką środkową; na nich opierają się koryta na kręgi, podesty boczne i ściany czołowe; wiszą na nich elementy hamulca.",
+      "budowa": "Dwuteowniki spawane pod korytami, kłonicami i ścianami czołowymi. Wg DB koryta tworzą poprzeczniki siodłowe przyspawane do bocznych dźwigarów i blachy koryt 6 mm – model upraszcza je do belek dwuteowych pod osobnym korytem.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
       ],
       "status": "do weryfikacji"
     }
@@ -20,33 +187,338 @@
     "typ": "shimmns",
     "children": [
       {
-        "id": "wozek_1",
-        "ref": "components/y25.json",
-        "dopisek": "nr 1"
+        "id": "ostoja",
+        "typ": "ostoja_shimmns",
+        "param": {
+          "pol_dlugosci": 5.4,
+          "z_ostojnicy": 1.4,
+          "pol_szerokosci": 1.4,
+          "y_ostojnicy": 0.92,
+          "y_poreczy": 1.12,
+          "y_stopnia": 0.45,
+          "porecz_pionowa": "belka",
+          "y_poreczy_belka": [
+            0.75,
+            1.15
+          ],
+          "pomost": {
+            "x_od": 4.9,
+            "y": 1.16,
+            "z_barierki": 1.34,
+            "x_barierki": [
+              5.0,
+              5.3
+            ],
+            "y_barierki": [
+              1.65,
+              2.15
+            ],
+            "x_slupka": 4.96
+          }
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_shimmns",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_shimmns",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_shimmns",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_shimmns",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_skretowa_1",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_skretowa_2",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_shimmns"
+          },
+          {
+            "id": "poprzeczniki",
+            "typ": "poprzeczniki_shimmns"
+          },
+          {
+            "id": "pomost_1",
+            "ref": "components/ostoja.json#pomost"
+          },
+          {
+            "id": "pomost_2",
+            "ref": "components/ostoja.json#pomost",
+            "param": {
+              "slupek_hamulca": 0.65
+            }
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
       },
       {
-        "id": "wozek_2",
-        "ref": "components/y25.json",
-        "dopisek": "nr 2"
+        "id": "nadwozie",
+        "typ": "nadwozie_shimmns",
+        "children": [
+          {
+            "id": "podest_boczny_1",
+            "typ": "podest_boczny_shimmns"
+          },
+          {
+            "id": "podest_boczny_2",
+            "typ": "podest_boczny_shimmns"
+          },
+          {
+            "id": "belka_boczna_1",
+            "typ": "belka_boczna_shimmns",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "belka_boczna_2",
+            "typ": "belka_boczna_shimmns",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "sciana_czolowa_1",
+            "typ": "sciana_czolowa_shimmns",
+            "dopisek": "koniec 1"
+          },
+          {
+            "id": "sciana_czolowa_2",
+            "typ": "sciana_czolowa_shimmns",
+            "dopisek": "koniec 2"
+          }
+        ]
       },
       {
-        "id": "ciegla_zderzaki_1",
-        "ref": "components/ciegla_zderzaki.json",
-        "dopisek": "koniec 1"
+        "id": "koryto_1",
+        "ref": "components/ladunek.json#koryto_kregow",
+        "dopisek": "nr 1",
+        "param": {
+          "orientacja": "poprzek",
+          "dlugosc": 1.98,
+          "szerokosc": 1.3,
+          "glebokosc": 0.35
+        }
       },
       {
-        "id": "ciegla_zderzaki_2",
-        "ref": "components/ciegla_zderzaki.json",
-        "dopisek": "koniec 2"
+        "id": "koryto_2",
+        "ref": "components/ladunek.json#koryto_kregow",
+        "dopisek": "nr 2",
+        "param": {
+          "orientacja": "poprzek",
+          "dlugosc": 1.98,
+          "szerokosc": 1.0,
+          "glebokosc": 0.35
+        }
+      },
+      {
+        "id": "koryto_3",
+        "ref": "components/ladunek.json#koryto_kregow",
+        "dopisek": "nr 3",
+        "param": {
+          "orientacja": "poprzek",
+          "dlugosc": 1.98,
+          "szerokosc": 1.5,
+          "glebokosc": 0.35
+        }
+      },
+      {
+        "id": "koryto_4",
+        "ref": "components/ladunek.json#koryto_kregow",
+        "dopisek": "nr 4",
+        "param": {
+          "orientacja": "poprzek",
+          "dlugosc": 1.98,
+          "szerokosc": 1.0,
+          "glebokosc": 0.35
+        }
+      },
+      {
+        "id": "koryto_5",
+        "ref": "components/ladunek.json#koryto_kregow",
+        "dopisek": "nr 5",
+        "param": {
+          "orientacja": "poprzek",
+          "dlugosc": 1.98,
+          "szerokosc": 1.3,
+          "glebokosc": 0.35
+        }
+      },
+      {
+        "id": "klonice_1",
+        "typ": "klonice_shimmns",
+        "dopisek": "strona 1",
+        "param": {
+          "obrotowa": false,
+          "wysokosc": 1.0
+        },
+        "children": [
+          {
+            "id": "klonica_1",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "klonica_2",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "klonica_3",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 3"
+          },
+          {
+            "id": "klonica_4",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 4"
+          },
+          {
+            "id": "klonica_5",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 5"
+          },
+          {
+            "id": "klonica_6",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 6"
+          }
+        ]
+      },
+      {
+        "id": "klonice_2",
+        "typ": "klonice_shimmns",
+        "dopisek": "strona 2",
+        "param": {
+          "obrotowa": false,
+          "wysokosc": 1.0
+        },
+        "children": [
+          {
+            "id": "klonica_1",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "klonica_2",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "klonica_3",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 3"
+          },
+          {
+            "id": "klonica_4",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 4"
+          },
+          {
+            "id": "klonica_5",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 5"
+          },
+          {
+            "id": "klonica_6",
+            "ref": "components/ladunek.json#klonica",
+            "dopisek": "nr 6"
+          }
+        ]
       },
       {
         "id": "oslona",
         "ref": "components/oslony.json#oslona_przesuwna",
         "param": {
-          "dlugosc": 10.8,
-          "szerokosc": 2.9,
-          "wysokosc": 2.95,
-          "sciana": 0.8
+          "dlugosc": 9.66,
+          "szerokosc": 2.85,
+          "wysokosc": 2.772,
+          "sciana": 0.9
         },
         "children": [
           {
@@ -71,54 +543,701 @@
         ]
       },
       {
-        "id": "koryto_1",
-        "ref": "components/ladunek.json#koryto_kregow",
-        "dopisek": "nr 1",
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
         "param": {
-          "szerokosc": 1.5,
-          "dlugosc": 2.0,
-          "glebokosc": 0.3
+          "dlugosc": 10.8,
+          "x_wozka": 3.5,
+          "hamulec_reczny": true,
+          "uklad": {
+            "pipeY": 0.922,
+            "pipeZ": 0.32,
+            "valve": [
+              -0.15,
+              0.84,
+              0.6
+            ],
+            "reservoir": [
+              -1.15,
+              0.735,
+              -0.35
+            ],
+            "cyl": [
+              0.1,
+              0.92,
+              0.62
+            ],
+            "loadValve": [
+              -0.25,
+              0.86,
+              1.0
+            ],
+            "release": [
+              0.69,
+              0.86,
+              -0.35
+            ],
+            "leverY": 0.92,
+            "lever1X": 0.9,
+            "lever2X": -0.55,
+            "leverZ": [
+              -0.65,
+              1.0
+            ],
+            "rodZ": 0.95,
+            "slackX": [
+              1.0,
+              1.75
+            ],
+            "mountY": 0.94,
+            "sideZ": 1.46,
+            "hb": {
+              "wheel": [
+                -5.12,
+                1.95,
+                -0.65
+              ],
+              "gear": [
+                -5.12,
+                1.0,
+                -0.65
+              ],
+              "leverZ": -0.6,
+              "rodY": 0.925
+            },
+            "pipeHangersX": [
+              -4.15,
+              -1.9,
+              -0.95,
+              0,
+              0.95,
+              1.9,
+              4.15
+            ]
+          }
         }
       },
       {
-        "id": "koryto_2",
-        "ref": "components/ladunek.json#koryto_kregow",
-        "dopisek": "nr 2",
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
         "param": {
-          "szerokosc": 1.1,
-          "dlugosc": 2.0,
-          "glebokosc": 0.3
-        }
-      },
-      {
-        "id": "koryto_3",
-        "ref": "components/ladunek.json#koryto_kregow",
-        "dopisek": "nr 3",
-        "param": {
-          "szerokosc": 1.7,
-          "dlugosc": 2.0,
-          "glebokosc": 0.3
-        }
-      },
-      {
-        "id": "koryto_4",
-        "ref": "components/ladunek.json#koryto_kregow",
-        "dopisek": "nr 4",
-        "param": {
-          "szerokosc": 1.1,
-          "dlugosc": 2.0,
-          "glebokosc": 0.3
-        }
-      },
-      {
-        "id": "koryto_5",
-        "ref": "components/ladunek.json#koryto_kregow",
-        "dopisek": "nr 5",
-        "param": {
-          "szerokosc": 1.5,
-          "dlugosc": 2.0,
-          "glebokosc": 0.3
-        }
+          "dane": {
+            "evn": "315146730108",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Shimmns",
+            "tara_kg": 22000,
+            "dlugosc_m": 12.04,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B1",
+                "B2",
+                "C2",
+                "C3",
+                "C4",
+                "D2",
+                "D3",
+                "D4"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "37,5",
+                  "37,5",
+                  "49,5",
+                  "54,5",
+                  "59,5",
+                  "59,5",
+                  "54,5",
+                  "64,0",
+                  "67,5"
+                ]
+              ],
+              "zrodlo": "karta"
+            },
+            "hamulec": {
+              "rodzaj": "KE-GP",
+              "wstawki": "LL"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "param": {
+              "pos": [
+                -1.3,
+                0.98,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "uklad": "poziomy",
+              "wym": [
+                0.84,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "param": {
+              "pos": [
+                -1.3,
+                0.76,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                1.1,
+                0.22
+              ]
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "param": {
+              "pos": [
+                0.5,
+                1.0,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.4,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "param": {
+              "pos": [
+                0.5,
+                0.86,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.44,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "param": {
+              "pos": [
+                1.15,
+                0.95,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "param": {
+              "pos": [
+                1.75,
+                0.98,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "param": {
+              "pos": [
+                0.2,
+                0.75,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "param": {
+              "pos": [
+                0.65,
+                0.75,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "param": {
+              "pos": [
+                1.45,
+                0.76,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                3.85,
+                1.045,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -3.85,
+                1.045,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                4.4,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "nr": 1,
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                2.6,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "nr": 2,
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -2.6,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "nr": 3,
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -4.4,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "nr": 4,
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "param": {
+              "pos": [
+                1.3,
+                0.98,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "uklad": "poziomy",
+              "wym": [
+                0.84,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "param": {
+              "pos": [
+                1.3,
+                0.76,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                1.1,
+                0.22
+              ]
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "param": {
+              "pos": [
+                -0.5,
+                1.0,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.4,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "param": {
+              "pos": [
+                -0.5,
+                0.86,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.44,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "param": {
+              "pos": [
+                -1.15,
+                0.95,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "param": {
+              "pos": [
+                -1.75,
+                0.98,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "param": {
+              "pos": [
+                -0.2,
+                0.75,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "param": {
+              "pos": [
+                -0.65,
+                0.75,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "param": {
+              "pos": [
+                -1.45,
+                0.76,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -3.85,
+                1.045,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                3.85,
+                1.045,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -4.4,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "nr": 1,
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -2.6,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "nr": 2,
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                2.6,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "nr": 3,
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                4.4,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "nr": 4,
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "przestawiacz",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "param": {
+              "pos": [
+                -0.25,
+                0.94,
+                1.404
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "param": {
+              "pos": [
+                5.388,
+                1.03,
+                0.4
+              ],
+              "kierunek": "+x",
+              "nosnik": "ostoja/belka_czolowa_1"
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "param": {
+              "pos": [
+                -5.388,
+                1.03,
+                -0.27
+              ],
+              "kierunek": "-x",
+              "nosnik": "ostoja/belka_czolowa_2",
+              "wym": [
+                0.24,
+                0.18
+              ]
+            }
+          },
+          {
+            "id": "hamulec_reczny",
+            "ref": "components/oznakowanie.json#hamulec_reczny",
+            "param": {
+              "pos": [
+                -5.388,
+                1.03,
+                -0.53
+              ],
+              "kierunek": "-x",
+              "nosnik": "ostoja/belka_czolowa_2",
+              "wym": [
+                0.18,
+                0.18
+              ]
+            }
+          }
+        ]
       }
     ]
   }
