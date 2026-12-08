@@ -1,15 +1,191 @@
 {
   "seria": "Faccpp",
-  "uwagi": "SZKIELET etapu 16 (do rozbudowy przez agenta serii). Wzór wymiarów: Faccpp 411V (ŽOS Zvolen) – oryginał na wózkach 2XTa, w atlasie wersja typowa na Y25. Węzły zsuwnia_srodkowa i zsuwnia_boczna – przykład wspólnych zsuwni z zamknięciem segmentowym (components/wyladunek.json).",
+  "uwagi": "Wersja typowa na wózkach Y25 (oryginał wzorcowy Faccpp 411V ma wózki 2XTa – ŽOS Zvolen). Źródło nie podaje prędkości. Liczba i położenie zsuwni, układ napędu, pulpit i wymiary leja bez źródła są SZACUNKOWE (komentarze w src/wagons/faccpp.js).",
   "szablony": {},
   "opisy": {
     "faccpp": {
       "nazwa_pl": "Faccpp",
       "nazwa_en": "Faccpp ballast hopper wagon with dosing discharge",
-      "funkcja": "Czteroosiowy wagon samowyładowczy do tłucznia z dozowanym wysypem na tor: klapy (zsuwnie) wewnętrzne sypią między szyny, zewnętrzne – na zewnątrz toru.",
+      "funkcja": "Czteroosiowy wagon samowyładowczy do tłucznia z dozowanym wysypem na tor: zsuwnie środkowe (wewnętrzne) sypią między szyny, boczne (zewnętrzne) – na zewnątrz toru. Obsługa steruje pneumatycznie otwarciem zamknięć z pulpitu na pomoście, a ilość tłucznia regulują stopniem otwarcia.",
+      "budowa": "Pudło z lejem o dnie w kształcie litery W (trzy rynny: środkowa i dwie boczne), pionowe ściany boczne i czołowe, pas górny, spawana ostoja z pomostami na obu końcach, sześć zsuwni z zamknięciami segmentowymi (dwie środkowe i po dwie boczne na stronę), napęd zamknięć z trzema siłownikami pneumatycznymi, przewody sterujące i pulpit dozowania, dwa wózki Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony z hamulcem ręcznym (wrzeciono z pomostu). Wzór wymiarów: Faccpp 411V – długość ze zderzakami 11 190 mm, rozstaw czopów skrętu 6 650 mm, szerokość 3 114 mm, wysokość 3 196 mm, długość otworu ładunkowego 6 870 mm, pojemność 38 m³. Oryginał ma wózki 2XTa (rozstaw osi 1 850 mm); w atlasie – wersja typowa na wózkach Y25.",
+      "wymiary_graniczne": "Masa własna 22 t, ładowność 58 t, nacisk osi 20 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny (ŽOS Zvolen). Prędkość – brak w źródle.",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2: F – specjalny wagon odkryty wysokoburtowy, a – 4 zestawy kołowe, cc – wyładunek grawitacyjny sterowany, obustronny naprzemienny, dolny, pp – wyładunek grawitacyjny sterowany, osiowy, dolny. GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu: numer, tara, granice obciążenia, długość ze zderzakami, dane posiadacza) i 6.1.2 (tabliczka utrzymania – termin rewizji); GCU Zał. 10 pkt 6.1–6.14; EN 12663-2.",
       "zdjecia": [],
       "zrodla": [
-        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; klapy zewnętrzne i wewnętrzne sterowane pneumatycznie siłownikami przez dźwignie): https://zoszvolen.sk/en/offer-and-services/wagons/"
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Źródło (ŽOS Zvolen) podaje wózki 2XTa i hamulec innego typu niż KE-GP – model ma wózki Y25 i wspólny hamulec zespolony atlasu.",
+        "Liczba, rozmieszczenie i wymiary zsuwni, układ napędu i położenie pulpitu są SZACUNKOWE (źródło podaje tylko, że są klapy zewnętrzne i wewnętrzne).",
+        "Tabela obciążeń w oznakowaniu jest przykładowa (obliczeniowa), nie z karty wagonu."
+      ]
+    },
+    "pudlo_faccpp": {
+      "nazwa_pl": "pudło",
+      "nazwa_en": "body",
+      "funkcja": "Przestrzeń ładunkowa wagonu: zbiera tłuczeń i kieruje go grawitacyjnie do zsuwni.",
+      "budowa": "Lej z blach pochylonych ku trzem rynnom, dwie pionowe ściany boczne z użebrowaniem, dwie ściany czołowe i pas górny. Konstrukcja spawana. Długość otworu ładunkowego 6 870 mm, szerokość wagonu 3 114 mm, wysokość 3 196 mm, pojemność 38 m³.",
+      "typowe_uszkodzenia": "Wgniecenia i przetarcia blach od ładunku (tłuczeń), pęknięcia spoin, korozja w narożach i przy dnie. Wg katalogu GCU: uszkodzona część szkieletu pudła – bez naruszenia skrajni (6.1.3.1) lub z naruszeniem skrajni – odstawienie (6.1.3.2); dziurawe lub złamane poszycie ścian (6.1.4); ściany boczne uszkodzone z ryzykiem utraty ładunku lub naruszenia skrajni (6.3.1).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.52 (sprawdzanie skrajni po odkształceniu wg Wytycznych załadunku); EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "lej_faccpp": {
+      "nazwa_pl": "lej",
+      "nazwa_en": "hopper",
+      "funkcja": "Zbiera tłuczeń i prowadzi go po pochylonym dnie do otworów zsuwni środkowych i bocznych.",
+      "budowa": "Dno w kształcie litery W: środkowa rynna z otworami zsuwni środkowych, dwie boczne rynny z otworami zsuwni bocznych, grzbiety między rynnami, poziome obramowania otworów, do których przykręcone są kołnierze zsuwni.",
+      "typowe_uszkodzenia": "Przetarcia i wgniecenia blach dna, pęknięcia spoin przy obramowaniach otworów i grzbietach, korozja, zaleganie ładunku w narożach. Wg katalogu GCU: dziurawe lub złamane poszycie (6.1.4); uszkodzenia z ryzykiem utraty ładunku (6.3.1); żadna część układu wyładunku nie może być luźna (Zał. 10 pkt 6.51).",
+      "wymiary_graniczne": "Długość otworu ładunkowego 6 870 mm, pojemność 38 m³ (ŽOS Zvolen).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.4, 6.3.1, 6.6.6.3–6.6.6.4 (wagony samowyładowcze); GCU Zał. 10 pkt 6.50–6.51; EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "sciana_boczna_faccpp": {
+      "nazwa_pl": "ściana boczna",
+      "nazwa_en": "side wall",
+      "funkcja": "Zamyka lej z boku i przenosi parcie ładunku; na ścianie malowane są znaki wagonu.",
+      "budowa": "Pionowa blacha nad dnem leja z pionowymi profilami kapeluszowymi, belką górną i dolną oraz słupkami narożnymi przy ścianach czołowych. Między profilami pola na oznakowanie.",
+      "typowe_uszkodzenia": "Wgniecenia i wybrzuszenia od parcia ładunku, pęknięcia spoin użebrowania, korozja przy dnie leja. Wg katalogu GCU: uszkodzona część szkieletu pudła (6.1.3), dziurawe lub złamane poszycie (6.1.4), ściany uszkodzone z ryzykiem utraty ładunku lub naruszenia skrajni (6.3.1).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.52 (sprawdzanie skrajni po odkształceniu wg Wytycznych załadunku); EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "sciana_czolowa_faccpp": {
+      "nazwa_pl": "ściana czołowa",
+      "nazwa_en": "end wall",
+      "funkcja": "Zamyka lej od czoła wagonu i przenosi parcie ładunku na końcach.",
+      "budowa": "Blacha o obrysie leja (dno w kształcie W i ściany boczne) z płaskownikami poziomymi i pionowymi na krawędź oraz rurą górnej krawędzi.",
+      "typowe_uszkodzenia": "Wybrzuszenia, pęknięcia spoin z lejem, korozja. Wg katalogu GCU: uszkodzona część szkieletu pudła (6.1.3), dziurawe lub złamane poszycie (6.1.4).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.52 (sprawdzanie skrajni po odkształceniu wg Wytycznych załadunku); EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "pas_gorny_faccpp": {
+      "nazwa_pl": "pas górny",
+      "nazwa_en": "top chord",
+      "funkcja": "Usztywnia górną krawędź ściany bocznej.",
+      "budowa": "Rura stalowa przyspawana wzdłuż górnej krawędzi ściany bocznej.",
+      "typowe_uszkodzenia": "Wgniecenia i pęknięcia spoin po uderzeniach urządzeń załadowczych, korozja. Wg katalogu GCU: uszkodzona część szkieletu pudła (6.1.3).",
+      "przepisy": "GCU Zał. 9 usterka 6.1.3; GCU Zał. 10 pkt 6.1–6.2; EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostoja_faccpp": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja wagonu: przenosi masę pudła i ładunku na wózki oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama: dwie długie ostojnice (przenoszą też siły wzdłużne, bo pod lejem nie ma ciągłej belki środkowej), dwie belki czołowe, dwie belki skrętowe z czopami, krótkie odcinki belki środkowej przy czołownicach, wiązary pod lejem; pomosty na obu końcach, stopnie i poręcze manewrowe. Rozstaw czopów skrętu 6 650 mm.",
+      "zdjecia": [],
+      "zrodla": [
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostojnica_faccpp": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "solebar",
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "funkcja": "Podłużna belka ostoi po boku wagonu, na której opierają się wiązary leja.",
+      "budowa": "Ceownik z przeponami, przyspawany do belek czołowych i skrętowych.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_czolowa_faccpp": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "funkcja": "Zamyka ostoję na końcu wagonu; przenosi siły ze zderzaków i haka.",
+      "budowa": "Blacha czołowa z półkami, nakładki pod zderzaki i otwór haka. Rozstaw osi zderzaków 1 750 mm (UIC 528).",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_skretowa_faccpp": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "body bolster",
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "funkcja": "Przenosi masę pudła z ostojnic na czop skrętu i ślizgi boczne wózka.",
+      "budowa": "Belka skrzynkowa w poprzek wagonu nad wózkiem; w środku czop skrętu, po bokach przeciwślizgi. Rozstaw czopów skrętu 6 650 mm (ŽOS Zvolen).",
+      "zdjecia": [],
+      "zrodla": [
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_faccpp": {
+      "nazwa_pl": "belka środkowa (odcinki przy czołownicach)",
+      "nazwa_en": "centre sill",
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "funkcja": "Prowadzi i podpiera urządzenie cięgłowe przy czołownicy.",
+      "budowa": "Dwa ceowniki wzdłuż osi wagonu na każdym końcu, od belki czołowej do okolic belki skrętowej; pod lejem belki środkowej nie ma (miejsce na zsuwnie środkowe).",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "wiazary_leja_faccpp": {
+      "nazwa_pl": "wiązary leja",
+      "nazwa_en": "hopper cross bearers",
+      "opis_wspolny": "components/ostoja.json#poprzecznice",
+      "funkcja": "Podpierają dno leja na ostojnicach.",
+      "budowa": "Poprzeczne blachy pod dnem leja (trzy rynny), ze spodem przy górnej półce ostojnic. Rozstaw – SZACUNKOWY.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "pomost_faccpp": {
+      "nazwa_pl": "pomost",
+      "nazwa_en": "end platform",
+      "opis_wspolny": "components/ostoja.json#pomost",
+      "funkcja": "Stanowisko obsługi na końcu wagonu: na końcu 1 pulpit dozowania, na końcu 2 koło hamulca ręcznego (wrzeciono obsługiwane z pomostu).",
+      "budowa": "Blacha ryflowana nad belką czołową, barierka ze słupków i poręczy; na końcu 2 słupek koła hamulca ręcznego.",
+      "zdjecia": [],
+      "zrodla": [
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/"
+      ],
+      "status": "do weryfikacji"
+    },
+    "wyladunek_faccpp": {
+      "nazwa_pl": "wyładunek dozowany",
+      "nazwa_en": "dosing discharge",
+      "funkcja": "Wysypuje tłuczeń na tor w dozowanej ilości: zsuwnie środkowe kierują go między szyny, boczne – na zewnątrz toru; obsługa z pomostu ustawia stopień otwarcia zamknięć.",
+      "budowa": "Sześć zsuwni (dwie środkowe i po dwie boczne na stronę) z zamknięciami segmentowymi, trzy wały napędu zamknięć (środkowy i po jednym na stronę), trzy siłowniki pneumatyczne z dźwigniami, zawór sterujący z kurkiem, przewody sterujące i pulpit dozowania na pomoście.",
+      "typowe_uszkodzenia": "Zamknięcie niezamknięte lub niezaryglowane (wg GCU 6.6.6.3–6.6.6.4 – klapy boczne, wagon próżny lub ładowny), nieszczelności instalacji pneumatycznej, luzy w napędzie, luźne części układu zamykania i wyładunku (Zał. 10 pkt 6.51).",
+      "wymiary_graniczne": "Wysyp tłucznia od +15 do −13 cm względem główki szyny (ŽOS Zvolen).",
+      "przepisy": "GCU Zał. 9 usterki 6.6.6.3–6.6.6.4; GCU Zał. 10 pkt 6.4, 6.50–6.51.",
+      "zdjecia": [],
+      "zrodla": [
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "do weryfikacji"
     }
@@ -18,6 +194,554 @@
     "id": "faccpp",
     "typ": "faccpp",
     "children": [
+      {
+        "id": "pudlo",
+        "typ": "pudlo_faccpp",
+        "children": [
+          {
+            "id": "lej",
+            "typ": "lej_faccpp"
+          },
+          {
+            "id": "sciana_boczna_1",
+            "typ": "sciana_boczna_faccpp",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "sciana_boczna_2",
+            "typ": "sciana_boczna_faccpp",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "sciana_czolowa_1",
+            "typ": "sciana_czolowa_faccpp",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "sciana_czolowa_2",
+            "typ": "sciana_czolowa_faccpp",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "pas_gorny_1",
+            "typ": "pas_gorny_faccpp",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "pas_gorny_2",
+            "typ": "pas_gorny_faccpp",
+            "dopisek": "strona 2"
+          }
+        ]
+      },
+      {
+        "id": "ostoja",
+        "typ": "ostoja_faccpp",
+        "param": {
+          "pol_dlugosci": 4.975,
+          "z_ostojnicy": 1.4,
+          "pol_szerokosci": 1.4,
+          "y_ostojnicy": 0.92,
+          "y_poreczy": 1.12,
+          "porecz_pionowa": "belka",
+          "y_stopnia": 0.45,
+          "pomost": {
+            "x_od": 3.6,
+            "y": 1.16,
+            "z_barierki": 1.34,
+            "x_barierki": [
+              3.75,
+              4.9
+            ],
+            "y_barierki": [
+              1.65,
+              2.15
+            ],
+            "x_slupka": 4.5
+          }
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_faccpp",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_faccpp",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_faccpp",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_faccpp",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_skretowa_1",
+            "typ": "belka_skretowa_faccpp",
+            "dopisek": "nr 1",
+            "ukryj_otoczenie": true,
+            "children": [
+              {
+                "id": "czop_skretu",
+                "ref": "components/ostoja.json#czop_skretu"
+              }
+            ]
+          },
+          {
+            "id": "belka_skretowa_2",
+            "typ": "belka_skretowa_faccpp",
+            "dopisek": "nr 2",
+            "ukryj_otoczenie": true,
+            "children": [
+              {
+                "id": "czop_skretu",
+                "ref": "components/ostoja.json#czop_skretu"
+              }
+            ]
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_faccpp"
+          },
+          {
+            "id": "wiazary_leja",
+            "typ": "wiazary_leja_faccpp"
+          },
+          {
+            "id": "pomost_1",
+            "typ": "pomost_faccpp",
+            "dopisek": "koniec 1"
+          },
+          {
+            "id": "pomost_2",
+            "typ": "pomost_faccpp",
+            "dopisek": "koniec 2",
+            "param": {
+              "slupek_hamulca": -0.5
+            }
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "wyladunek",
+        "typ": "wyladunek_faccpp",
+        "children": [
+          {
+            "id": "zsuwnia_srodkowa_1",
+            "ref": "components/wyladunek.json#zsuwnia_z_zamknieciem",
+            "dopisek": "środkowa, nr 1",
+            "param": {
+              "polozenie": "srodkowa",
+              "gora": [
+                0.7,
+                0.5
+              ],
+              "dol": [
+                0.5,
+                0.3
+              ],
+              "wysokosc": 0.4,
+              "wysuniecie": 0,
+              "kat_otwarcia": 65
+            }
+          },
+          {
+            "id": "zsuwnia_boczna_1_1",
+            "ref": "components/wyladunek.json#zsuwnia_z_zamknieciem",
+            "dopisek": "boczna, strona 1, nr 1",
+            "param": {
+              "polozenie": "boczna",
+              "gora": [
+                0.7,
+                0.45
+              ],
+              "dol": [
+                0.5,
+                0.3
+              ],
+              "wysokosc": 0.45,
+              "wysuniecie": 0.12,
+              "kat_otwarcia": 65
+            }
+          },
+          {
+            "id": "zsuwnia_boczna_2_1",
+            "ref": "components/wyladunek.json#zsuwnia_z_zamknieciem",
+            "dopisek": "boczna, strona 2, nr 1",
+            "param": {
+              "polozenie": "boczna",
+              "gora": [
+                0.7,
+                0.45
+              ],
+              "dol": [
+                0.5,
+                0.3
+              ],
+              "wysokosc": 0.45,
+              "wysuniecie": 0.12,
+              "kat_otwarcia": 65
+            }
+          },
+          {
+            "id": "zsuwnia_srodkowa_2",
+            "ref": "components/wyladunek.json#zsuwnia_z_zamknieciem",
+            "dopisek": "środkowa, nr 2",
+            "param": {
+              "polozenie": "srodkowa",
+              "gora": [
+                0.7,
+                0.5
+              ],
+              "dol": [
+                0.5,
+                0.3
+              ],
+              "wysokosc": 0.4,
+              "wysuniecie": 0,
+              "kat_otwarcia": 65
+            }
+          },
+          {
+            "id": "zsuwnia_boczna_1_2",
+            "ref": "components/wyladunek.json#zsuwnia_z_zamknieciem",
+            "dopisek": "boczna, strona 1, nr 2",
+            "param": {
+              "polozenie": "boczna",
+              "gora": [
+                0.7,
+                0.45
+              ],
+              "dol": [
+                0.5,
+                0.3
+              ],
+              "wysokosc": 0.45,
+              "wysuniecie": 0.12,
+              "kat_otwarcia": 65
+            }
+          },
+          {
+            "id": "zsuwnia_boczna_2_2",
+            "ref": "components/wyladunek.json#zsuwnia_z_zamknieciem",
+            "dopisek": "boczna, strona 2, nr 2",
+            "param": {
+              "polozenie": "boczna",
+              "gora": [
+                0.7,
+                0.45
+              ],
+              "dol": [
+                0.5,
+                0.3
+              ],
+              "wysokosc": 0.45,
+              "wysuniecie": 0.12,
+              "kat_otwarcia": 65
+            }
+          },
+          {
+            "id": "naped_1",
+            "ref": "components/wyladunek.json#naped_zamkniec",
+            "dopisek": "zsuwnie środkowe",
+            "param": {
+              "naped": {
+                "x0": -1.9,
+                "x1": 1.9,
+                "y": 1.115,
+                "z": -0.42,
+                "dzwignie": [
+                  -0.1,
+                  -0.96,
+                  1.64
+                ],
+                "dl_dzwigni": 0.12
+              }
+            }
+          },
+          {
+            "id": "naped_2",
+            "ref": "components/wyladunek.json#naped_zamkniec",
+            "dopisek": "zsuwnie boczne, strona 1",
+            "param": {
+              "naped": {
+                "x0": -1.9,
+                "x1": 1.9,
+                "y": 1.115,
+                "z": 0.65,
+                "dzwignie": [
+                  -0.1,
+                  -0.96,
+                  1.64
+                ],
+                "dl_dzwigni": 0.12
+              }
+            }
+          },
+          {
+            "id": "naped_3",
+            "ref": "components/wyladunek.json#naped_zamkniec",
+            "dopisek": "zsuwnie boczne, strona 2",
+            "param": {
+              "naped": {
+                "x0": -1.9,
+                "x1": 1.9,
+                "y": 1.115,
+                "z": -0.65,
+                "dzwignie": [
+                  -0.1,
+                  -1.64,
+                  0.96
+                ],
+                "dl_dzwigni": 0.12
+              }
+            }
+          },
+          {
+            "id": "silownik_1",
+            "ref": "components/wyladunek.json#silownik_pneumatyczny",
+            "dopisek": "zsuwnie środkowe",
+            "param": {
+              "silownik": {
+                "x0": -0.85,
+                "x1": -0.4,
+                "y": 1.0,
+                "z": -0.42,
+                "r": 0.075,
+                "x_dzwigni": -0.1,
+                "y_mocowania": 1.16
+              }
+            }
+          },
+          {
+            "id": "silownik_2",
+            "ref": "components/wyladunek.json#silownik_pneumatyczny",
+            "dopisek": "zsuwnie boczne, strona 1",
+            "param": {
+              "silownik": {
+                "x0": -0.85,
+                "x1": -0.4,
+                "y": 1.0,
+                "z": 0.65,
+                "r": 0.075,
+                "x_dzwigni": -0.1,
+                "y_mocowania": 1.16
+              }
+            }
+          },
+          {
+            "id": "silownik_3",
+            "ref": "components/wyladunek.json#silownik_pneumatyczny",
+            "dopisek": "zsuwnie boczne, strona 2",
+            "param": {
+              "silownik": {
+                "x0": -0.85,
+                "x1": -0.4,
+                "y": 1.0,
+                "z": -0.65,
+                "r": 0.075,
+                "x_dzwigni": -0.1,
+                "y_mocowania": 1.16
+              }
+            }
+          },
+          {
+            "id": "zawor_sterujacy",
+            "ref": "components/wyladunek.json#zawor_sterujacy",
+            "param": {
+              "zawor": {
+                "poz": [
+                  3.8,
+                  1.03,
+                  1.47
+                ]
+              }
+            }
+          },
+          {
+            "id": "przewody_sterujace",
+            "ref": "components/wyladunek.json#przewody_sterujace",
+            "param": {
+              "przewody": {
+                "trasy": [
+                  [
+                    [
+                      3.8,
+                      0.97,
+                      1.47
+                    ],
+                    [
+                      3.6,
+                      0.88,
+                      1.47
+                    ],
+                    [
+                      3.5,
+                      0.88,
+                      1.47
+                    ],
+                    [
+                      3.5,
+                      0.88,
+                      1.33
+                    ],
+                    [
+                      -0.7,
+                      0.88,
+                      1.33
+                    ],
+                    [
+                      -0.7,
+                      1.0,
+                      1.1
+                    ],
+                    [
+                      -0.7,
+                      1.0,
+                      0.65
+                    ],
+                    [
+                      -0.91,
+                      1.0,
+                      0.65
+                    ]
+                  ],
+                  [
+                    [
+                      -0.7,
+                      1.0,
+                      0.65
+                    ],
+                    [
+                      -0.7,
+                      1.0,
+                      -0.42
+                    ],
+                    [
+                      -0.91,
+                      1.0,
+                      -0.42
+                    ]
+                  ],
+                  [
+                    [
+                      -0.7,
+                      1.0,
+                      -0.42
+                    ],
+                    [
+                      -0.7,
+                      1.0,
+                      -0.65
+                    ],
+                    [
+                      -0.91,
+                      1.0,
+                      -0.65
+                    ]
+                  ]
+                ],
+                "obejmy": []
+              }
+            }
+          },
+          {
+            "id": "pulpit",
+            "ref": "components/wyladunek.json#sterowanie_dozowaniem",
+            "dopisek": "pomost, koniec 1",
+            "param": {
+              "pulpit": {
+                "poz": [
+                  3.62,
+                  1.62,
+                  0.8
+                ],
+                "obrot": 1.5708,
+                "dzwignie": 3,
+                "manometr": true
+              }
+            }
+          }
+        ]
+      },
       {
         "id": "wozek_1",
         "ref": "components/y25.json",
@@ -39,20 +763,735 @@
         "dopisek": "koniec 2"
       },
       {
-        "id": "zsuwnia_srodkowa",
-        "ref": "components/wyladunek.json#zsuwnia_z_zamknieciem",
-        "dopisek": "przykład",
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
         "param": {
-          "polozenie": "srodkowa"
+          "dlugosc": 9.95,
+          "x_wozka": 3.325,
+          "hamulec_reczny": true,
+          "uklad": {
+            "pipeY": 0.92,
+            "pipeZ": 0.355,
+            "cock": [
+              5.005,
+              0.8,
+              0.355
+            ],
+            "valve": [
+              -0.15,
+              0.84,
+              -0.1
+            ],
+            "reservoir": [
+              -0.5,
+              0.7,
+              -0.65
+            ],
+            "cyl": [
+              0.1,
+              0.8,
+              0.62
+            ],
+            "loadValve": [
+              -0.25,
+              0.86,
+              1.0
+            ],
+            "release": [
+              0.69,
+              0.86,
+              -0.35
+            ],
+            "leverY": 0.7,
+            "lever1X": 0.9,
+            "lever2X": -0.55,
+            "leverZ": [
+              0.1,
+              1.0
+            ],
+            "rodZ": 0.95,
+            "slackX": [
+              1.0,
+              1.75
+            ],
+            "mountY": 1.16,
+            "sideZ": 1.46,
+            "via1": [
+              2.125,
+              0.6,
+              0.1
+            ],
+            "via2": [
+              -2.125,
+              0.6,
+              0.1
+            ],
+            "hb": {
+              "wheel": [
+                -4.64,
+                1.95,
+                0.5
+              ],
+              "gear": [
+                -4.64,
+                1.0,
+                0.5
+              ],
+              "leverZ": 0.5,
+              "rodY": 0.72
+            },
+            "pipeHangersX": [
+              -2.75,
+              2.75
+            ]
+          }
         }
       },
       {
-        "id": "zsuwnia_boczna",
-        "ref": "components/wyladunek.json#zsuwnia_z_zamknieciem",
-        "dopisek": "przykład",
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
         "param": {
-          "polozenie": "boczna"
-        }
+          "dane": {
+            "evn": "315168362079",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Faccpp",
+            "tara_kg": 22000,
+            "dlugosc_m": 11.19,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "42,0",
+                  "50,0",
+                  "58,0",
+                  "58,0"
+                ]
+              ],
+              "zrodlo": "obliczeniowa"
+            },
+            "hamulec": {
+              "rodzaj": "KE-GP",
+              "wstawki": "LL"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.15,
+                2.85,
+                1.561
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1",
+              "wym": [
+                1.05,
+                0.27
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                1.15,
+                2.8,
+                1.561
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1",
+              "wym": [
+                0.8,
+                0.27
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -2.85,
+                2.9,
+                1.561
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.15,
+                2.5,
+                1.561
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.15,
+                2.3,
+                1.561
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                1.15,
+                2.4,
+                1.561
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -2.85,
+                2.5,
+                1.561
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -2.85,
+                2.2,
+                1.561
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                2.85,
+                2.5,
+                1.561
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "siec_1",
+            "ref": "components/oznakowanie.json#siec",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                2.85,
+                2.95,
+                1.561
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1",
+              "wym": [
+                0.12,
+                0.108
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, koniec 1",
+            "param": {
+              "pos": [
+                3.415,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, koniec 2",
+            "param": {
+              "pos": [
+                -3.415,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 1",
+            "param": {
+              "pos": [
+                4.225,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 1,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 2",
+            "param": {
+              "pos": [
+                2.425,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 2,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 3",
+            "param": {
+              "pos": [
+                -2.425,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 3,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 4",
+            "param": {
+              "pos": [
+                -4.225,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 4,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.15,
+                2.85,
+                -1.561
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2",
+              "wym": [
+                1.05,
+                0.27
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -1.15,
+                2.8,
+                -1.561
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2",
+              "wym": [
+                0.8,
+                0.27
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                2.85,
+                2.9,
+                -1.561
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.15,
+                2.5,
+                -1.561
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.15,
+                2.3,
+                -1.561
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -1.15,
+                2.4,
+                -1.561
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                2.85,
+                2.5,
+                -1.561
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                2.85,
+                2.2,
+                -1.561
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -2.85,
+                2.5,
+                -1.561
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "siec_2",
+            "ref": "components/oznakowanie.json#siec",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -2.85,
+                2.95,
+                -1.561
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2",
+              "wym": [
+                0.12,
+                0.108
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, koniec 1",
+            "param": {
+              "pos": [
+                -3.415,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, koniec 2",
+            "param": {
+              "pos": [
+                3.415,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 1",
+            "param": {
+              "pos": [
+                -4.225,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 1,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 2",
+            "param": {
+              "pos": [
+                -2.425,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 2,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 3",
+            "param": {
+              "pos": [
+                2.425,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 3,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 4",
+            "param": {
+              "pos": [
+                4.225,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 4,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "przestawiacz",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -0.25,
+                0.94,
+                1.404
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 1",
+            "param": {
+              "pos": [
+                4.963,
+                1.03,
+                0.4
+              ],
+              "kierunek": "+x",
+              "nosnik": "ostoja/belka_czolowa_1"
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 2",
+            "param": {
+              "pos": [
+                -4.963,
+                1.03,
+                -0.27
+              ],
+              "kierunek": "-x",
+              "wym": [
+                0.24,
+                0.18
+              ],
+              "nosnik": "ostoja/belka_czolowa_2"
+            }
+          },
+          {
+            "id": "hamulec_reczny",
+            "ref": "components/oznakowanie.json#hamulec_reczny",
+            "dopisek": "czoło 2",
+            "param": {
+              "pos": [
+                -4.963,
+                1.03,
+                0.62
+              ],
+              "kierunek": "-x",
+              "wym": [
+                0.18,
+                0.18
+              ],
+              "nosnik": "ostoja/belka_czolowa_2"
+            }
+          }
+        ]
       }
     ]
   }
