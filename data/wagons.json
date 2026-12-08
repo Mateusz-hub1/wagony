@@ -29,7 +29,7 @@
       "dlugosc_mm": 11190, "rozstaw_czopow_mm": 6650, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "wysokosc_mm": 3196, "sylwetka": "lejowy" },
     { "id": "rils",   "seria": "Rils",   "opis": "Platforma czteroosiowa z przesuwną plandeką na łukach i stałymi ścianami czołowymi", "plik": "rils.json", "modul": "./src/wagons/rils.js", "aktywny": true,
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "tara_kg": 24000, "sylwetka": "plandeka" },
-    { "id": "shimmns", "seria": "Shimmns", "opis": "Wagon do kręgów blachy z korytami i pokrywami teleskopowymi", "plik": "shimmns.json", "modul": "./src/wagons/shimmns.js", "aktywny": false,
+    { "id": "shimmns", "seria": "Shimmns", "opis": "Wagon do kręgów blachy z korytami i pokrywami teleskopowymi", "plik": "shimmns.json", "modul": "./src/wagons/shimmns.js", "aktywny": true,
       "dlugosc_mm": 12040, "rozstaw_czopow_mm": 7000, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "wysokosc_mm": 4272, "predkosc_kmh": 100, "sylwetka": "pokrywy" }
   ]
 }
