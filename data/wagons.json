@@ -23,7 +23,7 @@
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "tara_kg": 23000, "predkosc_kmh": 100, "sylwetka": "platforma_klonice" },
     { "id": "sgnss",  "seria": "Sgnss",  "opis": "Platforma czteroosiowa szkieletowa do kontenerów i nadwozi wymiennych 60 stóp, do 120 km/h", "plik": "sgnss.json", "modul": "./src/wagons/sgnss.js", "aktywny": true,
       "dlugosc_mm": 19740, "rozstaw_czopow_mm": 13800, "osie": 4, "wozki": "2 × Y25", "tara_kg": 19000, "predkosc_kmh": 120, "sylwetka": "kontenerowa" },
-    { "id": "facns",  "seria": "Facns",  "opis": "Wagon samowyładowczy do kruszyw z wyładunkiem sterowanym (zasuwy obrotowe, zsuwnie)", "plik": "facns.json", "modul": "./src/wagons/facns.js", "aktywny": false,
+    { "id": "facns",  "seria": "Facns",  "opis": "Wagon samowyładowczy do kruszyw z wyładunkiem sterowanym (zasuwy obrotowe, zsuwnie)", "plik": "facns.json", "modul": "./src/wagons/facns.js", "aktywny": true,
       "dlugosc_mm": 16000, "rozstaw_czopow_mm": 10960, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "predkosc_kmh": 100, "sylwetka": "lejowy" },
     { "id": "faccpp", "seria": "Faccpp", "opis": "Wagon samowyładowczy do tłucznia z dozowanym wysypem na tor (zsuwnie środkowe i boczne)", "plik": "faccpp.json", "modul": "./src/wagons/faccpp.js", "aktywny": false,
       "dlugosc_mm": 11190, "rozstaw_czopow_mm": 6650, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "wysokosc_mm": 3196, "sylwetka": "lejowy" },
