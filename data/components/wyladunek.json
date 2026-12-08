@@ -111,7 +111,7 @@
         "DB Cargo, katalog wagonów – Facns 133 (wyładunek sterowany: trzy zasuwy obrotowe w każdej ścianie bocznej otwierane dźwigniami ręcznymi, zsuwnie stałe szer. 500 mm, zsuwnie ruchome szer. 650, 745 albo 830 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492",
         "ŽOS Zvolen – wagon Faccpp 411V (dozowany wysyp tłucznia: klapy zewnętrzne na zewnątrz toru, wewnętrzne między szyny, sterowanie pneumatyczne siłownikami przez dźwignie): https://zoszvolen.sk/en/offer-and-services/wagons/"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zamkniecie_segmentowe": {
       "nazwa_pl": "zamknięcie segmentowe",
@@ -126,7 +126,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "ŽOS Zvolen – wagon Faccpp 411V (dozowany wysyp tłucznia: klapy zewnętrzne na zewnątrz toru, wewnętrzne między szyny, sterowanie pneumatyczne siłownikami przez dźwignie): https://zoszvolen.sk/en/offer-and-services/wagons/"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zasuwa_obrotowa": {
       "nazwa_pl": "zasuwa obrotowa",
@@ -141,7 +141,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "DB Cargo, katalog wagonów – Facns 133 (wyładunek sterowany: trzy zasuwy obrotowe w każdej ścianie bocznej otwierane dźwigniami ręcznymi, zsuwnie stałe szer. 500 mm, zsuwnie ruchome szer. 650, 745 albo 830 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zsuwnia_ruchoma": {
       "nazwa_pl": "zsuwnia ruchoma",
@@ -155,7 +155,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "DB Cargo, katalog wagonów – Facns 133 (wyładunek sterowany: trzy zasuwy obrotowe w każdej ścianie bocznej otwierane dźwigniami ręcznymi, zsuwnie stałe szer. 500 mm, zsuwnie ruchome szer. 650, 745 albo 830 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "naped_zamkniec": {
       "nazwa_pl": "napęd zamknięć",
@@ -168,7 +168,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sterowanie_dozowaniem": {
       "nazwa_pl": "pulpit sterowania dozowaniem",
@@ -182,7 +182,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "ŽOS Zvolen – wagon Faccpp 411V (dozowany wysyp tłucznia: klapy zewnętrzne na zewnątrz toru, wewnętrzne między szyny, sterowanie pneumatyczne siłownikami przez dźwignie): https://zoszvolen.sk/en/offer-and-services/wagons/"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "szablony": {

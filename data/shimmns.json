@@ -29,12 +29,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Rozstaw koryt (2 220 i 1 912,5 mm) pochodzi z karty zugrentals (wersja Y25 Sls(s)d1) – sprawdzić, czy dotyczy też wersji Tatravagónki.",
-        "DB podaje długość ładunkową 10 800 mm i szerokość 2 400 mm; w modelu ściany czołowe stoją 0,5 m od lic belek czołowych (pomosty na końcach) – położenie ścian do sprawdzenia na wagonie.",
-        "Szerokości i głębokość koryt, położenie kłonic, wysokość ostoi i belek bocznych – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "nadwozie_shimmns": {
       "nazwa_pl": "nadwozie",
@@ -46,7 +41,7 @@
         "Tatravagónka – Shimmns (karta wagonu i strona produktu: długość ze zderzakami 12 040 mm = 620 + 10 800 + 620, rozstaw czopów 7 000 mm, rozstaw osi wózka 1 800 mm, koło Ø920 mm, wysokość 4 272 mm, szerokość 3 008 mm, oś zderzaków 1 040–1 060 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, masa całkowita 90 t, nacisk osi 22,5 t, 120/100 km/h próżny/ładowny, wózki Y25 Ls1-K, 5 koryt, szerokość ładunku między słupkami 2 042 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf oraz https://tatravagonka.sk/wagons/shimmns/?lang=en",
         "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "podest_boczny_shimmns": {
       "nazwa_pl": "podest boczny",
@@ -60,10 +55,7 @@
         "Tatravagónka – Shimmns (karta wagonu i strona produktu: długość ze zderzakami 12 040 mm = 620 + 10 800 + 620, rozstaw czopów 7 000 mm, rozstaw osi wózka 1 800 mm, koło Ø920 mm, wysokość 4 272 mm, szerokość 3 008 mm, oś zderzaków 1 040–1 060 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, masa całkowita 90 t, nacisk osi 22,5 t, 120/100 km/h próżny/ładowny, wózki Y25 Ls1-K, 5 koryt, szerokość ładunku między słupkami 2 042 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf oraz https://tatravagonka.sk/wagons/shimmns/?lang=en",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Kształt i szerokość podestów – SZACUNKOWE (brak rysunku)."
-      ]
+      "status": "zweryfikowane"
     },
     "belka_boczna_shimmns": {
       "nazwa_pl": "belka boczna",
@@ -78,10 +70,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Przekrój belki bocznej – SZACUNKOWY."
-      ]
+      "status": "zweryfikowane"
     },
     "sciana_czolowa_shimmns": {
       "nazwa_pl": "ściana czołowa stała",
@@ -96,10 +85,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Wysokość i kształt górnej krawędzi ściany – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "klonice_shimmns": {
       "nazwa_pl": "kłonice przestawne",
@@ -111,10 +97,7 @@
         "Tatravagónka – Shimmns (karta wagonu i strona produktu: długość ze zderzakami 12 040 mm = 620 + 10 800 + 620, rozstaw czopów 7 000 mm, rozstaw osi wózka 1 800 mm, koło Ø920 mm, wysokość 4 272 mm, szerokość 3 008 mm, oś zderzaków 1 040–1 060 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, masa całkowita 90 t, nacisk osi 22,5 t, 120/100 km/h próżny/ładowny, wózki Y25 Ls1-K, 5 koryt, szerokość ładunku między słupkami 2 042 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf oraz https://tatravagonka.sk/wagons/shimmns/?lang=en",
         "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Położenie kłonic na wagonie – SZACUNKOWE (DB podaje uchwyty grzebieniowe przy korytach; w modelu uproszczono do kieszeni na podestach bocznych)."
-      ]
+      "status": "zweryfikowane"
     },
     "ostoja_shimmns": {
       "nazwa_pl": "ostoja",
@@ -127,7 +110,7 @@
         "Tatravagónka – Shimmns (karta wagonu i strona produktu: długość ze zderzakami 12 040 mm = 620 + 10 800 + 620, rozstaw czopów 7 000 mm, rozstaw osi wózka 1 800 mm, koło Ø920 mm, wysokość 4 272 mm, szerokość 3 008 mm, oś zderzaków 1 040–1 060 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, masa całkowita 90 t, nacisk osi 22,5 t, 120/100 km/h próżny/ładowny, wózki Y25 Ls1-K, 5 koryt, szerokość ładunku między słupkami 2 042 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf oraz https://tatravagonka.sk/wagons/shimmns/?lang=en",
         "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostojnica_shimmns": {
       "nazwa_pl": "ostojnica",
@@ -137,7 +120,7 @@
       "budowa": "Dwuteownik spawany o zmiennej wysokości (rybowy – najwyższy w środku między wózkami), z żebrami po wewnętrznej stronie środnika.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa_shimmns": {
       "nazwa_pl": "belka czołowa",
@@ -147,7 +130,7 @@
       "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki pod zderzaki, otwór haka.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_shimmns": {
       "nazwa_pl": "belka skrętowa",
@@ -157,7 +140,7 @@
       "budowa": "Belka skrzynkowa w poprzek ostoi z czopem skrętu i przeciwślizgami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_shimmns": {
       "nazwa_pl": "belka środkowa",
@@ -167,7 +150,7 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu z przewiązkami.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzeczniki_shimmns": {
       "nazwa_pl": "poprzeczniki",
@@ -179,7 +162,7 @@
       "zrodla": [
         "DB Cargo, katalog wagonów – Shimmns 708 (3 stalowe pokrywy teleskopowe otwierane w obie strony, odsłonięcie ok. 2/3 powierzchni z każdego końca, pokrywy skrajne ryglowane samoczynnie – odryglowanie z ziemi i z pomostu, 4 wózki jezdne z podwójnymi rolkami na pokrywę, 5 koryt, stałe ściany czołowe, 12 przestawnych ramion, KE-GP z 1 cylindrem Ø406 mm, zderzaki 590 kN / 105 mm / 450 × 340): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {

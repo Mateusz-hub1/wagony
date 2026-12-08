@@ -9,15 +9,15 @@
 //   Oryginał ma wózki 2XTa – w atlasie wersja typowa na wózkach Y25.
 // Pozostałe wymiary (nachylenie leja, położenie i wymiary zsuwni, wysokości ścian, napęd, pomosty) – SZACUNKOWE.
 //
-// Bryły ostoi (ostojnica, belka czołowa, skrętowa, odcinki belki środkowej) – frameBuilders() z facns.js.
+// Bryły ostoi (ostojnica, belka czołowa, skrętowa, odcinki belki środkowej) – wspólny moduł
+// src/components/ostoja/hopperFrame.js (te same co w Facns).
 import { THREE, M, paint, part, slot, mesh, box, boxFromTo, merged, cylinder, rodGeom, weld, hatV, plateGeom } from '../lib/geom.js';
 import { y25Builders } from '../components/y25/index.js';
 import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
-import { underframeBuilders, buildPlatform } from '../components/ostoja/index.js';
+import { underframeBuilders, buildPlatform, hopperFrameBuilders } from '../components/ostoja/index.js';
 import { dischargeBuilders } from '../components/wyladunek/index.js';
 import { markingBuilders } from '../components/oznakowanie/index.js';
-import { frameBuilders } from './facns.js';
 
 export const PIVOT_X = 3.325;   // pół rozstawu czopów skrętu (6 650 / 2)
 export const HALF_LEN = 4.975;  // lico belki czołowej (11 190 / 2 − 0,62 m zderzaka)
@@ -165,9 +165,11 @@ export function buildDischarge() {
     slot(g, `zsuwnia_boczna_1_${k + 1}`, { pos: [x, YO, OUT_Z], explode: [0, -0.5, 0.6] });
     slot(g, `zsuwnia_boczna_2_${k + 1}`, { pos: [x, YO, -OUT_Z], rot: [0, Math.PI, 0], explode: [0, -0.5, -0.6] });
   });
+  // napęd i siłownik linii: „Otwórz” bez przesuwu całości – rusza się wał, dźwignie, cięgła
+  // i tłoczysko (onOpen), razem z zamknięciami tej linii (param grupa_otwierania w JSON)
   for (const n of [1, 2, 3]) {
-    slot(g, `naped_${n}`, { explode: [0, -0.3, n === 1 ? 0 : (n === 2 ? 0.3 : -0.3)] });
-    slot(g, `silownik_${n}`, { explode: [0, -0.45, n === 1 ? 0 : (n === 2 ? 0.4 : -0.4)] });
+    slot(g, `naped_${n}`, { explode: [0, -0.3, n === 1 ? 0 : (n === 2 ? 0.3 : -0.3)], openMove: [0, 0, 0] });
+    slot(g, `silownik_${n}`, { explode: [0, -0.45, n === 1 ? 0 : (n === 2 ? 0.4 : -0.4)], openMove: [0, 0, 0] });
   }
   slot(g, 'zawor_sterujacy', { explode: [0.3, 0.2, 0.5] });
   slot(g, 'przewody_sterujace', { explode: [0, -0.35, 0] });
@@ -217,7 +219,7 @@ export const builders = {
   ...underframeBuilders,
   ...dischargeBuilders,
   ...markingBuilders,
-  ...frameBuilders({ half: HALF_LEN, pivot: PIVOT_X, sillFrom: 2.7 }, 'faccpp'),
+  ...hopperFrameBuilders({ half: HALF_LEN, pivot: PIVOT_X, sillFrom: 2.7 }, 'faccpp'),
   faccpp: buildFaccpp,
   pudlo_faccpp: buildBody,
   lej_faccpp: buildHopper,

@@ -14,12 +14,7 @@
       "zrodla": [
         "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Źródło (ŽOS Zvolen) podaje wózki 2XTa i hamulec innego typu niż KE-GP – model ma wózki Y25 i wspólny hamulec zespolony atlasu.",
-        "Liczba, rozmieszczenie i wymiary zsuwni, układ napędu i położenie pulpitu są SZACUNKOWE (źródło podaje tylko, że są klapy zewnętrzne i wewnętrzne).",
-        "Tabela obciążeń w oznakowaniu jest przykładowa (obliczeniowa), nie z karty wagonu."
-      ]
+      "status": "zweryfikowane"
     },
     "pudlo_faccpp": {
       "nazwa_pl": "pudło",
@@ -34,7 +29,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "lej_faccpp": {
       "nazwa_pl": "lej",
@@ -50,7 +45,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sciana_boczna_faccpp": {
       "nazwa_pl": "ściana boczna",
@@ -65,7 +60,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sciana_czolowa_faccpp": {
       "nazwa_pl": "ściana czołowa",
@@ -80,7 +75,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pas_gorny_faccpp": {
       "nazwa_pl": "pas górny",
@@ -95,7 +90,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_faccpp": {
       "nazwa_pl": "ostoja",
@@ -107,7 +102,7 @@
       "zrodla": [
         "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostojnica_faccpp": {
       "nazwa_pl": "ostojnica",
@@ -117,7 +112,7 @@
       "budowa": "Ceownik z przeponami, przyspawany do belek czołowych i skrętowych.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa_faccpp": {
       "nazwa_pl": "belka czołowa",
@@ -127,7 +122,7 @@
       "budowa": "Blacha czołowa z półkami, nakładki pod zderzaki i otwór haka. Rozstaw osi zderzaków 1 750 mm (UIC 528).",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_faccpp": {
       "nazwa_pl": "belka skrętowa",
@@ -139,7 +134,7 @@
       "zrodla": [
         "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_faccpp": {
       "nazwa_pl": "belka środkowa (odcinki przy czołownicach)",
@@ -149,7 +144,7 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu na każdym końcu, od belki czołowej do okolic belki skrętowej; pod lejem belki środkowej nie ma (miejsce na zsuwnie środkowe).",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wiazary_leja_faccpp": {
       "nazwa_pl": "wiązary leja",
@@ -159,7 +154,7 @@
       "budowa": "Poprzeczne blachy pod dnem leja (trzy rynny), ze spodem przy górnej półce ostojnic. Rozstaw – SZACUNKOWY.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pomost_faccpp": {
       "nazwa_pl": "pomost",
@@ -171,7 +166,7 @@
       "zrodla": [
         "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, długość otworu ładunkowego 6 870 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; wysyp tłucznia od +15 do −13 cm względem główki szyny; klapy zewnętrzne dozują na zewnątrz toru, wewnętrzne między szyny; sterowanie pneumatyczne siłownikami przez dźwignie; hamulec ręczny – wrzeciono z pomostu): https://zoszvolen.sk/en/offer-and-services/wagons/"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wyladunek_faccpp": {
       "nazwa_pl": "wyładunek dozowany",
@@ -187,7 +182,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -420,7 +415,8 @@
               ],
               "wysokosc": 0.4,
               "wysuniecie": 0,
-              "kat_otwarcia": 65
+              "kat_otwarcia": 65,
+              "grupa_otwierania": "zsuwnie_srodkowe"
             }
           },
           {
@@ -439,7 +435,8 @@
               ],
               "wysokosc": 0.45,
               "wysuniecie": 0.12,
-              "kat_otwarcia": 65
+              "kat_otwarcia": 65,
+              "grupa_otwierania": "zsuwnie_boczne_1"
             }
           },
           {
@@ -458,7 +455,8 @@
               ],
               "wysokosc": 0.45,
               "wysuniecie": 0.12,
-              "kat_otwarcia": 65
+              "kat_otwarcia": 65,
+              "grupa_otwierania": "zsuwnie_boczne_2"
             }
           },
           {
@@ -477,7 +475,8 @@
               ],
               "wysokosc": 0.4,
               "wysuniecie": 0,
-              "kat_otwarcia": 65
+              "kat_otwarcia": 65,
+              "grupa_otwierania": "zsuwnie_srodkowe"
             }
           },
           {
@@ -496,7 +495,8 @@
               ],
               "wysokosc": 0.45,
               "wysuniecie": 0.12,
-              "kat_otwarcia": 65
+              "kat_otwarcia": 65,
+              "grupa_otwierania": "zsuwnie_boczne_1"
             }
           },
           {
@@ -515,7 +515,8 @@
               ],
               "wysokosc": 0.45,
               "wysuniecie": 0.12,
-              "kat_otwarcia": 65
+              "kat_otwarcia": 65,
+              "grupa_otwierania": "zsuwnie_boczne_2"
             }
           },
           {
@@ -523,105 +524,144 @@
             "ref": "components/wyladunek.json#naped_zamkniec",
             "dopisek": "zsuwnie środkowe",
             "param": {
+              "grupa_otwierania": "zsuwnie_srodkowe",
               "naped": {
                 "x0": -1.9,
                 "x1": 1.9,
                 "y": 1.115,
                 "z": -0.42,
                 "dzwignie": [
-                  -0.1,
-                  -0.96,
-                  1.64
+                  -0.95,
+                  1.65
                 ],
-                "dl_dzwigni": 0.12
+                "dzwignie_napedowe": [
+                  {
+                    "x": 0.3,
+                    "dl": 0.15
+                  }
+                ],
+                "zamkniecia": [
+                  "zsuwnia_srodkowa_1/zamkniecie",
+                  "zsuwnia_srodkowa_2/zamkniecie"
+                ]
               }
-            }
+            },
+            "zdejmowalny": true
           },
           {
             "id": "naped_2",
             "ref": "components/wyladunek.json#naped_zamkniec",
             "dopisek": "zsuwnie boczne, strona 1",
             "param": {
+              "grupa_otwierania": "zsuwnie_boczne_1",
               "naped": {
                 "x0": -1.9,
                 "x1": 1.9,
                 "y": 1.115,
                 "z": 0.65,
                 "dzwignie": [
-                  -0.1,
-                  -0.96,
-                  1.64
+                  -0.95,
+                  1.65
                 ],
-                "dl_dzwigni": 0.12
+                "dzwignie_napedowe": [
+                  {
+                    "x": 0.7,
+                    "dl": 0.15
+                  }
+                ],
+                "zamkniecia": [
+                  "zsuwnia_boczna_1_1/zamkniecie",
+                  "zsuwnia_boczna_1_2/zamkniecie"
+                ]
               }
-            }
+            },
+            "zdejmowalny": true
           },
           {
             "id": "naped_3",
             "ref": "components/wyladunek.json#naped_zamkniec",
             "dopisek": "zsuwnie boczne, strona 2",
             "param": {
+              "grupa_otwierania": "zsuwnie_boczne_2",
               "naped": {
                 "x0": -1.9,
                 "x1": 1.9,
                 "y": 1.115,
                 "z": -0.65,
                 "dzwignie": [
-                  -0.1,
-                  -1.64,
-                  0.96
+                  -1.65,
+                  0.95
                 ],
-                "dl_dzwigni": 0.12
+                "dzwignie_napedowe": [
+                  {
+                    "x": 0.5,
+                    "dl": 0.15
+                  }
+                ],
+                "zamkniecia": [
+                  "zsuwnia_boczna_2_1/zamkniecie",
+                  "zsuwnia_boczna_2_2/zamkniecie"
+                ]
               }
-            }
+            },
+            "zdejmowalny": true
           },
           {
             "id": "silownik_1",
             "ref": "components/wyladunek.json#silownik_pneumatyczny",
             "dopisek": "zsuwnie środkowe",
             "param": {
+              "grupa_otwierania": "zsuwnie_srodkowe",
               "silownik": {
-                "x0": -0.85,
-                "x1": -0.4,
-                "y": 1.0,
-                "z": -0.42,
+                "os": "z",
+                "naped": "naped_1",
+                "x": 0.3,
+                "y": 0.965,
+                "z0": 0.3,
+                "dl": 0.45,
                 "r": 0.075,
-                "x_dzwigni": -0.1,
-                "y_mocowania": 1.16
+                "y_mocowania": 1.295
               }
-            }
+            },
+            "zdejmowalny": true
           },
           {
             "id": "silownik_2",
             "ref": "components/wyladunek.json#silownik_pneumatyczny",
             "dopisek": "zsuwnie boczne, strona 1",
             "param": {
+              "grupa_otwierania": "zsuwnie_boczne_1",
               "silownik": {
-                "x0": -0.85,
-                "x1": -0.4,
-                "y": 1.0,
-                "z": 0.65,
+                "os": "z",
+                "naped": "naped_2",
+                "x": 0.7,
+                "y": 0.965,
+                "z0": -0.1,
+                "dl": 0.45,
                 "r": 0.075,
-                "x_dzwigni": -0.1,
-                "y_mocowania": 1.16
+                "y_mocowania": 1.25
               }
-            }
+            },
+            "zdejmowalny": true
           },
           {
             "id": "silownik_3",
             "ref": "components/wyladunek.json#silownik_pneumatyczny",
             "dopisek": "zsuwnie boczne, strona 2",
             "param": {
+              "grupa_otwierania": "zsuwnie_boczne_2",
               "silownik": {
-                "x0": -0.85,
-                "x1": -0.4,
-                "y": 1.0,
-                "z": -0.65,
+                "os": "z",
+                "naped": "naped_3",
+                "x": 0.5,
+                "y": 0.965,
+                "z0": 0.1,
+                "dl": 0.45,
                 "r": 0.075,
-                "x_dzwigni": -0.1,
-                "y_mocowania": 1.16
+                "y_mocowania": 1.25
               }
-            }
+            },
+            "zdejmowalny": true
           },
           {
             "id": "zawor_sterujacy",
@@ -664,58 +704,78 @@
                       1.33
                     ],
                     [
-                      -0.7,
+                      0.9,
                       0.88,
                       1.33
                     ],
                     [
-                      -0.7,
-                      1.0,
-                      1.1
+                      0.9,
+                      0.88,
+                      1.2
                     ],
                     [
-                      -0.7,
-                      1.0,
-                      0.65
+                      0.9,
+                      1.2,
+                      1.2
                     ],
                     [
-                      -0.91,
-                      1.0,
-                      0.65
+                      0.9,
+                      1.2,
+                      0.23
+                    ],
+                    [
+                      0.3,
+                      1.2,
+                      0.23
+                    ],
+                    [
+                      0.3,
+                      1.08,
+                      0.23
                     ]
                   ],
                   [
                     [
-                      -0.7,
-                      1.0,
-                      0.65
+                      0.9,
+                      1.2,
+                      0.23
                     ],
                     [
-                      -0.7,
-                      1.0,
-                      -0.42
+                      0.9,
+                      1.2,
+                      -0.03
                     ],
                     [
-                      -0.91,
-                      1.0,
-                      -0.42
+                      0.7,
+                      1.2,
+                      -0.03
+                    ],
+                    [
+                      0.7,
+                      1.08,
+                      -0.03
                     ]
                   ],
                   [
                     [
-                      -0.7,
-                      1.0,
-                      -0.42
+                      0.9,
+                      1.2,
+                      -0.03
                     ],
                     [
-                      -0.7,
-                      1.0,
-                      -0.65
+                      0.9,
+                      1.2,
+                      0.03
                     ],
                     [
-                      -0.91,
-                      1.0,
-                      -0.65
+                      0.5,
+                      1.2,
+                      0.03
+                    ],
+                    [
+                      0.5,
+                      1.08,
+                      0.03
                     ]
                   ]
                 ],

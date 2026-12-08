@@ -112,9 +112,14 @@ export class Navigator extends EventTarget {
   }
 
   // --- Zdejmowanie (np. pokrywy maźnicy) ---
+  // Część z param.grupa_otwierania (np. wał napędu, zamknięcia i siłownik jednej linii zsuwni)
+  // otwiera się razem z pozostałymi częściami tej grupy w wagonie – mechanicznie to jeden ruch.
   toggleRemoved(node) {
     if (!node?.zdejmowalny) return;
-    node.removed = !node.removed;
+    const v = !node.removed;
+    const grp = openGroup(node);
+    if (grp) { for (const n of walk(this.root)) if (n.zdejmowalny && openGroup(n) === grp) n.removed = v; }
+    else node.removed = v;
     this.emit('visibility');
   }
 
@@ -126,4 +131,10 @@ export class Navigator extends EventTarget {
     this.selected = null;
     this.emit('reset');
   }
+}
+
+// Grupa otwierania części: param.grupa_otwierania jej albo najbliższego przodka (np. zsuwni)
+function openGroup(node) {
+  for (let n = node; n; n = n.parent) if (n.param?.grupa_otwierania) return n.param.grupa_otwierania;
+  return null;
 }

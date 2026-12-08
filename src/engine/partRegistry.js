@@ -133,7 +133,8 @@ function prepareMeshes(root) {
       }
       list.push(o);
     });
-    if (perf.mergeMeshes) list = mergeSameMaterial(node, list);
+    // część z ruchem wewnętrznym (onOpen: łuki plandeki, wał napędu…) – bez scalania, bo jej siatki ruszają się osobno
+    if (perf.mergeMeshes && !node.object.userData.onOpen) list = mergeSameMaterial(node, list);
     node.meshes = [];
     for (const o of list) {
       o.userData.owner = node;

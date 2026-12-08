@@ -22,8 +22,13 @@
 //
 // Napęd zamknięć (typ "naped_zamkniec") i pulpit (typ "sterowanie_dozowaniem") – w układzie
 // rodzica (np. wagonu), położenie w param:
-//   naped: { x0, x1, y, z – wał wzdłuż x, dzwignie: [x, ...] – dźwignie wału (w dół, do cięgien
-//            zamknięć), dl_dzwigni, reczna: true – dźwignia ręczna na końcu x1 }
+//   naped: { x0, x1, y, z – wał wzdłuż x, dzwignie: [x, ...] – dźwignie wału do zamknięć (w górę,
+//            ramię GATE_ARM, x = sworzeń dźwigni zamknięcia), dzwignie_napedowe: [{ x, dl }] – dźwignie
+//            w dół do tłoczyska siłownika (dl domyślnie dl_dzwigni), zamkniecia: ["zsuwnia_1/zamkniecie", …]
+//            – zamknięcia połączone cięgłami (ścieżki względem rodzica napędu), reczna: true – dźwignia
+//            ręczna na końcu x1 }
+//   Wał, zamknięcia i siłownik jednej linii otwierają się razem: param grupa_otwierania (ten sam tekst)
+//   w napędzie, siłowniku i zsuwniach – „Otwórz” na dowolnej z tych części otwiera całą linię.
 //   pulpit: { poz: [x, y, z], obrot – obrót wokół y [rad], dzwignie – liczba dźwigni (zsuwni
 //             lub grup zsuwni), manometr: true }
 // Siłownik i przewody – istniejące typy silownik_pneumatyczny / przewody_sterujace (index.js).
@@ -31,6 +36,11 @@
 import { THREE, M, part, slot, mesh, box, boxGeom, cylGeom, merged, plateGeom, rod, inheritedParam } from '../../lib/geom.js';
 
 const T = 0.008; // grubość blach zsuwni – SZACUNKOWE
+// Dźwignia zamknięcia segmentowego: ramię (oś obrotu → sworzeń cięgła) i odsunięcie od boku
+// zamknięcia wzdłuż x. Dźwignie wału napędu do zamknięć mają to samo ramię (równoległobok –
+// cięgło przesuwa się równolegle, zamknięcie obraca się o ten sam kąt co wał). SZACUNKOWE.
+export const GATE_ARM = 0.1;
+export const LEVER_DX = 0.07;
 
 const PRESETS = {
   pod_wagon: { gora: [0.8, 0.6], dol: [0.6, 0.35], wysokosc: 0.45, wysuniecie: 0, kat_otwarcia: 70 },
@@ -133,8 +143,12 @@ export function buildSectorGate(node) {
   merged(arms, M.paintDark, { parent: g });
   // czopy osi
   for (const sx of [-1, 1]) mesh(cylGeom(0.025, 0.06, { axis: 'x', seg: 14 }), M.steelMachined, { pos: [sx * (w / 2 + 0.02), 0, 0], parent: g });
-  // dźwignia do cięgna (w górę od osi)
-  box(0.02, 0.18, 0.04, M.paintDark, { pos: [w / 2 + 0.06, 0.09, 0], r: 0.004, parent: g });
+  // dźwignia do cięgna napędu (w górę od osi) ze sworzniem na końcu – punkt zaczepienia cięgła
+  const lx = w / 2 + LEVER_DX;
+  box(0.04, 0.025, 0.05, M.paintDark, { pos: [w / 2 + 0.03, 0, 0], r: 0.004, parent: g }); // piasta na czopie
+  box(0.02, GATE_ARM + 0.03, 0.04, M.paintDark, { pos: [lx, GATE_ARM / 2, 0], r: 0.004, parent: g });
+  mesh(cylGeom(0.012, 0.05, { axis: 'x', seg: 12 }), M.steelMachined, { pos: [lx, GATE_ARM, 0], parent: g });
+  g.userData.pin = new THREE.Vector3(lx, GATE_ARM, 0);
   // listwa uszczelniająca (guma) na krawędzi łuku od strony zamknięcia
   box(w - 0.02, 0.012, 0.02, M.rubber, { pos: [0, -R * Math.cos(half) + 0.002, R * Math.sin(half) - 0.01], r: 0.003, parent: g });
   return g;
@@ -182,23 +196,97 @@ export function buildSwingChute(node) {
 }
 
 // ---------- Napęd zamknięć ----------
+// Wał wzdłuż x w łożyskach, dźwignie do zamknięć (w górę, ramię GATE_ARM), dźwignie napędowe
+// (w dół, do tłoczyska siłownika), cięgła od dźwigni wału do sworzni dźwigni zamknięć.
+// param naped.zamkniecia – ścieżki zamknięć względem rodzica napędu (np. "zsuwnia_srodkowa_1/zamkniecie").
+// Ruch: część w grupie otwierania (param grupa_otwierania, src/engine/navigator.js) razem z zamknięciami
+// i siłownikiem; onOpen(t) czyta bieżący kąt zamknięcia i obraca wał o ten sam kąt, cięgła idą za
+// dźwigniami. Położenia liczone w układzie rodzica bez rozsunięcia (po „Rozłóż” cięgła jadą z napędem).
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _one = new THREE.Vector3(1, 1, 1);
+const _v = new THREE.Vector3(), _a = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+// Macierz obiektu względem rodzica w położeniu bazowym (bez rozsunięcia), z bieżącym obrotem
+function baseMatrix(o, out) {
+  return out.compose(o.userData.basePos ?? o.position, _q.setFromEuler(o.rotation), _one);
+}
+// Szukanie części po ścieżce względem węzła
+function nodeAt(from, path) {
+  let n = from;
+  for (const id of path.split('/')) { n = n?.children.find((c) => c.id === id); }
+  return n ?? null;
+}
+
 export function buildGateDrive(node) {
   const g = part('naped_zamkniec');
   const { naped: n = {} } = inheritedParam(node, {});
-  const { x0 = -2, x1 = 2, y = 0.6, z = 0, dzwignie = [], dl_dzwigni = 0.2, reczna = false } = n;
-  // wał (rura) z łożyskami
-  mesh(cylGeom(0.03, x1 - x0, { axis: 'x', seg: 18 }), M.steelRaw, { pos: [(x0 + x1) / 2, y, z], parent: g });
+  const { x0 = -2, x1 = 2, y = 0.6, z = 0, dzwignie = [], dl_dzwigni = 0.2, dzwignie_napedowe = [], zamkniecia = [], reczna = false } = n;
+  // wał (rura) z łożyskami – wał obraca się razem z dźwigniami (grupa shaft)
+  const shaft = new THREE.Group();
+  shaft.position.set(0, y, z);
+  g.add(shaft);
+  mesh(cylGeom(0.03, x1 - x0, { axis: 'x', seg: 18 }), M.steelRaw, { pos: [(x0 + x1) / 2, 0, 0], parent: shaft });
   const bear = [];
   for (const x of [x0 + 0.08, (x0 + x1) / 2, x1 - 0.08]) bear.push(boxGeom(0.08, 0.09, 0.1, [x, y + 0.02, z], 0.008));
   merged(bear, M.paintDark, { parent: g });
+  // dźwignie do zamknięć (w górę, ramię = ramię dźwigni zamknięcia) i napędowe (w dół)
   const lev = [];
-  for (const x of dzwignie) lev.push(boxGeom(0.025, dl_dzwigni, 0.05, [x, y - dl_dzwigni / 2, z], 0.004));
-  if (lev.length) merged(lev, M.paintDark, { parent: g });
+  for (const x of dzwignie) {
+    lev.push(boxGeom(0.025, 0.07, 0.07, [x, 0, 0], 0.006)); // piasta na wale
+    lev.push(boxGeom(0.02, GATE_ARM + 0.03, 0.04, [x, GATE_ARM / 2, 0], 0.004));
+  }
+  for (const d of dzwignie_napedowe) {
+    const dl = d.dl ?? dl_dzwigni;
+    lev.push(boxGeom(0.025, 0.07, 0.07, [d.x, 0, 0], 0.006));
+    lev.push(boxGeom(0.025, dl + 0.03, 0.05, [d.x, -dl / 2, 0], 0.004));
+  }
+  if (lev.length) merged(lev, M.paintDark, { parent: shaft });
+  for (const x of dzwignie) mesh(cylGeom(0.012, 0.05, { axis: 'x', seg: 12 }), M.steelMachined, { pos: [x, GATE_ARM, 0], parent: shaft });
   if (reczna) {
     // dźwignia ręczna z rękojeścią na końcu wału
-    rod([x1 + 0.03, y, z], [x1 + 0.03, y - 0.15, z + 0.45], 0.014, M.paintRed, { parent: g });
-    box(0.04, 0.08, 0.08, M.paintDark, { pos: [x1 + 0.03, y, z], r: 0.008, parent: g });
+    rod([x1 + 0.03, 0, 0], [x1 + 0.03, -0.15, 0.45], 0.014, M.paintRed, { parent: shaft });
+    box(0.04, 0.08, 0.08, M.paintDark, { pos: [x1 + 0.03, 0, 0], r: 0.008, parent: shaft });
   }
+  // cięgła: pręt (walec o długości 1 wzdłuż y, skalowany) z oczkami na końcach
+  const links = zamkniecia.map(() => {
+    const r = mesh(cylGeom(0.012, 1, { seg: 12 }), M.steelRaw, { parent: g });
+    const e0 = mesh(cylGeom(0.022, 0.03, { axis: 'x', seg: 14 }), M.steelRaw, { parent: g });
+    const e1 = mesh(cylGeom(0.022, 0.03, { axis: 'x', seg: 14 }), M.steelRaw, { parent: g });
+    return { r, e0, e1 };
+  });
+  g.userData.phi = 0;
+  // Ustawienie cięgieł: sworzeń zamknięcia (z jego bieżącym obrotem) w układzie napędu
+  const pins = () => zamkniecia.map((path) => {
+    const gate = nodeAt(node.parent, path)?.object, chute = gate?.parent;
+    if (!gate?.userData.pin || !chute || !g.parent) return null;
+    _m.copy(baseMatrix(chute, new THREE.Matrix4())).multiply(baseMatrix(gate, new THREE.Matrix4()));
+    const pin = gate.userData.pin.clone().applyMatrix4(_m);
+    const piv = new THREE.Vector3().applyMatrix4(_m);
+    const inv = baseMatrix(g, new THREE.Matrix4()).invert();
+    return { pin: pin.applyMatrix4(inv), piv: piv.applyMatrix4(inv) };
+  });
+  g.userData.onOpen = () => {
+    const ps = pins();
+    const first = ps.find(Boolean);
+    if (!first) return;
+    // kąt wału = kąt dźwigni zamknięcia (równoległobok)
+    const phi = Math.atan2(first.pin.z - first.piv.z, first.pin.y - first.piv.y);
+    g.userData.phi = phi;
+    shaft.rotation.x = phi;
+    ps.forEach((p, i) => {
+      const L = links[i];
+      if (!p) { L.r.visible = L.e0.visible = L.e1.visible = false; return; }
+      // dźwignia wału najbliższa sworzniowi zamknięcia (wzdłuż x)
+      const lx = dzwignie.reduce((b, x) => (Math.abs(x - p.pin.x) < Math.abs(b - p.pin.x) ? x : b), dzwignie[0] ?? p.pin.x);
+      const a = _a.set(lx, y + GATE_ARM * Math.cos(phi), z + GATE_ARM * Math.sin(phi));
+      const b = p.pin;
+      _v.subVectors(b, a);
+      const len = _v.length();
+      L.r.position.addVectors(a, b).multiplyScalar(0.5);
+      L.r.quaternion.setFromUnitVectors(_up, _v.normalize());
+      L.r.scale.set(1, Math.max(len - 0.03, 0.001), 1);
+      L.e0.position.copy(a).addScaledVector(_v, 0.015);
+      L.e1.position.copy(b).addScaledVector(_v, -0.015);
+    });
+  };
   return g;
 }
 

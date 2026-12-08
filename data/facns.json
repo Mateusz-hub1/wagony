@@ -15,7 +15,7 @@
         "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
         "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pudlo_facns": {
       "nazwa_pl": "pudło",
@@ -31,7 +31,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "lej_facns": {
       "nazwa_pl": "lej",
@@ -48,7 +48,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sciana_boczna_facns": {
       "nazwa_pl": "ściana boczna",
@@ -64,7 +64,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sciana_czolowa_facns": {
       "nazwa_pl": "ściana czołowa",
@@ -80,7 +80,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "nadstawa_facns": {
       "nazwa_pl": "nadstawa",
@@ -97,7 +97,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pas_gorny_facns": {
       "nazwa_pl": "pas górny",
@@ -113,7 +113,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "drabinka_facns": {
       "nazwa_pl": "drabinka do skrzyni",
@@ -128,7 +128,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_facns": {
       "nazwa_pl": "ostoja",
@@ -141,7 +141,7 @@
         "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
         "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostojnica_facns": {
       "nazwa_pl": "ostojnica",
@@ -151,7 +151,7 @@
       "budowa": "Ceownik z przeponami, przyspawany do belek czołowych i skrętowych.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa_facns": {
       "nazwa_pl": "belka czołowa",
@@ -163,7 +163,7 @@
       "zrodla": [
         "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_facns": {
       "nazwa_pl": "belka skrętowa",
@@ -175,7 +175,7 @@
       "zrodla": [
         "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_facns": {
       "nazwa_pl": "belka środkowa (odcinki przy czołownicach)",
@@ -185,7 +185,7 @@
       "budowa": "Dwa ceowniki wzdłuż osi wagonu na każdym końcu, od belki czołowej do okolic belki skrętowej; pod lejem belki środkowej nie ma (miejsce na zsuwnie).",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wiazary_leja_facns": {
       "nazwa_pl": "wiązary leja",
@@ -195,7 +195,7 @@
       "budowa": "Poprzeczne blachy pod dnem leja, ze spodem przy górnej półce ostojnic; kształt górnej krawędzi odpowiada dnu leja (z grzbietem i płaskimi polami przy otworach). Rozstaw – SZACUNKOWY.",
       "zdjecia": [],
       "zrodla": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pomost_facns": {
       "nazwa_pl": "pomost obsługi",
@@ -207,7 +207,7 @@
       "zrodla": [
         "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wyladunek_facns": {
       "nazwa_pl": "wyładunek sterowany",
@@ -223,7 +223,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {

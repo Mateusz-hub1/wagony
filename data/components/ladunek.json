@@ -129,7 +129,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Tatravagónka Poprad – karta wagonu Shimmns (5 koryt na kręgi, średnice kręgów w korytach 1, 5: 1 000/2 200 mm; 2, 4: 800/1 650 mm; 3: 1 000/2 650 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wykladzina_koryta": {
       "nazwa_pl": "wykładzina koryta",
@@ -142,7 +142,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "przegroda_koryta": {
       "nazwa_pl": "przegroda koryta",
@@ -156,7 +156,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "szablony": {

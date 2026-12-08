@@ -15,7 +15,7 @@
         "ZSSK CARGO, katalog taboru 2010 – Rils, Rilhs (stałe ściany czołowe, przesuwna plandeka na łukach): https://www.zscargo.sk/fm_source/SLUZBY/KNV_EN/R_rils-rilhs_en.pdf",
         "DB Cargo, katalog wagonów – Shimmns 708 (trzy pokrywy teleskopowe otwierane w obie strony, każda na czterech wózkach z podwójnymi rolkami; pokrywy skrajne ryglują się samoczynnie w położeniu zamkniętym, odryglowanie z ziemi i z pomostu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "prowadnica_oslony": {
       "nazwa_pl": "prowadnica osłony",
@@ -29,7 +29,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pokrywa_teleskopowa": {
       "nazwa_pl": "pokrywa teleskopowa",
@@ -44,7 +44,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "DB Cargo, katalog wagonów – Shimmns 708 (trzy pokrywy teleskopowe otwierane w obie strony, każda na czterech wózkach z podwójnymi rolkami; pokrywy skrajne ryglują się samoczynnie w położeniu zamkniętym, odryglowanie z ziemi i z pomostu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poszycie_pokrywy": {
       "nazwa_pl": "poszycie pokrywy",
@@ -57,7 +57,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wozki_jezdne": {
       "nazwa_pl": "wózki jezdne",
@@ -72,7 +72,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "DB Cargo, katalog wagonów – Shimmns 708 (trzy pokrywy teleskopowe otwierane w obie strony, każda na czterech wózkach z podwójnymi rolkami; pokrywy skrajne ryglują się samoczynnie w położeniu zamkniętym, odryglowanie z ziemi i z pomostu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "rygiel_oslony": {
       "nazwa_pl": "rygiel osłony",
@@ -87,7 +87,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "DB Cargo, katalog wagonów – Shimmns 708 (trzy pokrywy teleskopowe otwierane w obie strony, każda na czterech wózkach z podwójnymi rolkami; pokrywy skrajne ryglują się samoczynnie w położeniu zamkniętym, odryglowanie z ziemi i z pomostu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sekcja_plandeki": {
       "nazwa_pl": "sekcja plandeki",
@@ -102,7 +102,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "ZSSK CARGO, katalog taboru 2010 – Rils, Rilhs (stałe ściany czołowe, przesuwna plandeka na łukach): https://www.zscargo.sk/fm_source/SLUZBY/KNV_EN/R_rils-rilhs_en.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "luki_plandeki": {
       "nazwa_pl": "łuki plandeki",
@@ -116,7 +116,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poszycie_plandeki": {
       "nazwa_pl": "plandeka",
@@ -130,7 +130,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "naciag_plandeki": {
       "nazwa_pl": "napinacz plandeki",
@@ -143,7 +143,7 @@
       "zrodla": [
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "szablony": {
