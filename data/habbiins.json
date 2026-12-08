@@ -1,25 +1,401 @@
 {
   "seria": "Habbiins",
-  "uwagi": "SZKIELET etapu 17 (do rozbudowy przez agenta serii). Wzór wymiarów: Habbiins wg Rail Cargo (zakresy) i Wascosa (Habbiillnss – długość i rozstaw czopów), budowa wg DB Cargo Habbiins 344. Węzły prowadnice_1 i sciana_przesuwna_1_1 – przykład wspólnego modułu (components/oslony.json).",
+  "uwagi": "Wagon w wersji typowej: wymiary głównie z kart Rail Cargo i Wascosa, budowa wg DB Cargo (Habbiins 344). Wymiary bez źródła oznaczone w kodzie jako SZACUNKOWE.",
   "szablony": {},
   "opisy": {
     "habbiins": {
       "nazwa_pl": "Habbiins",
       "nazwa_en": "Habbiins covered sliding-wall wagon",
       "funkcja": "Czteroosiowy wagon kryty dużej pojemności ze ścianami przesuwnymi do przewozu ładunków wrażliwych na warunki atmosferyczne na paletach (np. wyroby papiernicze, napoje, materiały budowlane); po przesunięciu ścian załadunek wózkiem widłowym z boku na połowie długości z każdej strony.",
+      "budowa": "Pudło z dwiema ścianami czołowymi, dachem i dwoma słupami środkowymi; po każdej stronie dwie ściany przesuwne z aluminium (razem cztery) prowadzone górą i jadące na rolkach dołem; podłoga ze sklejki; wewnątrz sześć przesuwnych przegród ładunkowych; ostoja z ostojnic, belek czołowych i czterech zamkniętych skrzyń; dwa wózki Y25, urządzenia cięgłowo-zderzakowe i hamulec zespolony KE-GP-A bez hamulca postojowego. Długość ze zderzakami 23 264 mm, rozstaw czopów skrętu 17 724 mm, podłoga 1,20 m nad szyną, wysokość 4,265 m.",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.6 (drzwi i ściany przesuwne), 6.2.3–6.2.4 (dach), 6.1.5.1–6.1.5.2 (podłoga), 6.1.8.1 (wyposażenie wewnętrzne); GCU Zał. 10 pkt 6.1–6.9, 6.17.",
       "zdjecia": [],
       "zrodla": [
-        "Rail Cargo Group, karta wagonu Habbiins I 2739, 2740, 2742, 2743 (2025): masa własna 26,00–27,50 t, rozstaw czopów 17,70–17,73 m, długość ze zderzakami 23,20–23,36 m, długość ładunkowa 22,00 m, szerokość ładunkowa 2,84 m, wysokość ładunkowa 2,80 m, lichta szerokość drzwi 10,81 m, wysokość 2,80 m, wysokość nad główką szyny 4,265–4,279 m, podłoga 1,20 m nad główką szyny, 4 ściany przesuwne, podłoga drewniana, najmniejszy promień łuku 60 m: https://www.railcargo.com/pl/dam/jcr:bbb14b13-097e-4916-a181-f237178425c7/Fact%20sheet%20-%20Habbiins.pdf",
+        "Rail Cargo Group, karta wagonu Habbiins I 2739, 2740, 2742, 2743 (2025): masa własna 26,00–27,50 t, rozstaw czopów 17,70–17,73 m, długość ze zderzakami 23,20–23,36 m, długość ładunkowa 22,00 m, szerokość ładunkowa 2,84 m, wysokość ładunkowa 2,80 m, lichta szerokość drzwi 10,81 m, wysokość 2,80 m, wysokość nad główką szyny 4,265–4,279 m, podłoga 1,20 m nad główką szyny, 4 ściany przesuwne, podłoga drewniana, najmniejszy promień łuku 60 m, tabela obciążeń (2739) S: 37,5 / 45,5 / 55,5 / 63,5 t: https://www.railcargo.com/pl/dam/jcr:bbb14b13-097e-4916-a181-f237178425c7/Fact%20sheet%20-%20Habbiins.pdf",
         "Wascosa, karta typu Habbiillnss (typ pokrewny): długość ze zderzakami 23 264 mm, rozstaw czopów 17 724 mm: https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/de/gedeckte-wagen/schiebewandwagen/Schiebewandwagen%2C%20Habbiillnss_DE.pdf",
-        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), ściany przesuwne dwuczęściowe z aluminium, pudło: dwie ściany czołowe, dach i dwa słupy środkowe, 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Szerokość dachu (±1,68 m nad prowadnicami górnymi) i odsunięcie ścian przy otwieraniu (10 i 20 cm – dwa tory jazdy, żeby ściana mijała zamkniętą sąsiadkę) przyjęte szacunkowo – sprawdzić z rysunkiem skrajni i budową prowadnic.",
+        "DB opisuje urządzenia uruchamiające na ścianach czołowych (do ścian przesuwnych) – tu nie zamodelowane, sprawdzić jak wyglądają.",
+        "Liczba przegród (6) – DB podaje 6–8; kliny (24 szt.) nie są modelowane."
+      ]
+    },
+    "pudlo_habbiins": {
+      "nazwa_pl": "pudło",
+      "nazwa_en": "body (floor, end walls, centre posts, roof)",
+      "funkcja": "Zamknięta część ładunkowa wagonu: podłoga, dwie ściany czołowe, dwa słupy środkowe i dach; boki zamykają ściany przesuwne.",
+      "budowa": "Podłoga z ostoi ze sklejką, dwie ściany czołowe, po jednym słupie środkowym na każdą stronę (do niego zamykają się ściany przesuwne), łukowy dach z prowadnicami przegród pod spodem. Wymiary ładunkowe: długość 22,00 m, szerokość 2,84 m, wysokość 2,80 m.",
+      "typowe_uszkodzenia": "Uszkodzona konstrukcja pudła: bez naruszenia skrajni (6.1.3.1), z naruszeniem skrajni – odstawić wagon (6.1.3.2).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2 (konstrukcja pudła), 6.1.4.1–6.1.4.2 (ściany); GCU Zał. 10 pkt 6.1–6.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Habbiins I 2739, 2740, 2742, 2743 (2025): masa własna 26,00–27,50 t, rozstaw czopów 17,70–17,73 m, długość ze zderzakami 23,20–23,36 m, długość ładunkowa 22,00 m, szerokość ładunkowa 2,84 m, wysokość ładunkowa 2,80 m, lichta szerokość drzwi 10,81 m, wysokość 2,80 m, wysokość nad główką szyny 4,265–4,279 m, podłoga 1,20 m nad główką szyny, 4 ściany przesuwne, podłoga drewniana, najmniejszy promień łuku 60 m, tabela obciążeń (2739) S: 37,5 / 45,5 / 55,5 / 63,5 t: https://www.railcargo.com/pl/dam/jcr:bbb14b13-097e-4916-a181-f237178425c7/Fact%20sheet%20-%20Habbiins.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "do weryfikacji"
+    },
+    "podloga_habbiins": {
+      "nazwa_pl": "podłoga",
+      "nazwa_en": "floor (plywood with checker plate ends)",
+      "funkcja": "Przenosi ciężar palet i wózka widłowego na ostoję; leży 1,20 m nad główką szyny, czyli na wysokości rampy. W podłodze są uchwyty do mocowania ładunku.",
+      "budowa": "Sklejka grubości 35 mm na ostoi; przy obu ścianach czołowych blacha żeberkowa (odporna na ślizganie i najazdy wózka); w podłodze uchwyty mocujące co 1 200 mm, pierwszy ok. 500 mm od ściany czołowej, w dwóch rzędach; do boków podłoga przechodzi w próg – półkę prowadnicy ścian przesuwnych. W wyposażeniu wagonu są 24 kliny do zabezpieczania ładunku.",
+      "typowe_uszkodzenia": "Pęknięta, rozwarstwiona lub przegniła sklejka, dziury po najazdach wózka widłowego, pogięta blacha żeberkowa, wyrwane uchwyty mocujące. Wg GCU: podłoga uszkodzona bez ryzyka utraty ładunku – 6.1.5.1 (K, kl. 3), z ryzykiem utraty ładunku – 6.1.5.2 (naprawić + K, jeśli się nie da – odstawić wagon, kl. 4); uszkodzone wyposażenie wewnętrzne (uchwyty, oczka) – 6.1.8.1.",
+      "wymiary_graniczne": "Żadna płyta podłogi nie może brakować, być złamana, pęknięta ani uszkodzona tak, że ładunek mógłby się wysypać lub zawilgocić (GCU Zał. 10 pkt 6.5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.5.1–6.1.5.2, 6.1.8.1; GCU Zał. 10 pkt 6.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Habbiins I 2739, 2740, 2742, 2743 (2025): masa własna 26,00–27,50 t, rozstaw czopów 17,70–17,73 m, długość ze zderzakami 23,20–23,36 m, długość ładunkowa 22,00 m, szerokość ładunkowa 2,84 m, wysokość ładunkowa 2,80 m, lichta szerokość drzwi 10,81 m, wysokość 2,80 m, wysokość nad główką szyny 4,265–4,279 m, podłoga 1,20 m nad główką szyny, 4 ściany przesuwne, podłoga drewniana, najmniejszy promień łuku 60 m, tabela obciążeń (2739) S: 37,5 / 45,5 / 55,5 / 63,5 t: https://www.railcargo.com/pl/dam/jcr:bbb14b13-097e-4916-a181-f237178425c7/Fact%20sheet%20-%20Habbiins.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Długość płyt sklejki (ok. 2,5 m) i długość blachy żeberkowej (1,5 m) przyjęte szacunkowo."
+      ]
+    },
+    "sciana_czolowa_habbiins": {
+      "nazwa_pl": "ściana czołowa",
+      "nazwa_en": "end wall",
+      "funkcja": "Zamyka ładunek od czoła wagonu i podpiera koniec dachu; ściany czołowe sztywnymi słupami spinają pudło z ostoją.",
+      "budowa": "Blacha od podłogi do dachu, użebrowana od zewnątrz profilami pionowymi i dwoma pasami poziomymi. DB Cargo wspomina urządzenia uruchamiające ściany przesuwne umieszczone na ścianach czołowych (tu nie pokazane).",
+      "typowe_uszkodzenia": "Pęknięcia blachy i żeber po najazdach wózka, wgniecenia, pęknięte spoiny przy podłodze. Wg GCU: ściana dziurawa lub pęknięta bez ryzyka dla ładunku – 6.1.4.1 (K, kl. 3), z ryzykiem zawilgocenia lub utraty ładunku – 6.1.4.2 (naprawić + K, jeśli się nie da – odstawić wagon, kl. 4).",
+      "wymiary_graniczne": "Panele ścian nie mogą być dziurawe ani pęknięte tak, żeby ładunek mógł się wysypać lub zawilgocić (GCU Zał. 10 pkt 6.5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.4.1–6.1.4.2; GCU Zał. 10 pkt 6.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Kształt żeber i położenie urządzeń uruchamiających na ścianie czołowej – szacunkowe, sprawdzić na wagonie."
+      ]
+    },
+    "slup_srodkowy_habbiins": {
+      "nazwa_pl": "słup środkowy",
+      "nazwa_en": "centre post",
+      "funkcja": "Pionowy słup w połowie długości wagonu, do którego zamykają się obie ściany przesuwne danej strony; tworzy też zaczep dla ich zamknięć.",
+      "budowa": "Profil zamknięty od podłogi do dachu, z nakładkami pod zaczepy zamknięć ścian (u góry i u dołu). Wagon ma dwa słupy środkowe, po jednym na każdą stronę.",
+      "typowe_uszkodzenia": "Wygięcie lub pęknięcie słupa po uderzeniu wózkiem widłowym, wyrobione zaczepy zamknięć (ściana nie zamyka się do końca). Wg GCU: uszkodzona konstrukcja pudła – 6.1.3.1–6.1.3.2; uszkodzone elementy prowadzenia i ryglowania – 6.1.6.3 (gdy zagraża bezpieczeństwu lub utracie ładunku – 6.1.6.4).",
+      "wymiary_graniczne": "Żadne elementy prowadzenia i ryglowania nie mogą brakować ani być przesunięte, połamane lub zdeformowane (GCU Zał. 10 pkt 6.9); ściany muszą dać się zamknąć i zaryglować całkowicie (pkt 6.7).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2, 6.1.6.3–6.1.6.4; GCU Zał. 10 pkt 6.7, 6.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Przekrój i szerokość słupa przyjęte szacunkowo."
+      ]
+    },
+    "dach_habbiins": {
+      "nazwa_pl": "dach",
+      "nazwa_en": "roof",
+      "funkcja": "Chroni ładunek przed deszczem i śniegiem; po bokach wspiera górne prowadnice ścian przesuwnych, od spodu niesie prowadnice przegród.",
+      "budowa": "Łukowa powłoka z blachy z poprzecznymi łukami od spodu i rynnami wzdłuż okapów; wysokość całego wagonu nad szyną 4,265 m. Dach jest stały (nie otwierany).",
+      "typowe_uszkodzenia": "Przecieki (korozja, pęknięte spoiny, uszkodzone rynny), wgniecenia od uderzeń. Wg GCU: dach lub osłona przeciwdeszczowa luźna, zagrażająca bezpieczeństwu lub szczelności – 6.2.3 (odstawić wagon, kl. 4).",
+      "wymiary_graniczne": "Pokrycie dachu i osłona przeciwdeszczowa nie mogą być luźne ani zdeformowane (GCU Zał. 10 pkt 6.17).",
+      "przepisy": "GCU Zał. 9 usterki 6.2.3; GCU Zał. 10 pkt 6.17.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Habbiins I 2739, 2740, 2742, 2743 (2025): masa własna 26,00–27,50 t, rozstaw czopów 17,70–17,73 m, długość ze zderzakami 23,20–23,36 m, długość ładunkowa 22,00 m, szerokość ładunkowa 2,84 m, wysokość ładunkowa 2,80 m, lichta szerokość drzwi 10,81 m, wysokość 2,80 m, wysokość nad główką szyny 4,265–4,279 m, podłoga 1,20 m nad główką szyny, 4 ściany przesuwne, podłoga drewniana, najmniejszy promień łuku 60 m, tabela obciążeń (2739) S: 37,5 / 45,5 / 55,5 / 63,5 t: https://www.railcargo.com/pl/dam/jcr:bbb14b13-097e-4916-a181-f237178425c7/Fact%20sheet%20-%20Habbiins.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Kształt łuku dachu (okap 4,15 m, kalenica 4,265 m) i jego szerokość (3,36 m) przyjęte szacunkowo; sprawdzić w skrajni."
+      ]
+    },
+    "prowadnica_przegrod_habbiins": {
+      "nazwa_pl": "prowadnice przegród",
+      "nazwa_en": "partition guide rails",
+      "funkcja": "Prowadzą przegrody ładunkowe wzdłuż wagonu pod dachem, żeby można je było przesuwać i ryglować w wybranym miejscu.",
+      "budowa": "Dwie szyny ceowe (po jednej na stronę osi wagonu) na wieszakach pod dachem; w szynach jadą rolki górne przegród. DB Cargo: wagon przygotowany do 6–8 przesuwnych i ryglowanych przegród.",
+      "typowe_uszkodzenia": "Zagięta lub wyrobiona szyna, urwane wieszaki, przegroda wypadająca z prowadnicy. Wg GCU wyposażenie wewnętrzne (prowadnice, przegrody) – 6.1.8.1 (naprawić dodatkowym mocowaniem + M, jeśli się nie da – odstawić wagon, kl. 3; kl. 5 przy braku możliwości naprawy).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.8.1–6.1.8.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Położenie szyn (1,13 m od osi) i sposób zawieszenia przyjęte szacunkowo."
+      ]
+    },
+    "ostoja_habbiins": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja wagonu: przenosi masę pudła i ładunku na wózki oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama: dwie ostojnice, dwie belki czołowe, dwie belki skrętowe z czopami, belka środkowa na całej długości (ceowniki wzdłuż osi) i cztery zamknięte skrzynie w poprzek między ostojnicami; stopnie i poręcze manewrowe w narożnikach. Rozstaw czopów skrętu 17 724 mm. Wagon nie ma pomostu obsługi ani hamulca postojowego.",
+      "zdjecia": [],
+      "zrodla": [
+        "Wascosa, karta typu Habbiillnss (typ pokrewny): długość ze zderzakami 23 264 mm, rozstaw czopów 17 724 mm: https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/de/gedeckte-wagen/schiebewandwagen/Schiebewandwagen%2C%20Habbiillnss_DE.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Ostojnice pokazane z wspólnego modułu (jak w wagonach lejowych) – w Habbiins mogą mieć inny przekrój."
+      ]
+    },
+    "ostojnica_habbiins": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "solebar",
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "funkcja": "Podłużna belka ostoi po boku wagonu; do niej mocowane są skrzynie poprzeczne, a ponad nią leży podłoga, która z obu stron wystaje poza ostojnice.",
+      "budowa": "Ceownik z przeponami, przyspawany do belek czołowych i skrętowych; nad belkami skrętowymi uchwyty do podnoszenia wagonu.",
+      "zdjecia": [],
+      "zrodla": [
+        "Wascosa, karta typu Habbiillnss (typ pokrewny): długość ze zderzakami 23 264 mm, rozstaw czopów 17 724 mm: https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/de/gedeckte-wagen/schiebewandwagen/Schiebewandwagen%2C%20Habbiillnss_DE.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_czolowa_habbiins": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "funkcja": "Przenosi siły zderzakowe i cięgłowe na ostoję; na niej montowane są zderzaki i urządzenie cięgłowe.",
+      "budowa": "Skrzynka z blachy czołowej i półek, nakładki pod płyty zderzaków, otwór haka z gumową osłoną; do niej przylega ściana czołowa pudła.",
+      "zdjecia": [],
+      "zrodla": [
+        "Wascosa, karta typu Habbiillnss (typ pokrewny): długość ze zderzakami 23 264 mm, rozstaw czopów 17 724 mm: https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/de/gedeckte-wagen/schiebewandwagen/Schiebewandwagen%2C%20Habbiillnss_DE.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_skretowa_habbiins": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "bolster",
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "funkcja": "Poprzeczna belka nad wózkiem, przenosząca masę pudła na czop skrętu i przeciwślizgi (ślizgi boczne).",
+      "budowa": "Belka skrzynkowa w poprzek wagonu z czopem skrętu pośrodku i przeciwślizgami po obu stronach.",
+      "zdjecia": [],
+      "zrodla": [
+        "Wascosa, karta typu Habbiillnss (typ pokrewny): długość ze zderzakami 23 264 mm, rozstaw czopów 17 724 mm: https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/de/gedeckte-wagen/schiebewandwagen/Schiebewandwagen%2C%20Habbiillnss_DE.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_habbiins": {
+      "nazwa_pl": "belka środkowa",
+      "nazwa_en": "centre sill",
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "funkcja": "Prowadzi i podpiera urządzenie cięgłowe oraz sztywno łączy obie belki czołowe z belkami skrętowymi.",
+      "budowa": "Dwa ceowniki wzdłuż osi wagonu na całej długości, z przewiązkami pod spodem.",
+      "zdjecia": [],
+      "zrodla": [
+        "Wascosa, karta typu Habbiillnss (typ pokrewny): długość ze zderzakami 23 264 mm, rozstaw czopów 17 724 mm: https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/de/gedeckte-wagen/schiebewandwagen/Schiebewandwagen%2C%20Habbiillnss_DE.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "skrzynie_poprzeczne_habbiins": {
+      "nazwa_pl": "skrzynie poprzeczne",
+      "nazwa_en": "cross boxes",
+      "funkcja": "Cztery zamknięte skrzynie łączą ostojnice ze sobą i usztywniają ostoję na skręcanie; podpierają podłogę i niosą wsporniki hamulca.",
+      "budowa": "Cztery kształtowniki skrzynkowe (blachy górna, dolna i dwie boczne, spawane) w poprzek wagonu między ostojnicami; do ich spodu mocowane są wsporniki przewodu hamulcowego i cięgieł.",
+      "typowe_uszkodzenia": "Pęknięcia spoin przy ostojnicach, korozja wewnątrz skrzyni, wgniecenia po podnoszeniu wagonu. Wg GCU: uszkodzona konstrukcja ostoi bez naruszenia skrajni – 6.1.3.1 (K, kl. 3), z naruszeniem skrajni – 6.1.3.2 (odstawić wagon, kl. 5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Położenia wzdłuż wagonu (±3,6 m i ±6,2 m) i wymiary skrzyń przyjęte szacunkowo – DB podaje tylko liczbę (cztery)."
+      ]
     }
   },
   "drzewo": {
     "id": "habbiins",
     "typ": "habbiins",
+    "param": {
+      "przegroda": {
+        "szerokosc": 2.72,
+        "wysokosc": 2.75
+      }
+    },
     "children": [
+      {
+        "id": "pudlo",
+        "typ": "pudlo_habbiins",
+        "children": [
+          {
+            "id": "podloga",
+            "typ": "podloga_habbiins"
+          },
+          {
+            "id": "sciana_czolowa_1",
+            "typ": "sciana_czolowa_habbiins"
+          },
+          {
+            "id": "sciana_czolowa_2",
+            "typ": "sciana_czolowa_habbiins"
+          },
+          {
+            "id": "slup_srodkowy_1",
+            "typ": "slup_srodkowy_habbiins"
+          },
+          {
+            "id": "slup_srodkowy_2",
+            "typ": "slup_srodkowy_habbiins"
+          },
+          {
+            "id": "dach",
+            "typ": "dach_habbiins"
+          },
+          {
+            "id": "prowadnica_przegrod",
+            "typ": "prowadnica_przegrod_habbiins"
+          }
+        ]
+      },
+      {
+        "id": "ostoja",
+        "typ": "ostoja_habbiins",
+        "param": {
+          "pol_dlugosci": 11.012,
+          "z_ostojnicy": 1.3,
+          "pol_szerokosci": 1.42,
+          "y_ostojnicy": 0.92,
+          "y_poreczy": 1.05,
+          "y_stopnia": 0.45
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_habbiins"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_habbiins"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_habbiins"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_habbiins"
+          },
+          {
+            "id": "belka_skretowa_1",
+            "typ": "belka_skretowa_habbiins",
+            "children": [
+              {
+                "id": "czop_skretu",
+                "ref": "components/ostoja.json#czop_skretu"
+              }
+            ]
+          },
+          {
+            "id": "belka_skretowa_2",
+            "typ": "belka_skretowa_habbiins",
+            "children": [
+              {
+                "id": "czop_skretu",
+                "ref": "components/ostoja.json#czop_skretu"
+              }
+            ]
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_habbiins"
+          },
+          {
+            "id": "skrzynie_poprzeczne",
+            "typ": "skrzynie_poprzeczne_habbiins"
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
+      },
       {
         "id": "wozek_1",
         "ref": "components/y25.json",
@@ -43,31 +419,730 @@
       {
         "id": "prowadnice_1",
         "ref": "components/oslony.json#prowadnica_sciany",
-        "dopisek": "strona 1",
+        "dopisek": "strona +z",
         "param": {
           "prowadnice_scian": {
-            "dlugosc": 22.0,
+            "dlugosc": 21.96,
             "y_dol": 1.3,
             "y_gora": 4.0,
-            "z": 1.4,
-            "zasieg": 0.4
+            "z": 1.42,
+            "zasieg": 0.23
+          }
+        }
+      },
+      {
+        "id": "prowadnice_2",
+        "ref": "components/oslony.json#prowadnica_sciany",
+        "dopisek": "strona −z",
+        "param": {
+          "prowadnice_scian": {
+            "dlugosc": 21.96,
+            "y_dol": 1.3,
+            "y_gora": 4.0,
+            "z": 1.42,
+            "zasieg": 0.23
           }
         }
       },
       {
         "id": "sciana_przesuwna_1_1",
         "ref": "components/oslony.json#sciana_przesuwna",
-        "dopisek": "strona 1, nr 1",
+        "dopisek": "strona +z, połowa +x",
         "param": {
           "sciana_przesuwna": {
-            "dlugosc": 10.9,
+            "dlugosc": 10.86,
             "wysokosc": 2.7,
-            "wybrzuszenie": 0.06,
-            "odsuniecie": 0.12,
-            "przesuw": -10.9,
+            "wybrzuszenie": 0.02,
+            "odsuniecie": 0.1,
+            "przesuw": -10.86,
             "zamek": 1
           }
         }
+      },
+      {
+        "id": "sciana_przesuwna_1_2",
+        "ref": "components/oslony.json#sciana_przesuwna",
+        "dopisek": "strona +z, połowa −x",
+        "param": {
+          "sciana_przesuwna": {
+            "dlugosc": 10.86,
+            "wysokosc": 2.7,
+            "wybrzuszenie": 0.02,
+            "odsuniecie": 0.2,
+            "przesuw": 10.86,
+            "zamek": -1
+          }
+        }
+      },
+      {
+        "id": "sciana_przesuwna_2_1",
+        "ref": "components/oslony.json#sciana_przesuwna",
+        "dopisek": "strona −z, połowa +x",
+        "param": {
+          "sciana_przesuwna": {
+            "dlugosc": 10.86,
+            "wysokosc": 2.7,
+            "wybrzuszenie": 0.02,
+            "odsuniecie": 0.1,
+            "przesuw": 10.86,
+            "zamek": -1
+          }
+        }
+      },
+      {
+        "id": "sciana_przesuwna_2_2",
+        "ref": "components/oslony.json#sciana_przesuwna",
+        "dopisek": "strona −z, połowa −x",
+        "param": {
+          "sciana_przesuwna": {
+            "dlugosc": 10.86,
+            "wysokosc": 2.7,
+            "wybrzuszenie": 0.02,
+            "odsuniecie": 0.2,
+            "przesuw": -10.86,
+            "zamek": 1
+          }
+        }
+      },
+      {
+        "id": "przegroda_1",
+        "ref": "components/oslony.json#przegroda_ladunkowa",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "przegroda_2",
+        "ref": "components/oslony.json#przegroda_ladunkowa",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "przegroda_3",
+        "ref": "components/oslony.json#przegroda_ladunkowa",
+        "dopisek": "nr 3"
+      },
+      {
+        "id": "przegroda_4",
+        "ref": "components/oslony.json#przegroda_ladunkowa",
+        "dopisek": "nr 4"
+      },
+      {
+        "id": "przegroda_5",
+        "ref": "components/oslony.json#przegroda_ladunkowa",
+        "dopisek": "nr 5"
+      },
+      {
+        "id": "przegroda_6",
+        "ref": "components/oslony.json#przegroda_ladunkowa",
+        "dopisek": "nr 6"
+      },
+      {
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
+        "bez": [
+          "hamulec_reczny"
+        ],
+        "param": {
+          "dlugosc": 22.024,
+          "x_wozka": 8.862,
+          "hamulec_reczny": false,
+          "uklad": {
+            "pipeY": 0.92,
+            "pipeZ": 0.32,
+            "cylR": 0.153,
+            "loadValve": [
+              4.8,
+              0.86,
+              1.0
+            ],
+            "mountY": 0.95,
+            "sideZ": 1.36,
+            "plateZ": 1.302,
+            "pipeHangersX": [
+              -6.2,
+              -3.6,
+              3.6,
+              6.2
+            ]
+          }
+        }
+      },
+      {
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
+        "param": {
+          "dane": {
+            "evn": "315127391011",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Habbiins",
+            "tara_kg": 27000,
+            "dlugosc_m": 23.264,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "37,5",
+                  "45,5",
+                  "55,5",
+                  "63,5"
+                ]
+              ],
+              "zrodlo": "karta"
+            },
+            "hamulec": {
+              "rodzaj": "KE-GP-A",
+              "wstawki": "K"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "param": {
+              "pos": [
+                3.4,
+                2.45,
+                1.451
+              ],
+              "kierunek": "+z",
+              "uklad": "poziomy",
+              "wym": [
+                0.84,
+                0.2
+              ],
+              "nosnik": "sciana_przesuwna_1_1"
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "param": {
+              "pos": [
+                6.6,
+                2.5,
+                1.451
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.4,
+                0.1
+              ],
+              "nosnik": "sciana_przesuwna_1_1"
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "param": {
+              "pos": [
+                6.6,
+                2.34,
+                1.45
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.44,
+                0.1
+              ],
+              "nosnik": "sciana_przesuwna_1_1"
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "param": {
+              "pos": [
+                -3.4,
+                2.4,
+                1.451
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.7,
+                0.22
+              ],
+              "nosnik": "sciana_przesuwna_1_2"
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "param": {
+              "pos": [
+                -6.6,
+                2.45,
+                1.451
+              ],
+              "kierunek": "+z",
+              "etykieta": "K",
+              "nosnik": "sciana_przesuwna_1_2"
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "param": {
+              "pos": [
+                -3.4,
+                2.45,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "uklad": "poziomy",
+              "wym": [
+                0.84,
+                0.2
+              ],
+              "nosnik": "sciana_przesuwna_2_2"
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "param": {
+              "pos": [
+                -6.6,
+                2.5,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.4,
+                0.1
+              ],
+              "nosnik": "sciana_przesuwna_2_2"
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "param": {
+              "pos": [
+                -6.6,
+                2.34,
+                -1.45
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.44,
+                0.1
+              ],
+              "nosnik": "sciana_przesuwna_2_2"
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "param": {
+              "pos": [
+                3.4,
+                2.4,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.7,
+                0.22
+              ],
+              "nosnik": "sciana_przesuwna_2_1"
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "param": {
+              "pos": [
+                6.6,
+                2.45,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "etykieta": "K",
+              "nosnik": "sciana_przesuwna_2_1"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "param": {
+              "pos": [
+                -4.4,
+                1.0,
+                1.302
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "param": {
+              "pos": [
+                -0.35,
+                1.0,
+                1.302
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "param": {
+              "pos": [
+                0.15,
+                1.0,
+                1.302
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "param": {
+              "pos": [
+                2.0,
+                1.0,
+                1.302
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                9.212,
+                1.045,
+                1.302
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.14,
+                0.1
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -9.212,
+                1.045,
+                1.302
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.14,
+                0.1
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                9.812,
+                1.03,
+                1.302
+              ],
+              "kierunek": "+z",
+              "nr": 1,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                7.912,
+                1.03,
+                1.302
+              ],
+              "kierunek": "+z",
+              "nr": 2,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -7.912,
+                1.03,
+                1.302
+              ],
+              "kierunek": "+z",
+              "nr": 3,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -9.812,
+                1.03,
+                1.302
+              ],
+              "kierunek": "+z",
+              "nr": 4,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "param": {
+              "pos": [
+                4.4,
+                1.0,
+                -1.302
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "param": {
+              "pos": [
+                0.35,
+                1.0,
+                -1.302
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "param": {
+              "pos": [
+                -0.15,
+                1.0,
+                -1.302
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "param": {
+              "pos": [
+                -2.0,
+                1.0,
+                -1.302
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -9.212,
+                1.045,
+                -1.302
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.14,
+                0.1
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                9.212,
+                1.045,
+                -1.302
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.14,
+                0.1
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -9.812,
+                1.03,
+                -1.302
+              ],
+              "kierunek": "-z",
+              "nr": 4,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -7.912,
+                1.03,
+                -1.302
+              ],
+              "kierunek": "-z",
+              "nr": 3,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                7.912,
+                1.03,
+                -1.302
+              ],
+              "kierunek": "-z",
+              "nr": 2,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                9.812,
+                1.03,
+                -1.302
+              ],
+              "kierunek": "-z",
+              "nr": 1,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "przestawiacz",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "param": {
+              "pos": [
+                4.8,
+                0.94,
+                1.304
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "param": {
+              "pos": [
+                11.0,
+                1.0,
+                1.2
+              ],
+              "kierunek": "+x",
+              "wym": [
+                0.24,
+                0.16
+              ],
+              "nosnik": "ostoja/belka_czolowa_1"
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "param": {
+              "pos": [
+                -11.0,
+                1.0,
+                -1.2
+              ],
+              "kierunek": "-x",
+              "wym": [
+                0.24,
+                0.16
+              ],
+              "nosnik": "ostoja/belka_czolowa_2"
+            }
+          }
+        ]
       }
     ]
   }
