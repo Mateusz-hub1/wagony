@@ -23,8 +23,10 @@ export function part(name) {
 //  remove – przesunięcie przy zdejmowaniu (domyślnie 1,5 × explode),
 //  removeRot – obrót przy „otwieraniu” [rx, ry, rz] wokół początku części (np. klapa na zawiasie).
 //    Część z removeRot (bez remove) się nie zdejmuje, tylko otwiera i zostaje widoczna.
-export function slot(group, childId, { pos = [0, 0, 0], rot = [0, 0, 0], explode = [0, 0, 0], remove = null, removeRot = null } = {}) {
-  group.userData.slots[childId] = { pos, rot, explode, remove, removeRot };
+//  openMove – przesunięcie przy „otwieraniu” [dx, dy, dz] (np. pokrywa przesuwna, segment plandeki):
+//    część się nie zdejmuje, tylko przesuwa i zostaje widoczna; można łączyć z removeRot.
+export function slot(group, childId, { pos = [0, 0, 0], rot = [0, 0, 0], explode = [0, 0, 0], remove = null, removeRot = null, openMove = null } = {}) {
+  group.userData.slots[childId] = { pos, rot, explode, remove, removeRot, openMove };
 }
 
 // ---------- Siatki ----------
