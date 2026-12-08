@@ -1,0 +1,74 @@
+{
+  "seria": "Habbiins",
+  "uwagi": "SZKIELET etapu 17 (do rozbudowy przez agenta serii). Wzór wymiarów: Habbiins wg Rail Cargo (zakresy) i Wascosa (Habbiillnss – długość i rozstaw czopów), budowa wg DB Cargo Habbiins 344. Węzły prowadnice_1 i sciana_przesuwna_1_1 – przykład wspólnego modułu (components/oslony.json).",
+  "szablony": {},
+  "opisy": {
+    "habbiins": {
+      "nazwa_pl": "Habbiins",
+      "nazwa_en": "Habbiins covered sliding-wall wagon",
+      "funkcja": "Czteroosiowy wagon kryty dużej pojemności ze ścianami przesuwnymi do przewozu ładunków wrażliwych na warunki atmosferyczne na paletach (np. wyroby papiernicze, napoje, materiały budowlane); po przesunięciu ścian załadunek wózkiem widłowym z boku na połowie długości z każdej strony.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Habbiins I 2739, 2740, 2742, 2743 (2025): masa własna 26,00–27,50 t, rozstaw czopów 17,70–17,73 m, długość ze zderzakami 23,20–23,36 m, długość ładunkowa 22,00 m, szerokość ładunkowa 2,84 m, wysokość ładunkowa 2,80 m, lichta szerokość drzwi 10,81 m, wysokość 2,80 m, wysokość nad główką szyny 4,265–4,279 m, podłoga 1,20 m nad główką szyny, 4 ściany przesuwne, podłoga drewniana, najmniejszy promień łuku 60 m: https://www.railcargo.com/pl/dam/jcr:bbb14b13-097e-4916-a181-f237178425c7/Fact%20sheet%20-%20Habbiins.pdf",
+        "Wascosa, karta typu Habbiillnss (typ pokrewny): długość ze zderzakami 23 264 mm, rozstaw czopów 17 724 mm: https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/de/gedeckte-wagen/schiebewandwagen/Schiebewandwagen%2C%20Habbiillnss_DE.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), ściany przesuwne dwuczęściowe z aluminium, pudło: dwie ściany czołowe, dach i dwa słupy środkowe, 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "habbiins",
+    "typ": "habbiins",
+    "children": [
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "prowadnice_1",
+        "ref": "components/oslony.json#prowadnica_sciany",
+        "dopisek": "strona 1",
+        "param": {
+          "prowadnice_scian": {
+            "dlugosc": 22.0,
+            "y_dol": 1.3,
+            "y_gora": 4.0,
+            "z": 1.4,
+            "zasieg": 0.4
+          }
+        }
+      },
+      {
+        "id": "sciana_przesuwna_1_1",
+        "ref": "components/oslony.json#sciana_przesuwna",
+        "dopisek": "strona 1, nr 1",
+        "param": {
+          "sciana_przesuwna": {
+            "dlugosc": 10.9,
+            "wysokosc": 2.7,
+            "wybrzuszenie": 0.06,
+            "odsuniecie": 0.12,
+            "przesuw": -10.9,
+            "zamek": 1
+          }
+        }
+      }
+    ]
+  }
+}

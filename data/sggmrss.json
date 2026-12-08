@@ -1,0 +1,48 @@
+{
+  "seria": "Sggmrss",
+  "uwagi": "SZKIELET etapu 17 (do rozbudowy przez agenta serii). Wzór wymiarów: Sggmrss 90' wg Đuro Đaković. Przegub i zaczepy kontenerowe – wspólne moduły (components/przegub.json, components/ladunek.json).",
+  "szablony": {},
+  "opisy": {
+    "sggmrss": {
+      "nazwa_pl": "Sggmrss",
+      "nazwa_en": "Sggmrss 90' articulated container wagon",
+      "funkcja": "Sześcioosiowy wagon przegubowy do przewozu kontenerów i nadwozi wymiennych: dwa człony po 45 stóp na trzech wózkach Y25 (środkowy pod przegubem), ładunek mocowany na zaczepach kontenerowych.",
+      "zdjecia": [],
+      "zrodla": [
+        "Đuro Đaković, karta techniczna Sggmrss 90' (03.01.2024): długość ze zderzakami 29 590 mm, odległość czopów 12 025 mm, masa własna 27,9 t, ładowność 107,1 t, nacisk 22,5 t, wózki Y25 Ls(s)(d)1-K (baza 1 800 mm), hamulec GP-A (K), wstawki 2× Bg, hamulec ręczny obsługiwany z ziemi, prędkość 120 km/h (próżny i ładowny do 20 t/oś), 100 km/h przy 22,5 t/oś, najmniejszy promień łuku 75 m, skrajnia G1: https://duro-dakovic.com/en/duro-dakovic-special-vehicles/transport/intermodal-wagons/sggmrss-90/ (karta PDF: https://duro-dakovic.com/wp-content/uploads/2024/01/TDS_Sggmrss-90.pdf)"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "sggmrss",
+    "typ": "sggmrss",
+    "children": [
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "skrajny, nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "środkowy, nr 2"
+      },
+      {
+        "id": "wozek_3",
+        "ref": "components/y25.json",
+        "dopisek": "skrajny, nr 3"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      }
+    ]
+  }
+}

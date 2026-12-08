@@ -1,0 +1,75 @@
+{
+  "seria": "Tadns",
+  "uwagi": "SZKIELET etapu 17 (do rozbudowy przez agenta serii). Wzór wymiarów: Tadns wg Rail Cargo (Tadns I 0838, 0839), budowa dachu i wyładunku wg DB Cargo Tads 960 / Tads 957. Węzeł dach – przykład wspólnego modułu (components/dach.json). Zsuwnie: components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma.",
+  "szablony": {},
+  "opisy": {
+    "tadns": {
+      "nazwa_pl": "Tadns",
+      "nazwa_en": "Tadns covered hopper wagon with swivelling roof",
+      "funkcja": "Czteroosiowy wagon kryty lejowy do ładunków sypkich wrażliwych na wilgoć (zboże, nawozy, piasek kwarcowy): załadunek z góry przez otwór w dachu wahliwym, wyładunek grawitacyjny na jedną lub obie strony przez zasuwy obrotowe i zsuwnie (stałe i ruchome).",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "tadns",
+    "typ": "tadns",
+    "children": [
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "dach",
+        "ref": "components/dach.json#dach_wahliwy",
+        "param": {
+          "dach": {
+            "dlugosc": 17.0,
+            "szerokosc": 1.6,
+            "y": 3.98,
+            "luk": 0.25,
+            "strona": 1,
+            "os": [
+              3.7,
+              1.1
+            ],
+            "kat": 105,
+            "podniesienie": 0.06,
+            "x_ramion": [
+              -6.3,
+              -2.1,
+              2.1,
+              6.3
+            ],
+            "kolo": [
+              9.6,
+              2.0,
+              0.9
+            ],
+            "os_kola": "x"
+          }
+        }
+      }
+    ]
+  }
+}

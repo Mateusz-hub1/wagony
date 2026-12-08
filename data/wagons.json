@@ -30,6 +30,12 @@
     { "id": "rils",   "seria": "Rils",   "opis": "Platforma czteroosiowa z przesuwną plandeką na łukach i stałymi ścianami czołowymi", "plik": "rils.json", "modul": "./src/wagons/rils.js", "aktywny": true,
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "tara_kg": 24000, "sylwetka": "plandeka" },
     { "id": "shimmns", "seria": "Shimmns", "opis": "Wagon do kręgów blachy z korytami i pokrywami teleskopowymi", "plik": "shimmns.json", "modul": "./src/wagons/shimmns.js", "aktywny": true,
-      "dlugosc_mm": 12040, "rozstaw_czopow_mm": 7000, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "wysokosc_mm": 4272, "predkosc_kmh": 100, "sylwetka": "pokrywy" }
+      "dlugosc_mm": 12040, "rozstaw_czopow_mm": 7000, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "wysokosc_mm": 4272, "predkosc_kmh": 100, "sylwetka": "pokrywy" },
+    { "id": "sggmrss", "seria": "Sggmrss", "opis": "Wagon przegubowy 90 stóp do kontenerów: dwa człony 45 stóp na trzech wózkach Y25", "plik": "sggmrss.json", "modul": "./src/wagons/sggmrss.js", "aktywny": false,
+      "dlugosc_mm": 29590, "czop_przegub_mm": 12025, "osie": 6, "wozki": "3 × Y25", "tara_kg": 27900, "predkosc_kmh": 120, "sylwetka": "przegubowa" },
+    { "id": "habbiins", "seria": "Habbiins", "opis": "Wagon kryty czteroosiowy ze ścianami przesuwnymi i przegrodami ładunkowymi, do palet", "plik": "habbiins.json", "modul": "./src/wagons/habbiins.js", "aktywny": false,
+      "dlugosc_mm": 23264, "rozstaw_czopow_mm": 17724, "osie": 4, "wozki": "2 × Y25", "tara_kg": 27000, "wysokosc_mm": 4265, "predkosc_kmh": 120, "sylwetka": "sciany_przesuwne" },
+    { "id": "tadns", "seria": "Tadns", "opis": "Wagon kryty lejowy do ładunków sypkich z dachem wahliwym i wyładunkiem bocznym przez zsuwnie", "plik": "tadns.json", "modul": "./src/wagons/tadns.js", "aktywny": false,
+      "dlugosc_mm": 21640, "rozstaw_czopow_mm": 16600, "osie": 4, "wozki": "2 × Y25", "tara_kg": 25000, "wysokosc_mm": 4260, "sylwetka": "dach_wahliwy" }
   ]
 }
