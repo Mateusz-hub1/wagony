@@ -108,6 +108,34 @@ export function silhouette(w) {
       poly([[a, top], [b, top], [b, top - 0.3], [mid2, top - 0.65], [mid1, top - 0.65], [p - s * 1.3, top - 0.3], [a, top - 0.3]]);
     }
     rect(-j, top - 0.28, j, top - 0.08, 'd');                 // przegub
+  } else if (kind === 'lejowy') {
+    // wagon lejowy z wyładunkiem sterowanym: pudło z pochyłymi czołami, leje i zsuwnie pod spodem
+    const H = (w.wysokosc_mm ?? 3600) / 1000, ft = 1.05;
+    rect(-hf, ft - 0.25, hf, ft);                             // ostoja
+    poly([[-(hf - 0.35), H], [hf - 0.35, H], [hf - 0.35, H - 0.6], [bogies[1] - 1.1, ft + 0.15],
+      [bogies[0] + 1.1, ft + 0.15], [-(hf - 0.35), H - 0.6]]);
+    line(-(hf - 0.35), H - 0.1, hf - 0.35, H - 0.1);          // pas górny
+    const n = 3, span = bogies[1] - bogies[0] - 2.6;           // zsuwnie między wózkami
+    for (let i = 0; i < n; i++) {
+      const x = bogies[0] + 1.3 + span * (i + 0.5) / n;
+      poly([[x - 0.35, ft - 0.25], [x + 0.35, ft - 0.25], [x + 0.2, ft - 0.6], [x - 0.2, ft - 0.6]], 'd');
+    }
+  } else if (kind === 'plandeka' || kind === 'pokrywy') {
+    // platforma z osłoną: plandeka na łukach (pionowe linie łuków) albo pokrywy teleskopowe (stopnie)
+    const floor = 1.23, H = (w.wysokosc_mm ?? 4250) / 1000;
+    rect(-hf, floor - 0.35, hf, floor);                       // ostoja
+    for (const s of [-1, 1]) rect(s * (hf - 0.05), floor, s * (hf - 0.2), H - 0.35); // ściany czołowe
+    const x0 = -(hf - 0.2), x1 = hf - 0.2;
+    if (kind === 'plandeka') {
+      rect(x0, floor + 0.05, x1, H - 0.05);
+      for (let x = x0 + 0.95; x < x1 - 0.3; x += 0.95) line(x, floor + 0.05, x, H - 0.05);
+    } else {
+      const seg = (x1 - x0) / 3;
+      for (let i = 0; i < 3; i++) {
+        const d = i === 1 ? 0 : 0.08;                         // środkowa mniejsza, skrajne wjeżdżają na nią
+        rect(x0 + i * seg, floor + 0.05 - d, x0 + (i + 1) * seg, H - 0.12 + d);
+      }
+    }
   }
 
   // wózki Y25: rama + dwa koła

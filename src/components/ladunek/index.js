@@ -18,7 +18,7 @@
 //   uchwyt mocujący – początek: punkt przyspawania na ścianie; +z na zewnątrz, pierścień zwisa w dół.
 // Wymiary – SZACUNKOWE (brak publicznych rysunków). Kształt czopu dopasowany do otworu
 // w dolnym narożu kontenera (ISO 1161) – do sprawdzenia.
-import { THREE, M, part, slot, mesh, box, cylinder, lathe, merged, boxGeom, weld, inheritedParam } from '../../lib/geom.js';
+import { THREE, M, part, slot, mesh, box, cylinder, lathe, merged, boxGeom, weld, plateGeom, inheritedParam } from '../../lib/geom.js';
 
 const HINGE = [0, -0.08, 0.15]; // oś zawiasu zaczepu składanego (wzdłuż x) – SZACUNKOWE
 
@@ -174,6 +174,88 @@ export function buildLashingRing() {
   return g;
 }
 
+// ---------- Koryto (mulda) na kręgi blachy (Shimmns) ----------
+// Początek: środek dna koryta na górze ostoi. Przekrój V (dwie pochyłe ściany + wąskie dno)
+// w płaszczyźnie (u, y), wzdłuż osi koryta w:
+//   param.orientacja – "poprzek" (oś koryta w poprzek wagonu, u = x – kręgi oczkiem w poprzek,
+//                      jak w Shimmns: muldy 1–5) albo "wzdluz" (u = z, oś wzdłuż wagonu)
+//   param.dlugosc    – długość koryta wzdłuż jego osi [m]
+//   param.szerokosc  – szerokość górnej krawędzi (w przekroju V) [m]
+//   param.glebokosc  – głębokość [m]; param.dno – szerokość płaskiego dna [m]
+//   param.przegrody  – położenia przegród wzdłuż osi koryta [m] (w kolejności dzieci "przegroda_koryta")
+// Dzieci: "wykladzina_koryta" (drewniane deski na pochyłych ścianach), "przegroda_koryta" (klin).
+// Wymiary – SZACUNKOWE; wagon ustawia je z rysunku (średnice kręgów z karty wagonu).
+const TROUGH_DEF = { orientacja: 'poprzek', dlugosc: 2.0, szerokosc: 1.6, glebokosc: 0.35, dno: 0.12, przegrody: [] };
+const troughParams = (node) => {
+  for (let n = node; n; n = n.parent) if (n.typ === 'koryto_kregow') return { ...TROUGH_DEF, ...inheritedParam(n, {}) };
+  return { ...TROUGH_DEF, ...inheritedParam(node, {}) };
+};
+// mapowanie (u, y, w) → (x, y, z) zależnie od orientacji
+const troughMap = (o) => (o === 'wzdluz' ? (u, v, w) => [w, v, u] : (u, v, w) => [u, v, w]);
+
+export function buildCoilTrough(node) {
+  const g = part('koryto_kregow');
+  const p = troughParams(node), map = troughMap(p.orientacja);
+  const B = p.szerokosc / 2, d = p.dno / 2, H = p.glebokosc, L = p.dlugosc, t = 0.012;
+  // przekrój blach: dno i dwie pochyłe ściany, z grubością t (obrys w płaszczyźnie u-y)
+  const sec = [[-B, H], [-d, 0], [d, 0], [B, H], [B, H - t * 1.6], [d + t * 0.4, -t], [-d - t * 0.4, -t], [-B, H - t * 1.6]];
+  mesh(plateGeom(sec, -L / 2, L / 2, map), M.paintDark, { parent: g });
+  // żebra poprzeczne pod korytem (trapezowe blachy) co ok. 0,5 m
+  const ribs = [];
+  const nr = Math.max(2, Math.round(L / 0.5));
+  for (let i = 0; i <= nr; i++) {
+    const w = -L / 2 + 0.03 + (i * (L - 0.06)) / nr;
+    ribs.push(plateGeom([[-B, H - t * 1.6], [-d, -t], [d, -t], [B, H - t * 1.6], [B, -0.06], [-B, -0.06]], w - 0.006, w + 0.006, map));
+  }
+  merged(ribs, M.paintDark, { parent: g });
+  // gniazda dzieci
+  let iPrz = 0;
+  for (const ch of node.children) {
+    if (ch.typ === 'przegroda_koryta') {
+      const w = p.przegrody[iPrz++] ?? 0;
+      slot(g, ch.id, { pos: map(0, 0, w), explode: [0, 0.4, 0] });
+    } else {
+      slot(g, ch.id, { explode: [0, 0.25, 0] });
+    }
+  }
+  return g;
+}
+
+// Wykładzina: deski na pochyłych ścianach koryta (drewno twarde) – 3 deski na stronę
+export function buildTroughLining(node) {
+  const g = part('wykladzina_koryta');
+  const p = troughParams(node), map = troughMap(p.orientacja);
+  const B = p.szerokosc / 2, d = p.dno / 2, H = p.glebokosc, L = p.dlugosc - 0.04;
+  const len = Math.hypot(B - d, H), ang = Math.atan2(H, B - d), th = 0.04;
+  const n = 3, bw = (len - 0.04) / n;
+  for (const s of [-1, 1]) for (let i = 0; i < n; i++) {
+    // środek deski wzdłuż pochyłej ściany, odsunięty od blachy o pół grubości
+    const f = (0.02 + bw * (i + 0.5)) / len;
+    const u = s * (d + (B - d) * f) - s * Math.sin(ang) * th / 2;
+    const v = H * f + Math.cos(ang) * th / 2;
+    const plank = new THREE.Group();
+    g.add(plank);
+    // deska wzdłuż osi koryta: box w układzie (u, v, w), potem obrót do orientacji
+    const b = box(bw - 0.006, th, L, M.woodWorn, { r: 0.004, parent: plank });
+    b.rotation.z = s * ang;
+    const [x, y, z] = map(u, v, 0);
+    plank.position.set(x, y, z);
+    if (p.orientacja === 'wzdluz') plank.rotation.y = Math.PI / 2;
+  }
+  return g;
+}
+
+// Przegroda: klin z drewna okuty blachą, opiera krąg w korycie (przestawiany wzdłuż koryta)
+export function buildTroughWedge(node) {
+  const g = part('przegroda_koryta');
+  const p = troughParams(node), map = troughMap(p.orientacja);
+  const B = p.szerokosc / 2, H = p.glebokosc;
+  // trójkątna przegroda w przekroju V, gruba 0,08 m wzdłuż osi koryta
+  mesh(plateGeom([[-B * 0.8, H * 0.85], [0, 0.03], [B * 0.8, H * 0.85]], -0.04, 0.04, map), M.woodWorn, { parent: g });
+  mesh(plateGeom([[-B * 0.82, H * 0.87], [0, 0.02], [B * 0.82, H * 0.87], [B * 0.8, H * 0.9], [-B * 0.8, H * 0.9]], -0.045, 0.045, map), M.steelRaw, { parent: g });
+  return g;
+}
+
 export const cargoBuilders = {
   zaczep_kontenerowy_staly: buildFixedSpigot,
   zaczep_kontenerowy_skladany: buildFoldingSpigot,
@@ -184,5 +266,8 @@ export const cargoBuilders = {
   kieszen_klonicy: buildStakePocket,
   slupek_klonicy: buildStakePost,
   uchwyt_mocujacy: buildLashingRing,
+  koryto_kregow: buildCoilTrough,
+  wykladzina_koryta: buildTroughLining,
+  przegroda_koryta: buildTroughWedge,
 };
 

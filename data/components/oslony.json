@@ -1,0 +1,203 @@
+{
+  "uwaga": "Wspólne osłony przesuwne ładunku (src/components/oslony/index.js): plandeka na łukach składana harmonijkowo (Rils) i pokrywy teleskopowe (Shimmns). Wagon wstawia zespół \"ref\": \"components/oslony.json#oslona_przesuwna\" i podaje własną listę children: \"prowadnice\" (ref #prowadnice_oslony) oraz sekcje (ref #sekcja_plandeki albo #pokrywa_teleskopowa) w kolejności od końca +x do −x. Parametry (dlugosc, szerokosc, wysokosc, sciana, sekcje…) w param zespołu – opis w nagłówku modułu.",
+  "opisy": {
+    "oslona_przesuwna": {
+      "nazwa_pl": "osłona przesuwna",
+      "nazwa_en": "sliding cover",
+      "funkcja": "Chroni ładunek przed opadami i uszkodzeniem, a po przesunięciu odsłania część powierzchni ładunkowej, żeby można było ładować z góry (suwnicą, wózkiem widłowym z boku).",
+      "budowa": "Sekcje przesuwne – plandeka na łukach albo sztywne pokrywy teleskopowe – na wózkach jezdnych z rolkami, prowadnice (szyny jezdne) na obu bokach wagonu, rygle zamykające osłonę w położeniu jazdy.",
+      "typowe_uszkodzenia": "Osłona niezamknięta lub niezaryglowana (plandeka: 6.6.1.1, pokrywa teleskopowa: 6.6.2.1), pokrywa zeszła z prowadnicy (6.6.2.2), rozdarta lub przedziurawiona plandeka (6.6.1.2–6.6.1.3), brak lub urwane oczko plandeki (6.6.1.4).",
+      "przepisy": "GCU Zał. 9 usterki 6.6.1.1–6.6.1.4 (wagony z plandeką przesuwną, np. Rils), 6.6.2.1–6.6.2.2 (wagony z pokrywami teleskopowymi, np. Shimmns); GCU Zał. 10 pkt 6.39.1–6.39.2, 6.40.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "ZSSK CARGO, katalog taboru 2010 – Rils, Rilhs (stałe ściany czołowe, przesuwna plandeka na łukach): https://www.zscargo.sk/fm_source/SLUZBY/KNV_EN/R_rils-rilhs_en.pdf",
+        "DB Cargo, katalog wagonów – Shimmns 708 (trzy pokrywy teleskopowe otwierane w obie strony, każda na czterech wózkach z podwójnymi rolkami; pokrywy skrajne ryglują się samoczynnie w położeniu zamkniętym, odryglowanie z ziemi i z pomostu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
+      ],
+      "status": "do weryfikacji"
+    },
+    "prowadnica_oslony": {
+      "nazwa_pl": "prowadnica osłony",
+      "nazwa_en": "guide rail",
+      "funkcja": "Prowadzi wózki jezdne sekcji osłony wzdłuż wagonu i utrzymuje je w torze ruchu.",
+      "budowa": "Profil stalowy z bieżnią rolek, przymocowany na całej długości boku wagonu (przy pokrywach teleskopowych osobna prowadnica dla każdej wielkości pokrywy).",
+      "typowe_uszkodzenia": "Odkształcenia i wgniecenia bieżni (sekcja się zacina albo schodzi z prowadnicy – 6.6.2.2), luźne mocowania, zanieczyszczenia i oblodzenie.",
+      "przepisy": "GCU Zał. 9 usterka 6.6.2.2; GCU Zał. 10 pkt 6.40 (pokrywy muszą dać się zamknąć i zaryglować, pozostając w prowadnicach).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "pokrywa_teleskopowa": {
+      "nazwa_pl": "pokrywa teleskopowa",
+      "nazwa_en": "telescopic hood",
+      "funkcja": "Sztywna łukowa pokrywa nad ładunkiem; przesuwa się po prowadnicach i nasuwa na sąsiednią pokrywę (albo wsuwa się pod nią), odsłaniając część wagonu do załadunku.",
+      "budowa": "Poszycie z blachy łukowej z usztywnieniami, listwy dolne, cztery wózki jezdne z podwójnymi rolkami, rygiel. Pokrywy mają różne wielkości, żeby mogły wchodzić jedna na drugą.",
+      "typowe_uszkodzenia": "Pokrywa niezaryglowana (6.6.2.1), zejście z prowadnicy (6.6.2.2), wgniecenia poszycia, nieszczelności (zacieki na ładunku), uszkodzone rolki.",
+      "przepisy": "GCU Zał. 9 usterki 6.6.2.1–6.6.2.2; GCU Zał. 10 pkt 6.40.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Shimmns 708 (trzy pokrywy teleskopowe otwierane w obie strony, każda na czterech wózkach z podwójnymi rolkami; pokrywy skrajne ryglują się samoczynnie w położeniu zamkniętym, odryglowanie z ziemi i z pomostu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
+      ],
+      "status": "do weryfikacji"
+    },
+    "poszycie_pokrywy": {
+      "nazwa_pl": "poszycie pokrywy",
+      "nazwa_en": "hood sheeting",
+      "funkcja": "Zamyka przestrzeń ładunkową od góry i z boków, chroni ładunek przed wodą.",
+      "budowa": "Blacha stalowa gięta w łuk, od środka usztywnienia (łuki z blachy giętej), na dole listwy wzdłużne.",
+      "typowe_uszkodzenia": "Wgniecenia i przebicia od ładunku lub suwnicy, korozja, pęknięcia spoin usztywnień, nieszczelność.",
+      "przepisy": "GCU Zał. 10 pkt 6.40.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "wozki_jezdne": {
+      "nazwa_pl": "wózki jezdne",
+      "nazwa_en": "running carriages",
+      "funkcja": "Przenoszą ciężar pokrywy na prowadnice i pozwalają ją przesuwać ręcznie.",
+      "budowa": "Jarzmo przykręcone do dołu poszycia, dwie rolki na sworzniach (wózek z podwójnymi rolkami), po dwa wózki na każdy bok pokrywy.",
+      "typowe_uszkodzenia": "Zatarte lub zużyte rolki, luźne sworznie, pęknięte jarzma – pokrywa ciężko chodzi albo schodzi z prowadnicy (6.6.2.2).",
+      "przepisy": "GCU Zał. 9 usterka 6.6.2.2; GCU Zał. 10 pkt 6.40.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Shimmns 708 (trzy pokrywy teleskopowe otwierane w obie strony, każda na czterech wózkach z podwójnymi rolkami; pokrywy skrajne ryglują się samoczynnie w położeniu zamkniętym, odryglowanie z ziemi i z pomostu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
+      ],
+      "status": "do weryfikacji"
+    },
+    "rygiel_oslony": {
+      "nazwa_pl": "rygiel osłony",
+      "nazwa_en": "cover locking device",
+      "funkcja": "Zamyka osłonę w położeniu jazdy, żeby nie przesunęła się sama w czasie jazdy.",
+      "budowa": "Dźwignia z zaczepem przy dole sekcji, po obu stronach wagonu; przy niektórych wykonaniach rygiel zamyka się samoczynnie, a otwiera z ziemi lub z pomostu.",
+      "typowe_uszkodzenia": "Rygiel niezałożony (osłona niezaryglowana – 6.6.1.1, 6.6.2.1), wytarty zaczep, wygięta dźwignia, brak wskaźnika zamknięcia.",
+      "przepisy": "GCU Zał. 9 usterki 6.6.1.1, 6.6.2.1; GCU Zał. 10 pkt 6.39.1, 6.40.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Shimmns 708 (trzy pokrywy teleskopowe otwierane w obie strony, każda na czterech wózkach z podwójnymi rolkami; pokrywy skrajne ryglują się samoczynnie w położeniu zamkniętym, odryglowanie z ziemi i z pomostu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
+      ],
+      "status": "do weryfikacji"
+    },
+    "sekcja_plandeki": {
+      "nazwa_pl": "sekcja plandeki",
+      "nazwa_en": "sliding tarpaulin section",
+      "funkcja": "Plandeka na łukach, która przy otwieraniu składa się harmonijkowo w stronę końca wagonu i odsłania powierzchnię ładunkową.",
+      "budowa": "Łuki (pałąki) na wózkach jezdnych, plandeka z tkaniny powlekanej z oczkami, napinacz, rygle zamykające; łuki skrajne mają górne zamknięcie.",
+      "typowe_uszkodzenia": "Plandeka niezamknięta lub niezaryglowana – widoczny wskaźnik bocznego zamknięcia, pochylone łuki skrajne (6.6.1.1), rozdarcia (6.6.1.2–6.6.1.3), urwane oczka (6.6.1.4).",
+      "przepisy": "GCU Zał. 9 usterki 6.6.1.1–6.6.1.4; GCU Zał. 10 pkt 6.39.1–6.39.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "ZSSK CARGO, katalog taboru 2010 – Rils, Rilhs (stałe ściany czołowe, przesuwna plandeka na łukach): https://www.zscargo.sk/fm_source/SLUZBY/KNV_EN/R_rils-rilhs_en.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "luki_plandeki": {
+      "nazwa_pl": "łuki plandeki",
+      "nazwa_en": "tarpaulin hoops",
+      "funkcja": "Podpierają plandekę i nadają jej kształt; przesuwają się po prowadnicach przy otwieraniu.",
+      "budowa": "Łuki z rur lub kształtowników giętych, na końcach wózki jezdne z rolkami; łuki skrajne z górnym zamknięciem.",
+      "typowe_uszkodzenia": "Wygięte łuki, zatarte rolki, pochylony łuk skrajny = niezałożone górne zamknięcie (6.6.1.1).",
+      "przepisy": "GCU Zał. 9 usterka 6.6.1.1; GCU Zał. 10 pkt 6.39.1.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "poszycie_plandeki": {
+      "nazwa_pl": "plandeka",
+      "nazwa_en": "tarpaulin",
+      "funkcja": "Osłania ładunek przed wodą i zabrudzeniem.",
+      "budowa": "Tkanina poliestrowa powlekana PVC, przymocowana do łuków, na dole listwy z oczkami.",
+      "typowe_uszkodzenia": "Rozdarcia i dziury do 30 mm – naprawić (6.6.1.2), powyżej 30 mm – wagon odstawić (6.6.1.3), brak lub urwane oczko (6.6.1.4). Naprawa zestawem do klejenia na zimno wg instrukcji producenta zestawu, jeśli posiadacz nie podał innej.",
+      "przepisy": "GCU Zał. 9 usterki 6.6.1.2–6.6.1.4; GCU Zał. 10 pkt 6.39.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "naciag_plandeki": {
+      "nazwa_pl": "napinacz plandeki",
+      "nazwa_en": "tarpaulin tensioner",
+      "funkcja": "Napina plandekę wzdłuż wagonu po zamknięciu, żeby nie łopotała w czasie jazdy.",
+      "budowa": "Dźwignia z zapadką i bębnem na końcu sekcji, po obu stronach wagonu.",
+      "typowe_uszkodzenia": "Niezałożona zapadka, luźna plandeka, wygięta dźwignia.",
+      "przepisy": "GCU Zał. 10 pkt 6.39.1.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "szablony": {
+    "oslona_przesuwna": {
+      "typ": "oslona_przesuwna",
+      "children": [
+        {
+          "id": "prowadnice",
+          "typ": "prowadnica_oslony"
+        }
+      ]
+    },
+    "prowadnice_oslony": {
+      "typ": "prowadnica_oslony"
+    },
+    "pokrywa_teleskopowa": {
+      "typ": "pokrywa_teleskopowa",
+      "zdejmowalny": true,
+      "children": [
+        {
+          "id": "poszycie",
+          "typ": "poszycie_pokrywy"
+        },
+        {
+          "id": "wozki_jezdne",
+          "typ": "wozki_jezdne"
+        },
+        {
+          "id": "rygiel",
+          "typ": "rygiel_oslony"
+        }
+      ]
+    },
+    "sekcja_plandeki": {
+      "typ": "sekcja_plandeki",
+      "zdejmowalny": true,
+      "children": [
+        {
+          "id": "luki",
+          "typ": "luki_plandeki"
+        },
+        {
+          "id": "plandeka",
+          "typ": "poszycie_plandeki"
+        },
+        {
+          "id": "rygiel",
+          "typ": "rygiel_oslony"
+        },
+        {
+          "id": "napinacz",
+          "typ": "naciag_plandeki"
+        }
+      ]
+    }
+  }
+}

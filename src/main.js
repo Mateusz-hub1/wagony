@@ -5,7 +5,7 @@ import { loadWagonList, loadWagonData, walk } from './engine/dataLoader.js';
 import { buildModel, materialize } from './engine/partRegistry.js';
 import { perf, onNarrowChange } from './engine/device.js';
 import { Navigator } from './engine/navigator.js';
-import { Animator, setOpenRotation, applyCarrier, carrierOf } from './engine/explode.js';
+import { Animator, setOpenRotation, applyCarrier, carrierOf, applyOpenAnim } from './engine/explode.js';
 import { applyVisibility, applyHighlight } from './engine/visibility.js';
 import { Picker } from './engine/picking.js';
 import { TreeView } from './ui/tree.js';
@@ -572,6 +572,7 @@ function targetBox(node) {
       .addScaledVector(u.explode, n.parent.exploded ? 1 : 0)
       .addScaledVector(u.remove, n.removed ? 1 : 0);
     if (u.removeRot) setOpenRotation(o, n.removed ? 1 : 0);
+    applyOpenAnim(n, n.removed ? 1 : 0);
     applyCarrier(n, root, o);
   }
   root.object.updateMatrixWorld(true);
@@ -581,6 +582,8 @@ function targetBox(node) {
     for (const m of n.meshes ?? []) box.expandByObject(m); // część jeszcze niezbudowana (leniwa) nie ma siatek
   }
   for (const [o, p, r] of saved) { o.position.copy(p); o.rotation.copy(r); }
+  // ruch wewnątrz części (onOpen) wraca do bieżącego stanu animacji
+  for (const n of walk(root)) if (n.parent) applyOpenAnim(n, n.object.userData.curR);
   root.object.updateMatrixWorld(true);
   return box;
 }

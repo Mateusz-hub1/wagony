@@ -1,5 +1,5 @@
 {
-  "uwaga": "Wspornik zaczepu kontenerowego: param.wysokosc_wspornika [m] (domyślnie 0,2) i param.spoiny_wspornika_z [z0, z1] (domyślnie [-0,12, 0,12]) – ustawiane w węźle zaczepu (dziedziczone przez wspornik), np. płytszy wspornik nad wózkiem w Sgnss.",
+  "uwaga": "Wspornik zaczepu kontenerowego: param.wysokosc_wspornika [m] (domyślnie 0,2) i param.spoiny_wspornika_z [z0, z1] (domyślnie [-0,12, 0,12]) – ustawiane w węźle zaczepu (dziedziczone przez wspornik), np. płytszy wspornik nad wózkiem w Sgnss. Koryta (muldy) na kręgi blachy (Shimmns): \"ref\": \"components/ladunek.json#koryto_kregow\", param: orientacja (poprzek | wzdluz), dlugosc, szerokosc, glebokosc, dno, przegrody (położenia przegród – dzieci #przegroda_koryta dopisuje wagon).",
   "opisy": {
     "zaczep_kontenerowy_staly": {
       "nazwa_pl": "zaczep kontenerowy stały",
@@ -115,34 +115,112 @@
       "zdjecia": [],
       "zrodla": [],
       "status": "zweryfikowane"
+    },
+    "koryto_kregow": {
+      "nazwa_pl": "koryto na kręgi (mulda)",
+      "nazwa_en": "coil cradle",
+      "funkcja": "Utrzymuje kręgi blachy na wagonie: krąg leży w korycie o przekroju V i nie może się przetoczyć.",
+      "budowa": "Pochyłe blachy stalowe z wąskim dnem, użebrowane od spodu, przyspawane do ostoi; na ścianach wykładzina (drewno), w korytach podłużnych przestawne przegrody.",
+      "typowe_uszkodzenia": "Odkształcone lub pęknięte blachy i żebra, zużyta albo brakująca wykładzina, nieprzymocowane przegrody (nieużywany sprzęt do zabezpieczania ładunku niezabezpieczony – 6.6.7).",
+      "przepisy": "GCU Zał. 9 usterka 6.6.7; GCU Zał. 10 pkt 6.49.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Tatravagónka Poprad – karta wagonu Shimmns (5 koryt na kręgi, średnice kręgów w korytach 1, 5: 1 000/2 200 mm; 2, 4: 800/1 650 mm; 3: 1 000/2 650 mm): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "wykladzina_koryta": {
+      "nazwa_pl": "wykładzina koryta",
+      "nazwa_en": "cradle lining",
+      "funkcja": "Chroni krąg i blachy koryta przed uszkodzeniem, zwiększa tarcie, żeby krąg się nie przesuwał.",
+      "budowa": "Deski z drewna twardego przykręcone do pochyłych ścian koryta (w niektórych wagonach tworzywo lub guma).",
+      "typowe_uszkodzenia": "Pęknięte, wyrwane lub zużyte deski, luźne śruby, wystające łby śrub (uszkodzenie ładunku).",
+      "przepisy": "GCU Zał. 10 pkt 6.53 (części z tworzywa lub sklejki nie naprawia się gwoździami).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "przegroda_koryta": {
+      "nazwa_pl": "przegroda koryta",
+      "nazwa_en": "cradle wedge",
+      "funkcja": "Oddziela kręgi w korycie i blokuje je przed przesuwem wzdłuż osi koryta.",
+      "budowa": "Klin z drewna okuty blachą, przestawiany i blokowany w korycie.",
+      "typowe_uszkodzenia": "Nieużywana przegroda niezabezpieczona (6.6.7), pęknięty klin, uszkodzona blokada.",
+      "przepisy": "GCU Zał. 9 usterka 6.6.7; GCU Zał. 10 pkt 6.49.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
     }
   },
   "szablony": {
     "zaczep_kontenerowy_staly": {
       "typ": "zaczep_kontenerowy_staly",
       "children": [
-        { "id": "wspornik_zaczepu", "typ": "wspornik_zaczepu" },
-        { "id": "czop_zaczepu", "typ": "czop_zaczepu" }
+        {
+          "id": "wspornik_zaczepu",
+          "typ": "wspornik_zaczepu"
+        },
+        {
+          "id": "czop_zaczepu",
+          "typ": "czop_zaczepu"
+        }
       ]
     },
     "zaczep_kontenerowy_skladany": {
       "typ": "zaczep_kontenerowy_skladany",
       "children": [
-        { "id": "wspornik_zaczepu", "typ": "wspornik_zaczepu" },
-        { "id": "glowica_zaczepu", "typ": "glowica_zaczepu", "zdejmowalny": true, "children": [
-          { "id": "czop_zaczepu", "typ": "czop_zaczepu" }
-        ] }
+        {
+          "id": "wspornik_zaczepu",
+          "typ": "wspornik_zaczepu"
+        },
+        {
+          "id": "glowica_zaczepu",
+          "typ": "glowica_zaczepu",
+          "zdejmowalny": true,
+          "children": [
+            {
+              "id": "czop_zaczepu",
+              "typ": "czop_zaczepu"
+            }
+          ]
+        }
       ]
     },
     "klonica": {
       "typ": "klonica",
       "children": [
-        { "id": "kieszen_klonicy", "typ": "kieszen_klonicy" },
-        { "id": "slupek_klonicy", "typ": "slupek_klonicy", "zdejmowalny": true }
+        {
+          "id": "kieszen_klonicy",
+          "typ": "kieszen_klonicy"
+        },
+        {
+          "id": "slupek_klonicy",
+          "typ": "slupek_klonicy",
+          "zdejmowalny": true
+        }
       ]
     },
     "uchwyt_mocujacy": {
       "typ": "uchwyt_mocujacy"
+    },
+    "koryto_kregow": {
+      "typ": "koryto_kregow",
+      "children": [
+        {
+          "id": "wykladzina",
+          "typ": "wykladzina_koryta"
+        }
+      ]
+    },
+    "przegroda_koryta": {
+      "typ": "przegroda_koryta"
     }
   }
 }

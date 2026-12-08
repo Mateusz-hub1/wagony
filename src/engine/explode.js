@@ -32,6 +32,7 @@ export class Animator {
         .addScaledVector(u.explode, u.curE)
         .addScaledVector(u.remove, u.curR);
       if (u.removeRot) setOpenRotation(o, u.curR);
+      applyOpenAnim(n, u.curR);
       applyCarrier(n, this.root, o);
     }
     return removalChanged;
@@ -52,6 +53,16 @@ export class Animator {
 function approach(cur, target, k) {
   const v = cur + (target - cur) * k;
   return Math.abs(target - v) < 0.0005 ? target : v;
+}
+
+// Ruch wewnątrz części przy otwieraniu (userData.onOpen(t) ustawiony przez builder, np. łuki
+// i fałdy plandeki składanej harmonijkowo). t = stopień otwarcia najbliższej otwieranej części
+// (ona sama albo przodek z „Otwórz”) – dzięki temu jedno „Otwórz” rusza wieloma podczęściami.
+// t zapisywany w node._openT (drzewo przechodzone od korzenia, więc przodek jest już policzony).
+export function applyOpenAnim(n, curR) {
+  const u = n.object.userData;
+  n._openT = u.opens ? curR : (n.parent?._openT ?? 0);
+  if (u.onOpen) u.onOpen(n._openT);
 }
 
 // Obrót części otwieranej (np. klapy): obrót bazowy + removeRot × t

@@ -1,5 +1,5 @@
 {
-  "uwaga": "Wspólne części i opisy układu wyładunku wagonów samowyładowczych (Fals, Falns…). Siłownik, zawór i przewody sterujące wagon wstawia przez \"ref\": \"components/wyladunek.json#silownik_pneumatyczny\" / \"#zawor_sterujacy\" / \"#przewody_sterujace\" i podaje położenie w \"param\" (silownik: {x0, x1, y, z, r, x_dzwigni, y_mocowania}, zawor: {poz}, przewody: {trasy, obejmy, kurek}) – patrz src/components/wyladunek/index.js. Leje, klapy, zamki i mechanizm buduje plik wagonu (kształt zależy od serii), a ich opisy łączy z tutejszymi przez \"opis_wspolny\": \"components/wyladunek.json#klapa_wyladowcza\" itd.",
+  "uwaga": "Wspólne części i opisy układu wyładunku wagonów samowyładowczych (Fals, Falns…). Siłownik, zawór i przewody sterujące wagon wstawia przez \"ref\": \"components/wyladunek.json#silownik_pneumatyczny\" / \"#zawor_sterujacy\" / \"#przewody_sterujace\" i podaje położenie w \"param\" (silownik: {x0, x1, y, z, r, x_dzwigni, y_mocowania}, zawor: {poz}, przewody: {trasy, obejmy, kurek}) – patrz src/components/wyladunek/index.js. Leje, klapy, zamki i mechanizm buduje plik wagonu (kształt zależy od serii), a ich opisy łączy z tutejszymi przez \"opis_wspolny\": \"components/wyladunek.json#klapa_wyladowcza\" itd. Zsuwnie i zamknięcia wyładunku sterowanego (Facns, Faccpp – src/components/wyladunek/chutes.js): szablony #zsuwnia_z_zamknieciem, #zsuwnia_z_zasuwa, #zsuwnia_z_zasuwa_i_zsuwnia_ruchoma, #naped_zamkniec, #sterowanie_dozowaniem; parametry (polozenie, gora, dol, wysokosc, wysuniecie, kat_otwarcia; naped; pulpit) – opis w nagłówku chutes.js.",
   "opisy": {
     "silownik_pneumatyczny": {
       "nazwa_pl": "siłownik pneumatyczny",
@@ -96,6 +96,93 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "zweryfikowane"
+    },
+    "zsuwnia": {
+      "nazwa_pl": "zsuwnia",
+      "nazwa_en": "discharge chute",
+      "funkcja": "Kieruje ładunek wysypujący się z leja w wybrane miejsce: pod wagon, między szyny albo na zewnątrz toru.",
+      "budowa": "Spawany kanał z blach (zwężający się ku dołowi), z kołnierzem przykręconym pod lejem; na wylocie zamknięcie (zasuwa segmentowa albo obrotowa), czasem wychylna zsuwnia ruchoma.",
+      "typowe_uszkodzenia": "Wgniecenia i przetarcia blach, zaleganie ładunku, korozja przy spoinach, luźne mocowanie kołnierza. Wg GCU żadna część układu zamykania i wyładunku nie może być luźna (Zał. 10 pkt 6.51).",
+      "przepisy": "GCU Zał. 9 usterki 6.6.6.1–6.6.6.4; GCU Zał. 10 pkt 6.50–6.51.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Facns 133 (wyładunek sterowany: trzy zasuwy obrotowe w każdej ścianie bocznej otwierane dźwigniami ręcznymi, zsuwnie stałe szer. 500 mm, zsuwnie ruchome szer. 650, 745 albo 830 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492",
+        "ŽOS Zvolen – wagon Faccpp 411V (dozowany wysyp tłucznia: klapy zewnętrzne na zewnątrz toru, wewnętrzne między szyny, sterowanie pneumatyczne siłownikami przez dźwignie): https://zoszvolen.sk/en/offer-and-services/wagons/"
+      ],
+      "status": "do weryfikacji"
+    },
+    "zamkniecie_segmentowe": {
+      "nazwa_pl": "zamknięcie segmentowe",
+      "nazwa_en": "segment gate",
+      "funkcja": "Zamyka wylot zsuwni; obrót łuku odsłania wylot i pozwala dozować ilość wysypywanego ładunku (stopniem otwarcia).",
+      "budowa": "Blacha łukowa na dwóch ramionach segmentowych, obracana na czopach wokół osi nad wylotem, dźwignia do cięgna napędu, listwa uszczelniająca.",
+      "typowe_uszkodzenia": "Zamknięcie niezamknięte lub niezaryglowane (6.6.6.1–6.6.6.4), nieszczelność (wysyp w czasie jazdy), zużyte czopy, wygięty łuk, uszkodzona listwa uszczelniająca.",
+      "przepisy": "GCU Zał. 9 usterki 6.6.6.1–6.6.6.4; GCU Zał. 10 pkt 6.50–6.51.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "ŽOS Zvolen – wagon Faccpp 411V (dozowany wysyp tłucznia: klapy zewnętrzne na zewnątrz toru, wewnętrzne między szyny, sterowanie pneumatyczne siłownikami przez dźwignie): https://zoszvolen.sk/en/offer-and-services/wagons/"
+      ],
+      "status": "do weryfikacji"
+    },
+    "zasuwa_obrotowa": {
+      "nazwa_pl": "zasuwa obrotowa",
+      "nazwa_en": "rotary valve",
+      "funkcja": "Otwiera i zamyka wylot leja obrotem bębna; położenie dźwigni ustala wielkość otwarcia (wyładunek sterowany).",
+      "budowa": "Wycinek bębna stalowego z tarczami bocznymi na czopach w wylocie leja, dźwignia ręczna z zapadką położeń.",
+      "typowe_uszkodzenia": "Zasuwa niezamknięta lub niezaryglowana (6.6.6.3–6.6.6.4), zakleszczenie ładunkiem, zużyte czopy, uszkodzona zapadka dźwigni.",
+      "przepisy": "GCU Zał. 9 usterki 6.6.6.3–6.6.6.4; GCU Zał. 10 pkt 6.50–6.51.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Facns 133 (wyładunek sterowany: trzy zasuwy obrotowe w każdej ścianie bocznej otwierane dźwigniami ręcznymi, zsuwnie stałe szer. 500 mm, zsuwnie ruchome szer. 650, 745 albo 830 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
+      ],
+      "status": "do weryfikacji"
+    },
+    "zsuwnia_ruchoma": {
+      "nazwa_pl": "zsuwnia ruchoma",
+      "nazwa_en": "movable chute",
+      "funkcja": "Przedłuża zsuwnię stałą i odchyla strumień ładunku dalej od wagonu; w czasie jazdy złożona i zabezpieczona.",
+      "budowa": "Rynna z blachy z burtami, na zawiasie przy wylocie zsuwni stałej, z zabezpieczeniem w położeniu złożonym.",
+      "typowe_uszkodzenia": "Niezłożona lub niezabezpieczona w czasie jazdy (część wystaje poza skrajnię), wygięta rynna, zużyty zawias. Wg GCU żadna część układu wyładunku nie może być luźna (Zał. 10 pkt 6.51).",
+      "przepisy": "GCU Zał. 10 pkt 6.51.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Facns 133 (wyładunek sterowany: trzy zasuwy obrotowe w każdej ścianie bocznej otwierane dźwigniami ręcznymi, zsuwnie stałe szer. 500 mm, zsuwnie ruchome szer. 650, 745 albo 830 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
+      ],
+      "status": "do weryfikacji"
+    },
+    "naped_zamkniec": {
+      "nazwa_pl": "napęd zamknięć",
+      "nazwa_en": "gate operating gear",
+      "funkcja": "Przenosi ruch z dźwigni ręcznej albo siłownika na zamknięcia zsuwni.",
+      "budowa": "Wał w łożyskach pod lejem, dźwignie wału, cięgła do zamknięć; dźwignia ręczna albo dźwignia napędowa siłownika.",
+      "typowe_uszkodzenia": "Luzy w łożyskach i przegubach, wygięte dźwignie i cięgła, brak zabezpieczeń sworzni. Wg GCU żadna część układu zamykania i wyładunku nie może być luźna (Zał. 10 pkt 6.51).",
+      "przepisy": "GCU Zał. 10 pkt 6.50–6.51.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "sterowanie_dozowaniem": {
+      "nazwa_pl": "pulpit sterowania dozowaniem",
+      "nazwa_en": "dosing control panel",
+      "funkcja": "Pozwala obsłudze z pomostu otwierać i zamykać poszczególne zsuwnie (dozowanie ładunku na tor).",
+      "budowa": "Skrzynka z zaworami sterującymi (po jednej dźwigni na zsuwnię lub grupę zsuwni), tabliczki położeń, manometr; zasilanie sprężonym powietrzem.",
+      "typowe_uszkodzenia": "Nieszczelności zaworów, uszkodzone dźwignie, brak tabliczek położeń, niedziałający manometr.",
+      "przepisy": "GCU Zał. 10 pkt 6.50.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "ŽOS Zvolen – wagon Faccpp 411V (dozowany wysyp tłucznia: klapy zewnętrzne na zewnątrz toru, wewnętrzne między szyny, sterowanie pneumatyczne siłownikami przez dźwignie): https://zoszvolen.sk/en/offer-and-services/wagons/"
+      ],
+      "status": "do weryfikacji"
     }
   },
   "szablony": {
@@ -107,6 +194,47 @@
     },
     "przewody_sterujace": {
       "typ": "przewody_sterujace"
+    },
+    "zsuwnia_z_zamknieciem": {
+      "typ": "zsuwnia",
+      "children": [
+        {
+          "id": "zamkniecie",
+          "typ": "zamkniecie_segmentowe",
+          "zdejmowalny": true
+        }
+      ]
+    },
+    "zsuwnia_z_zasuwa": {
+      "typ": "zsuwnia",
+      "children": [
+        {
+          "id": "zasuwa",
+          "typ": "zasuwa_obrotowa",
+          "zdejmowalny": true
+        }
+      ]
+    },
+    "zsuwnia_z_zasuwa_i_zsuwnia_ruchoma": {
+      "typ": "zsuwnia",
+      "children": [
+        {
+          "id": "zasuwa",
+          "typ": "zasuwa_obrotowa",
+          "zdejmowalny": true
+        },
+        {
+          "id": "zsuwnia_ruchoma",
+          "typ": "zsuwnia_ruchoma",
+          "zdejmowalny": true
+        }
+      ]
+    },
+    "naped_zamkniec": {
+      "typ": "naped_zamkniec"
+    },
+    "sterowanie_dozowaniem": {
+      "typ": "sterowanie_dozowaniem"
     }
   }
 }

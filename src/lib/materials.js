@@ -153,6 +153,16 @@ export function paint(hex, { rust = 0.7, edges = true } = {}) {
   return paintCache.get(key);
 }
 
+// Plandeka (tkanina powlekana PVC) w dowolnym kolorze – matowa, bez rdzy, lekkie zabrudzenie.
+// Wynik zapamiętywany jak w paint().
+const tarpCache = new Map();
+export function tarp(hex) {
+  if (!tarpCache.has(hex)) {
+    tarpCache.set(hex, std({ color: hex, roughness: 0.9, metalness: 0 }, { rust: 0x3a372f, edges: false, amount: 0.35 }));
+  }
+  return tarpCache.get(hex);
+}
+
 // ---------- Zużycie: kolory wierzchołków ----------
 // Każda geometria dostaje atrybut "color". Kolor 1 = czysta farba,
 // w kierunku rdzy tam, gdzie normalna nie jest równoległa do osi (fazowane krawędzie

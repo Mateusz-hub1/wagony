@@ -1,4 +1,5 @@
-// Wspólne części pneumatycznego układu wyładunku wagonów samowyładowczych (Fals, Falns…):
+// Wspólne części pneumatycznego układu wyładunku wagonów samowyładowczych (Fals, Falns…)
+// oraz (chutes.js) zsuwnie i zamknięcia wyładunku sterowanego (Facns, Faccpp):
 // siłownik pneumatyczny, zawór sterujący i przewody sterujące. Klucz = "typ" części
 // w data/components/wyladunek.json (tam też wspólne opisy lejów, klap, zamków i mechanizmu –
 // bryły lejów i klap są różne w każdej serii, więc buduje je plik wagonu).
@@ -14,6 +15,7 @@
 //               kurek – [x, y, z] kurek odcinający (opcjonalny) }
 // Domyślne wartości siłownika i zaworu = Fals (SZACUNKOWE).
 import { THREE, M, part, mesh, box, boxFromTo, boxGeom, cylinder, rod, rodGeom, merged, inheritedParam } from '../../lib/geom.js';
+import { chuteBuilders } from './chutes.js';
 
 const DEF = {
   silownik: { x0: -1.7, x1: -1.15, y: 0.78, z: 1.34, r: 0.075, x_dzwigni: -0.85, y_mocowania: 0.92 },
@@ -90,4 +92,6 @@ export const dischargeBuilders = {
   silownik_pneumatyczny: buildActuator,
   zawor_sterujacy: buildControlValve,
   przewody_sterujace: buildControlPipes,
+  // zsuwnie, zamknięcia, napęd i pulpit dozowania (Facns, Faccpp) – chutes.js
+  ...chuteBuilders,
 };

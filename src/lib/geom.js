@@ -4,9 +4,9 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { M, weather, paint } from './materials.js';
+import { M, weather, paint, tarp } from './materials.js';
 
-export { THREE, M, paint };
+export { THREE, M, paint, tarp };
 
 // ---------- Części i „gniazda” na podczęści ----------
 
