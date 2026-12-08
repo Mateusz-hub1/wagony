@@ -1,15 +1,205 @@
 {
   "seria": "Rils",
-  "uwagi": "SZKIELET etapu 16 (do rozbudowy przez agenta serii). Wzór wymiarów: Rils wg ZSSK CARGO. Węzeł oslona – przykład wspólnej osłony przesuwnej (components/oslony.json), dwie sekcje plandeki.",
-  "szablony": {},
+  "uwaga": "Platforma z przesuwną plandeką na łukach (wspólna osłona components/oslony.json: jedna sekcja plandeki zsuwana harmonijkowo do końca 1, jak na rysunku ZSSK) i stałymi ścianami czołowymi. Ostoja i hamulec wzorowane na Res. Hamulec postojowy obsługiwany z ziemi – wariant wspólny (components/hamulec).",
+  "szablony": {
+    "belka_skretowa": {
+      "typ": "belka_skretowa_rils",
+      "ukryj_otoczenie": true,
+      "children": [
+        {
+          "id": "czop_skretu",
+          "ref": "components/ostoja.json#czop_skretu"
+        }
+      ]
+    }
+  },
   "opisy": {
     "rils": {
       "nazwa_pl": "Rils",
       "nazwa_en": "Rils flat wagon with sliding tarpaulin cover",
-      "funkcja": "Czteroosiowy wagon platforma ze stałymi ścianami czołowymi i przesuwną plandeką na łukach, do ładunków wymagających ochrony przed warunkami atmosferycznymi (blachy, wyroby hutnicze, drewno, maszyny); załadunek z góry i z boku po zsunięciu plandeki.",
+      "funkcja": "Czteroosiowa platforma ze stałymi ścianami czołowymi i przesuwną plandeką na łukach (wagon z osłoną mechaniczną – „mechanical sheeting”). Chroni przed deszczem i śniegiem ładunki wrażliwe na wilgoć: blachy i wyroby hutnicze, drewno, maszyny, towary paletowe; załadunek z góry (suwnicą) i z boku po zsunięciu plandeki.",
+      "budowa": "Spawana ostoja z drewnianą podłogą, stałe ściany czołowe, dwie zewnętrzne belki boczne z prowadnicami, plandeka na łukach rurowych składana harmonijkowo do jednego końca wagonu, uchwyty mocujące ładunek; dwa wózki Y25, urządzenia cięgłowo-zderzakowe i hamulec zespolony z hamulcem postojowym obsługiwanym z ziemi. Wzór wymiarów (ZSSK CARGO): długość ze zderzakami 19,90 m, rozstaw czopów skrętu 14,86 m, długość ładunkowa 18,53 m, szerokość ładunkowa 2,66 m, wysokość ładunkowa maks. 2,40 m, podłoga 1,23 m nad główką szyny, objętość 99 m³, masa własna 24,00 t, ładowność 40,00 / 48,00 / 56,00 t (kategorie A / B / C). Na znakach oznakowania: tara 24 000 kg i granice obciążenia z karty ZSSK.",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2: R – platforma czteroosiowa zwykła, i – ze zdejmowanym (przesuwnym) przykryciem i stałymi ścianami czołowymi, l – bez kłonic, s – dopuszczony do 100 km/h. GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu), 6.1.2 (tabliczka utrzymania), usterki wagonu z osłoną mechaniczną 6.6.1.1–6.6.1.4; GCU Zał. 10 pkt 6.39.1–6.39.2; EN 12663-2 (wytrzymałość pudeł wagonów towarowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "ZSSK CARGO, katalog taboru 2010 – Rils, Rilhs (długość ze zderzakami 19,90 m, rozstaw czopów 14,86 m, masa własna 24,00 t, ładowność A/B/C 40,00/48,00/56,00 t, długość ładunkowa 18,53 m, szerokość ładunkowa 2,66 m, wysokość ładunkowa maks. 2,40 m, podłoga 1,23 m nad główką szyny, wózki Y25): https://www.zscargo.sk/fm_source/SLUZBY/KNV_EN/R_rils-rilhs_en.pdf",
+        "DB Cargo, katalog wagonów – Rils 652 (typ pokrewny: plandeka na 18 łukach rurowych, ściany czołowe ze słupów i ramy pod uszczelkę, blachy 3 mm, listwy boczne na podłodze, 15 uchwytów mocujących na zewnętrznej belce podłużnej każdej strony i 4 w ścianie czołowej, KE-GP): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rils-652-9120826",
+        "Wikipedia – UIC classification of goods wagons (znaczenie liter R, i, l, s): https://en.wikipedia.org/wiki/UIC_classification_of_goods_wagons",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Katalog ZSSK nie podaje materiału podłogi (przyjęto drewno jak w Res) ani wysokości wagonu – do sprawdzenia na wagonie.",
+        "Hamulec postojowy: katalog DB Rils 652 podaje brak hamulca ręcznego, ZSSK nie podaje – przyjęto hamulec obsługiwany z ziemi jak w Res; do sprawdzenia.",
+        "Liczba łuków plandeki (18) i uchwytów (15 na stronę, 4 na ścianę) wg DB Rils 652 – ZSSK nie podaje."
+      ]
+    },
+    "nadwozie_rils": {
+      "nazwa_pl": "nadwozie",
+      "nazwa_en": "body (floor, side beams and end walls)",
+      "funkcja": "Część ładunkowa platformy: podłoga, na której leży ładunek, belki boczne z prowadnicami plandeki oraz ściany czołowe ograniczające ładunek.",
+      "budowa": "Drewniana podłoga z listwami bocznymi, dwie belki boczne z uchwytami mocującymi i dwie stałe ściany czołowe; ponad nimi przesuwa się plandeka.",
+      "zdjecia": [],
+      "zrodla": [
+        "ZSSK CARGO, katalog taboru 2010 – Rils, Rilhs (długość ze zderzakami 19,90 m, rozstaw czopów 14,86 m, masa własna 24,00 t, ładowność A/B/C 40,00/48,00/56,00 t, długość ładunkowa 18,53 m, szerokość ładunkowa 2,66 m, wysokość ładunkowa maks. 2,40 m, podłoga 1,23 m nad główką szyny, wózki Y25): https://www.zscargo.sk/fm_source/SLUZBY/KNV_EN/R_rils-rilhs_en.pdf",
+        "DB Cargo, katalog wagonów – Rils 652 (typ pokrewny: plandeka na 18 łukach rurowych, ściany czołowe ze słupów i ramy pod uszczelkę, blachy 3 mm, listwy boczne na podłodze, 15 uchwytów mocujących na zewnętrznej belce podłużnej każdej strony i 4 w ścianie czołowej, KE-GP): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rils-652-9120826"
+      ],
+      "status": "do weryfikacji"
+    },
+    "podloga_rils": {
+      "nazwa_pl": "podłoga drewniana",
+      "nazwa_en": "wooden floor",
+      "funkcja": "Przenosi ciężar ładunku na ostoję; drewno pozwala przybijać kliny i przekładki do zabezpieczenia ładunku. Pod plandeką podłoga jest chroniona przed deszczem.",
+      "budowa": "Deski ułożone w poprzek wagonu, przykręcone śrubami z łbami grzybkowymi do podłużnic i półek ostojnic. Podłoga o długości ładunkowej 18,53 m i szerokości 2,66 m leży 1,23 m nad główką szyny.",
+      "typowe_uszkodzenia": "Złamane, pęknięte, przegniłe lub brakujące deski, dziury po wózkach widłowych i po gwoździach, luźne śruby. Wg katalogu GCU: podłoga uszkodzona bez ryzyka utraty ładunku – 6.1.5.1 (oznaczenie K, kl. 3); z ryzykiem utraty ładunku – 6.1.5.2 (naprawić + K, jeśli się nie da – odstawić wagon, kl. 4).",
+      "wymiary_graniczne": "Żadna deska podłogi nie może brakować, być złamana, pęknięta ani uszkodzona tak, że ładunek mógłby się wysypać albo zawilgocić (GCU Zał. 10 pkt 6.5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.5.1–6.1.5.2; GCU Zał. 10 pkt 6.5 oraz kody prac CU60050 (sprawdzenie podłogi) i CU60051 (naprawa podłogi). Podłoga palna wymaga osłon przeciwiskrowych nad hamowanymi kołami (GCU Zał. 10 pkt 4.6).",
+      "zdjecia": [],
+      "zrodla": [
+        "ZSSK CARGO, katalog taboru 2010 – Rils, Rilhs (długość ze zderzakami 19,90 m, rozstaw czopów 14,86 m, masa własna 24,00 t, ładowność A/B/C 40,00/48,00/56,00 t, długość ładunkowa 18,53 m, szerokość ładunkowa 2,66 m, wysokość ładunkowa maks. 2,40 m, podłoga 1,23 m nad główką szyny, wózki Y25): https://www.zscargo.sk/fm_source/SLUZBY/KNV_EN/R_rils-rilhs_en.pdf",
+        "DB Cargo – katalog wagonów, Res 675 (podłoga z desek 70 mm ułożonych w poprzek wagonu, KE-GP, hamulec postojowy obsługiwany z ziemi): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Res-675-9120782",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Materiał i grubość podłogi Rils – nie podane w katalogu ZSSK (DB Rils 652 też nie); przyjęto deski 70 mm jak w Res 675."
+      ]
+    },
+    "listwy_boczne_rils": {
+      "nazwa_pl": "listwy boczne",
+      "nazwa_en": "side strips",
+      "funkcja": "Zapobiegają przesuwaniu się ładunku na boki po podłodze.",
+      "budowa": "Listwy ze stali kształtowej przymocowane do podłogi wzdłuż obu boków, w odcinkach co ok. 2,3 m (DB Rils 652: listwy boczne na podłodze).",
+      "typowe_uszkodzenia": "Wygięte lub oderwane listwy, brakujące odcinki – wg GCU uszkodzenie elementów pudła: 6.1.3.1 (K, kl. 3), z przekroczeniem skrajni – 6.1.3.2 (odstawić wagon, kl. 5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Rils 652 (typ pokrewny: plandeka na 18 łukach rurowych, ściany czołowe ze słupów i ramy pod uszczelkę, blachy 3 mm, listwy boczne na podłodze, 15 uchwytów mocujących na zewnętrznej belce podłużnej każdej strony i 4 w ścianie czołowej, KE-GP): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rils-652-9120826",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_boczna_rils": {
+      "nazwa_pl": "belka boczna",
+      "nazwa_en": "side beam",
+      "funkcja": "Zewnętrzna belka podłużna po każdej stronie wagonu: niesie prowadnice, po których przesuwa się plandeka na łukach, i uchwyty mocujące ładunek.",
+      "budowa": "Rura prostokątna spawana na ostojnicy wzdłuż całej długości ładunkowej; na niej prowadnice osłony (część wspólnego zespołu osłony przesuwnej), do zewnętrznej ściany przyspawane uchwyty mocujące (DB Rils 652: 15 uchwytów na stronę).",
+      "typowe_uszkodzenia": "Wgniecenia i pęknięcia od uderzeń ładunkiem, wygięte uchwyty, pęknięte spoiny z ostojnicą – wg GCU uszkodzenie szkieletu pudła: 6.1.3.1 (K, kl. 3), z przekroczeniem skrajni – 6.1.3.2 (kl. 5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2; GCU Zał. 10 pkt 6.39.1 (osłona musi dać się zamknąć i zaryglować).",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Rils 652 (typ pokrewny: plandeka na 18 łukach rurowych, ściany czołowe ze słupów i ramy pod uszczelkę, blachy 3 mm, listwy boczne na podłodze, 15 uchwytów mocujących na zewnętrznej belce podłużnej każdej strony i 4 w ścianie czołowej, KE-GP): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rils-652-9120826",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "sciana_czolowa_rils": {
+      "nazwa_pl": "ściana czołowa stała",
+      "nazwa_en": "fixed end wall",
+      "funkcja": "Zamyka ładunek od czoła wagonu i podpiera końce plandeki; plandeka w położeniu zamkniętym dochodzi do ściany, a uszczelka gumowa zamyka szczelinę.",
+      "budowa": "Blacha 3 mm w obrysie zgodnym z przekrojem plandeki, dwa słupy skrajne i dwa środkowe, rama pod uszczelkę gumową wzdłuż łuku (DB Rils 652); na wewnętrznej stronie 4 uchwyty mocujące.",
+      "typowe_uszkodzenia": "Dziury i pęknięcia blachy, wygięte słupy, uszkodzona uszczelka (ryzyko zawilgocenia ładunku). Wg GCU: panel ściany dziurawy lub pęknięty bez ryzyka dla ładunku – 6.1.4.1 (K, kl. 3), z ryzykiem zawilgocenia lub utraty ładunku – 6.1.4.2 (naprawić + K, jeśli się nie da – odstawić wagon, kl. 4).",
+      "wymiary_graniczne": "Panele ścian nie mogą być dziurawe ani pęknięte tak, żeby ładunek mógł się wysypać lub zawilgocić (GCU Zał. 10 pkt 6.5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.4.1–6.1.4.2; GCU Zał. 10 pkt 6.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Rils 652 (typ pokrewny: plandeka na 18 łukach rurowych, ściany czołowe ze słupów i ramy pod uszczelkę, blachy 3 mm, listwy boczne na podłodze, 15 uchwytów mocujących na zewnętrznej belce podłużnej każdej strony i 4 w ścianie czołowej, KE-GP): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Rils-652-9120826",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wysokość i kształt górnej krawędzi ściany – SZACUNKOWE (brak rysunku z wymiarami)."
+      ]
+    },
+    "ostoja_rils": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja platformy: przenosi masę ładunku na wózki oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama: dwie ostojnice rybowe (wyższe w środku), dwie belki czołowe, dwie belki skrętowe z czopami, belka środkowa, poprzecznice i podłużnice pod deskami; osłony przeciwiskrowe nad kołami; stopnie i poręcze manewrowe.",
       "zdjecia": [],
       "zrodla": [
         "ZSSK CARGO, katalog taboru 2010 – Rils, Rilhs (długość ze zderzakami 19,90 m, rozstaw czopów 14,86 m, masa własna 24,00 t, ładowność A/B/C 40,00/48,00/56,00 t, długość ładunkowa 18,53 m, szerokość ładunkowa 2,66 m, wysokość ładunkowa maks. 2,40 m, podłoga 1,23 m nad główką szyny, wózki Y25): https://www.zscargo.sk/fm_source/SLUZBY/KNV_EN/R_rils-rilhs_en.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostojnica_rils": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "sole bar",
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "funkcja": "Główna podłużna belka nośna po boku platformy; na niej leży belka boczna z prowadnicami plandeki.",
+      "budowa": "Dwuteownik spawany o zmiennej wysokości (rybowy – najwyższy w środku między wózkami), z szeroką półką górną podpierającą końce desek i żebrami po wewnętrznej stronie środnika.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_czolowa_rils": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "funkcja": "Zamyka ostoję na końcu wagonu; mocowane są do niej zderzaki, przechodzi przez nią hak cięgłowy, a od góry opiera się na niej ściana czołowa.",
+      "budowa": "Belka skrzynkowa z blachy czołowej, półek i żeber; nakładki pod zderzaki, otwór haka.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_skretowa_rils": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "body bolster",
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "funkcja": "Przenosi obciążenie z ostoi na wózek przez czop skrętu i ślizgi boczne.",
+      "budowa": "Belka skrzynkowa w poprzek ostoi z czopem skrętu i przeciwślizgami.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_rils": {
+      "nazwa_pl": "belka środkowa",
+      "nazwa_en": "centre sill",
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "funkcja": "Przenosi siły wzdłużne między belkami czołowymi; na końcach mieści urządzenie cięgłowe.",
+      "budowa": "Dwa ceowniki wzdłuż osi wagonu z przewiązkami.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "poprzecznice_rils": {
+      "nazwa_pl": "poprzecznice",
+      "nazwa_en": "cross members",
+      "opis_wspolny": "components/ostoja.json#poprzecznice",
+      "funkcja": "Łączą ostojnice z belką środkową i podpierają podłużnice podłogi; na nich wiszą elementy hamulca.",
+      "budowa": "Dwuteowniki spawane co ok. 1,9 m (poza miejscami nad wózkami).",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "podluznice_rils": {
+      "nazwa_pl": "podłużnice",
+      "nazwa_en": "floor stringers",
+      "funkcja": "Podpierają deski podłogi między ostojnicą a belką środkową.",
+      "budowa": "Ceowniki wzdłuż wagonu, oparte na poprzecznicach i belkach skrętowych; do nich przykręcone są deski.",
+      "typowe_uszkodzenia": "Korozja pod deskami (wilgoć z drewna), wygięcia od przeciążenia punktowego, pęknięte spoiny z poprzecznicami.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "oslony_przeciwiskrowe_rils": {
+      "nazwa_pl": "osłony przeciwiskrowe",
+      "nazwa_en": "spark arrestor plates",
+      "funkcja": "Chronią palną (drewnianą) podłogę przed iskrami spod hamowanych kół.",
+      "budowa": "Blachy z zagiętymi krawędziami nad każdym hamowanym kołem, zawieszone na wieszakach pod podłużnicami – nie bezpośrednio pod podłogą.",
+      "typowe_uszkodzenia": "Brak osłony lub przerdzewiała na wylot – GCU 3.4.1 (K + R1 – wyłączyć hamulec, kl. 4); osłona zwisa – 3.4.2 (zdjąć, K + R1, jeśli się nie da – odstawić wagon, kl. 4).",
+      "wymiary_graniczne": "Osłony nie mogą być przesunięte ani przerdzewiałe na wylot; osłony zamocowane bezpośrednio pod podłogą są niedopuszczalne (GCU Zał. 10 pkt 4.6).",
+      "przepisy": "GCU Zał. 10 pkt 4.6 (wagony z palną podłogą muszą mieć osłony przeciwiskrowe nad hamowanymi kołami); GCU Zał. 9 usterki 3.4.1–3.4.2; GCU Zał. 7 pkt 4.1 (osłony przeciwiskrowe jako wymienne części zamienne).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 7 pkt 4.1 (wymienne części zamienne): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "do weryfikacji"
     }
@@ -18,6 +208,333 @@
     "id": "rils",
     "typ": "rils",
     "children": [
+      {
+        "id": "nadwozie",
+        "typ": "nadwozie_rils",
+        "children": [
+          {
+            "id": "podloga",
+            "typ": "podloga_rils"
+          },
+          {
+            "id": "listwy_boczne",
+            "typ": "listwy_boczne_rils"
+          },
+          {
+            "id": "belka_boczna_1",
+            "typ": "belka_boczna_rils",
+            "children": [
+              {
+                "id": "uchwyt_1",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_2",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_3",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_4",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_5",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_6",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_7",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_8",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_9",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_10",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_11",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_12",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_13",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_14",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_15",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              }
+            ]
+          },
+          {
+            "id": "belka_boczna_2",
+            "typ": "belka_boczna_rils",
+            "children": [
+              {
+                "id": "uchwyt_1",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_2",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_3",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_4",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_5",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_6",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_7",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_8",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_9",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_10",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_11",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_12",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_13",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_14",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_15",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              }
+            ]
+          },
+          {
+            "id": "sciana_czolowa_1",
+            "typ": "sciana_czolowa_rils",
+            "children": [
+              {
+                "id": "uchwyt_1",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_2",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_3",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_4",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              }
+            ]
+          },
+          {
+            "id": "sciana_czolowa_2",
+            "typ": "sciana_czolowa_rils",
+            "children": [
+              {
+                "id": "uchwyt_1",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_2",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_3",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              },
+              {
+                "id": "uchwyt_4",
+                "ref": "components/ladunek.json#uchwyt_mocujacy"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ostoja",
+        "typ": "ostoja_rils",
+        "param": {
+          "pol_dlugosci": 9.33,
+          "z_ostojnicy": 1.4,
+          "pol_szerokosci": 1.32,
+          "y_ostojnicy": 0.92,
+          "y_poreczy": 1.05,
+          "y_stopnia": 0.45,
+          "porecz_pionowa": "belka",
+          "y_poreczy_belka": [
+            0.75,
+            1.15
+          ]
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_rils",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_rils",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_rils",
+            "dopisek": "koniec 1"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_rils",
+            "dopisek": "koniec 2"
+          },
+          {
+            "id": "belka_skretowa_1",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_skretowa_2",
+            "szablon": "belka_skretowa",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_rils"
+          },
+          {
+            "id": "poprzecznice",
+            "typ": "poprzecznice_rils"
+          },
+          {
+            "id": "podluznice",
+            "typ": "podluznice_rils"
+          },
+          {
+            "id": "oslony_przeciwiskrowe",
+            "typ": "oslony_przeciwiskrowe_rils"
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
+      },
       {
         "id": "wozek_1",
         "ref": "components/y25.json",
@@ -42,10 +559,12 @@
         "id": "oslona",
         "ref": "components/oslony.json#oslona_przesuwna",
         "param": {
-          "dlugosc": 18.3,
-          "szerokosc": 2.9,
-          "wysokosc": 2.95,
-          "sciana": 0.6
+          "dlugosc": 18.5,
+          "szerokosc": 2.8,
+          "wysokosc": 2.3,
+          "sciana": 0.7,
+          "odstep_lukow": 1.1,
+          "zlozenie": 0.33
         },
         "children": [
           {
@@ -55,12 +574,720 @@
           {
             "id": "sekcja_1",
             "ref": "components/oslony.json#sekcja_plandeki",
-            "dopisek": "nr 1"
+            "dopisek": "zsuwana do końca 1"
+          }
+        ]
+      },
+      {
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
+        "param": {
+          "dlugosc": 18.66,
+          "x_wozka": 7.43,
+          "hamulec_reczny": true,
+          "uklad": {
+            "pipeY": 0.92,
+            "pipeZ": 0.32,
+            "valve": [
+              -0.7,
+              0.84,
+              0.6
+            ],
+            "reservoir": [
+              -1.9,
+              0.73,
+              0.72
+            ],
+            "cylR": 0.178,
+            "loadValve": [
+              5.5,
+              0.86,
+              1.0
+            ],
+            "release": [
+              5.85,
+              0.86,
+              0.72
+            ],
+            "mountY": 0.95,
+            "sideZ": 1.46,
+            "hb": {
+              "leverZ": 0.4,
+              "mocowanie": "wspornik",
+              "kolo": [
+                -5.7,
+                0.74,
+                1.56
+              ],
+              "ostojnica_z": 1.4,
+              "wspornik_y": 1.02,
+              "tabliczka": {
+                "pos": [
+                  -5.45,
+                  1.015,
+                  1.403
+                ],
+                "wym": [
+                  0.15,
+                  0.15
+                ]
+              }
+            },
+            "pipeHangersX": [
+              0,
+              1.038,
+              -1.038,
+              3.113,
+              -3.113,
+              5.189,
+              -5.189
+            ]
+          }
+        },
+        "nadpisz": {
+          "hamulec_reczny": {
+            "typ": "hamulec_reczny_z_ziemi",
+            "dopisek": "postojowy, obsługiwany z ziemi",
+            "opis": {
+              "budowa": "W platformie Rils: koło ręczne przy ostojnicy (obsługa z ziemi), wałek z przekładnią na wsporniku pod ostojnicą i cięgło do dźwigni stałej hamulca wagonu. Rozwiązanie przyjęte jak w platformach Res; katalog ZSSK nie opisuje hamulca postojowego.",
+              "do_sprawdzenia": [
+                "Czy Rils ZSSK ma hamulec postojowy i skąd jest obsługiwany – DB Rils 652 podaje brak hamulca ręcznego."
+              ],
+              "zrodla": [
+                "DB Cargo – katalog wagonów, Res 675 (podłoga z desek 70 mm ułożonych w poprzek wagonu, KE-GP, hamulec postojowy obsługiwany z ziemi): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/r-bogie-flat-wagons-with-4-wheelsets/Res-675-9120782",
+                "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+                "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
+        "param": {
+          "dane": {
+            "evn": "315135401059",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Rils",
+            "tara_kg": 24000,
+            "dlugosc_m": 19.9,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B",
+                "C"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "40,0",
+                  "48,0",
+                  "56,0"
+                ]
+              ],
+              "zrodlo": "karta"
+            },
+            "hamulec": {
+              "rodzaj": "KE-GP",
+              "wstawki": "LL"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -2.59,
+                0.98,
+                1.4
+              ],
+              "kierunek": "+z",
+              "uklad": "poziomy",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.84,
+                0.2
+              ]
+            }
           },
           {
-            "id": "sekcja_2",
-            "ref": "components/oslony.json#sekcja_plandeki",
-            "dopisek": "nr 2"
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -2.6,
+                0.76,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.62,
+                0.22
+              ]
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.62,
+                1,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.4,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.62,
+                0.86,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.44,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -3.55,
+                0.9,
+                1.4
+              ],
+              "kierunek": "+z",
+              "etykieta": "K",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -4.42,
+                0.98,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -0.35,
+                0.85,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                0.15,
+                0.85,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                2.6,
+                0.98,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, koniec 1",
+            "param": {
+              "pos": [
+                7.78,
+                1.045,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, koniec 2",
+            "param": {
+              "pos": [
+                -7.78,
+                1.045,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 1",
+            "param": {
+              "pos": [
+                8.43,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nr": 1,
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 2",
+            "param": {
+              "pos": [
+                6.53,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nr": 2,
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 3",
+            "param": {
+              "pos": [
+                -6.53,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nr": 3,
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 4",
+            "param": {
+              "pos": [
+                -8.43,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nr": 4,
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                2.59,
+                0.98,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "uklad": "poziomy",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.84,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                2.6,
+                0.76,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.62,
+                0.22
+              ]
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.62,
+                1,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.4,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.62,
+                0.86,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.44,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                3.55,
+                0.9,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "etykieta": "K",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                4.42,
+                0.98,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                0.35,
+                0.85,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -0.15,
+                0.85,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -2.6,
+                0.98,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, koniec 2",
+            "param": {
+              "pos": [
+                -7.78,
+                1.045,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, koniec 1",
+            "param": {
+              "pos": [
+                7.78,
+                1.045,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 1",
+            "param": {
+              "pos": [
+                -8.43,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nr": 1,
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 2",
+            "param": {
+              "pos": [
+                -6.53,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nr": 2,
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 3",
+            "param": {
+              "pos": [
+                6.53,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nr": 3,
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 4",
+            "param": {
+              "pos": [
+                8.43,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nr": 4,
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.09,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "przestawiacz",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                5.5,
+                0.94,
+                1.404
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "hamulec_reczny",
+            "ref": "components/oznakowanie.json#hamulec_reczny",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -5.45,
+                1.015,
+                1.405
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/hamulec_reczny",
+              "wym": [
+                0.12,
+                0.12
+              ],
+              "z_ziemi": true
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 1",
+            "param": {
+              "pos": [
+                9.318,
+                1,
+                1.255
+              ],
+              "kierunek": "+x",
+              "nosnik": "ostoja/belka_czolowa_1",
+              "wym": [
+                0.28,
+                0.18
+              ]
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 2",
+            "param": {
+              "pos": [
+                -9.318,
+                1,
+                -1.255
+              ],
+              "kierunek": "-x",
+              "nosnik": "ostoja/belka_czolowa_2",
+              "wym": [
+                0.28,
+                0.18
+              ]
+            }
           }
         ]
       }
