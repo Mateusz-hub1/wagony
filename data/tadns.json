@@ -1,18 +1,267 @@
 {
   "seria": "Tadns",
-  "uwagi": "SZKIELET etapu 17 (do rozbudowy przez agenta serii). Wzór wymiarów: Tadns wg Rail Cargo (Tadns I 0838, 0839), budowa dachu i wyładunku wg DB Cargo Tads 960 / Tads 957. Węzeł dach – przykład wspólnego modułu (components/dach.json). Zsuwnie: components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma.",
+  "uwagi": "Wagon w wersji typowej: wymiary głównie z karty Rail Cargo (Tadns I 0838, 0839), budowa wg DB Cargo (Tads 960, 957). Wymiary bez źródła oznaczone w kodzie jako SZACUNKOWE.",
   "szablony": {},
   "opisy": {
     "tadns": {
       "nazwa_pl": "Tadns",
       "nazwa_en": "Tadns covered hopper wagon with swivelling roof",
       "funkcja": "Czteroosiowy wagon kryty lejowy do ładunków sypkich wrażliwych na wilgoć (zboże, nawozy, piasek kwarcowy): załadunek z góry przez otwór w dachu wahliwym, wyładunek grawitacyjny na jedną lub obie strony przez zasuwy obrotowe i zsuwnie (stałe i ruchome).",
+      "budowa": "Pudło z czterema lejami o dnie pochylonym ku bocznym otworom wyładowczym, dwiema ścianami bocznymi i czołowymi oraz nadstawami zwężającymi otwór ładunkowy do 1,2 m; dach wahliwy otwierany kołem ręcznym z pomostu; spawana ostoja z pomostami obsługi i drabinami; osiem zsuwni (po cztery na stronę) z zasuwami obrotowymi i zsuwniami ruchomymi; dwa wózki Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony KE-GP bez hamulca postojowego. Długość ze zderzakami 21 640 mm, rozstaw czopów skrętu 16 600 mm, długość ładunkowa 16 800 mm, pojemność 80 m³, wysokość 4,26 m.",
+      "wymiary_graniczne": "Granice obciążenia (kategoria linii S): A 38,9 t, B 46,9 t, C 56,9 t, D 64,9 t (Rail Cargo, Tadns I 0838/0839). Masa własna 24,50–26,1 t. Prędkość 120 km/h (DB Cargo, Tads 960).",
+      "przepisy": "GCU Zał. 9 usterki 6.2.3–6.2.4 (dach), 6.6.6.1–6.6.6.4 (zamknięcia wyładunku), 6.1.3–6.1.4 (pudło), 6.1.7.1 (pomosty i drabiny); GCU Zał. 10 pkt 6.1–6.2, 6.10, 6.17–6.18, 6.50–6.51.",
       "zdjecia": [],
       "zrodla": [
-        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
-        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124"
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "DB Cargo, katalog wagonów – Tads 957 (typ pokrewny: dach unoszony o ok. 60 mm i odchylany na bok, odległość otworów wyładowczych 3 200 mm)",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Pomosty obsługi i drabiny pokazane na obu końcach – sprawdzić, czy wagon ma pomost na obu czołach, czy tylko na jednym (koło ręczne dachu jest przy końcu 1).",
+        "Podział na cztery równe leje po 4,2 m i kształt lejów uproszczony (DB Tads 957 podaje odległość otworów 3 200 mm – inny typ).",
+        "Zsuwnie ruchome 831 mm (DB) – wspólny moduł rysuje wszystkie zsuwnie stałe jednakowo."
+      ]
+    },
+    "pudlo_tadns": {
+      "nazwa_pl": "pudło",
+      "nazwa_en": "body (hoppers, side and end walls, coaming)",
+      "funkcja": "Zamknięta przestrzeń ładunkowa wagonu: zbiera ładunek sypki załadowany z góry i kieruje go grawitacyjnie do ośmiu bocznych otworów wyładowczych.",
+      "budowa": "Cztery leje z blach pochylonych ku otworom zsuwni, dwie pionowe ściany boczne z użebrowaniem, dwie ściany czołowe, nadstawy zwężające otwór ładunkowy u góry do 1,2 m, obrzeże otworu, na którym leży dach, i dwie drabiny. Konstrukcja spawana. Długość ładunkowa 16,80 m, pojemność 80 m³.",
+      "typowe_uszkodzenia": "Wgniecenia i przetarcia blach dna, pęknięcia spoin, korozja w narożach i przy dnie (kondensacja pary w pudle zamkniętym). Wg katalogu GCU: uszkodzona część szkieletu pudła – bez naruszenia skrajni (6.1.3.1) lub z naruszeniem skrajni – odstawienie (6.1.3.2); dziurawe lub złamane poszycie ścian (6.1.4.1–6.1.4.2).",
+      "wymiary_graniczne": "Długość ładunkowa 16 800 mm, szerokość otworu 1 200 mm, pojemność 80 m³ (Rail Cargo).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2, 6.1.4.1–6.1.4.2; GCU Zał. 10 pkt 6.1–6.2, 6.5; EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "do weryfikacji"
+    },
+    "lej_tadns": {
+      "nazwa_pl": "lej",
+      "nazwa_en": "hopper",
+      "funkcja": "Zbiera ładunek sypki i prowadzi go po pochylonym dnie do bocznych otworów zsuwni, tak aby wagon opróżnił się bez pomocy ładowarki.",
+      "budowa": "Cztery leje obok siebie (po jednym na parę zsuwni – po jednej zsuwni na każdą stronę). Każdy ma dwie pochyłe blachy dna po każdej stronie osi (od grzbietu do otworu zsuwni i od otworu do ściany bocznej) oraz dwie blachy czołowe, które na granicy z sąsiednim lejem tworzą grzbiet w kształcie litery V. Do krawędzi otworów przykręcone są kołnierze zsuwni.",
+      "typowe_uszkodzenia": "Przetarcia i wgniecenia blach dna, pęknięcia spoin przy otworach i na grzbietach V, korozja, zaleganie ładunku (zawilgocenie, zbrylenie) w narożach. Wg GCU: dziurawe lub złamane poszycie – 6.1.4.1–6.1.4.2; żadna część układu wyładunku nie może być luźna (Zał. 10 pkt 6.50).",
+      "wymiary_graniczne": "Cztery leje, szerokość zsuwni stałych 500 mm (DB Cargo).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.4.1–6.1.4.2, 6.6.6.1–6.6.6.4; GCU Zał. 10 pkt 6.5, 6.50.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Pochylenie dna (45°), równy podział na leje po 4,2 m i położenie otworów (z 0,42–0,82 m) przyjęte szacunkowo."
+      ]
+    },
+    "sciana_boczna_tadns": {
+      "nazwa_pl": "ściana boczna",
+      "nazwa_en": "side wall",
+      "funkcja": "Zamyka lej z boku i przenosi parcie ładunku; na ścianie malowane są znaki wagonu.",
+      "budowa": "Pionowa blacha nad dnem leja z pionowymi profilami kapeluszowymi, belką okapową u góry i słupkami narożnymi przy ścianach czołowych. Między profilami pola na oznakowanie.",
+      "typowe_uszkodzenia": "Wgniecenia i wybrzuszenia od parcia ładunku, pęknięcia spoin użebrowania, korozja przy dnie leja. Wg GCU: uszkodzona część szkieletu pudła (6.1.3.1–6.1.3.2), dziurawe lub złamane poszycie (6.1.4.1–6.1.4.2).",
+      "wymiary_graniczne": "Panele ścian nie mogą być dziurawe ani pęknięte tak, żeby ładunek mógł się wysypać lub zawilgocić (GCU Zał. 10 pkt 6.5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2, 6.1.4.1–6.1.4.2; GCU Zał. 10 pkt 6.1–6.2, 6.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "sciana_czolowa_tadns": {
+      "nazwa_pl": "ściana czołowa",
+      "nazwa_en": "end wall",
+      "funkcja": "Zamyka leje od czoła wagonu; do niej od zewnątrz przylegają pomost obsługi i drabina.",
+      "budowa": "Blacha w obrysie dna leja, ścian bocznych i nadstawy, użebrowana poziomymi i pionowymi płaskownikami na krawędź; u góry przechodzi w obrzeże otworu.",
+      "typowe_uszkodzenia": "Pęknięcia blachy i żeber, korozja przy dnie, pęknięte spoiny przy ścianach bocznych. Wg GCU: dziurawe lub złamane poszycie – 6.1.4.1–6.1.4.2.",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2, 6.1.4.1–6.1.4.2; GCU Zał. 10 pkt 6.1–6.2, 6.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "nadstawa_tadns": {
+      "nazwa_pl": "nadstawa",
+      "nazwa_en": "hood plate",
+      "funkcja": "Zwęża otwór ładunkowy u góry do 1,2 m i prowadzi ładunek do środka leja podczas załadunku; na jej krawędzi leży obrzeże otworu.",
+      "budowa": "Pochylona blacha nad ścianą boczną z żebrami wzdłuż spadku, przyspawana do belki okapowej i do obrzeża otworu; na górze pod nią biegnie wał mechanizmu dachu.",
+      "typowe_uszkodzenia": "Wgniecenia od załadunku, pęknięcia spoin, korozja. Wg GCU: uszkodzona część szkieletu pudła (6.1.3.1–6.1.3.2), dziurawe lub złamane poszycie (6.1.4.1–6.1.4.2).",
+      "wymiary_graniczne": "Szerokość otworu ładunkowego 1 200 mm (Rail Cargo, DB Cargo).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2, 6.1.4.1–6.1.4.2; GCU Zał. 10 pkt 6.1–6.2, 6.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "obrzeze_otworu_tadns": {
+      "nazwa_pl": "obrzeże otworu ładunkowego",
+      "nazwa_en": "loading hatch coaming",
+      "funkcja": "Ogranicza otwór ładunkowy 1,2 × 16,8 m i stanowi powierzchnię, na której dach leży po zamknięciu; chroni wnętrze przed deszczem.",
+      "budowa": "Prostokątna rama z kątowników wokół otworu, przyspawana do nadstaw i ścian czołowych; od zewnątrz wchodzą na nią fartuchy powłoki dachu (uszczelnienie labiryntowe).",
+      "typowe_uszkodzenia": "Odkształcona lub skorodowana krawędź (dach nie przylega – wilgoć w ładunku), pęknięte spoiny, zalegający ładunek na krawędzi. Wg GCU: dach lub osłona luźne bądź nieszczelne – 6.2.3; dach niezamknięty lub niezabezpieczony – 6.2.4.1.",
+      "wymiary_graniczne": "Otwór 1 200 mm × 16 800 mm (DB Cargo, Tads 960).",
+      "przepisy": "GCU Zał. 9 usterki 6.2.3, 6.2.4.1; GCU Zał. 10 pkt 6.17–6.18.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Przekrój obrzeża (kątownik 50 mm) przyjęty szacunkowo."
+      ]
+    },
+    "drabina_tadns": {
+      "nazwa_pl": "drabina na dach",
+      "nazwa_en": "roof ladder",
+      "funkcja": "Umożliwia obsłudze wejście z pomostu na górę wagonu – do otworu ładunkowego (kontrola napełnienia, czyszczenie).",
+      "budowa": "Dwa stojaki z rury i szczeble co ok. 0,3 m, przykręcone wspornikami do ściany czołowej.",
+      "typowe_uszkodzenia": "Wygięte stojaki, poluzowane lub brakujące szczeble, skorodowane mocowania. Wg GCU: pomosty, drabiny i barierki nie nadające się do użytku – 6.1.7.1.",
+      "wymiary_graniczne": "Drabiny, pomosty i poręcze muszą być bezpieczne w użyciu i bez pęknięć, także ich mocowania (GCU Zał. 10 pkt 6.10).",
+      "przepisy": "GCU Zał. 9 usterka 6.1.7.1; GCU Zał. 10 pkt 6.10; EN 16116-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba i położenie drabin (po jednej na końcu) przyjęte szacunkowo."
+      ]
+    },
+    "wyladunek_tadns": {
+      "nazwa_pl": "wyładunek boczny",
+      "nazwa_en": "side discharge",
+      "funkcja": "Pozwala opróżnić wagon na jedną lub obie strony toru: obsługa otwiera zasuwy obrotowe dźwigniami ręcznymi, a ładunek spada przez zsuwnie stałe i – po wychyleniu – zsuwnie ruchome (rynny) na bok.",
+      "budowa": "Osiem zsuwni (po cztery z każdej strony wagonu), każda z zasuwą obrotową z dźwignią ręczną i wychylną zsuwnią ruchomą. Dolna krawędź zsuwni stałych leży 720 mm nad główką szyny, zsuwni ruchomych – 385 mm; szerokość zsuwni stałych 500 mm, ruchomych 831 mm (DB Cargo).",
+      "typowe_uszkodzenia": "Zasuwa niezamknięta lub niezaryglowana (wg GCU 6.6.6.1–6.6.6.4 – wagon próżny lub ładowny), zakleszczenie ładunkiem (zbrylone ziarno), luźne części układu zamykania i wyładunku (Zał. 10 pkt 6.50).",
+      "wymiary_graniczne": "Dolna krawędź zsuwni stałych 720 mm, ruchomych 385 mm nad główką szyny (Rail Cargo); szerokość zsuwni stałych 500 mm, ruchomych 831 mm (DB Cargo).",
+      "przepisy": "GCU Zał. 9 usterki 6.6.6.1–6.6.6.4; GCU Zał. 10 pkt 6.50.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Położenie zsuwni względem osi toru (wysypu) nie podane w źródłach – przyjęto jak w Facns."
+      ]
+    },
+    "ostoja_tadns": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja wagonu: przenosi masę pudła i ładunku na wózki oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama: dwie długie ostojnice (przenoszą też siły wzdłużne, bo pod lejami nie ma ciągłej belki środkowej), dwie belki czołowe, dwie belki skrętowe z czopami, krótkie odcinki belki środkowej przy czołownicach, wiązary pod lejami; pomosty obsługi na obu końcach, stopnie i poręcze manewrowe. Rozstaw czopów skrętu 16 600 mm.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostojnica_tadns": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "solebar",
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "funkcja": "Podłużna belka ostoi po boku wagonu, na której opierają się wiązary lejów.",
+      "budowa": "Ceownik z przeponami, przyspawany do belek czołowych i skrętowych; przenosi też siły pociągowe i zderzakowe.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_czolowa_tadns": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "funkcja": "Przenosi siły zderzakowe i cięgłowe na ostoję; na niej montowane są zderzaki, urządzenie cięgłowe i pomost obsługi.",
+      "budowa": "Skrzynka z blachy czołowej i półek, nakładki pod płyty zderzaków, otwór haka z gumową osłoną.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_skretowa_tadns": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "bolster",
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "funkcja": "Poprzeczna belka nad wózkiem, przenosząca masę pudła na czop skrętu i przeciwślizgi (ślizgi boczne).",
+      "budowa": "Belka skrzynkowa w poprzek wagonu z czopem skrętu pośrodku i przeciwślizgami po obu stronach.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_tadns": {
+      "nazwa_pl": "belka środkowa (odcinki przy czołownicach)",
+      "nazwa_en": "centre sill",
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "funkcja": "Prowadzi i podpiera urządzenie cięgłowe przy czołownicy.",
+      "budowa": "Dwa ceowniki wzdłuż osi wagonu na każdym końcu, od belki czołowej do okolic belki skrętowej; pod lejami belki środkowej nie ma (miejsce na zsuwnie).",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): masa własna 24,50–26,1 t, rozstaw czopów 16,60 m, długość ze zderzakami 21,64 m, długość ładunkowa 16,80 m, szerokość ładunkowa 1,20 m, pojemność 80,00 m³, wysokość 4,26 m, dach wahliwy, wyładunek boczny, dolna krawędź zsuwni ruchomych 385 mm i stałych 720 mm nad główką szyny, tabela obciążeń S: 38,9 / 46,9 / 56,9 / 64,9 t: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "wiazary_lejow_tadns": {
+      "nazwa_pl": "wiązary lejów",
+      "nazwa_en": "hopper bearers",
+      "funkcja": "Podpierają dna lejów i przenoszą ciężar ładunku na ostojnice.",
+      "budowa": "Pięć poprzecznych blach wiązarów stojących na ostojnicach pod grzbietami V (granicami lejów) i pod ścianami czołowymi.",
+      "typowe_uszkodzenia": "Pęknięcia spoin przy ostojnicach, korozja, odkształcenia od przeciążenia. Wg GCU: uszkodzona część szkieletu – 6.1.3.1–6.1.3.2.",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Tads 960 (otwór 1 200 mm × 16 800 mm, 80 m³, masa własna średnio 25 000 kg, 120 km/h, wyładunek na jedną lub obie strony przez osiem zasuw obrotowych – po cztery w każdej ścianie bocznej – obsługiwanych dźwignią ręczną z pomostu, zsuwnie ruchome, 4 leje, szerokość zsuwni stałych 500 mm i ruchomych 831 mm, dach otwierany kołem ręcznym z pomostu, bez hamulca postojowego, hamulec KE-GP, 1 cylinder 406 mm): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba i położenie wiązarów przyjęte szacunkowo."
+      ]
     }
   },
   "drzewo": {
@@ -20,24 +269,265 @@
     "typ": "tadns",
     "children": [
       {
-        "id": "wozek_1",
-        "ref": "components/y25.json",
-        "dopisek": "nr 1"
+        "id": "pudlo",
+        "typ": "pudlo_tadns",
+        "children": [
+          {
+            "id": "lej_1",
+            "typ": "lej_tadns"
+          },
+          {
+            "id": "lej_2",
+            "typ": "lej_tadns"
+          },
+          {
+            "id": "lej_3",
+            "typ": "lej_tadns"
+          },
+          {
+            "id": "lej_4",
+            "typ": "lej_tadns"
+          },
+          {
+            "id": "sciana_boczna_1",
+            "typ": "sciana_boczna_tadns"
+          },
+          {
+            "id": "sciana_boczna_2",
+            "typ": "sciana_boczna_tadns"
+          },
+          {
+            "id": "sciana_czolowa_1",
+            "typ": "sciana_czolowa_tadns"
+          },
+          {
+            "id": "sciana_czolowa_2",
+            "typ": "sciana_czolowa_tadns"
+          },
+          {
+            "id": "nadstawa_1",
+            "typ": "nadstawa_tadns"
+          },
+          {
+            "id": "nadstawa_2",
+            "typ": "nadstawa_tadns"
+          },
+          {
+            "id": "obrzeze_otworu",
+            "typ": "obrzeze_otworu_tadns"
+          },
+          {
+            "id": "drabina_1",
+            "typ": "drabina_tadns"
+          },
+          {
+            "id": "drabina_2",
+            "typ": "drabina_tadns"
+          }
+        ]
       },
       {
-        "id": "wozek_2",
-        "ref": "components/y25.json",
-        "dopisek": "nr 2"
+        "id": "ostoja",
+        "typ": "ostoja_tadns",
+        "param": {
+          "pol_dlugosci": 10.2,
+          "z_ostojnicy": 1.4,
+          "pol_szerokosci": 1.4,
+          "y_ostojnicy": 0.92,
+          "y_poreczy": 1.12,
+          "porecz_pionowa": "belka",
+          "y_stopnia": 0.45,
+          "y_poreczy_belka": [
+            0.75,
+            1.15
+          ],
+          "pomost": {
+            "x_od": 8.5,
+            "y": 1.16,
+            "z_barierki": 1.34,
+            "x_barierki": [
+              8.9,
+              10.1
+            ],
+            "y_barierki": [
+              1.65,
+              2.15
+            ]
+          }
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_tadns"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_tadns"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_tadns"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_tadns"
+          },
+          {
+            "id": "belka_skretowa_1",
+            "typ": "belka_skretowa_tadns",
+            "children": [
+              {
+                "id": "czop_skretu",
+                "ref": "components/ostoja.json#czop_skretu"
+              }
+            ]
+          },
+          {
+            "id": "belka_skretowa_2",
+            "typ": "belka_skretowa_tadns",
+            "children": [
+              {
+                "id": "czop_skretu",
+                "ref": "components/ostoja.json#czop_skretu"
+              }
+            ]
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_tadns"
+          },
+          {
+            "id": "wiazary_lejow",
+            "typ": "wiazary_lejow_tadns"
+          },
+          {
+            "id": "pomost_1",
+            "ref": "components/ostoja.json#pomost",
+            "dopisek": "koniec 1 (koło ręczne dachu)"
+          },
+          {
+            "id": "pomost_2",
+            "ref": "components/ostoja.json#pomost",
+            "dopisek": "koniec 2"
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
       },
       {
-        "id": "ciegla_zderzaki_1",
-        "ref": "components/ciegla_zderzaki.json",
-        "dopisek": "koniec 1"
-      },
-      {
-        "id": "ciegla_zderzaki_2",
-        "ref": "components/ciegla_zderzaki.json",
-        "dopisek": "koniec 2"
+        "id": "wyladunek",
+        "typ": "wyladunek_tadns",
+        "param": {
+          "polozenie": "pod_wagon",
+          "gora": [
+            0.5,
+            0.4
+          ],
+          "dol": [
+            0.5,
+            0.25
+          ],
+          "wysokosc": 0.48,
+          "wysuniecie": -0.1,
+          "kat_otwarcia": 70,
+          "dlugosc_zsuwni_ruchomej": 0.43
+        },
+        "children": [
+          {
+            "id": "zsuwnia_1_1",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma"
+          },
+          {
+            "id": "zsuwnia_1_2",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma"
+          },
+          {
+            "id": "zsuwnia_1_3",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma"
+          },
+          {
+            "id": "zsuwnia_1_4",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma"
+          },
+          {
+            "id": "zsuwnia_2_1",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma"
+          },
+          {
+            "id": "zsuwnia_2_2",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma"
+          },
+          {
+            "id": "zsuwnia_2_3",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma"
+          },
+          {
+            "id": "zsuwnia_2_4",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma"
+          }
+        ]
       },
       {
         "id": "dach",
@@ -69,6 +559,658 @@
             "os_kola": "x"
           }
         }
+      },
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
+        "bez": [
+          "hamulec_reczny"
+        ],
+        "param": {
+          "dlugosc": 20.4,
+          "x_wozka": 8.3,
+          "hamulec_reczny": false,
+          "uklad": {
+            "pipeY": 0.92,
+            "pipeZ": 0.3,
+            "valve": [
+              1.0,
+              0.84,
+              0.6
+            ],
+            "reservoir": [
+              -0.6,
+              0.8,
+              -0.65
+            ],
+            "cyl": [
+              3.0,
+              0.84,
+              0.62
+            ],
+            "loadValve": [
+              5.6,
+              0.86,
+              1.0
+            ],
+            "release": [
+              1.4,
+              0.86,
+              0.72
+            ],
+            "leverY": 0.82,
+            "lever1X": 3.9,
+            "lever2X": 2.6,
+            "leverZ": [
+              0.3,
+              1.0
+            ],
+            "rodZ": 0.3,
+            "slackX": [
+              4.1,
+              5.2
+            ],
+            "mountY": 1.15,
+            "sideZ": 1.46,
+            "via1": [
+              7.1,
+              0.66,
+              0.1
+            ],
+            "via2": [
+              -7.1,
+              0.66,
+              0.1
+            ],
+            "pipeHangersX": [
+              -4.2,
+              0,
+              4.2
+            ]
+          }
+        }
+      },
+      {
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
+        "param": {
+          "dane": {
+            "evn": "315108381213",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Tadns",
+            "tara_kg": 25000,
+            "dlugosc_m": 21.64,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "38,9",
+                  "46,9",
+                  "56,9",
+                  "64,9"
+                ]
+              ],
+              "zrodlo": "karta"
+            },
+            "hamulec": {
+              "rodzaj": "KE-GP"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "param": {
+              "pos": [
+                -1.6,
+                2.75,
+                1.451
+              ],
+              "kierunek": "+z",
+              "uklad": "poziomy",
+              "wym": [
+                1.05,
+                0.27
+              ],
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "param": {
+              "pos": [
+                1.6,
+                2.7,
+                1.451
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.8,
+                0.27
+              ],
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "param": {
+              "pos": [
+                2.6,
+                2.75,
+                1.451
+              ],
+              "kierunek": "+z",
+              "etykieta": "K",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "param": {
+              "pos": [
+                -1.6,
+                2.4,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "param": {
+              "pos": [
+                -1.6,
+                2.2,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "param": {
+              "pos": [
+                1.6,
+                2.3,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "param": {
+              "pos": [
+                -5.0,
+                2.4,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "param": {
+              "pos": [
+                4.8,
+                2.3,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "siec_1",
+            "ref": "components/oznakowanie.json#siec",
+            "param": {
+              "pos": [
+                4.8,
+                2.8,
+                1.451
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.12,
+                0.108
+              ],
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                8.39,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -8.39,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                9.25,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nr": 1,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                7.35,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nr": 2,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -7.35,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nr": 3,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -9.25,
+                1.03,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nr": 4,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "param": {
+              "pos": [
+                1.6,
+                2.75,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "uklad": "poziomy",
+              "wym": [
+                1.05,
+                0.27
+              ],
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "param": {
+              "pos": [
+                -1.6,
+                2.7,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.8,
+                0.27
+              ],
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "param": {
+              "pos": [
+                -2.6,
+                2.75,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "etykieta": "K",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "param": {
+              "pos": [
+                1.6,
+                2.4,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "param": {
+              "pos": [
+                1.6,
+                2.2,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "param": {
+              "pos": [
+                -1.6,
+                2.3,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "param": {
+              "pos": [
+                5.0,
+                2.4,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "param": {
+              "pos": [
+                -4.8,
+                2.3,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "siec_2",
+            "ref": "components/oznakowanie.json#siec",
+            "param": {
+              "pos": [
+                -4.8,
+                2.8,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.12,
+                0.108
+              ],
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -8.39,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                8.39,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -9.25,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nr": 4,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -7.35,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nr": 3,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                7.35,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nr": 2,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                9.25,
+                1.03,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nr": 1,
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "przestawiacz",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "param": {
+              "pos": [
+                5.6,
+                0.94,
+                1.404
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "param": {
+              "pos": [
+                10.188,
+                1.03,
+                0.4
+              ],
+              "kierunek": "+x",
+              "nosnik": "ostoja/belka_czolowa_1"
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "param": {
+              "pos": [
+                -10.188,
+                1.03,
+                -0.4
+              ],
+              "kierunek": "-x",
+              "nosnik": "ostoja/belka_czolowa_2"
+            }
+          }
+        ]
       }
     ]
   }
