@@ -1,5 +1,5 @@
 {
-  "uwaga": "Wspólne osłony przesuwne ładunku (src/components/oslony/index.js): plandeka na łukach składana harmonijkowo (Rils) i pokrywy teleskopowe (Shimmns). Wagon wstawia zespół \"ref\": \"components/oslony.json#oslona_przesuwna\" i podaje własną listę children: \"prowadnice\" (ref #prowadnice_oslony) oraz sekcje (ref #sekcja_plandeki albo #pokrywa_teleskopowa) w kolejności od końca +x do −x. Parametry (dlugosc, szerokosc, wysokosc, sciana, sekcje…) w param zespołu – opis w nagłówku modułu.",
+  "uwaga": "Wspólne osłony przesuwne ładunku (src/components/oslony/index.js): plandeka na łukach składana harmonijkowo (Rils) i pokrywy teleskopowe (Shimmns). Wagon wstawia zespół \"ref\": \"components/oslony.json#oslona_przesuwna\" i podaje własną listę children: \"prowadnice\" (ref #prowadnice_oslony) oraz sekcje (ref #sekcja_plandeki albo #pokrywa_teleskopowa) w kolejności od końca +x do −x. Parametry (dlugosc, szerokosc, wysokosc, sciana, sekcje…) w param zespołu – opis w nagłówku modułu. Ściany przesuwne wagonów krytych (Habbiins, src/components/oslony/slidingWall.js): zespół \"ref\": \"components/oslony.json#sciana_przesuwna\" w gnieździe z openMove [0, 0, 0], parametry w param.sciana_przesuwna; prowadnice (#prowadnica_sciany, param.prowadnice_scian) i przegrody (#przegroda_ladunkowa, param.przegroda, gniazdo z openMove [przesuw, 0, 0]).",
   "opisy": {
     "oslona_przesuwna": {
       "nazwa_pl": "osłona przesuwna",
@@ -144,6 +144,96 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "zweryfikowane"
+    },
+    "sciana_przesuwna": {
+      "nazwa_pl": "ściana przesuwna",
+      "nazwa_en": "sliding wall",
+      "funkcja": "Zamyka bok wagonu krytego, a po odsunięciu i przesunięciu wzdłuż wagonu odsłania połowę długości ładunkowej z jednej strony – wózek widłowy ładuje palety z boku przez cały otwór.",
+      "budowa": "Wypukła ściana z aluminium (poszycie z przetłoczeniami na ramie z profili), wózki jezdne z rolkami dolnymi na szynie jezdnej, rolki prowadzące w prowadnicy górnej, zamknięcie z drążkiem ryglującym. Wg DB Cargo (Habbiins 344) ściany są dwuczęściowe: każda odsłania ok. 50 % długości ładunkowej, jest prowadzona górą, jedzie na rolkach dołem równolegle do pudła i jest zabezpieczona przed przesunięciem w obu położeniach krańcowych.",
+      "typowe_uszkodzenia": "Ściana niedomknięta lub niezabezpieczona (6.1.6.1), ściana zeszła z prowadnic lub brak ściany (6.1.6.2), uszkodzone elementy prowadzenia i ryglowania (6.1.6.3, a gdy grozi to bezpieczeństwu lub utratą ładunku – 6.1.6.4), wgniecenia i przebicia poszycia, przez które ładunek może zamoknąć (6.1.4.2).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.4, 6.1.4.2; GCU Zał. 10 pkt 6.6–6.9.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "Rail Cargo Group, karta wagonu Habbiins I 2739, 2740, 2742, 2743 (2025): 4 ściany przesuwne, lichta szerokość drzwi 10,81 m, lichta wysokość 2,80 m, podłoga 1,20 m nad główką szyny: https://www.railcargo.com/pl/dam/jcr:bbb14b13-097e-4916-a181-f237178425c7/Fact%20sheet%20-%20Habbiins.pdf"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "poszycie_sciany": {
+      "nazwa_pl": "poszycie ściany przesuwnej",
+      "nazwa_en": "sliding wall panel",
+      "funkcja": "Tworzy zewnętrzną, szczelną powierzchnię ściany przesuwnej i chroni ładunek przed opadami.",
+      "budowa": "Wypukła blacha aluminiowa z pionowymi przetłoczeniami, rama z profili pionowych, pas górny i dolny, słupki końcowe z uszczelkami gumowymi.",
+      "typowe_uszkodzenia": "Wgniecenia i przebicia poszycia (zamoknięcie lub utrata ładunku – 6.1.4.2), pęknięte lub odkształcone profile ramy, zerwane uszczelki.",
+      "przepisy": "GCU Zał. 9 usterka 6.1.4.2; GCU Zał. 10 pkt 6.8 (bez odkształceń i otworów, przez które może wypaść ładunek), 6.53 (części z tworzywa i sklejki nie naprawia się gwoździami).",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "wozki_jezdne_sciany": {
+      "nazwa_pl": "wózki jezdne ściany przesuwnej",
+      "nazwa_en": "sliding wall rollers",
+      "funkcja": "Przenoszą ciężar ściany na szynę jezdną i prowadzą ją u góry, żeby przesuwała się równolegle do pudła i nie wypadła z prowadnic.",
+      "budowa": "Dwa wózki z rolkami dolnymi pod pasem dolnym ściany (przy jej końcach) oraz rolki prowadzące z osią pionową na wspornikach nad pasem górnym.",
+      "typowe_uszkodzenia": "Zatarte lub zużyte rolki, luźne lub urwane jarzma, ściana zeszła z szyny (6.1.6.2), elementy prowadzenia w złym stanie (6.1.6.3).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.2–6.1.6.3; GCU Zał. 10 pkt 6.6–6.7.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "zamkniecie_sciany": {
+      "nazwa_pl": "zamknięcie ściany przesuwnej",
+      "nazwa_en": "sliding wall locking device",
+      "funkcja": "Rygluje ścianę w położeniu zamkniętym (i otwartym), żeby nie przesunęła się sama w czasie jazdy i manewrów.",
+      "budowa": "Drążek ryglujący wzdłuż słupka końcowego ściany z zaczepami u góry i u dołu, prowadniki drążka, dźwignia z rękojeścią; obrót drążka zwalnia zaczepy przed odsunięciem ściany.",
+      "typowe_uszkodzenia": "Brak, urwana lub odkształcona dźwignia albo zaczep (6.1.6.3), ściana nie daje się zamknąć i zaryglować (6.1.6.1).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1, 6.1.6.3–6.1.6.4; GCU Zał. 10 pkt 6.7, 6.9.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "prowadnica_sciany": {
+      "nazwa_pl": "prowadnice ściany przesuwnej",
+      "nazwa_en": "sliding wall guide rails",
+      "funkcja": "Szyna jezdna u dołu niesie rolki ścian, a prowadnica u góry trzyma ściany w torze ruchu przy odsuwaniu i przesuwaniu.",
+      "budowa": "Szyna jezdna na wspornikach wzdłuż ostojnicy z bieżnią rolek i prowadnica górna (ceownik) pod okapem dachu, na całej długości boku wagonu; tor jest szerszy od ściany, bo ściana przed przesuwem odsuwa się na zewnątrz.",
+      "typowe_uszkodzenia": "Odkształcona lub zanieczyszczona bieżnia (ściana się zacina), luźne mocowania, ściana zeszła z prowadnic (6.1.6.2).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.2–6.1.6.3; GCU Zał. 10 pkt 6.6–6.7.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "przegroda_ladunkowa": {
+      "nazwa_pl": "przegroda ładunkowa",
+      "nazwa_en": "sliding partition wall",
+      "funkcja": "Dzieli wnętrze wagonu na przedziały i podpiera ładunek od czoła, żeby palety nie przesuwały się przy hamowaniu i uderzeniach w czasie manewrów.",
+      "budowa": "Rama z rur prostokątnych z blachą, rolki jezdne w prowadnicy pod dachem, rygle górne i dolne zakładane do listew ryglujących w podłodze i dachu, dźwignia ryglowania. Wg DB Cargo (Habbiins 344) wagon jest przygotowany do 6–8 przesuwnych, ryglowanych przegród.",
+      "typowe_uszkodzenia": "Rygle nie wchodzą w listwy lub są urwane, odkształcona rama, zatarte rolki – przegroda nie trzyma ładunku (wyposażenie wnętrza uszkodzone: 6.1.8.1, nie do naprawy: 6.1.8.2).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.8.1–6.1.8.2.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
     }
   },
   "szablony": {
@@ -198,6 +288,31 @@
           "typ": "naciag_plandeki"
         }
       ]
+    },
+    "sciana_przesuwna": {
+      "typ": "sciana_przesuwna",
+      "zdejmowalny": true,
+      "children": [
+        {
+          "id": "poszycie",
+          "typ": "poszycie_sciany"
+        },
+        {
+          "id": "wozki_jezdne",
+          "typ": "wozki_jezdne_sciany"
+        },
+        {
+          "id": "zamkniecie",
+          "typ": "zamkniecie_sciany"
+        }
+      ]
+    },
+    "prowadnica_sciany": {
+      "typ": "prowadnica_sciany"
+    },
+    "przegroda_ladunkowa": {
+      "typ": "przegroda_ladunkowa",
+      "zdejmowalny": true
     }
   }
 }

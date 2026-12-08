@@ -138,6 +138,8 @@ export const M = {
   wood: woodStd(0x7a6a55, 0.88),
   // Drewno ciemniejsze, mocniej zabrudzone (np. drewniane burty, przekładki)
   woodWorn: woodStd(0x5e5244, 0.92),
+  // Aluminium (ściany przesuwne wagonów krytych) – jasne, półmatowe, lekkie zabrudzenie bez rdzy
+  aluminium: std({ color: 0xaeb3b6, roughness: 0.42, metalness: 0.85 }, { rust: 0x4a4740, edges: false, amount: 0.25 }),
   // Materiał zastępczy, gdy brakuje buildera
   placeholder: std({ color: 0xd0473a, roughness: 0.6, metalness: 0, transparent: true, opacity: 0.6 }, null, { textured: false }),
 };

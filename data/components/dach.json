@@ -1,0 +1,107 @@
+{
+  "podzespol": "Dachy otwierane wagonów krytych",
+  "uwaga": "Wspólny dach wahliwy (podnoszono-odchylany) wagonów do ładunków sypkich, np. Tadns (src/components/dach/index.js). Wagon wstawia zespół \"ref\": \"components/dach.json#dach_wahliwy\" w gnieździe z openMove [0, 0, 0] (bez przesunięcia – części budowane w układzie wagonu) i podaje wymiary w param.dach (opis w nagłówku modułu).",
+  "szablony": {
+    "dach_wahliwy": {
+      "typ": "dach_wahliwy",
+      "zdejmowalny": true,
+      "children": [
+        {
+          "id": "powloka",
+          "typ": "powloka_dachu"
+        },
+        {
+          "id": "mechanizm",
+          "typ": "mechanizm_dachu"
+        },
+        {
+          "id": "naped",
+          "typ": "naped_dachu"
+        },
+        {
+          "id": "rygle",
+          "typ": "rygle_dachu"
+        }
+      ]
+    }
+  },
+  "opisy": {
+    "dach_wahliwy": {
+      "nazwa_pl": "dach wahliwy",
+      "nazwa_en": "lifting and swivelling roof",
+      "funkcja": "Zamyka otwór ładunkowy w dachu wagonu do ładunków sypkich (zboże, nawozy, piasek kwarcowy) i chroni ładunek przed wilgocią; po otwarciu odsłania otwór na całej długości do załadunku z góry (z rękawa, przenośnika).",
+      "budowa": "Jednoczęściowa powłoka łukowa na ramionach osadzonych na wale wzdłuż wagonu, napęd kołem ręcznym z pomostu przez przekładnię, rygle po stronie przeciwnej do odchylania, uszczelnienie labiryntowe (fartuchy powłoki nad obrzeżem otworu). Wg DB Cargo (Tads 957) dach unosi się o ok. 60 mm, potem odchyla się na bok i odsłania całą szerokość otworu; zamknięty jest zabezpieczony przed przesunięciem.",
+      "typowe_uszkodzenia": "Dach niedomknięty lub niezabezpieczony (6.2.4.1), dach wyszedł z prowadzenia (6.2.4.2), brak lub uszkodzone elementy obsługi – koło, przekładnia, rygle (6.2.4.3), nieszczelna powłoka (6.2.3).",
+      "przepisy": "GCU Zał. 9 usterki 6.2.3, 6.2.4.1–6.2.4.3; GCU Zał. 10 pkt 6.17–6.18.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Tads(-y) 957 (dach jednopowłokowy podnoszono-odchylany: unoszony o ok. 60 mm, potem odchylany na bok, odsłania całą szerokość otworu ładunkowego; zamknięty dach zabezpieczony przed przesunięciem; nie wolno przestawiać wagonu z otwartym dachem): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-y-957-9560574",
+        "DB Cargo, katalog wagonów – Tads 960 (dach jednoczęściowy otwierany z pomostu obsługi kołem ręcznym, otwór 1 200 mm na całej długości wagonu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124",
+        "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): kryty wagon lejowy z dachem wahliwym (Schwenkdach) i wyładunkiem bocznym, lichty otwór ładunkowy 16,80 × 1,20 m: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "powloka_dachu": {
+      "nazwa_pl": "powłoka dachu",
+      "nazwa_en": "roof shell",
+      "funkcja": "Przykrywa otwór ładunkowy i odprowadza wodę na boki wagonu.",
+      "budowa": "Łukowa blacha stalowa z poprzecznymi żebrami od spodu, listwami brzegowymi i fartuchami wzdłuż krawędzi i na czołach, które zachodzą na obrzeże otworu (uszczelnienie labiryntowe).",
+      "typowe_uszkodzenia": "Wgniecenia, pęknięcia i korozja powłoki, odkształcone fartuchy – nieszczelność i zamoknięcie ładunku (6.2.3).",
+      "przepisy": "GCU Zał. 9 usterka 6.2.3; GCU Zał. 10 pkt 6.17.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Tads(-y) 957 (dach jednopowłokowy podnoszono-odchylany: unoszony o ok. 60 mm, potem odchylany na bok, odsłania całą szerokość otworu ładunkowego; zamknięty dach zabezpieczony przed przesunięciem; nie wolno przestawiać wagonu z otwartym dachem): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-y-957-9560574"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "mechanizm_dachu": {
+      "nazwa_pl": "mechanizm dachu",
+      "nazwa_en": "roof operating linkage",
+      "funkcja": "Unosi powłokę dachu i odchyla ją na bok, a przy zamykaniu kładzie ją z powrotem na obrzeżu otworu.",
+      "budowa": "Wał wzdłuż wagonu w łożyskach na pudle, ramiona nośne przyspawane do wału i przykręcone do powłoki.",
+      "typowe_uszkodzenia": "Wygięte ramiona, luzy w łożyskach wału, pęknięte spoiny ramion – dach nie domyka się albo wychodzi z prowadzenia (6.2.4.1–6.2.4.2).",
+      "przepisy": "GCU Zał. 9 usterki 6.2.4.1–6.2.4.3; GCU Zał. 10 pkt 6.18.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Tads(-y) 957 (dach jednopowłokowy podnoszono-odchylany: unoszony o ok. 60 mm, potem odchylany na bok, odsłania całą szerokość otworu ładunkowego; zamknięty dach zabezpieczony przed przesunięciem; nie wolno przestawiać wagonu z otwartym dachem): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-y-957-9560574"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "naped_dachu": {
+      "nazwa_pl": "napęd dachu",
+      "nazwa_en": "roof hand-wheel drive",
+      "funkcja": "Pozwala otworzyć i zamknąć dach ręcznie z pomostu obsługi.",
+      "budowa": "Koło ręczne na pomoście, wałek pośredni z przekładnią kątową i przekładnia przy końcu wału mechanizmu. Wg DB Cargo (Tads 960) dach otwiera się kołem ręcznym z pomostu obsługi.",
+      "typowe_uszkodzenia": "Brak lub uszkodzone koło ręczne, zatarta przekładnia, urwany wałek – dachu nie da się obsłużyć (6.2.4.3).",
+      "przepisy": "GCU Zał. 9 usterka 6.2.4.3; GCU Zał. 10 pkt 6.18 (żaden element obsługi nie może być brakujący, odkształcony ani niesprawny).",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Tads 960 (dach jednoczęściowy otwierany z pomostu obsługi kołem ręcznym, otwór 1 200 mm na całej długości wagonu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    },
+    "rygle_dachu": {
+      "nazwa_pl": "rygle dachu",
+      "nazwa_en": "roof locking hooks",
+      "funkcja": "Trzymają zamknięty dach, żeby nie otworzył się sam w czasie jazdy.",
+      "budowa": "Haki na wspornikach pudła pod krawędzią powłoki po stronie przeciwnej do odchylania, zakładane na listwę brzegową powłoki.",
+      "typowe_uszkodzenia": "Brak lub odkształcony hak, dach niezabezpieczony (6.2.4.1).",
+      "przepisy": "GCU Zał. 9 usterki 6.2.4.1, 6.2.4.3; GCU Zał. 10 pkt 6.18.",
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Tads(-y) 957 (dach jednopowłokowy podnoszono-odchylany: unoszony o ok. 60 mm, potem odchylany na bok, odsłania całą szerokość otworu ładunkowego; zamknięty dach zabezpieczony przed przesunięciem; nie wolno przestawiać wagonu z otwartym dachem): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-y-957-9560574"
+      ],
+      "zdjecia": [],
+      "status": "do weryfikacji"
+    }
+  }
+}

@@ -5,7 +5,7 @@
 // Pozostałe wymiary sylwetki są SZACUNKOWE – to tylko rysunek poglądowy, nie rysunek techniczny.
 const NS = 'http://www.w3.org/2000/svg';
 
-const VIEW_W = 27.6;      // szerokość pola widoku [m] (najdłuższy wagon: Sggrss 26,39 m)
+const VIEW_W = 30.6;      // szerokość pola widoku [m] (najdłuższy wagon: Sggmrss 29,59 m)
 const VIEW_TOP = 4.4;     // wysokość pola widoku [m]
 const BUFFER = 0.62;      // długość zderzaka – SZACUNKOWE (jak w modelach 3D)
 const AXLE_HALF = 0.9;    // pół rozstawu osi wózka Y25 (1 800 mm)
@@ -119,6 +119,26 @@ export function silhouette(w) {
     for (let i = 0; i < n; i++) {
       const x = bogies[0] + 1.3 + span * (i + 0.5) / n;
       poly([[x - 0.35, ft - 0.25], [x + 0.35, ft - 0.25], [x + 0.2, ft - 0.6], [x - 0.2, ft - 0.6]], 'd');
+    }
+  } else if (kind === 'sciany_przesuwne') {
+    // wagon kryty ze ścianami przesuwnymi: dwie ściany na stronę (podział w środku), dach łukowy
+    const floor = 1.2, H = (w.wysokosc_mm ?? 4265) / 1000, eave = H - 0.45;
+    rect(-hf, floor - 0.3, hf, floor);                        // ostoja
+    for (const s of [-1, 1]) rect(s * (hf - 0.05), floor, s * (hf - 0.3), eave); // ściany czołowe
+    for (const s of [-1, 1]) rect(0, floor + 0.02, s * (hf - 0.3), eave - 0.05, 'd'); // ściany przesuwne
+    for (let x = -(hf - 0.3) + 0.6; x < hf - 0.5; x += 0.6) if (Math.abs(x) > 0.2) line(x, floor + 0.1, x, eave - 0.12);
+    poly([[-(hf - 0.05), eave], [hf - 0.05, eave], [hf - 0.6, H], [-(hf - 0.6), H]]); // dach
+  } else if (kind === 'dach_wahliwy') {
+    // wagon kryty lejowy z dachem wahliwym: pudło z pochyłymi czołami, garb dachu, zsuwnie po bokach
+    const H = (w.wysokosc_mm ?? 4260) / 1000, ft = 1.05, top = H - 0.3;
+    rect(-hf, ft - 0.25, hf, ft);                             // ostoja z pomostami
+    poly([[-(hf - 0.9), top], [hf - 0.9, top], [hf - 0.9, top - 0.6], [bogies[1] - 0.9, ft + 0.2],
+      [bogies[0] + 0.9, ft + 0.2], [-(hf - 0.9), top - 0.6]]);
+    rect(-(hf - 1.0), top, hf - 1.0, H, 'd');                 // dach wahliwy
+    const n = 4, span = bogies[1] - bogies[0] - 2.2;           // zsuwnie boczne między wózkami
+    for (let i = 0; i < n; i++) {
+      const x = bogies[0] + 1.1 + span * (i + 0.5) / n;
+      poly([[x - 0.3, ft + 0.15], [x + 0.3, ft + 0.15], [x + 0.2, 0.72], [x - 0.2, 0.72]], 'd');
     }
   } else if (kind === 'plandeka' || kind === 'pokrywy') {
     // platforma z osłoną: plandeka na łukach (pionowe linie łuków) albo pokrywy teleskopowe (stopnie)
