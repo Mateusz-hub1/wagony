@@ -1,16 +1,227 @@
 {
   "seria": "Facns",
-  "uwagi": "SZKIELET etapu 16 (do rozbudowy przez agenta serii). Wzór wymiarów: Facns 133 (NME, DB Cargo). Węzeł zsuwnia_1 – przykład wspólnej zsuwni z zasuwą obrotową i zsuwnią ruchomą (components/wyladunek.json).",
+  "uwagi": "Wersja typowa na wózkach Y25, wzór wymiarów: Facns 133 (NME, DB Cargo) z hamulcem ręcznym (źródła podają wersję z hamulcem postojowym i bez). Wymiary leja, ścian, ostoi i pomostu bez źródła są SZACUNKOWE (komentarze w src/wagons/facns.js).",
   "szablony": {},
   "opisy": {
     "facns": {
       "nazwa_pl": "Facns",
       "nazwa_en": "Facns hopper wagon with controlled discharge",
-      "funkcja": "Czteroosiowy wagon samowyładowczy do tłucznia, żwiru i piasku z wyładunkiem sterowanym (grawitacyjnym, dozowanym).",
+      "funkcja": "Czteroosiowy wagon samowyładowczy do tłucznia, żwiru i piasku z wyładunkiem sterowanym: ładunek wysypuje się grawitacyjnie przez zsuwnie, a obsługa dozuje wysyp ręcznymi dźwigniami zasuw obrotowych (osiem położeń) – na tor między szyny albo (zsuwnie ruchome) poza szyny.",
+      "budowa": "Pudło z lejem o dnie pochylonym ku sześciu otworom wyładowczym (po trzy po każdej stronie osi wagonu), pionowe ściany boczne z nadstawami zwężającymi otwór ładunkowy do 1 952 mm, ściany czołowe, spawana ostoja z pomostem obsługi na jednym końcu i drabinką do skrzyni, sześć zsuwni z zasuwami obrotowymi i zsuwniami ruchomymi, dwa wózki Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony KE-GP z hamulcem ręcznym (wersja z hamulcem postojowym). Wzór wymiarów: Facns 133 – długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, długość wewnętrzna leja 11 030 mm, pojemność 55 m³, masa własna ok. 22 t.",
+      "wymiary_graniczne": "Prędkość: 100 km/h ładowny, 120 km/h próżny (NME). Granice obciążenia (kategoria linii S): A 42,0 t, B 50,0 t, C 60,0 t, D 68,0 t (DB Cargo). Najmniejszy promień łuku 75 m (DB Cargo).",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2: F – specjalny wagon odkryty wysokoburtowy, a – 4 zestawy kołowe, c – wyładunek grawitacyjny sterowany, obustronny, n – duża granica obciążenia (powyżej 60 t), s – dopuszczony do 100 km/h. GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu: numer, tara, granice obciążenia, długość ze zderzakami, dane posiadacza) i 6.1.2 (tabliczka utrzymania – termin rewizji); GCU Zał. 10 pkt 6.1–6.14; EN 12663-2.",
       "zdjecia": [],
       "zrodla": [
         "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
-        "DB Cargo, katalog wagonów – Facns 133: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
+        "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
+      ],
+      "status": "do weryfikacji"
+    },
+    "pudlo_facns": {
+      "nazwa_pl": "pudło",
+      "nazwa_en": "body",
+      "funkcja": "Przestrzeń ładunkowa wagonu: zbiera ładunek sypki i kieruje go grawitacyjnie do sześciu otworów wyładowczych.",
+      "budowa": "Lej z blach pochylonych ku otworom zsuwni, dwie pionowe ściany boczne z użebrowaniem, dwie ściany czołowe, nadstawy zwężające otwór ładunkowy u góry (1 952 mm), pas górny i drabinka do skrzyni. Konstrukcja spawana. Wewnętrzna długość leja 11 030 mm, objętość 55 m³.",
+      "typowe_uszkodzenia": "Wgniecenia i przetarcia blach od ładunku (tłuczeń), pęknięcia spoin, korozja w narożach i przy dnie. Wg katalogu GCU: uszkodzona część szkieletu pudła – bez naruszenia skrajni (6.1.3.1) lub z naruszeniem skrajni – odstawienie (6.1.3.2); dziurawe lub złamane poszycie ścian (6.1.4); ściany boczne uszkodzone z ryzykiem utraty ładunku lub naruszenia skrajni (6.3.1).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.52 (sprawdzanie skrajni po odkształceniu wg Wytycznych załadunku); EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
+        "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "lej_facns": {
+      "nazwa_pl": "lej",
+      "nazwa_en": "hopper",
+      "funkcja": "Zbiera tłuczeń i prowadzi go po pochylonym dnie do otworów zsuwni, tak aby wagon opróżnił się bez pomocy ładowarki.",
+      "budowa": "Dwie pochyłe blachy dna po każdej stronie (zewnętrzna od ściany bocznej do otworów, wewnętrzna od otworów do grzbietu w osi wagonu), poziome obramowania otworów zsuwni, nakładka grzbietowa i żebra pod blachą zewnętrzną. Do obramowań otworów przykręcone są kołnierze zsuwni.",
+      "typowe_uszkodzenia": "Przetarcia i wgniecenia blach dna, pęknięcia spoin przy obramowaniach otworów, korozja, zaleganie ładunku w narożach. Wg katalogu GCU: dziurawe lub złamane poszycie (6.1.4); uszkodzenia z ryzykiem utraty ładunku (6.3.1); żadna część układu wyładunku nie może być luźna (Zał. 10 pkt 6.51).",
+      "wymiary_graniczne": "Wewnętrzna szerokość leja 1 952 mm, wewnętrzna długość 11 030 mm, pojemność 55 m³ (DB Cargo).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.4, 6.3.1, 6.6.6.1–6.6.6.4 (wagony samowyładowcze); GCU Zał. 10 pkt 6.50–6.51; EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
+        "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "sciana_boczna_facns": {
+      "nazwa_pl": "ściana boczna",
+      "nazwa_en": "side wall",
+      "funkcja": "Zamyka lej z boku i przenosi parcie ładunku; na ścianie malowane są znaki wagonu.",
+      "budowa": "Pionowa blacha nad dnem leja z pionowymi profilami kapeluszowymi co 1,8 m, belką okapową u góry i słupkami narożnymi przy ścianach czołowych. Między profilami pola na oznakowanie.",
+      "typowe_uszkodzenia": "Wgniecenia i wybrzuszenia od parcia ładunku, pęknięcia spoin użebrowania, korozja przy dnie leja. Wg katalogu GCU: uszkodzona część szkieletu pudła (6.1.3), dziurawe lub złamane poszycie (6.1.4), ściany uszkodzone z ryzykiem utraty ładunku lub naruszenia skrajni (6.3.1).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.52 (sprawdzanie skrajni po odkształceniu wg Wytycznych załadunku); EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
+        "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "sciana_czolowa_facns": {
+      "nazwa_pl": "ściana czołowa",
+      "nazwa_en": "end wall",
+      "funkcja": "Zamyka lej od czoła wagonu i przenosi parcie ładunku na końcach.",
+      "budowa": "Blacha o obrysie leja (dno z grzbietem, ściany boczne, nadstawy) z płaskownikami poziomymi i pionowymi na krawędź oraz rurą górnej krawędzi. Do ściany przy końcu 2 przymocowana jest drabinka.",
+      "typowe_uszkodzenia": "Wybrzuszenia, pęknięcia spoin z lejem i nadstawami, korozja. Wg katalogu GCU: uszkodzona część szkieletu pudła (6.1.3), dziurawe lub złamane poszycie (6.1.4).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.52 (sprawdzanie skrajni po odkształceniu wg Wytycznych załadunku); EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
+        "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "nadstawa_facns": {
+      "nazwa_pl": "nadstawa",
+      "nazwa_en": "hood plate",
+      "funkcja": "Zwęża otwór ładunkowy u góry (do 1 952 mm) i ogranicza rozsypywanie ładunku w czasie jazdy.",
+      "budowa": "Pochylona blacha nad ścianą boczną z żebrami wzdłuż spadku, przyspawana do belki okapowej i do pasa górnego.",
+      "typowe_uszkodzenia": "Wgniecenia od załadunku, pęknięcia spoin, korozja. Wg katalogu GCU: uszkodzona część szkieletu pudła (6.1.3), dziurawe lub złamane poszycie (6.1.4).",
+      "wymiary_graniczne": "Szerokość otworu ładunkowego u góry 1 952 mm (wewnętrzna szerokość leja – DB Cargo).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.52 (sprawdzanie skrajni po odkształceniu wg Wytycznych załadunku); EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
+        "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "pas_gorny_facns": {
+      "nazwa_pl": "pas górny",
+      "nazwa_en": "top chord",
+      "funkcja": "Usztywnia górną krawędź otworu ładunkowego.",
+      "budowa": "Rura stalowa przyspawana wzdłuż górnej krawędzi nadstawy.",
+      "typowe_uszkodzenia": "Wgniecenia i pęknięcia spoin po uderzeniach urządzeń załadowczych, korozja. Wg katalogu GCU: uszkodzona część szkieletu pudła (6.1.3).",
+      "przepisy": "GCU Zał. 9 usterka 6.1.3; GCU Zał. 10 pkt 6.1–6.2; EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
+        "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "drabinka_facns": {
+      "nazwa_pl": "drabinka do skrzyni",
+      "nazwa_en": "ladder",
+      "funkcja": "Umożliwia obsłudze wejście z pomostu na górę wagonu (do skrzyni).",
+      "budowa": "Dwa stojaki z rury i szczeble co ok. 0,3 m, przykręcone wspornikami do ściany czołowej przy końcu 2.",
+      "typowe_uszkodzenia": "Wygięte stojaki, poluzowane lub brakujące szczeble, skorodowane mocowania. Wg katalogu GCU: pomosty, drabiny i barierki nie nadające się do użytku – usterka 6.1.7.1; pęknięcia pomostu, barierek lub ich mocowań (Zał. 10 pkt 6.10).",
+      "przepisy": "GCU Zał. 9 usterka 6.1.7.1; GCU Zał. 10 pkt 6.10; EN 16116-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostoja_facns": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja wagonu: przenosi masę pudła i ładunku na wózki oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama: dwie długie ostojnice (przenoszą też siły wzdłużne, bo pod lejem nie ma ciągłej belki środkowej), dwie belki czołowe, dwie belki skrętowe z czopami, krótkie odcinki belki środkowej przy czołownicach, wiązary pod lejem; pomost obsługi na jednym końcu, stopnie i poręcze manewrowe. Rozstaw czopów skrętu 10 960 mm.",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
+        "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostojnica_facns": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "solebar",
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "funkcja": "Podłużna belka ostoi po boku wagonu, na której opierają się wiązary leja.",
+      "budowa": "Ceownik z przeponami, przyspawany do belek czołowych i skrętowych.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "belka_czolowa_facns": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "funkcja": "Zamyka ostoję na końcu wagonu; przenosi siły ze zderzaków i haka.",
+      "budowa": "Blacha czołowa z półkami, nakładki pod zderzaki i otwór haka. Rozstaw osi zderzaków 1 750 mm (UIC 528); talerz zderzaka 450 × 340 mm (DB Cargo).",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_skretowa_facns": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "body bolster",
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "funkcja": "Przenosi masę pudła z ostojnic na czop skrętu i ślizgi boczne wózka.",
+      "budowa": "Belka skrzynkowa w poprzek wagonu nad wózkiem; w środku czop skrętu, po bokach przeciwślizgi. Rozstaw czopów skrętu 10 960 mm (NME).",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_facns": {
+      "nazwa_pl": "belka środkowa (odcinki przy czołownicach)",
+      "nazwa_en": "centre sill",
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "funkcja": "Prowadzi i podpiera urządzenie cięgłowe przy czołownicy.",
+      "budowa": "Dwa ceowniki wzdłuż osi wagonu na każdym końcu, od belki czołowej do okolic belki skrętowej; pod lejem belki środkowej nie ma (miejsce na zsuwnie).",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "wiazary_leja_facns": {
+      "nazwa_pl": "wiązary leja",
+      "nazwa_en": "hopper cross bearers",
+      "opis_wspolny": "components/ostoja.json#poprzecznice",
+      "funkcja": "Podpierają dno leja na ostojnicach.",
+      "budowa": "Poprzeczne blachy pod dnem leja, ze spodem przy górnej półce ostojnic; kształt górnej krawędzi odpowiada dnu leja (z grzbietem i płaskimi polami przy otworach). Rozstaw – SZACUNKOWY.",
+      "zdjecia": [],
+      "zrodla": [],
+      "status": "do weryfikacji"
+    },
+    "pomost_facns": {
+      "nazwa_pl": "pomost obsługi",
+      "nazwa_en": "service platform",
+      "opis_wspolny": "components/ostoja.json#pomost",
+      "funkcja": "Stanowisko obsługi na jednym końcu wagonu: hamulec ręczny oraz wejście na drabinkę do skrzyni. Wg NME pomost jest tylko na jednej czołownicy.",
+      "budowa": "Blacha ryflowana nad belką czołową, barierka ze słupków i poręczy; słupek koła hamulca ręcznego.",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "wyladunek_facns": {
+      "nazwa_pl": "wyładunek sterowany",
+      "nazwa_en": "controlled discharge",
+      "funkcja": "Pozwala dozować wysyp tłucznia: obsługa ustawia dźwignią każdej zasuwy wielkość otwarcia (osiem położeń), a ładunek spada zsuwnią na tor.",
+      "budowa": "Sześć zsuwni (po trzy po każdej stronie leja), każda z zasuwą obrotową z dźwignią ręczną i wychylną zsuwnią ruchomą. Zsuwnie stałe mają szerokość 500 mm, dolna krawędź wagonu próżnego leży 720 mm nad główką szyny, a wysyp pada 520 mm od osi toru (między szyny). Zsuwnia ruchoma (szer. 650, 745 lub 830 mm zależnie od wariantu) po wychyleniu obniża dolną krawędź do 385 mm nad szyną i przenosi wysyp 950 mm od osi toru (poza szyny).",
+      "typowe_uszkodzenia": "Zasuwa niezamknięta lub niezaryglowana (wg GCU 6.6.6.3–6.6.6.4 – klapy boczne, wagon próżny lub ładowny), zakleszczenie ładunkiem, luźne części układu zamykania i wyładunku (Zał. 10 pkt 6.51).",
+      "wymiary_graniczne": "Zasuwa obrotowa: osiem położeń otwarcia – co 20 mm do 160 mm i pełne otwarcie (380 mm) – DB Cargo.",
+      "przepisy": "GCU Zał. 9 usterki 6.6.6.3–6.6.6.4; GCU Zał. 10 pkt 6.50–6.51.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Facns 133 (szerokość wewnętrzna leja 1 952 mm, długość wewnętrzna 11 030 mm, trzy zasuwy obrotowe w każdej ścianie bocznej, zsuwnie stałe 500 mm i ruchome 650 / 745 / 830 mm, hamulec KE-GP, zderzaki 590 kN / 105 mm, tabela obciążeń): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "do weryfikacji"
     }
@@ -19,6 +230,273 @@
     "id": "facns",
     "typ": "facns",
     "children": [
+      {
+        "id": "pudlo",
+        "typ": "pudlo_facns",
+        "children": [
+          {
+            "id": "lej",
+            "typ": "lej_facns"
+          },
+          {
+            "id": "sciana_boczna_1",
+            "typ": "sciana_boczna_facns",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "sciana_boczna_2",
+            "typ": "sciana_boczna_facns",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "sciana_czolowa_1",
+            "typ": "sciana_czolowa_facns",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "sciana_czolowa_2",
+            "typ": "sciana_czolowa_facns",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "nadstawa_1",
+            "typ": "nadstawa_facns",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "nadstawa_2",
+            "typ": "nadstawa_facns",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "pas_gorny_1",
+            "typ": "pas_gorny_facns",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "pas_gorny_2",
+            "typ": "pas_gorny_facns",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "drabinka",
+            "typ": "drabinka_facns",
+            "dopisek": "koniec 2"
+          }
+        ]
+      },
+      {
+        "id": "ostoja",
+        "typ": "ostoja_facns",
+        "param": {
+          "pol_dlugosci": 7.38,
+          "z_ostojnicy": 1.4,
+          "pol_szerokosci": 1.4,
+          "y_ostojnicy": 0.92,
+          "y_poreczy": 1.12,
+          "porecz_pionowa": "belka",
+          "y_stopnia": 0.45,
+          "pomost": {
+            "x_od": 5.65,
+            "y": 1.16,
+            "z_barierki": 1.34,
+            "x_barierki": [
+              5.8,
+              7.25
+            ],
+            "y_barierki": [
+              1.65,
+              2.15
+            ],
+            "x_slupka": 6.62
+          }
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_facns",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_facns",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_facns",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_facns",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_skretowa_1",
+            "typ": "belka_skretowa_facns",
+            "dopisek": "nr 1",
+            "ukryj_otoczenie": true,
+            "children": [
+              {
+                "id": "czop_skretu",
+                "ref": "components/ostoja.json#czop_skretu"
+              }
+            ]
+          },
+          {
+            "id": "belka_skretowa_2",
+            "typ": "belka_skretowa_facns",
+            "dopisek": "nr 2",
+            "ukryj_otoczenie": true,
+            "children": [
+              {
+                "id": "czop_skretu",
+                "ref": "components/ostoja.json#czop_skretu"
+              }
+            ]
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_facns"
+          },
+          {
+            "id": "wiazary_leja",
+            "typ": "wiazary_leja_facns"
+          },
+          {
+            "id": "pomost_2",
+            "typ": "pomost_facns",
+            "dopisek": "koniec 2",
+            "param": {
+              "slupek_hamulca": -0.3
+            }
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "wyladunek",
+        "typ": "wyladunek_facns",
+        "param": {
+          "polozenie": "pod_wagon",
+          "gora": [
+            0.5,
+            0.4
+          ],
+          "dol": [
+            0.5,
+            0.25
+          ],
+          "wysokosc": 0.48,
+          "wysuniecie": -0.1,
+          "kat_otwarcia": 70,
+          "dlugosc_zsuwni_ruchomej": 0.43
+        },
+        "children": [
+          {
+            "id": "zsuwnia_1_1",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma",
+            "dopisek": "strona 1, nr 1"
+          },
+          {
+            "id": "zsuwnia_1_2",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma",
+            "dopisek": "strona 1, nr 2"
+          },
+          {
+            "id": "zsuwnia_1_3",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma",
+            "dopisek": "strona 1, nr 3"
+          },
+          {
+            "id": "zsuwnia_2_1",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma",
+            "dopisek": "strona 2, nr 1"
+          },
+          {
+            "id": "zsuwnia_2_2",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma",
+            "dopisek": "strona 2, nr 2"
+          },
+          {
+            "id": "zsuwnia_2_3",
+            "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma",
+            "dopisek": "strona 2, nr 3"
+          }
+        ]
+      },
       {
         "id": "wozek_1",
         "ref": "components/y25.json",
@@ -40,12 +518,731 @@
         "dopisek": "koniec 2"
       },
       {
-        "id": "zsuwnia_1",
-        "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma",
-        "dopisek": "przykład",
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
         "param": {
-          "polozenie": "boczna"
+          "dlugosc": 14.76,
+          "x_wozka": 5.48,
+          "hamulec_reczny": true,
+          "uklad": {
+            "pipeY": 0.92,
+            "pipeZ": 0.3,
+            "valve": [
+              -1.0,
+              0.84,
+              0.6
+            ],
+            "reservoir": [
+              -2.2,
+              0.8,
+              -0.65
+            ],
+            "cyl": [
+              1.25,
+              0.84,
+              0.62
+            ],
+            "loadValve": [
+              0.9,
+              0.86,
+              1.0
+            ],
+            "release": [
+              -1.5,
+              0.86,
+              0.72
+            ],
+            "leverY": 0.82,
+            "lever1X": 2.1,
+            "lever2X": 0.55,
+            "leverZ": [
+              0.3,
+              1.0
+            ],
+            "rodZ": 0.3,
+            "slackX": [
+              2.3,
+              3.1
+            ],
+            "mountY": 1.15,
+            "sideZ": 1.46,
+            "via1": [
+              4.28,
+              0.66,
+              0.1
+            ],
+            "via2": [
+              -4.28,
+              0.66,
+              0.1
+            ],
+            "hb": {
+              "wheel": [
+                -6.76,
+                1.95,
+                0.3
+              ],
+              "gear": [
+                -6.76,
+                1.0,
+                0.3
+              ],
+              "leverZ": 0.35
+            },
+            "pipeHangersX": [
+              -5.05,
+              -1.7,
+              1.7,
+              5.05
+            ]
+          }
         }
+      },
+      {
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
+        "param": {
+          "dane": {
+            "evn": "315165341233",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Facns",
+            "tara_kg": 22000,
+            "dlugosc_m": 16.0,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "42,0",
+                  "50,0",
+                  "60,0",
+                  "68,0"
+                ]
+              ],
+              "zrodlo": "karta"
+            },
+            "hamulec": {
+              "rodzaj": "KE-GP",
+              "wstawki": "LL"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.8,
+                2.75,
+                1.451
+              ],
+              "kierunek": "+z",
+              "wym": [
+                1.05,
+                0.27
+              ],
+              "uklad": "poziomy",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                0.0,
+                2.7,
+                1.451
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.8,
+                0.27
+              ],
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                1.8,
+                2.75,
+                1.451
+              ],
+              "kierunek": "+z",
+              "etykieta": "K",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.8,
+                2.4,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.8,
+                2.2,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                0.0,
+                2.3,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -3.9,
+                2.4,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -3.3,
+                2.4,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                3.6,
+                2.3,
+                1.451
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "siec_1",
+            "ref": "components/oznakowanie.json#siec",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                3.6,
+                2.8,
+                1.451
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.12,
+                0.108
+              ],
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, koniec 1",
+            "param": {
+              "pos": [
+                5.57,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, koniec 2",
+            "param": {
+              "pos": [
+                -5.57,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 1",
+            "param": {
+              "pos": [
+                6.38,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 1,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 2",
+            "param": {
+              "pos": [
+                4.58,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 2,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 3",
+            "param": {
+              "pos": [
+                -4.58,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 3,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "numer_zestawu_1_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 4",
+            "param": {
+              "pos": [
+                -6.38,
+                0.959,
+                1.4
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 4,
+              "nosnik": "ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.8,
+                2.75,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "wym": [
+                1.05,
+                0.27
+              ],
+              "uklad": "poziomy",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -0.0,
+                2.7,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.8,
+                0.27
+              ],
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -1.8,
+                2.75,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "etykieta": "K",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.8,
+                2.4,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.8,
+                2.2,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -0.0,
+                2.3,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                3.9,
+                2.4,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                3.3,
+                2.4,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -3.6,
+                2.3,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "siec_2",
+            "ref": "components/oznakowanie.json#siec",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -3.6,
+                2.8,
+                -1.451
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.12,
+                0.108
+              ],
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, koniec 1",
+            "param": {
+              "pos": [
+                -5.57,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, koniec 2",
+            "param": {
+              "pos": [
+                5.57,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.085,
+                0.075
+              ],
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 1",
+            "param": {
+              "pos": [
+                -6.38,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 1,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 2",
+            "param": {
+              "pos": [
+                -4.58,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 2,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 3",
+            "param": {
+              "pos": [
+                4.58,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 3,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "numer_zestawu_2_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 4",
+            "param": {
+              "pos": [
+                6.38,
+                0.959,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.07,
+                0.07
+              ],
+              "nr": 4,
+              "nosnik": "ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "przestawiacz",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                0.9,
+                0.94,
+                1.404
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 1",
+            "param": {
+              "pos": [
+                7.368,
+                1.03,
+                0.4
+              ],
+              "kierunek": "+x",
+              "nosnik": "ostoja/belka_czolowa_1"
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 2",
+            "param": {
+              "pos": [
+                -7.368,
+                1.03,
+                -0.27
+              ],
+              "kierunek": "-x",
+              "wym": [
+                0.24,
+                0.18
+              ],
+              "nosnik": "ostoja/belka_czolowa_2"
+            }
+          },
+          {
+            "id": "hamulec_reczny",
+            "ref": "components/oznakowanie.json#hamulec_reczny",
+            "dopisek": "czoło 2",
+            "param": {
+              "pos": [
+                -7.368,
+                1.03,
+                0.45
+              ],
+              "kierunek": "-x",
+              "wym": [
+                0.18,
+                0.18
+              ],
+              "nosnik": "ostoja/belka_czolowa_2"
+            }
+          }
+        ]
       }
     ]
   }
