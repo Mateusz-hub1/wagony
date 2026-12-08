@@ -1,0 +1,125 @@
+{
+  "seria": "Shimmns",
+  "uwagi": "SZKIELET etapu 16 (do rozbudowy przez agenta serii). Wzór wymiarów: Shimmns wg Tatravagónki (Y25 Ls1-K), pokrywy teleskopowe wg DB Shimmns 708. Węzły oslona (3 pokrywy teleskopowe, components/oslony.json) i koryto_1..5 (components/ladunek.json) – przykład wspólnych modułów.",
+  "szablony": {},
+  "opisy": {
+    "shimmns": {
+      "nazwa_pl": "Shimmns",
+      "nazwa_en": "Shimmns coil wagon with telescopic hoods",
+      "funkcja": "Czteroosiowy wagon do przewozu kręgów blachy w korytach (muldach), osłoniętych pokrywami teleskopowymi; po przesunięciu pokryw załadunek z góry suwnicą.",
+      "zdjecia": [],
+      "zrodla": [
+        "Tatravagónka Poprad – karta wagonu Shimmns (długość ze zderzakami 12 040 mm, rozstaw czopów 7 000 mm, długość ładunkowa 10 800 mm, wysokość 4 272 mm, szerokość 3 008 mm, masa własna z/bez hamulca ręcznego 22,0/21,83 t, prędkość 120/100 km/h próżny/ładowny, 5 koryt, wózki Y25 Ls1-K): https://tatravagonka.sk/inc/uploads/2016/06/tv_produkt_list_shimmns_0614.indd_n.pdf",
+        "DB Cargo, katalog wagonów – Shimmns 708 (trzy pokrywy teleskopowe otwierane w obie strony, długość ładunkowa 10 800 mm, pięć koryt): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/s-bogie-flat-wagons-for-transporting-coils/Shimmns-708-9120950"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "shimmns",
+    "typ": "shimmns",
+    "children": [
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "oslona",
+        "ref": "components/oslony.json#oslona_przesuwna",
+        "param": {
+          "dlugosc": 10.8,
+          "szerokosc": 2.9,
+          "wysokosc": 2.95,
+          "sciana": 0.8
+        },
+        "children": [
+          {
+            "id": "prowadnice",
+            "ref": "components/oslony.json#prowadnice_oslony"
+          },
+          {
+            "id": "pokrywa_1",
+            "ref": "components/oslony.json#pokrywa_teleskopowa",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "pokrywa_2",
+            "ref": "components/oslony.json#pokrywa_teleskopowa",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "pokrywa_3",
+            "ref": "components/oslony.json#pokrywa_teleskopowa",
+            "dopisek": "nr 3"
+          }
+        ]
+      },
+      {
+        "id": "koryto_1",
+        "ref": "components/ladunek.json#koryto_kregow",
+        "dopisek": "nr 1",
+        "param": {
+          "szerokosc": 1.5,
+          "dlugosc": 2.0,
+          "glebokosc": 0.3
+        }
+      },
+      {
+        "id": "koryto_2",
+        "ref": "components/ladunek.json#koryto_kregow",
+        "dopisek": "nr 2",
+        "param": {
+          "szerokosc": 1.1,
+          "dlugosc": 2.0,
+          "glebokosc": 0.3
+        }
+      },
+      {
+        "id": "koryto_3",
+        "ref": "components/ladunek.json#koryto_kregow",
+        "dopisek": "nr 3",
+        "param": {
+          "szerokosc": 1.7,
+          "dlugosc": 2.0,
+          "glebokosc": 0.3
+        }
+      },
+      {
+        "id": "koryto_4",
+        "ref": "components/ladunek.json#koryto_kregow",
+        "dopisek": "nr 4",
+        "param": {
+          "szerokosc": 1.1,
+          "dlugosc": 2.0,
+          "glebokosc": 0.3
+        }
+      },
+      {
+        "id": "koryto_5",
+        "ref": "components/ladunek.json#koryto_kregow",
+        "dopisek": "nr 5",
+        "param": {
+          "szerokosc": 1.5,
+          "dlugosc": 2.0,
+          "glebokosc": 0.3
+        }
+      }
+    ]
+  }
+}

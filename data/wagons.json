@@ -22,6 +22,14 @@
     { "id": "rgns",   "seria": "Rgns",   "opis": "Platforma czteroosiowa z kłonicami obrotowymi, burtami czołowymi i zaczepami do kontenerów", "plik": "rgns.json", "modul": "./src/wagons/rgns.js", "aktywny": true,
       "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "tara_kg": 23000, "predkosc_kmh": 100, "sylwetka": "platforma_klonice" },
     { "id": "sgnss",  "seria": "Sgnss",  "opis": "Platforma czteroosiowa szkieletowa do kontenerów i nadwozi wymiennych 60 stóp, do 120 km/h", "plik": "sgnss.json", "modul": "./src/wagons/sgnss.js", "aktywny": true,
-      "dlugosc_mm": 19740, "rozstaw_czopow_mm": 13800, "osie": 4, "wozki": "2 × Y25", "tara_kg": 19000, "predkosc_kmh": 120, "sylwetka": "kontenerowa" }
+      "dlugosc_mm": 19740, "rozstaw_czopow_mm": 13800, "osie": 4, "wozki": "2 × Y25", "tara_kg": 19000, "predkosc_kmh": 120, "sylwetka": "kontenerowa" },
+    { "id": "facns",  "seria": "Facns",  "opis": "Wagon samowyładowczy do kruszyw z wyładunkiem sterowanym (zasuwy obrotowe, zsuwnie)", "plik": "facns.json", "modul": "./src/wagons/facns.js", "aktywny": false,
+      "dlugosc_mm": 16000, "rozstaw_czopow_mm": 10960, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "predkosc_kmh": 100, "sylwetka": "lejowy" },
+    { "id": "faccpp", "seria": "Faccpp", "opis": "Wagon samowyładowczy do tłucznia z dozowanym wysypem na tor (zsuwnie środkowe i boczne)", "plik": "faccpp.json", "modul": "./src/wagons/faccpp.js", "aktywny": false,
+      "dlugosc_mm": 11190, "rozstaw_czopow_mm": 6650, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "wysokosc_mm": 3196, "sylwetka": "lejowy" },
+    { "id": "rils",   "seria": "Rils",   "opis": "Platforma czteroosiowa z przesuwną plandeką na łukach i stałymi ścianami czołowymi", "plik": "rils.json", "modul": "./src/wagons/rils.js", "aktywny": false,
+      "dlugosc_mm": 19900, "rozstaw_czopow_mm": 14860, "osie": 4, "wozki": "2 × Y25", "tara_kg": 24000, "sylwetka": "plandeka" },
+    { "id": "shimmns", "seria": "Shimmns", "opis": "Wagon do kręgów blachy z korytami i pokrywami teleskopowymi", "plik": "shimmns.json", "modul": "./src/wagons/shimmns.js", "aktywny": false,
+      "dlugosc_mm": 12040, "rozstaw_czopow_mm": 7000, "osie": 4, "wozki": "2 × Y25", "tara_kg": 22000, "wysokosc_mm": 4272, "predkosc_kmh": 100, "sylwetka": "pokrywy" }
   ]
 }

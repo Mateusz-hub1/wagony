@@ -1,0 +1,69 @@
+{
+  "seria": "Rils",
+  "uwagi": "SZKIELET etapu 16 (do rozbudowy przez agenta serii). Wzór wymiarów: Rils wg ZSSK CARGO. Węzeł oslona – przykład wspólnej osłony przesuwnej (components/oslony.json), dwie sekcje plandeki.",
+  "szablony": {},
+  "opisy": {
+    "rils": {
+      "nazwa_pl": "Rils",
+      "nazwa_en": "Rils flat wagon with sliding tarpaulin cover",
+      "funkcja": "Czteroosiowy wagon platforma ze stałymi ścianami czołowymi i przesuwną plandeką na łukach, do ładunków wymagających ochrony przed warunkami atmosferycznymi (blachy, wyroby hutnicze, drewno, maszyny); załadunek z góry i z boku po zsunięciu plandeki.",
+      "zdjecia": [],
+      "zrodla": [
+        "ZSSK CARGO, katalog taboru 2010 – Rils, Rilhs (długość ze zderzakami 19,90 m, rozstaw czopów 14,86 m, masa własna 24,00 t, ładowność A/B/C 40,00/48,00/56,00 t, długość ładunkowa 18,53 m, szerokość ładunkowa 2,66 m, wysokość ładunkowa maks. 2,40 m, podłoga 1,23 m nad główką szyny, wózki Y25): https://www.zscargo.sk/fm_source/SLUZBY/KNV_EN/R_rils-rilhs_en.pdf"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "rils",
+    "typ": "rils",
+    "children": [
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "oslona",
+        "ref": "components/oslony.json#oslona_przesuwna",
+        "param": {
+          "dlugosc": 18.3,
+          "szerokosc": 2.9,
+          "wysokosc": 2.95,
+          "sciana": 0.6
+        },
+        "children": [
+          {
+            "id": "prowadnice",
+            "ref": "components/oslony.json#prowadnice_oslony"
+          },
+          {
+            "id": "sekcja_1",
+            "ref": "components/oslony.json#sekcja_plandeki",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "sekcja_2",
+            "ref": "components/oslony.json#sekcja_plandeki",
+            "dopisek": "nr 2"
+          }
+        ]
+      }
+    ]
+  }
+}

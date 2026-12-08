@@ -1,0 +1,52 @@
+{
+  "seria": "Facns",
+  "uwagi": "SZKIELET etapu 16 (do rozbudowy przez agenta serii). Wzór wymiarów: Facns 133 (NME, DB Cargo). Węzeł zsuwnia_1 – przykład wspólnej zsuwni z zasuwą obrotową i zsuwnią ruchomą (components/wyladunek.json).",
+  "szablony": {},
+  "opisy": {
+    "facns": {
+      "nazwa_pl": "Facns",
+      "nazwa_en": "Facns hopper wagon with controlled discharge",
+      "funkcja": "Czteroosiowy wagon samowyładowczy do tłucznia, żwiru i piasku z wyładunkiem sterowanym (grawitacyjnym, dozowanym).",
+      "zdjecia": [],
+      "zrodla": [
+        "NME – broszura modelu Facns 133 (dane wagonu wzorcowego: długość ze zderzakami 16 000 mm, rozstaw czopów skrętu 10 960 mm, masa własna 22,0 t, masa całkowita 90,0 t, prędkość 100 km/h ładowny / 120 km/h próżny, pojemność 55 m³, wózki Y25): https://www.nme-online.de/files/nme-N-flyer-202_01-Schotterwagen-Facns-133-N.pdf",
+        "DB Cargo, katalog wagonów – Facns 133: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/f-open-bulk-freight-wagons/Facns-133-9120492"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "facns",
+    "typ": "facns",
+    "children": [
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "zsuwnia_1",
+        "ref": "components/wyladunek.json#zsuwnia_z_zasuwa_i_zsuwnia_ruchoma",
+        "dopisek": "przykład",
+        "param": {
+          "polozenie": "boczna"
+        }
+      }
+    ]
+  }
+}

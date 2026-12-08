@@ -1,0 +1,59 @@
+{
+  "seria": "Faccpp",
+  "uwagi": "SZKIELET etapu 16 (do rozbudowy przez agenta serii). Wzór wymiarów: Faccpp 411V (ŽOS Zvolen) – oryginał na wózkach 2XTa, w atlasie wersja typowa na Y25. Węzły zsuwnia_srodkowa i zsuwnia_boczna – przykład wspólnych zsuwni z zamknięciem segmentowym (components/wyladunek.json).",
+  "szablony": {},
+  "opisy": {
+    "faccpp": {
+      "nazwa_pl": "Faccpp",
+      "nazwa_en": "Faccpp ballast hopper wagon with dosing discharge",
+      "funkcja": "Czteroosiowy wagon samowyładowczy do tłucznia z dozowanym wysypem na tor: klapy (zsuwnie) wewnętrzne sypią między szyny, zewnętrzne – na zewnątrz toru.",
+      "zdjecia": [],
+      "zrodla": [
+        "ŽOS Zvolen – wagon Faccpp 411V (długość ze zderzakami 11 190 mm, rozstaw czopów 6 650 mm, szerokość 3 114 mm, wysokość maks. 3 196 mm, masa własna 22 t, ładowność 58 t, pojemność 38 m³; klapy zewnętrzne i wewnętrzne sterowane pneumatycznie siłownikami przez dźwignie): https://zoszvolen.sk/en/offer-and-services/wagons/"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "faccpp",
+    "typ": "faccpp",
+    "children": [
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "zsuwnia_srodkowa",
+        "ref": "components/wyladunek.json#zsuwnia_z_zamknieciem",
+        "dopisek": "przykład",
+        "param": {
+          "polozenie": "srodkowa"
+        }
+      },
+      {
+        "id": "zsuwnia_boczna",
+        "ref": "components/wyladunek.json#zsuwnia_z_zamknieciem",
+        "dopisek": "przykład",
+        "param": {
+          "polozenie": "boczna"
+        }
+      }
+    ]
+  }
+}
