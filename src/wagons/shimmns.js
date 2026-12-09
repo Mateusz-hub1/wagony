@@ -125,7 +125,7 @@ export function buildSideDeck() {
 export function buildSideBeam() {
   const g = part('belka_boczna');
   const P = M.paintBody, x = WALL_IN - 0.005, [z0, z1] = BEAM_Z;
-  const zm = z0 + 0.063; // koniec wyższej części (pod prowadnicą poziomu 0)
+  const zm = z0 + 0.061; // koniec wyższej części (pod prowadnicą poziomu 0; 2 mm odstępu od prowadnicy poziomu 1)
   boxFromTo([-x, x], [UF_TOP, RAIL_TOP - 0.08], [z0, zm], P, { r: 0.004, parent: g });
   boxFromTo([-x, x], [UF_TOP, RAIL_TOP - 0.13], [zm, z1], P, { r: 0.004, parent: g });
   // żebra pionowe od zewnątrz co 0,8 m

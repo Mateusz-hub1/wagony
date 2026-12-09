@@ -82,6 +82,9 @@ function layout(asm) {
     if (o.poziom === maxLvl) o.przesuw = (o.c > 0 ? -1 : 1) * s;          // skrajna: nasuwa się na sąsiednią
     else if (n % 2 && Math.abs(o.c) < 1e-6) o.przesuw = -s;               // środkowa: pod pokrywę od strony −x
     else o.przesuw = (o.c > 0 ? 1 : -1) * s;                               // pośrednia: pod skrajną
+    // koniec pokrywy (z zakładką) nie wyjeżdża poza prowadnice (±L/2) – nie wchodzi w ścianę czołową
+    const end = o.przesuw < 0 ? o.x0 + o.przesuw : o.x1 + o.przesuw;
+    if (Math.abs(end) > L / 2) o.przesuw -= Math.sign(end) * (Math.abs(end) - L / 2);
   }
   // nadpisania z param.sekcje
   (p.sekcje ?? []).forEach((ov, i) => {
