@@ -36,8 +36,10 @@ Strona jest przeznaczona dla pracowników biurowych serwisu naprawy wagonów –
 | Sggmrss | wagon przegubowy 90 stóp do kontenerów: dwa człony 45 stóp na trzech wózkach Y25 |
 | Habbiins | wagon kryty ze ścianami przesuwnymi i przegrodami ładunkowymi |
 | Tadns | wagon kryty lejowy z dachem wahliwym i wyładunkiem bocznym przez zsuwnie |
+| Sdggmrs | wagon przegubowy kieszeniowy do naczep (T3000): dwa człony na trzech wózkach Y25 |
+| Hccrrs | kryta dwupoziomowa jednostka do samochodów: dwa człony na czterech wózkach (wersja typowa na Y25) |
 
-Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony, przegub, układ wyładunku z zsuwniami i zamknięciami, uchylna ściana czołowa, osłony przesuwne – plandeka i pokrywy teleskopowe, koryta na kręgi, oznakowanie) są zbudowane raz i użyte we wszystkich wagonach.
+Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony, przegub, układ wyładunku z zsuwniami i zamknięciami, uchylna ściana czołowa, osłony przesuwne – plandeka i pokrywy teleskopowe, ściany przesuwne, dach wahliwy, koryta na kręgi, kieszeń na koła naczepy z podporą siodłową, pokłady z najazdami, drzwi czołowe, sprzęg stały członów, oznakowanie) są zbudowane raz i użyte we wszystkich wagonach.
 
 ## Funkcje
 
