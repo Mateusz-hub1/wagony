@@ -115,12 +115,18 @@
             {
               "id": "zaczep_1",
               "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
-              "dopisek": "nr 1 – rząd przy czole, strona 1"
+              "dopisek": "nr 1 – rząd przy czole, strona 1",
+              "param": {
+                "plyta_oporowa": [0.22, 0.3]
+              }
             },
             {
               "id": "zaczep_2",
               "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
-              "dopisek": "nr 2 – rząd przy czole, strona 2"
+              "dopisek": "nr 2 – rząd przy czole, strona 2",
+              "param": {
+                "plyta_oporowa": [0.22, 0.3]
+              }
             },
             {
               "id": "zaczep_3",

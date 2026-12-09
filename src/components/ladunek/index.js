@@ -11,7 +11,9 @@
 //     param.wysokosc_wspornika – wysokość korpusu wspornika [m], domyślnie 0,2; płytszy np. nad
 //     wózkiem, gdzie zwykły wchodziłby w usprężynowanie (Sgnss). param.spoiny_wspornika_z – zakres
 //     spoin pod wspornikiem w poprzek [z0, z1], domyślnie cała szerokość [-0,12, 0,12].
-//     Oba można ustawić w węźle zaczepu (param jest dziedziczony przez wspornik).
+//     param.plyta_oporowa – wymiary płyty oporowej zaczepu stałego [wzdłuż x, w poprzek z] [m],
+//     domyślnie [0,3, 0,3]; węższa np. przy czole, gdzie zwykła wchodziłaby w tarczę zderzaka (Sggrss).
+//     Wszystkie można ustawić w węźle zaczepu (param jest dziedziczony przez wspornik).
 //   kłonica – początek: górna krawędź kieszeni, na zewnętrznej ścianie ostojnicy; +z na zewnątrz.
 //     param.wysokosc – wysokość słupka nad kieszenią [m], param.obrotowa – true: kłonica
 //     obrotowa (odchyla się na zewnątrz i zwisa), false: zdejmowana (wyjmowana do góry).
@@ -62,7 +64,7 @@ export function buildSpigotBracket(node) {
   const P = M.paintDark;
   const topY = skladany ? -0.06 : -0.02;
   // wysokość wspornika i zakres spoin (SZACUNKOWE) – patrz opis param na początku pliku
-  const { wysokosc_wspornika: H, spoiny_wspornika_z: [w0, w1] } = inheritedParam(node, { wysokosc_wspornika: 0.2, spoiny_wspornika_z: [-0.12, 0.12] });
+  const { wysokosc_wspornika: H, spoiny_wspornika_z: [w0, w1], plyta_oporowa: [px, pz] } = inheritedParam(node, { wysokosc_wspornika: 0.2, spoiny_wspornika_z: [-0.12, 0.12], plyta_oporowa: [0.3, 0.3] });
   // korpus wspornika: dwie ścianki i dno (przekrój ceowy)
   const geoms = [
     boxGeom(0.012, H, 0.24, [-0.1, topY - H / 2, 0]),
@@ -70,7 +72,7 @@ export function buildSpigotBracket(node) {
     boxGeom(0.212, 0.012, 0.24, [0, topY - H + 0.006, 0]),
     boxGeom(0.212, 0.012, 0.24, [0, topY - 0.006, 0]),
   ];
-  if (!skladany) geoms.push(boxGeom(0.3, 0.02, 0.3, [0, -0.01, 0])); // płyta oporowa
+  if (!skladany) geoms.push(boxGeom(px, 0.02, pz, [0, -0.01, 0])); // płyta oporowa
   merged(geoms, P, { parent: g });
   if (skladany) {
     // ucha zawiasu i sworzeń
