@@ -1,5 +1,5 @@
 {
-  "uwaga": "Wspólne osłony przesuwne ładunku (src/components/oslony/index.js): plandeka na łukach składana harmonijkowo (Rils) i pokrywy teleskopowe (Shimmns). Wagon wstawia zespół \"ref\": \"components/oslony.json#oslona_przesuwna\" i podaje własną listę children: \"prowadnice\" (ref #prowadnice_oslony) oraz sekcje (ref #sekcja_plandeki albo #pokrywa_teleskopowa) w kolejności od końca +x do −x. Parametry (dlugosc, szerokosc, wysokosc, sciana, sekcje…) w param zespołu – opis w nagłówku modułu. Ściany przesuwne wagonów krytych (Habbiins, src/components/oslony/slidingWall.js): zespół \"ref\": \"components/oslony.json#sciana_przesuwna\" w gnieździe z openMove [0, 0, 0], parametry w param.sciana_przesuwna; prowadnice (#prowadnica_sciany, param.prowadnice_scian) i przegrody (#przegroda_ladunkowa, param.przegroda, gniazdo z openMove [przesuw, 0, 0]).",
+  "uwaga": "Wspólne osłony przesuwne ładunku (src/components/oslony/index.js): plandeka na łukach składana harmonijkowo (Rils) i pokrywy teleskopowe (Shimmns). Wagon wstawia zespół \"ref\": \"components/oslony.json#oslona_przesuwna\" i podaje własną listę children: \"prowadnice\" (ref #prowadnice_oslony) oraz sekcje (ref #sekcja_plandeki albo #pokrywa_teleskopowa) w kolejności od końca +x do −x. Parametry (dlugosc, szerokosc, wysokosc, sciana, sekcje…) w param zespołu – opis w nagłówku modułu. Ściany przesuwne wagonów krytych (Habbiins, src/components/oslony/slidingWall.js): zespół \"ref\": \"components/oslony.json#sciana_przesuwna\" w gnieździe z openMove [0, 0, 0], parametry w param.sciana_przesuwna; prowadnice (#prowadnica_sciany, param.prowadnice_scian) i przegrody (#przegroda_ladunkowa, param.przegroda, gniazdo z openMove [przesuw, 0, 0]) z prowadnicą pod dachem (#prowadnica_przegrod, param.prowadnica_przegrod).",
   "opisy": {
     "oslona_przesuwna": {
       "nazwa_pl": "osłona przesuwna",
@@ -234,6 +234,23 @@
       ],
       "zdjecia": [],
       "status": "do weryfikacji"
+    },
+    "prowadnica_przegrod": {
+      "nazwa_pl": "prowadnice przegród",
+      "nazwa_en": "partition guide rails",
+      "funkcja": "Prowadzą przegrody ładunkowe wzdłuż wagonu pod dachem, żeby można je było przesuwać i ryglować w wybranym miejscu.",
+      "budowa": "Dwie szyny ceowe (po jednej na stronę osi wagonu) na wieszakach pod dachem; w szynach jadą rolki górne przegród. Wg DB Cargo (Habbiins 344) wagon jest przygotowany do 6–8 przesuwnych i ryglowanych przegród.",
+      "typowe_uszkodzenia": "Zagięta lub wyrobiona szyna, urwane wieszaki, przegroda wypadająca z prowadnicy. Wg GCU wyposażenie wewnętrzne (prowadnice, przegrody) – 6.1.8.1 (naprawić dodatkowym mocowaniem + M, jeśli się nie da – odstawić wagon, kl. 3; kl. 5 przy braku możliwości naprawy).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.8.1–6.1.8.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Habbiins: położenie szyn (0,4 m od osi, pod wąskim dachem) i sposób zawieszenia przyjęte szacunkowo."
+      ]
     }
   },
   "szablony": {
@@ -313,6 +330,9 @@
     "przegroda_ladunkowa": {
       "typ": "przegroda_ladunkowa",
       "zdejmowalny": true
+    },
+    "prowadnica_przegrod": {
+      "typ": "prowadnica_przegrod"
     }
   }
 }

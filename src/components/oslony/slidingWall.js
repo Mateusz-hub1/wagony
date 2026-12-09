@@ -44,6 +44,11 @@
 // param.przegroda: { szerokosc – szerokość wnętrza [m], wysokosc – od podłogi do prowadnicy w dachu [m],
 //   profil – zwężenie góry: punkty [pół szerokości, y nad podłogą] od góry pionowej części do szczytu,
 //   z_rolek – odległość rolek górnych od osi [m] }.
+//
+// Prowadnica przegród – układ wagonu: dwie szyny ceowe pod dachem (po jednej na stronę osi, w odległości
+// przegroda.z_rolek), w których jadą rolki górne przegród; param.prowadnica_przegrod:
+//   dlugosc – długość szyn [m], y_podlogi – góra podłogi [m], y_dachu – spód dachu nad szynami [m],
+//   wieszaki – [x pierwszego, odstęp] wieszaków do dachu [m]
 // Wagon wstawia ją gniazdem z openMove: [przesuw, 0, 0]; onOpen cofa rygle na początku ruchu.
 // Wszystkie wymiary profili, rolek i zamknięć – SZACUNKOWE (brak publicznych rysunków).
 import { THREE, M, part, slot, mesh, box, boxGeom, cylGeom, merged, plateGeom, rod } from '../../lib/geom.js';
@@ -346,7 +351,28 @@ export function buildPartition(node) {
   return g;
 }
 
+// ---------- Prowadnica przegród ----------
+
+export function buildPartitionRail(node) {
+  const g = part('prowadnica_przegrod');
+  const pp = chainParam(node, 'przegroda', DEF_PART);
+  const p = chainParam(node, 'prowadnica_przegrod', { dlugosc: 21.9, y_podlogi: 1.2, y_dachu: 4.2, wieszaki: [-9.55, 1.3] });
+  const zr = pp.z_rolek ?? (pp.szerokosc - 0.06) / 2 - 0.2;
+  const yTop = pp.profil?.length ? pp.profil.at(-1)[1] : pp.wysokosc - 0.03;
+  const y = p.y_podlogi + yTop + 0.02; // oś rolek górnych przegród
+  const [x0, dx] = p.wieszaki;
+  const parts = [];
+  for (const s of [1, -1]) {
+    parts.push(boxGeom(p.dlugosc, 0.012, 0.12, [0, y + 0.066, s * zr], 0.002));                                   // półka górna
+    for (const dz of [-0.05, 0.05]) parts.push(boxGeom(p.dlugosc, 0.07, 0.008, [0, y + 0.025, s * (zr + dz)], 0.002)); // ścianki
+    for (let x = x0; x < p.dlugosc / 2; x += dx) parts.push(boxGeom(0.03, p.y_dachu - (y + 0.072), 0.03, [x, (p.y_dachu + y + 0.072) / 2, s * zr], 0.003)); // wieszaki
+  }
+  merged(parts, M.paintDark, { parent: g });
+  return g;
+}
+
 export const slidingWallBuilders = {
+  prowadnica_przegrod: buildPartitionRail,
   sciana_przesuwna: buildSlidingWall,
   poszycie_sciany: buildWallSkin,
   wozki_jezdne_sciany: buildWallRollers,

@@ -51,8 +51,6 @@ const ROOF_T = 0.004;
 const ROOF_Z = ROOF_OUT[0][0];  // okap dachu
 const ROOF_TOP = 4.265;         // wysokość nad szyną (Rail Cargo: 4,265 m)
 const CROSS_X = [-6.2, -3.6, 3.6, 6.2]; // cztery skrzynie – położenia SZACUNKOWE
-const RAIL_Z = 0.4;             // prowadnice przegród (rolki górne przegród) od osi – SZACUNKOWE
-const RAIL_Y = FLOOR_Y + 2.74;  // oś rolek górnych przegród (góra przegrody 2,72 m nad podłogą)
 export const HEAD_X = HALF_LEN - 0.2;
 
 // Zewnętrzna i dolna powierzchnia dachu w punkcie z (|z| ≤ okap)
@@ -228,21 +226,6 @@ export function buildRoof() {
   return g;
 }
 
-// Prowadnica przegród: dwie szyny ceowe pod dachem (po jednej na stronę) na wieszakach;
-// w szynach jadą rolki górne przegród (param.przegroda: szerokosc, wysokosc).
-export function buildPartitionRail() {
-  const g = part('prowadnica_przegrod');
-  const zr = RAIL_Z, y = RAIL_Y; // oś rolek przegrody
-  const parts = [];
-  for (const s of [1, -1]) {
-    parts.push(boxGeom(2 * IN_X - 0.1, 0.012, 0.12, [0, y + 0.066, s * zr], 0.002));            // półka górna
-    for (const dz of [-0.05, 0.05]) parts.push(boxGeom(2 * IN_X - 0.1, 0.07, 0.008, [0, y + 0.025, s * (zr + dz)], 0.002)); // ścianki
-    for (let x = -10.2; x < 10.3; x += 1.3) parts.push(boxGeom(0.03, roofY(zr + 0.015) - (y + 0.072), 0.03, [x + 0.65, (roofY(zr + 0.015) + y + 0.072) / 2, s * zr], 0.003)); // wieszaki
-  }
-  merged(parts, M.paintDark, { parent: g });
-  return g;
-}
-
 // ======================= OSTOJA =======================
 const CORNERS = { 1: [1, 1], 2: [1, -1], 3: [-1, 1], 4: [-1, -1] };
 
@@ -310,7 +293,6 @@ export const builders = {
   sciana_czolowa_habbiins: buildEndWall,
   slup_srodkowy_habbiins: buildCenterPost,
   dach_habbiins: buildRoof,
-  prowadnica_przegrod_habbiins: buildPartitionRail,
   ostoja_habbiins: buildUnderframe,
   belka_srodkowa_habbiins: buildCenterSill,
   skrzynie_poprzeczne_habbiins: buildCrossBoxes,
