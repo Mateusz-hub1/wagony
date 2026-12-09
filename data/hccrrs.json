@@ -1,134 +1,257 @@
 {
   "seria": "Hccrrs",
-  "uwagi": "SZKIELET etapu 18 (do rozbudowy przez agenta serii). Wzór: DB Cargo Hccrrs 332 (rysunek). WERSJA TYPOWA NA WÓZKACH Y25 – oryginał ma wózki z kołami Ø760 mm (Hccrrs 328: Ø730 mm); decyzja: w atlasie Y25 (jak Faccpp). Wspólne moduły etapu 18: pokłady, najazdy, słupy (components/poklad.json), drzwi czołowe i portal (components/oslony.json#drzwi_czolowe, #portal_czolowy), sprzęg stały członów (components/ciegla_zderzaki.json#sprzeg_staly).",
-  "szablony": {
-    "czlon": {
-      "typ": "czlon_hccrrs",
-      "children": [
-        {
-          "id": "poklad_dolny",
-          "ref": "components/poklad.json#poklad_dolny",
-          "param": {
-            "poklad": {
-              "profil": [
-                [
-                  -6.36,
-                  1.16
-                ],
-                [
-                  -3.0,
-                  1.16
-                ],
-                [
-                  -2.4,
-                  0.85
-                ],
-                [
-                  2.4,
-                  0.85
-                ],
-                [
-                  3.0,
-                  1.16
-                ],
-                [
-                  6.36,
-                  1.16
-                ]
-              ],
-              "szerokosc": 2.7,
-              "grubosc": 0.03,
-              "material": "sklejka",
-              "listwy": [
-                0.75
-              ]
-            }
-          }
-        },
-        {
-          "id": "poklad_gorny",
-          "ref": "components/poklad.json#poklad_gorny",
-          "param": {
-            "poklad": {
-              "profil": [
-                [
-                  -6.3,
-                  2.6
-                ],
-                [
-                  6.3,
-                  2.6
-                ]
-              ],
-              "szerokosc": 2.7,
-              "luk": 0.05,
-              "grubosc": 0.012,
-              "listwy": [
-                0.75
-              ]
-            }
-          }
-        },
-        {
-          "id": "slupy",
-          "ref": "components/poklad.json#slupy_pokladu",
-          "param": {
-            "slupy": {
-              "x": [
-                -4.5,
-                0,
-                4.5
-              ],
-              "z": 1.42,
-              "y0": 1.16,
-              "y1": 3.4,
-              "wspornik": 2.47
-            }
-          }
-        },
-        {
-          "id": "najazd",
-          "ref": "components/poklad.json#najazd",
-          "dopisek": "pokład dolny, przy drugim członie",
-          "param": {
-            "najazd": {
-              "dlugosc": 0.45,
-              "szerokosc": 2.4
-            }
-          }
-        },
-        {
-          "id": "portal",
-          "ref": "components/oslony.json#portal_czolowy"
-        },
-        {
-          "id": "drzwi",
-          "ref": "components/oslony.json#drzwi_czolowe"
-        }
-      ]
-    }
-  },
+  "uwagi": "Wzór: DB Cargo Hccrrs 332 (tekst i rysunek), hamulec klockowy wg Hccrrs 328. WERSJA TYPOWA NA WÓZKACH Y25 – oryginał ma wózki z kołami Ø760 mm (Hccrrs 328: Ø730 mm); decyzja: w atlasie Y25 (jak Faccpp). Człony budowane od zera (ostoja z obniżoną częścią między wózkami, ściany boczne, dach); pokłady, najazdy, słupy (components/poklad.json), drzwi czołowe i portal (components/oslony.json) i sprzęg stały (components/ciegla_zderzaki.json#sprzeg_staly) – moduły wspólne. Parametry hamulca (dlugosc, x_wozka, x_konca_2, koniec_2, uklad) są w węźle hamulca członu; hamulec ręczny (z ziemi) ma tylko człon 1. Pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami (profil w param.poklad); oś zderzaków 1 000 mm – SZACUNKOWE (obniżona, żeby urządzenie haka mieściło się pod pokładem).",
+  "szablony": {},
   "opisy": {
     "hccrrs": {
       "nazwa_pl": "Hccrrs",
       "nazwa_en": "Hccrrs covered double-deck car carrier",
       "funkcja": "Kryta dwupoziomowa jednostka dwuczłonowa do przewozu samochodów osobowych (np. z fabryk do portów i centrów dystrybucji): samochody wjeżdżają na pokład dolny i górny przez drzwi czołowe i pomosty przejazdowe, w pudle są chronione przed pogodą i kradzieżą.",
+      "budowa": "Dwa człony połączone na stałe drążkiem sprzęgowym (odstęp lic belek czołowych 640 mm), każdy na dwóch wózkach – razem cztery wózki i osiem zestawów kołowych. Każdy człon ma ostojnice z obniżoną częścią między wózkami (pokład dolny 850 mm nad główką szyny, nad wózkami 1 160 mm), stałe czerwone ściany boczne, aluminiowy dach, pokład górny na słupach i drzwi czołowe na zewnętrznym końcu; między członami są pomosty przejazdowe obu pokładów, osłona przejścia i wąż łączący przewody główne. Długość ze zderzakami 27 400 mm, rozstaw czopów członu 9 000 mm (czopy wewnętrzne w odstępie 4 400 mm), szerokość 3 083 mm, wysokość 4 291 mm (położenie transportowe G1; w G2 górna część podnoszona daje 4 606 mm – w atlasie położenie G1). Masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg). WERSJA TYPOWA NA WÓZKACH Y25: oryginał (DB Cargo Hccrrs 332) ma wózki z kołami Ø760 mm – w atlasie wszystkie wagony są na Y25.",
+      "typowe_uszkodzenia": "Uszkodzenia typowe dla wagonów do samochodów: pokład górny niezabezpieczony albo niezałożony na wspornikach (6.6.5.4–6.6.5.6), pomosty przejazdowe i klapy końcowe niepodniesione lub niezabezpieczone (6.6.5.3), brakujące lub uszkodzone kliny pod koła (6.6.5.2), uszkodzone drzwi czołowe i ich zamknięcia (6.1.6.1–6.1.6.6).",
+      "wymiary_graniczne": "Wymiary graniczne i zużycia podzespołów – w opisach poszczególnych części; przy odstawieniu wagonu pod pokład górny i pomosty obowiązują GCU Zał. 10 pkt 6.47–6.49.",
+      "przepisy": "GCU Zał. 9 usterki 6.6.5.1–6.6.5.10; GCU Zał. 10 pkt 6.47–6.49; UIC 505-1 (skrajnia).",
       "zdjecia": [],
       "zrodla": [
         "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
-        "DB Cargo, katalog wagonów – Hccrrs 328: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ładunkowa obu pokładów 26 990 mm, masa własna średnio 36 000 kg, ładowność 28 000 kg, hamulec klockowy (K), kliny pod koła 24 szt. na pokład, wysokość 110 mm, najmniejszy promień łuku 75 m; rysunek: rozstaw czopów członu 10 000 mm, czopy wewnętrzne w odstępie 3 960 mm, koła Ø730 mm, długość ze zderzakami 28 520 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-328-9120666"
+        "DB Cargo, katalog wagonów – Hccrrs 328: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ładunkowa obu pokładów 26 990 mm, masa własna średnio 36 000 kg, ładowność 28 000 kg, hamulec klockowy (K), kliny pod koła 24 szt. na pokład, wysokość 110 mm, najmniejszy promień łuku 75 m; rysunek: rozstaw czopów członu 10 000 mm, czopy wewnętrzne w odstępie 3 960 mm, koła Ø730 mm, długość ze zderzakami 28 520 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-328-9120666",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Rozstaw czopów i wymiary ze źródła dotyczą oryginału na wózkach z kołami Ø760 mm; wersja typowa jest na Y25 (koła Ø920 mm) – wymiary pozostałe SZACUNKOWE.",
+        "Tekst DB Cargo opisuje też ściany przesuwne i urządzenia uruchamiające na ścianach czołowych – prawdopodobnie przeniesiony z wagonu Habbiins; zdjęcie DB pokazuje stałe, czerwone, żebrowane ściany boczne i aluminiowy dach, dlatego w atlasie ściany boczne są stałe.",
+        "Hamulec ręczny: źródła nie podają – przyjęto typowe rozwiązanie (koło przy ostojnicy, obsługa z ziemi, tylko człon 1). Sprawdzić, czy jest w obu członach i gdzie."
+      ]
     },
     "czlon_hccrrs": {
       "nazwa_pl": "człon",
       "nazwa_en": "unit",
       "funkcja": "Jedna z dwóch części jednostki: ostoja na dwóch wózkach, pudło z drzwiami czołowymi, pokład dolny i górny.",
+      "budowa": "Człon ma długość 12,76 m między licami belek czołowych (rozstaw czopów 9 000 mm, czop 1 880 mm od lica belki czołowej). Na jednym końcu belka czołowa ze zderzakami, hakiem i drzwiami czołowymi, na drugim belka końcowa z obudową drążka sprzęgowego i pomostem przejazdowym pokładu dolnego. Człony są identyczne (człon 2 jest odwrócony o 180°); każdy ma własny hamulec zespolony, a hamulec ręczny – tylko człon 1.",
+      "przepisy": "GCU Zał. 9 usterki 6.6.5.1–6.6.5.10; GCU Zał. 10 pkt 6.47–6.49.",
       "zdjecia": [],
       "zrodla": [
-        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670"
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "do weryfikacji"
+    },
+    "ostoja_hccrrs": {
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "funkcja": "Nośna konstrukcja członu: przenosi masę pudła, pokładów i samochodów na wózki oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama (DB Cargo: dwie ciągłe ostojnice i poprzecznice): dwie ostojnice o zmiennej wysokości – nad wózkami niższe, między wózkami głębsze i obniżone razem z pokładem dolnym (850 mm nad główką szyny), belka czołowa ze zderzakami i otworem haka, belka końcowa z obudową drążka sprzęgowego, dwie belki skrętowe z czopami, krótkie ceowniki belki środkowej przy końcach, poprzecznice (między wózkami płytkie – na nich wiszą urządzenia hamulca); stopnie i poręcze manewrowe przy czole. Rozstaw czopów skrętu 9 000 mm. Ostoja ma obniżoną część między wózkami, bo pokład dolny jest tam 310 mm niżej niż nad wózkami.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Przekroje ostojnic i poprzecznic, wysokość ostojnic oraz kształt „ryby” – SZACUNKOWE (źródło podaje tylko ostoję spawaną z dwiema ostojnicami i poprzecznicami)."
+      ]
+    },
+    "ostojnica_hccrrs": {
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "solebar",
+      "funkcja": "Podłużna belka ostoi po boku członu; przenosi masę pokładu i samochodów na belki skrętowe i siły wzdłużne między belkami czołowymi.",
+      "budowa": "Blachownica o zmiennej wysokości: nad wózkami 0,2 m, między wózkami 0,3 m (spód ostojnicy obniżony razem z pokładem dolnym); środnik z półką górną i dolną od wewnątrz, przeponami co ok. 0,9 m, konsolami pod krawędź pokładu i uchwytami do podnoszenia nad wózkami; w środniku otwór na cięgło luzownika. Na zewnętrznej ścianie środnika oznakowanie wagonu.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Przekrój ostojnicy (środnik 12 mm, półki 100 mm) i położenie uchwytów podnoszenia – SZACUNKOWE."
+      ]
+    },
+    "belka_czolowa_hccrrs": {
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "funkcja": "Przenosi siły zderzakowe i cięgłowe na ostoję; na niej montowane są zderzaki i urządzenie cięgłowe (hak z urządzeniem sprężystym); do niej przylega portal drzwi czołowych.",
+      "budowa": "Skrzynka z blachy czołowej i półek, nakładki pod płyty zderzaków, otwór haka z gumową osłoną. Oś zderzaków 1 000 mm nad główką szyny, urządzenie sprężyste haka mieści się pod pokładem dolnym (1 160 mm).",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Oś zderzaków 1 000 mm i wysokość belki – SZACUNKOWE (obniżona względem innych wagonów, żeby urządzenie haka mieściło się pod pokładem 1 160 mm)."
+      ]
+    },
+    "belka_koncowa_hccrrs": {
+      "nazwa_pl": "belka końcowa (przy drążku)",
+      "nazwa_en": "inner end beam",
+      "funkcja": "Zamyka ostoję na końcu członu zwróconym do drugiego członu i niesie obudowę drążka sprzęgowego, przez którą przenoszone są siły pociągowe i ściskające między członami.",
+      "budowa": "Skrzynka z blachy czołowej, pasa górnego i dolnego oraz blachy tylnej, z przeponami za obudową drążka; bez zderzaków i bez otworu haka. Odstęp lic belek obu członów 640 mm.",
+      "typowe_uszkodzenia": "Pęknięcia spoin i odkształcenia belki po uderzeniach (GCU 4.1.1–4.1.2), poluzowane lub pęknięte mocowanie obudowy drążka, uszkodzony drążek, sworznie, tuleje i zawleczki (5.8.1).",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm (GCU Zał. 10 pkt 4.2); drążek nie może być złamany ani pęknięty (pkt 5.15).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2, 5.8.1; GCU Zał. 10 pkt 4.1–4.3, 5.15.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Budowa belki przy drążku – SZACUNKOWA (rysunek DB Cargo podaje tylko odstęp lic belek członów 640 mm)."
+      ]
+    },
+    "belka_skretowa_hccrrs": {
+      "opis_wspolny": "components/ostoja.json#belka_skretowa",
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "bolster",
+      "funkcja": "Poprzeczna belka nad wózkiem, przenosząca masę pudła na czop skrętu i przeciwślizgi (ślizgi boczne).",
+      "budowa": "Belka skrzynkowa w poprzek członu z czopem skrętu pośrodku i przeciwślizgami po obu stronach. Czop skrętu leży 1 880 mm od lica belki czołowej; rozstaw czopów członu 9 000 mm.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_srodkowa_hccrrs": {
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "nazwa_pl": "belka środkowa",
+      "nazwa_en": "centre sill",
+      "funkcja": "Prowadzi i podpiera urządzenie cięgłowe przy czole i obudowę drążka przy drugim końcu oraz łączy belki czołowe z belkami skrętowymi.",
+      "budowa": "Dwa krótkie ceowniki wzdłuż osi członu od belki skrętowej do belki końcowej na każdym końcu (między wózkami pokład dolny jest obniżony, więc belki środkowej tam nie ma), z przewiązkami pod spodem.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Długość i kształt belki środkowej – SZACUNKOWE."
+      ]
+    },
+    "poprzecznice_hccrrs": {
+      "nazwa_pl": "poprzecznice",
+      "nazwa_en": "cross bearers",
+      "funkcja": "Łączą ostojnice w poprzek, podpierają pokład dolny i niosą urządzenia hamulca oraz przewód główny.",
+      "budowa": "Dwuteowniki między ostojnicami (środnik z półką górną i dolną): nad wózkami cztery głębsze (0,2 m), między wózkami cztery płytkie (0,1 m), na których dolnych półkach wiszą zawór rozrządczy, cylinder, zbiornik i przewód główny. Nad belką środkową poprzecznice są przerwane.",
+      "typowe_uszkodzenia": "Pęknięcia spoin z ostojnicami (GCU 4.1.2; Zał. 10 pkt 4.3), odkształcenia po podnoszeniu wagonu, korozja półki dolnej, poluzowane wsporniki hamulca.",
+      "wymiary_graniczne": "Spoiny nie mogą mieć pęknięć (GCU Zał. 10 pkt 4.3); pęknięcia ostoi spawa tylko uprawniony warsztat (pkt 4.29–4.30).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba, położenie i przekrój poprzecznic – SZACUNKOWE (źródło podaje tylko, że ostoja ma poprzecznice)."
+      ]
+    },
+    "pudlo_hccrrs": {
+      "nazwa_pl": "pudło",
+      "nazwa_en": "body (side walls, roof)",
+      "funkcja": "Zamknięta część ładunkowa członu: chroni samochody na obu pokładach przed pogodą i kradzieżą.",
+      "budowa": "Dwie stałe ściany boczne (czerwone, żebrowane) i aluminiowy dach na ostoi; na czole portal z drzwiami czołowymi, w środku pokład górny na słupach. Szerokość 3 083 mm, wysokość 4 291 mm (położenie transportowe G1); wysokość ładunkowa pokładu dolnego 1 655 mm, górnego 1 675 mm (przekrój B–B), w widoku czołowym 1 450 / 1 625 mm. Nad wózkami pokład dolny jest 310 mm wyżej niż między nimi.",
+      "typowe_uszkodzenia": "Uszkodzona konstrukcja pudła: bez naruszenia skrajni (6.1.3.1), z naruszeniem skrajni – odstawić wagon (6.1.3.2); uszkodzone lub dziurawe ściany (6.1.4.1–6.1.4.2); luźny dach (6.2.3).",
+      "wymiary_graniczne": "Pudło ani jego części nie mogą naruszać skrajni (GCU Zał. 10 pkt 6.2); poszycie nie może być uszkodzone tak, żeby ładunek nie był chroniony (pkt 6.1, 6.5); pokrycie dachu nie może być luźne ani zdeformowane (pkt 6.17).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2, 6.1.4.1–6.1.4.2, 6.2.3; GCU Zał. 10 pkt 6.1–6.2, 6.5, 6.17.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Tekst DB Cargo opisuje ściany przesuwne i urządzenia uruchamiające na ścianach czołowych (prawdopodobnie przeniesiony z Habbiins); zdjęcie DB pokazuje stałe czerwone ściany boczne i aluminiowy dach – w atlasie ściany stałe. Sprawdzić na wagonie, czy są okna, drzwi boczne albo klapy wentylacyjne."
+      ]
+    },
+    "sciana_boczna_hccrrs": {
+      "nazwa_pl": "ściana boczna",
+      "nazwa_en": "side wall",
+      "funkcja": "Osłania pokłady z boku; nad pokładem górnym jest na stałe zamknięta, dzięki czemu samochody wjeżdżają tylko przez czoła.",
+      "budowa": "Blacha stalowa malowana na czerwono z pionowymi żebrami kapeluszowymi co 0,8 m i dwoma pasami poziomymi, od pokładu do dachu; dół ściany podąża za pokładem dolnym (niżej między wózkami), na górze rynna dachowa. Ściana jest przyspawana do słupów pokładu górnego i ostoi.",
+      "typowe_uszkodzenia": "Przebita, pęknięta lub zdeformowana ściana (6.1.4.1–6.1.4.2) – ryzyko zawilgocenia lub utraty ładunku; pęknięcia spoin żeber, korozja dolnej krawędzi, uszkodzenia po uderzeniach (6.1.3.1–6.1.3.2).",
+      "wymiary_graniczne": "Poszycie nie może być uszkodzone tak, że ładunek nie jest chroniony (GCU Zał. 10 pkt 6.5).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2, 6.1.4.1–6.1.4.2; GCU Zał. 10 pkt 6.1–6.2, 6.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Stałe ściany boczne wg zdjęcia DB Cargo; położenie żeber, pasów i kształt dolnej krawędzi – SZACUNKOWE."
+      ]
+    },
+    "dach_hccrrs": {
+      "nazwa_pl": "dach",
+      "nazwa_en": "roof",
+      "funkcja": "Chroni samochody przed deszczem i śniegiem; razem ze ścianami wyznacza obrys pudła w skrajni G1 (wysokość 4 291 mm).",
+      "budowa": "Aluminiowa powłoka o przekroju zgodnym z obrysem skrajni (boki zagięte do góry, grzbiet płaski) z poprzecznymi łukami stalowymi od spodu i szwami wzdłużnymi. W położeniu transportowym G1 wysokość wagonu wynosi 4 291 mm (G2: 4 606 mm po podniesieniu górnej części – w atlasie nie pokazano).",
+      "typowe_uszkodzenia": "Przecieki, wgniecenia i pęknięcia blachy, luźne pokrycie dachu (6.2.3), uszkodzone łuki.",
+      "wymiary_graniczne": "Pokrycie dachu i osłona przeciwdeszczowa nie mogą być luźne ani zdeformowane (GCU Zał. 10 pkt 6.17).",
+      "przepisy": "GCU Zał. 9 usterka 6.2.3; GCU Zał. 10 pkt 6.17.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Dach aluminiowy wg zdjęcia DB Cargo; przekrój i budowa łuków – SZACUNKOWE. Sprawdzić, czy dach jest otwierany (np. w wersji G2 podnoszona górna część)."
+      ]
+    },
+    "oslona_przejscia_hccrrs": {
+      "nazwa_pl": "osłona przejścia (harmonijka)",
+      "nazwa_en": "gangway bellows",
+      "funkcja": "Zamyka szczelinę 640 mm między pudłami obu członów, żeby deszcz i kurz nie wpadały do wnętrza, i pozwala członom skręcać się na łuku.",
+      "budowa": "Pierścień z gumowanej tkaniny wokół przekroju pudła, fałdowany (harmonijka), mocowany do obu pudeł; nad pomostami przejazdowymi i drążkiem sprzęgowym. Człony przy łuku o promieniu 100 m wychylają się względem siebie.",
+      "typowe_uszkodzenia": "Przetarcia i pęknięcia fałd, odpięte mocowanie, zawilgocenie wnętrza.",
+      "przepisy": "GCU Zał. 10 pkt 6.1–6.2.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Osłona między członami – wg opisu zadania typowa harmonijka/fartuch; źródła DB jej nie opisują, kształt i materiał SZACUNKOWE."
+      ]
+    },
+    "waz_hamulcowy_hccrrs": {
+      "nazwa_pl": "przewód łączący człony (wąż hamulcowy)",
+      "nazwa_en": "inter-unit brake pipe hose",
+      "funkcja": "Łączy przewody główne obu członów, żeby powietrze zasilało hamulec obu członów z jednego przewodu głównego pociągu.",
+      "budowa": "Giętki wąż gumowy z kołnierzami na końcach, przykręcony do rur przewodu głównego obu członów przy drążku sprzęgowym; przewody członów kończą się po przeciwnych stronach osi, więc wąż przechodzi pod drążkiem na drugą stronę.",
+      "typowe_uszkodzenia": "Pęknięcia i starzenie gumy, nieszczelność, uszkodzone kołnierze, wąż zwisający poniżej dozwolonej wysokości (GCU 3.3.1.1, 3.3.2.2).",
+      "wymiary_graniczne": "Żadna część urządzeń sprzęgowych nie może zwisać niżej niż 140 mm nad główką szyny (GCU Zał. 10 pkt 3.11).",
+      "przepisy": "EN 15807 (sprzęgi pneumatyczne); GCU Zał. 9 usterki 3.3.1, 3.3.2; GCU Zał. 10 pkt 3.3, 3.9–3.11.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Sposób połączenia przewodów głównych obu członów – SZACUNKOWY (źródła nie podają)."
+      ]
     }
   },
   "drzewo": {
@@ -143,19 +266,23 @@
           ],
           [
             1.38,
-            3.4
+            3.3
           ],
           [
-            1.1,
-            3.85
+            1.275,
+            3.633
           ],
           [
-            0.6,
-            4.12
+            0.976,
+            3.915
+          ],
+          [
+            0.528,
+            4.104
           ],
           [
             0,
-            4.2
+            4.16
           ]
         ],
         "grubosc": 0.05,
@@ -166,13 +293,656 @@
     "children": [
       {
         "id": "czlon_1",
-        "szablon": "czlon",
-        "dopisek": "nr 1"
+        "typ": "czlon_hccrrs",
+        "dopisek": "nr 1",
+        "children": [
+          {
+            "id": "ostoja",
+            "typ": "ostoja_hccrrs",
+            "param": {
+              "pol_dlugosci": 6.38,
+              "z_ostojnicy": 1.29,
+              "pol_szerokosci": 1.42,
+              "y_ostojnicy": 0.93,
+              "y_poreczy": 1.03,
+              "y_stopnia": 0.45,
+              "porecz_pionowa": "belka",
+              "y_poreczy_belka": [
+                0.86,
+                1.08
+              ]
+            },
+            "children": [
+              {
+                "id": "ostojnica_1",
+                "typ": "ostojnica_hccrrs"
+              },
+              {
+                "id": "ostojnica_2",
+                "typ": "ostojnica_hccrrs"
+              },
+              {
+                "id": "belka_czolowa",
+                "typ": "belka_czolowa_hccrrs"
+              },
+              {
+                "id": "belka_koncowa",
+                "typ": "belka_koncowa_hccrrs"
+              },
+              {
+                "id": "belka_skretowa_1",
+                "typ": "belka_skretowa_hccrrs",
+                "children": [
+                  {
+                    "id": "czop_skretu",
+                    "ref": "components/ostoja.json#czop_skretu"
+                  }
+                ]
+              },
+              {
+                "id": "belka_skretowa_2",
+                "typ": "belka_skretowa_hccrrs",
+                "children": [
+                  {
+                    "id": "czop_skretu",
+                    "ref": "components/ostoja.json#czop_skretu"
+                  }
+                ]
+              },
+              {
+                "id": "belka_srodkowa",
+                "typ": "belka_srodkowa_hccrrs"
+              },
+              {
+                "id": "poprzecznice",
+                "typ": "poprzecznice_hccrrs"
+              },
+              {
+                "id": "stopien_manewrowy_1",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "stopien_manewrowy_2",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_1",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_2",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              }
+            ]
+          },
+          {
+            "id": "pudlo",
+            "typ": "pudlo_hccrrs",
+            "children": [
+              {
+                "id": "sciana_boczna_1",
+                "typ": "sciana_boczna_hccrrs",
+                "dopisek": "strona +z"
+              },
+              {
+                "id": "sciana_boczna_2",
+                "typ": "sciana_boczna_hccrrs",
+                "dopisek": "strona −z"
+              },
+              {
+                "id": "dach",
+                "typ": "dach_hccrrs"
+              }
+            ]
+          },
+          {
+            "id": "poklad_dolny",
+            "ref": "components/poklad.json#poklad_dolny",
+            "param": {
+              "poklad": {
+                "profil": [
+                  [
+                    -6.33,
+                    1.16
+                  ],
+                  [
+                    -3.0,
+                    1.16
+                  ],
+                  [
+                    -2.4,
+                    0.85
+                  ],
+                  [
+                    2.4,
+                    0.85
+                  ],
+                  [
+                    3.0,
+                    1.16
+                  ],
+                  [
+                    6.2,
+                    1.16
+                  ]
+                ],
+                "szerokosc": 2.84,
+                "grubosc": 0.03,
+                "material": "sklejka",
+                "listwy": [
+                  0.75
+                ]
+              }
+            }
+          },
+          {
+            "id": "poklad_gorny",
+            "ref": "components/poklad.json#poklad_gorny",
+            "param": {
+              "poklad": {
+                "profil": [
+                  [
+                    -6.3,
+                    2.64
+                  ],
+                  [
+                    6.2,
+                    2.64
+                  ]
+                ],
+                "szerokosc": 2.84,
+                "luk": 0.05,
+                "grubosc": 0.012,
+                "listwy": [
+                  0.75
+                ]
+              }
+            }
+          },
+          {
+            "id": "slupy",
+            "ref": "components/poklad.json#slupy_pokladu",
+            "param": {
+              "slupy": {
+                "x": [
+                  -4.5,
+                  4.5
+                ],
+                "z": 1.455,
+                "y0": 1.16,
+                "y1": 3.3,
+                "wspornik": 2.498
+              }
+            }
+          },
+          {
+            "id": "slupy_srodkowe",
+            "ref": "components/poklad.json#slupy_pokladu",
+            "param": {
+              "slupy": {
+                "x": [
+                  -1.5,
+                  1.5
+                ],
+                "z": 1.455,
+                "y0": 0.85,
+                "y1": 3.3,
+                "wspornik": 2.498
+              }
+            }
+          },
+          {
+            "id": "najazd",
+            "ref": "components/poklad.json#najazd",
+            "dopisek": "pokład dolny, przy drugim członie",
+            "param": {
+              "najazd": {
+                "dlugosc": 0.33,
+                "szerokosc": 2.4
+              }
+            }
+          },
+          {
+            "id": "portal",
+            "ref": "components/oslony.json#portal_czolowy"
+          },
+          {
+            "id": "drzwi",
+            "ref": "components/oslony.json#drzwi_czolowe",
+            "param": {
+              "grupa_otwierania": "drzwi_czlon_1"
+            }
+          },
+          {
+            "id": "hamulec",
+            "ref": "components/hamulec.json",
+            "param": {
+              "dlugosc": 12.76,
+              "x_wozka": 4.5,
+              "x_konca_2": 6.38,
+              "koniec_2": "przegub",
+              "hamulec_reczny": true,
+              "uklad": {
+                "pipeY": 0.68,
+                "pipeZ": 0.32,
+                "valve": [
+                  -1.0,
+                  0.5,
+                  0.6
+                ],
+                "valveMountY": 0.72,
+                "reservoir": [
+                  -1.9,
+                  0.5,
+                  -0.62
+                ],
+                "cyl": [
+                  0.5,
+                  0.5,
+                  0.62
+                ],
+                "loadValve": [
+                  -0.55,
+                  0.6,
+                  0.62
+                ],
+                "release": [
+                  -2.55,
+                  0.6,
+                  -0.35
+                ],
+                "leverY": 0.5,
+                "lever1X": 1.3,
+                "lever2X": 0.0,
+                "leverZ": [
+                  0.3,
+                  1.0
+                ],
+                "rodZ": 0.95,
+                "slackX": [
+                  1.425,
+                  2.225
+                ],
+                "mountY": 0.72,
+                "sideZ": 1.37,
+                "plateZ": 1.292,
+                "pipeHangersX": [
+                  -2.0,
+                  -0.7,
+                  0.6,
+                  1.9
+                ],
+                "hb": {
+                  "leverZ": 0.8,
+                  "mocowanie": "wspornik",
+                  "kolo": [
+                    -2.8,
+                    0.55,
+                    1.37
+                  ],
+                  "ostojnica_z": 1.29,
+                  "wspornik_y": 0.95,
+                  "kolano_y": 0.55,
+                  "tabliczka": {
+                    "pos": [
+                      -2.45,
+                      0.7,
+                      1.293
+                    ],
+                    "wym": [
+                      0.15,
+                      0.15
+                    ]
+                  }
+                }
+              }
+            },
+            "bez": [
+              "kurek_koncowy_2",
+              "sprzeg_hamulcowy_2"
+            ],
+            "nadpisz": {
+              "hamulec_reczny": {
+                "typ": "hamulec_reczny_z_ziemi",
+                "dopisek": "postojowy, obsługiwany z ziemi (człon 1)",
+                "opis": {
+                  "budowa": "W wagonie Hccrrs (wersja typowa): koło ręczne nisko przy ostojnicy członu 1 (obsługa z ziemi), wałek z przekładnią na wsporniku pod ostojnicą i cięgło do dźwigni stałej hamulca członu. Źródła DB Cargo nie podają hamulca ręcznego – położenie koła i budowa to układ typowy; człon 2 nie ma hamulca ręcznego.",
+                  "zrodla": [
+                    "DB Cargo, katalog wagonów – Hccrrs 328: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ładunkowa obu pokładów 26 990 mm, masa własna średnio 36 000 kg, ładowność 28 000 kg, hamulec klockowy (K), kliny pod koła 24 szt. na pokład, wysokość 110 mm, najmniejszy promień łuku 75 m; rysunek: rozstaw czopów członu 10 000 mm, czopy wewnętrzne w odstępie 3 960 mm, koła Ø730 mm, długość ze zderzakami 28 520 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-328-9120666",
+                    "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+                    "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+                  ],
+                  "do_sprawdzenia": [
+                    "Hamulec ręczny w Hccrrs – źródła nie podają, czy jest, w którym członie i jak jest obsługiwany; przyjęto typowe koło obsługiwane z ziemi na członie 1 (jak w Sggmrss). Sprawdzić na wagonie."
+                  ]
+                }
+              }
+            }
+          }
+        ]
       },
       {
         "id": "czlon_2",
-        "szablon": "czlon",
-        "dopisek": "nr 2"
+        "typ": "czlon_hccrrs",
+        "dopisek": "nr 2",
+        "children": [
+          {
+            "id": "ostoja",
+            "typ": "ostoja_hccrrs",
+            "param": {
+              "pol_dlugosci": 6.38,
+              "z_ostojnicy": 1.29,
+              "pol_szerokosci": 1.42,
+              "y_ostojnicy": 0.93,
+              "y_poreczy": 1.03,
+              "y_stopnia": 0.45,
+              "porecz_pionowa": "belka",
+              "y_poreczy_belka": [
+                0.86,
+                1.08
+              ]
+            },
+            "children": [
+              {
+                "id": "ostojnica_1",
+                "typ": "ostojnica_hccrrs"
+              },
+              {
+                "id": "ostojnica_2",
+                "typ": "ostojnica_hccrrs"
+              },
+              {
+                "id": "belka_czolowa",
+                "typ": "belka_czolowa_hccrrs"
+              },
+              {
+                "id": "belka_koncowa",
+                "typ": "belka_koncowa_hccrrs"
+              },
+              {
+                "id": "belka_skretowa_1",
+                "typ": "belka_skretowa_hccrrs",
+                "children": [
+                  {
+                    "id": "czop_skretu",
+                    "ref": "components/ostoja.json#czop_skretu"
+                  }
+                ]
+              },
+              {
+                "id": "belka_skretowa_2",
+                "typ": "belka_skretowa_hccrrs",
+                "children": [
+                  {
+                    "id": "czop_skretu",
+                    "ref": "components/ostoja.json#czop_skretu"
+                  }
+                ]
+              },
+              {
+                "id": "belka_srodkowa",
+                "typ": "belka_srodkowa_hccrrs"
+              },
+              {
+                "id": "poprzecznice",
+                "typ": "poprzecznice_hccrrs"
+              },
+              {
+                "id": "stopien_manewrowy_1",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "stopien_manewrowy_2",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_1",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_2",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              }
+            ]
+          },
+          {
+            "id": "pudlo",
+            "typ": "pudlo_hccrrs",
+            "children": [
+              {
+                "id": "sciana_boczna_1",
+                "typ": "sciana_boczna_hccrrs",
+                "dopisek": "strona +z"
+              },
+              {
+                "id": "sciana_boczna_2",
+                "typ": "sciana_boczna_hccrrs",
+                "dopisek": "strona −z"
+              },
+              {
+                "id": "dach",
+                "typ": "dach_hccrrs"
+              }
+            ]
+          },
+          {
+            "id": "poklad_dolny",
+            "ref": "components/poklad.json#poklad_dolny",
+            "param": {
+              "poklad": {
+                "profil": [
+                  [
+                    -6.33,
+                    1.16
+                  ],
+                  [
+                    -3.0,
+                    1.16
+                  ],
+                  [
+                    -2.4,
+                    0.85
+                  ],
+                  [
+                    2.4,
+                    0.85
+                  ],
+                  [
+                    3.0,
+                    1.16
+                  ],
+                  [
+                    6.2,
+                    1.16
+                  ]
+                ],
+                "szerokosc": 2.84,
+                "grubosc": 0.03,
+                "material": "sklejka",
+                "listwy": [
+                  0.75
+                ]
+              }
+            }
+          },
+          {
+            "id": "poklad_gorny",
+            "ref": "components/poklad.json#poklad_gorny",
+            "param": {
+              "poklad": {
+                "profil": [
+                  [
+                    -6.3,
+                    2.64
+                  ],
+                  [
+                    6.2,
+                    2.64
+                  ]
+                ],
+                "szerokosc": 2.84,
+                "luk": 0.05,
+                "grubosc": 0.012,
+                "listwy": [
+                  0.75
+                ]
+              }
+            }
+          },
+          {
+            "id": "slupy",
+            "ref": "components/poklad.json#slupy_pokladu",
+            "param": {
+              "slupy": {
+                "x": [
+                  -4.5,
+                  4.5
+                ],
+                "z": 1.455,
+                "y0": 1.16,
+                "y1": 3.3,
+                "wspornik": 2.498
+              }
+            }
+          },
+          {
+            "id": "slupy_srodkowe",
+            "ref": "components/poklad.json#slupy_pokladu",
+            "param": {
+              "slupy": {
+                "x": [
+                  -1.5,
+                  1.5
+                ],
+                "z": 1.455,
+                "y0": 0.85,
+                "y1": 3.3,
+                "wspornik": 2.498
+              }
+            }
+          },
+          {
+            "id": "najazd",
+            "ref": "components/poklad.json#najazd",
+            "dopisek": "pokład dolny, przy drugim członie",
+            "param": {
+              "najazd": {
+                "dlugosc": 0.33,
+                "szerokosc": 2.4
+              }
+            }
+          },
+          {
+            "id": "portal",
+            "ref": "components/oslony.json#portal_czolowy"
+          },
+          {
+            "id": "drzwi",
+            "ref": "components/oslony.json#drzwi_czolowe",
+            "param": {
+              "grupa_otwierania": "drzwi_czlon_2"
+            }
+          },
+          {
+            "id": "hamulec",
+            "ref": "components/hamulec.json",
+            "param": {
+              "dlugosc": 12.76,
+              "x_wozka": 4.5,
+              "x_konca_2": 6.38,
+              "koniec_2": "przegub",
+              "hamulec_reczny": false,
+              "uklad": {
+                "pipeY": 0.68,
+                "pipeZ": 0.32,
+                "valve": [
+                  -1.0,
+                  0.5,
+                  0.6
+                ],
+                "valveMountY": 0.72,
+                "reservoir": [
+                  -1.9,
+                  0.5,
+                  -0.62
+                ],
+                "cyl": [
+                  0.5,
+                  0.5,
+                  0.62
+                ],
+                "loadValve": [
+                  -0.55,
+                  0.6,
+                  0.62
+                ],
+                "release": [
+                  -2.55,
+                  0.6,
+                  -0.35
+                ],
+                "leverY": 0.5,
+                "lever1X": 1.3,
+                "lever2X": 0.0,
+                "leverZ": [
+                  0.3,
+                  1.0
+                ],
+                "rodZ": 0.95,
+                "slackX": [
+                  1.425,
+                  2.225
+                ],
+                "mountY": 0.72,
+                "sideZ": 1.37,
+                "plateZ": 1.292,
+                "pipeHangersX": [
+                  -2.0,
+                  -0.7,
+                  0.6,
+                  1.9
+                ]
+              }
+            },
+            "bez": [
+              "kurek_koncowy_2",
+              "sprzeg_hamulcowy_2",
+              "hamulec_reczny"
+            ]
+          }
+        ]
       },
       {
         "id": "sprzeg",
@@ -182,6 +952,14 @@
             "odstep": 0.64
           }
         }
+      },
+      {
+        "id": "oslona_przejscia",
+        "typ": "oslona_przejscia_hccrrs"
+      },
+      {
+        "id": "waz_hamulcowy",
+        "typ": "waz_hamulcowy_hccrrs"
       },
       {
         "id": "wozek_1",
@@ -212,6 +990,904 @@
         "id": "ciegla_zderzaki_2",
         "ref": "components/ciegla_zderzaki.json",
         "dopisek": "koniec 2"
+      },
+      {
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
+        "param": {
+          "dane": {
+            "evn": "335127500015",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Hccrrs",
+            "tara_kg": 35000,
+            "dlugosc_m": 27.4,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "25,0",
+                  "25,0",
+                  "25,0",
+                  "25,0"
+                ]
+              ],
+              "zrodlo": "obliczeniowa"
+            },
+            "hamulec": {
+              "rodzaj": "GP-A (K)",
+              "wstawki": "K"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "param": {
+              "pos": [
+                8.3,
+                0.72,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                1.1,
+                0.2
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "param": {
+              "pos": [
+                7.05,
+                0.67,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.7,
+                0.28
+              ]
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "param": {
+              "pos": [
+                5.7,
+                0.72,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.46,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "param": {
+              "pos": [
+                5.15,
+                0.72,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.4,
+                0.11
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "param": {
+              "pos": [
+                4.7,
+                0.7,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "param": {
+              "pos": [
+                -8.2,
+                0.72,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.36,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "param": {
+              "pos": [
+                -7.6,
+                0.72,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "param": {
+              "pos": [
+                -6.5,
+                0.7,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "param": {
+              "pos": [
+                -5.3,
+                0.7,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                9.9,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                3.5,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_3",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -9.9,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_4",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -3.5,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                12.1,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 1
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                10.3,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 2
+            }
+          },
+          {
+            "id": "numer_zestawu_1_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                3.1,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 3
+            }
+          },
+          {
+            "id": "numer_zestawu_1_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                1.3,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 4
+            }
+          },
+          {
+            "id": "numer_zestawu_1_5",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -1.3,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 5
+            }
+          },
+          {
+            "id": "numer_zestawu_1_6",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -3.1,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 6
+            }
+          },
+          {
+            "id": "numer_zestawu_1_7",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -10.3,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 7
+            }
+          },
+          {
+            "id": "numer_zestawu_1_8",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -12.1,
+                1.03,
+                1.29
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 8
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "param": {
+              "pos": [
+                -8.3,
+                0.72,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                1.1,
+                0.2
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "param": {
+              "pos": [
+                -7.05,
+                0.67,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.7,
+                0.28
+              ]
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "param": {
+              "pos": [
+                -5.7,
+                0.72,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.46,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "param": {
+              "pos": [
+                -5.15,
+                0.72,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.4,
+                0.11
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "param": {
+              "pos": [
+                -4.7,
+                0.7,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "param": {
+              "pos": [
+                8.2,
+                0.72,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.36,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "param": {
+              "pos": [
+                7.6,
+                0.72,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "param": {
+              "pos": [
+                6.5,
+                0.7,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "param": {
+              "pos": [
+                5.3,
+                0.7,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2"
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                9.9,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                3.5,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_3",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -9.9,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_4",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -3.5,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                12.1,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 1
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                10.3,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 2
+            }
+          },
+          {
+            "id": "numer_zestawu_2_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                3.1,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 3
+            }
+          },
+          {
+            "id": "numer_zestawu_2_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                1.3,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 4
+            }
+          },
+          {
+            "id": "numer_zestawu_2_5",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -1.3,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 5
+            }
+          },
+          {
+            "id": "numer_zestawu_2_6",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -3.1,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 6
+            }
+          },
+          {
+            "id": "numer_zestawu_2_7",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -10.3,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 7
+            }
+          },
+          {
+            "id": "numer_zestawu_2_8",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -12.1,
+                1.03,
+                -1.29
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 8
+            }
+          },
+          {
+            "id": "przestawiacz_1",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "param": {
+              "pos": [
+                6.15,
+                0.68,
+                1.294
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "przestawiacz_2",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "param": {
+              "pos": [
+                -6.15,
+                0.68,
+                -1.294
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "hamulec_reczny",
+            "ref": "components/oznakowanie.json#hamulec_reczny",
+            "param": {
+              "pos": [
+                4.25,
+                0.7,
+                1.294
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/hamulec/hamulec_reczny",
+              "wym": [
+                0.12,
+                0.12
+              ],
+              "z_ziemi": true
+            }
+          },
+          {
+            "id": "siec_1_1",
+            "ref": "components/oznakowanie.json#siec",
+            "param": {
+              "pos": [
+                6.84,
+                2.8,
+                1.511
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.12,
+                0.108
+              ],
+              "nosnik": "czlon_1/pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "siec_1_2",
+            "ref": "components/oznakowanie.json#siec",
+            "param": {
+              "pos": [
+                6.84,
+                2.8,
+                -1.511
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.12,
+                0.108
+              ],
+              "nosnik": "czlon_1/pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "siec_2_1",
+            "ref": "components/oznakowanie.json#siec",
+            "param": {
+              "pos": [
+                -6.84,
+                2.8,
+                1.511
+              ],
+              "kierunek": "+z",
+              "wym": [
+                0.12,
+                0.108
+              ],
+              "nosnik": "czlon_2/pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "siec_2_2",
+            "ref": "components/oznakowanie.json#siec",
+            "param": {
+              "pos": [
+                -6.84,
+                2.8,
+                -1.511
+              ],
+              "kierunek": "-z",
+              "wym": [
+                0.12,
+                0.108
+              ],
+              "nosnik": "czlon_2/pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "param": {
+              "pos": [
+                13.08,
+                1.0,
+                0.37
+              ],
+              "kierunek": "+x",
+              "nosnik": "czlon_1/ostoja/belka_czolowa",
+              "wym": [
+                0.3,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "param": {
+              "pos": [
+                -13.08,
+                1.0,
+                -0.37
+              ],
+              "kierunek": "-x",
+              "nosnik": "czlon_2/ostoja/belka_czolowa",
+              "wym": [
+                0.3,
+                0.2
+              ]
+            }
+          }
+        ]
       }
     ]
   }
