@@ -49,7 +49,7 @@ const STAKE_H = 1.5;            // wysokość słupka nad kieszenią (SZACUNKOWE
 const STAKE_X = [8.05, 5.75, 3.45, 1.15, -1.15, -3.45, -5.75, -8.05]; // 8 na stronę, co 2,3 m (SZACUNKOWE)
 
 // Burty czołowe (wysokość 520 mm nad podłogą – Gredelj); oś zawiasów nad licem belki czołowej
-const HINGE_Y = FLOOR_Y - 0.035; // oś zawiasów (SZACUNKOWE)
+const HINGE_Y = FLOOR_Y - 0.015; // oś zawiasów (SZACUNKOWE; burta złożona leży nad tarczami zderzaków)
 const WALL_H = 0.52;
 const END_HX = HALF_LEN - 0.005;
 const EZ = 1.33;                // pół szerokości burty czołowej (SZACUNKOWE)
@@ -548,7 +548,9 @@ export function buildSpigotCrossBearers() {
   const z0 = 0.21, z1 = SOLE_Z - SOLE_T, zs = HOLE_Z;
   for (const x of ZACZEPY_X) {
     // góra części zewnętrznej = spód wspornika zaczepu składanego (0,26 m pod płytą oporową)
-    const yt = SPIG_Y - 0.26, yb = yt - 0.11;
+    // nad wózkiem (rama sięga 0,945 m) część zewnętrzna jest płytsza – SZACUNKOWE
+    const nearBogie = Math.abs(Math.abs(x) - PIVOT_X) < 1.45;
+    const yt = SPIG_Y - 0.26, yb = nearBogie ? Math.max(yt - 0.11, 0.955) : yt - 0.11;
     for (const s of [1, -1]) {
       const o = [[z0, MOUNT_Y], [zs - 0.1, MOUNT_Y], [zs, yb], [z1, yb], [z1, yt], [zs, yt], [zs, UF_TOP], [z0, UF_TOP]]
         .map(([z, y]) => [s * z, y]);
