@@ -122,6 +122,8 @@ node tools/fingerprint.mjs --diff przed.json    # po zmianie: które części wy
 
 Odcisk (wierzchołki siatek i gniazda każdej części, budowane w Node) pokazuje, że zmiana w kodzie nie zmieniła wyglądu innych wagonów.
 
+Szybciej, bez przeglądarki: `node tools/overlaps-node.mjs <wagon> '*'` (wszystko otwarte; `PROFILE=mobile` – profil telefonu, `PAIR="a/b|c/d"` – które wierzchołki są wewnątrz). Ostateczny wynik – `tools/overlaps.sh`.
+
 ## Budowa projektu
 
 - `index.html`, `src/main.js` – strona i start aplikacji,
