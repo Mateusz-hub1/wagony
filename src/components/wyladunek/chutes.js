@@ -14,6 +14,10 @@
 //   wysuniecie – przesunięcie środka wylotu w +z względem środka otworu górnego [m]
 //   kat_otwarcia – kąt otwarcia zamknięcia [stopnie]; dodatni: dół zamknięcia odchyla się w +z
 //   kat_zsuwni_ruchomej – kąt wychylenia zsuwni ruchomej [stopnie] (z położenia złożonego)
+//   dlugosc_zsuwni_ruchomej – długość rynny zsuwni ruchomej [m] (domyślnie 0,45, najmniej 0,35)
+//   szerokosc_zsuwni_ruchomej – szerokość rynny [m] (domyślnie szerokość wylotu + 0,04)
+//   burty_zsuwni_ruchomej – wysokość burt rynny [m] (domyślnie 0,09)
+//   blacha_zsuwni_ruchomej – grubość dna rynny [m] (domyślnie jak blachy zsuwni, 8 mm)
 // Dzieci zsuwni (opcjonalne, gniazda wg typu):
 //   zamkniecie_segmentowe – łukowa zasuwa segmentowa pod wylotem (obraca się na osi wzdłuż x)
 //   zasuwa_obrotowa       – zasuwa obrotowa (bęben z wycięciem) w wylocie, z dźwignią ręczną
@@ -185,11 +189,12 @@ export function buildSwingChute(node) {
   const g = part('zsuwnia_ruchoma');
   const p = chuteParams(chuteOf(node));
   const [dx] = p.dol;
-  const L = Math.max(0.35, p.dlugosc_zsuwni_ruchomej ?? 0.45), w = dx + 0.04;
+  const L = Math.max(0.35, p.dlugosc_zsuwni_ruchomej ?? 0.45), w = p.szerokosc_zsuwni_ruchomej ?? dx + 0.04;
+  const hb = p.burty_zsuwni_ruchomej ?? 0.09, tb = p.blacha_zsuwni_ruchomej ?? T;
   merged([
-    boxGeom(w, L, T, [0, L / 2, 0.01], 0.003),                           // dno rynny
-    boxGeom(0.008, L, 0.09, [-w / 2, L / 2, 0.05], 0.003),               // burty
-    boxGeom(0.008, L, 0.09, [w / 2, L / 2, 0.05], 0.003),
+    boxGeom(w, L, tb, [0, L / 2, 0.01], 0.003),                          // dno rynny
+    boxGeom(0.008, L, hb, [-w / 2, L / 2, 0.005 + hb / 2], 0.003),       // burty
+    boxGeom(0.008, L, hb, [w / 2, L / 2, 0.005 + hb / 2], 0.003),
   ], M.paintDark, { parent: g });
   for (const sx of [-1, 1]) mesh(cylGeom(0.018, 0.05, { axis: 'x', seg: 12 }), M.steelMachined, { pos: [sx * (w / 2 + 0.02), 0, 0], parent: g });
   return g;
