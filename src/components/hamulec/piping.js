@@ -35,7 +35,7 @@ export function buildMainPipe(node) {
     holders.push(boxGeom(0.04, 0.05, 0.06, [x, lay.pipeY, lay.pipeZ]));
     holders.push(boxGeom(0.03, lay.mountY - lay.pipeY, 0.012, [x, (lay.pipeY + lay.mountY) / 2, lay.pipeZ - 0.035]));
   }
-  merged(holders, M.paintDark, { parent: g });
+  if (holders.length) merged(holders, M.paintDark, { parent: g }); // pipeHangersX: [] – bez wieszaków
   return g;
 }
 
