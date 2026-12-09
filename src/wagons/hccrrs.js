@@ -64,11 +64,11 @@ const deckY = (x) => {
   return DECK.at(-1)[1];
 };
 const FRAME_TOP = (x) => deckY(x) - PLY_T;     // góra ostoi = spód pokładu
-// Spód ostojnicy: nad wózkami 0,2 m pod pokładem, między wózkami 0,3 m (ostojnica „rybia”)
+// Spód ostojnicy: nad wózkami 0,26 m pod pokładem, między wózkami 0,36 m (ostojnica „rybia”)
 const FRAME_BOT = (x) => {
   const a = Math.abs(x);
   const t = Math.min(1, Math.max(0, (a - 2.4) / 0.6)); // 0 = między wózkami, 1 = nad wózkami
-  return 0.52 + (0.93 - 0.52) * t;
+  return 0.46 + (0.87 - 0.46) * t;
 };
 const BREAKS = [-HEAD_X, -3.0, -2.4, 2.4, 3.0, HEAD_X];
 const LOW_CROSS = [-2.0, -0.7, 0.6, 1.9];       // poprzecznice między wózkami (położenia SZACUNKOWE)
@@ -175,7 +175,7 @@ export function buildUnderframe() {
 const RELEASE_X = -2.49;
 const RELEASE_Y = 0.835;
 
-// Ostojnica (strona +z): blachownica o zmiennej wysokości – nad wózkami 0,2 m, między wózkami 0,3 m
+// Ostojnica (strona +z): blachownica o zmiennej wysokości – nad wózkami 0,26 m, między wózkami 0,36 m
 // („ryba”), góra podąża za pokładem (niżej między wózkami). Półki i żebra od wewnątrz.
 export function buildSoleBar(node) {
   const g = part('ostojnica');
@@ -376,7 +376,7 @@ export const builders = {
   ...deckBuilders,
   ...markingBuilders,
   // belka czołowa, belki skrętowe i belka środkowa przy czołach – wspólne bryły ostoi (hopperFrame.js)
-  ...hopperFrameBuilders({ half: HALF_LEN, pivot: PIVOT, sillFrom: 4.7, SOLE_Z, UF_TOP: FRAME_TOP(HEAD_X), UF_BOT: 0.93, BUF_Y, BUF_Z, SILL_BOT: 0.93, SILL_TOP: FRAME_TOP(HEAD_X) }, 'hccrrs'),
+  ...hopperFrameBuilders({ half: HALF_LEN, pivot: PIVOT, sillFrom: 4.7, SOLE_Z, UF_TOP: FRAME_TOP(HEAD_X), UF_BOT: 0.87, BUF_Y, BUF_Z, SILL_BOT: 0.93, SILL_TOP: FRAME_TOP(HEAD_X) }, 'hccrrs'),
   hccrrs: buildHccrrs,
   czlon_hccrrs: buildMember,
   ostoja_hccrrs: buildUnderframe,
