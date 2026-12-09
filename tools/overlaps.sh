@@ -41,7 +41,7 @@ run() { # $1 wagon, $2 profil, $3 stany
     if [ $t -ge "$LIMIT" ]; then kill -9 $pid 2>/dev/null; pkill -9 -f "$dir" 2>/dev/null; break; fi
     sleep 1; t=$((t + 1))
   done
-  wait $pid 2>/dev/null
+  { wait $pid; } 2>/dev/null
   rm -rf "$dir"
   local errs
   errs=$(grep -cE '\[model\]|\[dane\]|Uncaught|TypeError|ReferenceError' "$log")

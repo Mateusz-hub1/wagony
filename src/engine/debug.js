@@ -78,15 +78,16 @@ function checkStates(cur, viewer, states) {
     nav.emit('visibility');
     settle(nav, animator, viewer);
   };
-  const report = (name) => {
-    const list = overlaps(root, { log: false });
+  const report = (name, only = null) => {
+    const list = overlaps(root, { log: false, only });
     console.log(`[debug] stan ${name}: kolizje ${list.length}`);
     for (const o of list.slice(0, 20)) console.log(`[debug]   ${o.a} <> ${o.b}: ${o.size}`);
   };
   for (const st of states) {
     if (st === 'closed') { setOpen([]); report('closed'); }
     else if (st === 'all') { setOpen([...groups.values()].flat()); report('all'); }
-    else if (st === 'groups') for (const [name, list] of groups) { setOpen(list); report(`group:${name}`); }
+    // pojedyncza grupa: tylko pary z jej częściami (pozostałe są jak w stanie zamkniętym)
+    else if (st === 'groups') for (const [name, list] of groups) { setOpen(list); report(`group:${name}`, new Set(list)); }
   }
   setOpen([]);
   console.log('[debug] koniec');
@@ -105,7 +106,8 @@ function settle(nav, animator, viewer) {
 //    (promień w dwóch kierunkach przecina powierzchnię nieparzystą liczbę razy).
 // Zgłaszamy pary z co najmniej "minInside" wierzchołkami w środku. Styk powierzchni nie jest zgłaszany.
 // To nadal przybliżenie (np. siatki niedomknięte), wynik warto obejrzeć z bliska.
-export function overlaps(root, { depth = 1, tol = 0.01, log = true, ignore = [], minInside = 2 } = {}) {
+// only – zbiór węzłów: sprawdzane są tylko pary, w których jedna siatka należy do tych węzłów (lub ich dzieci)
+export function overlaps(root, { depth = 1, tol = 0.01, log = true, ignore = [], minInside = 2, only = null } = {}) {
   root.object.updateMatrixWorld(true);
   const items = [];
   for (const n of walk(root)) {
@@ -113,9 +115,10 @@ export function overlaps(root, { depth = 1, tol = 0.01, log = true, ignore = [],
     for (let p = n; p; p = p.parent) chain.unshift(p);
     if (chain.length <= depth) continue;
     const group = chain[depth].id;
+    const sel = !only || chain.some((c) => only.has(c));
     for (const m of n.meshes ?? []) {
       if (!m.visible) continue;
-      items.push({ group, mesh: m, part: n.path.split('/').slice(1).join('/'), box: new THREE.Box3().setFromObject(m) });
+      items.push({ group, sel, mesh: m, part: n.path.split('/').slice(1).join('/'), box: new THREE.Box3().setFromObject(m) });
     }
   }
   const found = new Map();
@@ -123,7 +126,7 @@ export function overlaps(root, { depth = 1, tol = 0.01, log = true, ignore = [],
   for (let i = 0; i < items.length; i++) {
     for (let j = i + 1; j < items.length; j++) {
       const a = items[i], b = items[j];
-      if (a.group === b.group) continue;
+      if (a.group === b.group || !(a.sel || b.sel)) continue;
       if (!a.box.intersectsBox(b.box)) continue;
       inter.copy(a.box).intersect(b.box).getSize(size);
       if (Math.min(size.x, size.y, size.z) <= tol) continue;
