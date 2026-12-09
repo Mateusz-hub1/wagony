@@ -1,121 +1,279 @@
 {
   "seria": "Sdggmrs",
-  "uwagi": "SZKIELET etapu 18 (do rozbudowy przez agenta serii). Wzór: T3000 / T3000e (DB Cargo Sdggmrs(s) 738, VTG, Wikipedia de). Wózki Y25 – w atlasie wszystkie zwykłe Y25 (skrajne w oryginale obniżone Y25 Ls(s)i1). Wspólne moduły etapu 18: kieszeń i podpora siodłowa (components/ladunek.json#kieszen_naczepy, #podpora_siodlowa), ostojnica kieszeniowa (src/components/ostoja/pocketFrame.js), przegub (components/przegub.json).",
-  "szablony": {
-    "czlon": {
-      "typ": "czlon_sdggmrs",
-      "children": [
-        {
-          "id": "ostoja",
-          "typ": "ostoja_sdggmrs",
-          "children": [
-            {
-              "id": "ostojnica_1",
-              "typ": "ostojnica_sdggmrs",
-              "dopisek": "strona 1"
-            },
-            {
-              "id": "ostojnica_2",
-              "typ": "ostojnica_sdggmrs",
-              "dopisek": "strona 2",
-              "param": {
-                "strona": -1
-              }
-            },
-            {
-              "id": "belka_czolowa",
-              "typ": "belka_czolowa_sdggmrs"
-            },
-            {
-              "id": "belka_skretowa",
-              "typ": "belka_skretowa_sdggmrs",
-              "children": [
-                {
-                  "id": "czop_skretu",
-                  "ref": "components/ostoja.json#czop_skretu"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "kieszen",
-          "ref": "components/ladunek.json#kieszen_naczepy"
-        },
-        {
-          "id": "podpora",
-          "ref": "components/ladunek.json#podpora_siodlowa",
-          "param": {
-            "podpora": {
-              "y_mocowania": 1.0
-            }
-          }
-        }
-      ]
-    }
-  },
+  "uwagi": "Wagon przegubowy kieszeniowy T3000 / T3000e (DB Cargo Sdggmrs(s) 738, VTG, Wikipedia de). Wózki Y25 – w atlasie wszystkie zwykłe Y25 (skrajne w oryginale obniżone Y25 Ls(s)i1). Wspólne moduły etapu 18: kieszeń i podpora siodłowa (components/ladunek.json#kieszen_naczepy, #podpora_siodlowa), ostojnica kieszeniowa (src/components/ostoja/pocketFrame.js), przegub (components/przegub.json). Parametry hamulca (dlugosc, x_wozka, x_wozka_2, x_konca_2, koniec_2, ciegla_wozek_2, uklad) są w węźle hamulca członu; człon 2 ma układ osprzętu odbity w poprzek (przewód główny po stronie +z wagonu, dźwignia przestawiacza po stronie −z); hamulec ręczny (z ziemi) ma tylko człon 1. Wózki skrajne obrócone, żeby dźwignia hamulca wózka wskazywała koniec członu z osprzętem hamulca.",
   "opisy": {
     "sdggmrs": {
       "nazwa_pl": "Sdggmrs",
       "nazwa_en": "Sdggmrs articulated double pocket wagon",
-      "funkcja": "Sześcioosiowy wagon przegubowy kieszeniowy do transportu kombinowanego: przewozi dwie naczepy podnoszone dźwigiem (koła naczepy w kieszeni między wózkami, przód na podporze siodłowej), a także kontenery i nadwozia wymienne.",
+      "funkcja": "Sześcioosiowy wagon przegubowy kieszeniowy do transportu kombinowanego (T3000 / T3000e): przewozi dwie naczepy podnoszone dźwigiem – koła naczepy stoją w kieszeni między wózkami, przód na podporze siodłowej, naczepa jest trzymana tylko sworzniem królewskim – a także kontenery i nadwozia wymienne.",
+      "budowa": "Dwa człony (każdy z długością ładunkową 16 185 mm) na trzech wózkach Y25: skrajne pod członami, środkowy pod przegubem, który łączy oba człony. W każdym członie: ostoja z ostojnicami skrzynkowymi, kieszeń na koła naczepy (szerokość 2 700 mm, długość użytkowa 10 490 mm, koła naczepy 270 mm nad główką szyny), podpora siodłowa w stałym położeniu (880 / 980 / 1 130 mm), zaczepy kontenerowe stałe i składane, własny hamulec zespolony. Urządzenia cięgłowo-zderzakowe tylko na skrajnych czołach; na czołach elementy zgniatane. Między członami przegub z kratą (pomostem) i drabinką. Hamulec postojowy tylko w jednym wózku (wagon występuje z hamulcem postojowym i bez). Wymiary ze źródeł: długość ze zderzakami 34 200 mm, odległość czopów skrajnych od osi przegubu 2 × 14 200 mm, wysokość ładunkowa 1 155 mm, koła Ø920 mm, masa własna średnio 34,8 t, ładowność 100 t, nacisk osi 22,5 t, prędkość maks. 120 km/h, najmniejszy promień łuku 75 m. Warianty ładunku na jeden człon: 2 × 20'–24', 1 × 23' + 1 × 26', 1 × 40'–45' albo 1 naczepa.",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2 (znaczenie liter wg katalogu PKP Cargo): S – wagon platforma specjalnej budowy na wózkach, gg – do transportu kontenerów o łącznej długości ponad 60 stóp, m – długość ładunkowa powyżej 90 stóp, r – wagon przegubowy, s / ss – przystosowany do jazdy z prędkością 100 / 120 km/h. Karty UIC 571-4 i UIC 592 (transport kombinowany, kontenery i pojemniki wymienne); GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu), 6.7.1–6.7.6 (urządzenia do mocowania jednostek ładunkowych), 7.7.2–7.7.8 (ładunek na wagonie kieszeniowym).",
       "zdjecia": [],
       "zrodla": [
         "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
         "VTG, karta Sdggmrss T3000 / T3000e (dane wg indeksu wyszukiwarki, 9.12.2026; plik pod adresem VTG już niedostępny): długość ze zderzakami 34 200 mm, rozstaw czopów 2 × 14 200 mm, wózki Y25 – w środku standardowy, na końcach obniżone Y25 Ls(s)i1, koła 920 mm, jeden wózek z hamulcem ręcznym, długość ładunkowa 2 × 16 185 mm, kieszeń 2 700 mm, długość użytkowa kieszeni 10 490 mm, wysokość platformy ok. 1 135–1 155 mm, wysokości podpory 880 i 980 mm nad dnem kieszeni, masa własna ok. 35 t, ładowność 100 t, nacisk osi 22,5 t, 120 km/h: https://www.vtg.de/fileadmin/VTG/Dokumente/waggon_datenblaetter/r2L_Taschenwagen-Sdggmrss-T3000.pdf",
-        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen",
+        "PKP Cargo – katalog wagonów (2019), znaczenie liter serii (rodzaj S, litery g, r, s), s. 7 i 12–13: https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Położenie podpory siodłowej wzdłuż członu jest niepewne: w modelu stoi przy wózku skrajnym (sworzeń 0,5 m od czopa skrętu), kieszeń leży między wózkami; w rzeczywistym wagonie podpora może być bliżej środka lub przy przegubie – sprawdzić na wagonie.",
+        "Osprzęt hamulca zespolonego (cylinder, zawór rozrządczy, zbiornik pomocniczy, przestawiacz) – w modelu w strefie końcowej członu za wózkiem skrajnym, bo kieszeń zajmuje całą resztę między wózkami; przewód główny po zewnętrznej stronie ostojnicy (Wikipedia de: „przewody hamulcowe na zewnątrz”). Układ rzeczywisty sprawdzić na wagonie.",
+        "Hamowanie wózka środkowego: w modelu brak cięgieł do wózka środkowego (nie wiadomo, czy ma własny cylinder, czy jest hamowany cięgłami z członu) – sprawdzić.",
+        "Hamulec postojowy: w modelu koło ręczne z ziemi przy ostojnicy członu 1 (jak w Sggmrss); źródła podają tylko „jeden wózek z hamulcem ręcznym” i wariant „z hamulcem postojowym i bez” – czy obsługa z ziemi, czy z pomostu, na którym wózku – sprawdzić.",
+        "Tabela obciążeń na ostojnicy: wartości obliczeniowe (nacisk osi 16 / 18 / 20 / 22,5 t × 6 osi − tara 34,8 t; ładowność wg VTG 100 t), nie z karty wagonu. Rodzaj hamulca (KE-GP-A) i wstawek (K) na znakach – przykładowe.",
+        "Znaczenie litery „d” w oznaczeniu Sdggmrs wg UIC 438-2 – do sprawdzenia (nie podano w opisie).",
+        "Szerokość ostoi 3,1 m (kieszeń 2 700 mm + dwie ostojnice po 200 mm) – SZACUNKOWA; sprawdzić względem skrajni.",
+        "Wózki skrajne w oryginale obniżone (Y25 Ls(s)i1) – w atlasie wszystkie wózki zwykłe Y25."
+      ]
     },
     "czlon_sdggmrs": {
       "nazwa_pl": "człon",
       "nazwa_en": "unit",
-      "funkcja": "Jedna połowa wagonu przegubowego: ostoja z kieszenią na koła naczepy i podporą siodłową.",
+      "funkcja": "Jedna połowa wagonu przegubowego: ostoja z kieszenią na koła naczepy, podporą siodłową, zaczepami kontenerowymi i własnym hamulcem zespolonym. Jednym końcem opiera się na wózku skrajnym, drugim – przez przegub – na wspólnym wózku środkowym.",
+      "budowa": "Ostoja (ostojnice skrzynkowe, belka czołowa, belka przegubowa, belka skrętowa, belki środkowe, poprzecznice, konsole zaczepów, elementy zgniatane, stopnie i poręcze manewrowe), kieszeń z dnem z dwóch półpowłok, podpora siodłowa z głowicą, 12 zaczepów kontenerowych (4 stałe, 8 składanych) i hamulec zespolony. Człon 2 jest odwrócony – oba człony mają czoło ze zderzakami na zewnątrz wagonu. Długość ładunkowa członu 16 185 mm, kieszeń 2 700 × 10 490 mm, naczepa 1 na człon albo kontenery 2 × 20'–24', 1 × 23' + 1 × 26', 1 × 40'–45'.",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2 (ostoja), 6.7.1–6.7.6 (urządzenia do mocowania jednostek ładunkowych), 7.7.2–7.7.8 (ładunek); UIC 571-4.",
       "zdjecia": [],
       "zrodla": [
-        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260"
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
+        "VTG, karta Sdggmrss T3000 / T3000e (dane wg indeksu wyszukiwarki, 9.12.2026; plik pod adresem VTG już niedostępny): długość ze zderzakami 34 200 mm, rozstaw czopów 2 × 14 200 mm, wózki Y25 – w środku standardowy, na końcach obniżone Y25 Ls(s)i1, koła 920 mm, jeden wózek z hamulcem ręcznym, długość ładunkowa 2 × 16 185 mm, kieszeń 2 700 mm, długość użytkowa kieszeni 10 490 mm, wysokość platformy ok. 1 135–1 155 mm, wysokości podpory 880 i 980 mm nad dnem kieszeni, masa własna ok. 35 t, ładowność 100 t, nacisk osi 22,5 t, 120 km/h: https://www.vtg.de/fileadmin/VTG/Dokumente/waggon_datenblaetter/r2L_Taschenwagen-Sdggmrss-T3000.pdf",
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "do weryfikacji"
     },
     "ostoja_sdggmrs": {
       "nazwa_pl": "ostoja członu",
       "nazwa_en": "unit underframe",
-      "funkcja": "Nośna konstrukcja członu: przenosi ładunek na wózki i siły pociągowe i zderzakowe.",
+      "funkcja": "Nośna konstrukcja członu: przenosi ładunek na wózki oraz siły pociągowe i zderzakowe; między jej ostojnicami wisi kieszeń na koła naczepy.",
+      "budowa": "Dwie ostojnice skrzynkowe (nad wózkami płytkie, wzdłuż kieszeni głębokie, z obniżonymi krawędziami chwytnymi), belka czołowa i belka przegubowa na końcach, belka skrętowa nad wózkiem skrajnym, belki środkowe i poprzecznice w strefach końcowych (tam hak, osprzęt hamulca i podpora siodłowa), konsole zaczepów kontenerowych, elementy zgniatane na czole oraz stopnie i poręcze manewrowe. Pod ostoją między ostojnicami nie ma belki środkowej na całej długości – siły przenoszą głębokie ostojnice i dno kieszeni.",
+      "typowe_uszkodzenia": "Pęknięcia ostojnic, belek końcowych i poprzecznic obciążonych przez urządzenie cięgłowe (GCU 4.1.2), pęknięcia spoin (Zał. 10 pkt 4.3), odkształcenia po najechaniach, korozja pasa dolnego ostojnic wzdłuż kieszeni; brak lub nieczytelne znaki i napisy (6.1.1).",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
       "zdjecia": [],
       "zrodla": [
-        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
+        "VTG, karta Sdggmrss T3000 / T3000e (dane wg indeksu wyszukiwarki, 9.12.2026; plik pod adresem VTG już niedostępny): długość ze zderzakami 34 200 mm, rozstaw czopów 2 × 14 200 mm, wózki Y25 – w środku standardowy, na końcach obniżone Y25 Ls(s)i1, koła 920 mm, jeden wózek z hamulcem ręcznym, długość ładunkowa 2 × 16 185 mm, kieszeń 2 700 mm, długość użytkowa kieszeni 10 490 mm, wysokość platformy ok. 1 135–1 155 mm, wysokości podpory 880 i 980 mm nad dnem kieszeni, masa własna ok. 35 t, ładowność 100 t, nacisk osi 22,5 t, 120 km/h: https://www.vtg.de/fileadmin/VTG/Dokumente/waggon_datenblaetter/r2L_Taschenwagen-Sdggmrss-T3000.pdf",
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "status": "do weryfikacji"
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Przekroje i grubości blach ostoi (szerokość skrzynki ostojnicy 200 mm, wysokość ostojnicy 0,2–1,135 m nad główką szyny, poprzecznice, belki końcowe) – SZACUNKOWE, brak publicznych rysunków."
+      ]
     },
     "ostojnica_sdggmrs": {
       "nazwa_pl": "ostojnica",
       "nazwa_en": "solebar",
-      "funkcja": "Skrzynkowa belka boczna członu: nad wózkami płytka, wzdłuż kieszeni głęboka; między ostojnicami wisi kieszeń na koła naczepy (szkielet – opis do uzupełnienia przez agenta serii).",
+      "funkcja": "Boczna podłużna belka nośna członu. Przenosi zginanie od naczepy lub kontenerów między wózkami i siły podłużne; po wewnętrznej stronie opiera się na niej kieszeń, na zewnętrznej stoją znaki i napisy wagonu.",
+      "budowa": "Skrzynka z dwóch środników, pasa górnego i dolnego, z przeponami co ok. 1 m. Nad wózkami skrajnymi i przy przegubie jest płytka, wzdłuż kieszeni głęboka (spód ok. 200 mm nad główką szyny), z łagodnym skosem między nimi. W pasie górnym są obniżone krawędzie chwytne (dwa miejsca na każdej ostojnicy) – tu chwytaki dźwigu wchodzą pod krawędź przy podnoszeniu wagonu z jednostkami ładunkowymi. Do wewnętrznego środnika przyspawane są konsole zaczepów kontenerowych. Przewód główny hamulca biegnie po zewnętrznej stronie ostojnicy.",
+      "typowe_uszkodzenia": "Pęknięcia półki lub środnika (GCU 4.1.2), w tym wzdłużne przy wspornikach; pęknięcia spoin z konsolami i poprzecznicami (Zał. 10 pkt 4.3); odkształcenia po uderzeniach chwytaków lub kół naczepy; korozja półki dolnej wzdłuż kieszeni; brak lub nieczytelne znaki i napisy (6.1.1).",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
       "zdjecia": [],
       "zrodla": [
-        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "status": "do weryfikacji"
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wymiary ostojnic (głębokość, szerokość skrzynki, położenie i długość obniżeń chwytnych) – SZACUNKOWE; źródła podają tylko, że krawędzie chwytne są obniżone."
+      ]
     },
     "belka_czolowa_sdggmrs": {
       "nazwa_pl": "belka czołowa",
       "nazwa_en": "headstock",
-      "funkcja": "Poprzeczna belka na czole członu, przenosi siły z urządzeń cięgłowo-zderzakowych (szkielet – opis do uzupełnienia).",
+      "funkcja": "Zamyka ostoję członu na skrajnym końcu wagonu; mocowane są do niej zderzaki, przechodzi przez nią hak cięgłowy; za nią leżą elementy zgniatane.",
+      "budowa": "Belka skrzynkowa z blachy czołowej, półek i ścianki wewnętrznej, z nakładkami pod zderzaki i otworem haka. Długość wagonu ze zderzakami 34 200 mm; rozstaw osi zderzaków 1 750 mm (UIC 528).",
+      "typowe_uszkodzenia": "Odkształcenia po uderzeniach i najechaniach – zmieniona wysokość zderzaków (GCU 4.1.1, 5.1.2); pęknięcia półek i spoin, także przy mocowaniu zderzaków i haka (4.1.2); luz tulei zderzaka względem belki (5.4.4.1).",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
       "zdjecia": [],
       "zrodla": [
-        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+        "VTG, karta Sdggmrss T3000 / T3000e (dane wg indeksu wyszukiwarki, 9.12.2026; plik pod adresem VTG już niedostępny): długość ze zderzakami 34 200 mm, rozstaw czopów 2 × 14 200 mm, wózki Y25 – w środku standardowy, na końcach obniżone Y25 Ls(s)i1, koła 920 mm, jeden wózek z hamulcem ręcznym, długość ładunkowa 2 × 16 185 mm, kieszeń 2 700 mm, długość użytkowa kieszeni 10 490 mm, wysokość platformy ok. 1 135–1 155 mm, wysokości podpory 880 i 980 mm nad dnem kieszeni, masa własna ok. 35 t, ładowność 100 t, nacisk osi 22,5 t, 120 km/h: https://www.vtg.de/fileadmin/VTG/Dokumente/waggon_datenblaetter/r2L_Taschenwagen-Sdggmrss-T3000.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "status": "do weryfikacji"
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Położenie lica belki względem osi przegubu (16 480 mm) obliczone z długości ze zderzakami 34 200 mm przy założeniu wysunięcia zderzaków 0,62 m – SZACUNKOWE."
+      ]
+    },
+    "belka_przegubowa_sdggmrs": {
+      "nazwa_pl": "belka przegubowa",
+      "nazwa_en": "articulation headstock",
+      "funkcja": "Zamyka ostoję członu od strony przegubu; na jej licu opiera się ramię przegubu (część męska albo żeńska), przez które człony przenoszą na siebie siły i ciężar.",
+      "budowa": "Płytka belka skrzynkowa między ostojnicami: blacha czołowa z nakładką pod ramię przegubu, półki górna i dolna, żebra. Dół belki jest wyżej niż w belce czołowej – pod nią przechodzi przewód hamulcowy do przegubu. Lico leży 355 mm od osi przegubu (SZACUNKOWE).",
+      "typowe_uszkodzenia": "Pęknięcia spoin nakładki i półek, odkształcenia po najechaniach i przy uszkodzonym przegubie (GCU 4.1.2); luzy w mocowaniu ramienia przegubu (4.6.1.1); korozja od dołu.",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wymiary belki przegubowej i przerwy między członami (2 × 355 mm) – SZACUNKOWE, jak w Sggmrss."
+      ]
     },
     "belka_skretowa_sdggmrs": {
       "nazwa_pl": "belka skrętowa",
       "nazwa_en": "body bolster",
-      "funkcja": "Poprzeczna belka nad wózkiem skrajnym, przenosi ciężar członu na wózek przez czop skrętu (szkielet – opis do uzupełnienia).",
+      "funkcja": "Przenosi masę członu i ładunku z ostojnic na czop skrętu i ślizgi boczne wózka skrajnego.",
+      "budowa": "Belka skrzynkowa w poprzek członu nad wózkiem skrajnym, z żebrami; w środku czop skrętu, po bokach przeciwślizgi. Czop 14 200 mm od osi przegubu (VTG), czyli ok. 2 280 mm od lica belki czołowej. Drugi koniec członu nie ma belki skrętowej – opiera się na wózku środkowym przez przegub. Obok belki stoi podpora siodłowa.",
+      "typowe_uszkodzenia": "Pęknięcia spoin z ostojnicami (GCU Zał. 10 pkt 4.3); brak lub nieskuteczne zabezpieczenie czopa skrętu (Zał. 9 usterka 4.6.1.2); zużycie przeciwślizgów.",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
       "zdjecia": [],
       "zrodla": [
-        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+        "VTG, karta Sdggmrss T3000 / T3000e (dane wg indeksu wyszukiwarki, 9.12.2026; plik pod adresem VTG już niedostępny): długość ze zderzakami 34 200 mm, rozstaw czopów 2 × 14 200 mm, wózki Y25 – w środku standardowy, na końcach obniżone Y25 Ls(s)i1, koła 920 mm, jeden wózek z hamulcem ręcznym, długość ładunkowa 2 × 16 185 mm, kieszeń 2 700 mm, długość użytkowa kieszeni 10 490 mm, wysokość platformy ok. 1 135–1 155 mm, wysokości podpory 880 i 980 mm nad dnem kieszeni, masa własna ok. 35 t, ładowność 100 t, nacisk osi 22,5 t, 120 km/h: https://www.vtg.de/fileadmin/VTG/Dokumente/waggon_datenblaetter/r2L_Taschenwagen-Sdggmrss-T3000.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
       "status": "do weryfikacji"
+    },
+    "belka_srodkowa_sdggmrs": {
+      "nazwa_pl": "belki środkowe",
+      "nazwa_en": "centre sill sections",
+      "funkcja": "Prowadzą hak cięgłowy i urządzenie sprężyste przy czole oraz wzmacniają ostoję przy przegubie; przenoszą siły pociągowe z haka na belkę skrętową.",
+      "budowa": "Dwa odcinki po dwa ceowniki wzdłuż osi członu: od belki skrętowej do belki czołowej (wewnątrz hak i urządzenie sprężyste) oraz krótszy przy przegubie. Na całej długości kieszeni belki środkowej nie ma – tam siły przenoszą ostojnice. Dolne półki połączone przewiązkami.",
+      "typowe_uszkodzenia": "Pęknięcia ceowników i spoin przy urządzeniu cięgłowym (GCU 4.1.2); luz mocowania urządzenia sprężystego haka; korozja wewnątrz ceowników.",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Brak publicznego rysunku ostoi T3000 – rozmieszczenie belek środkowych w modelu jest SZACUNKOWE (zakładam belkę tylko w strefach końcowych, kieszeń zajmuje resztę)."
+      ]
+    },
+    "poprzecznice_sdggmrs": {
+      "nazwa_pl": "poprzecznice",
+      "nazwa_en": "cross bearers",
+      "funkcja": "Łączą belki środkowe z ostojnicami w strefach końcowych; do ich półek dolnych mocowane są elementy hamulca. Pod podporą siodłową płaska poprzecznica niesie kozioł.",
+      "budowa": "Dwuteowniki spawane między belką środkową a ostojnicami, z szeroką półką dolną; pod podporą siodłową płaska poprzecznica z blachy na całą szerokość między ostojnicami.",
+      "typowe_uszkodzenia": "Pęknięcia poprzecznic (GCU 4.1.2), pęknięcia spoin z ostojnicami (Zał. 10 pkt 4.3), korozja, poluzowane wsporniki osprzętu hamulca.",
+      "wymiary_graniczne": "Pęknięcie poprzeczne od krawędzi półki – maks. do połowy szerokości półki; pęknięcia wzdłużne maks. 150 mm, a przy wspornikach usprężynowania maks. 100 mm (GCU Zał. 10 pkt 4.2; Zał. 9 usterka 4.1.2). Spoiny nie mogą mieć pęknięć (Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30 (pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza; wyjątkowo warsztat użytkownika, by wagon próżny mógł wrócić); EN 12663-2 (wytrzymałość pudeł wagonów towarowych); EN 15085 (spawanie pojazdów szynowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
+      ],
+      "status": "do weryfikacji"
+    },
+    "konsole_zaczepow_sdggmrs": {
+      "nazwa_pl": "konsole zaczepów",
+      "nazwa_en": "spigot brackets",
+      "funkcja": "Wynoszą wsporniki zaczepów kontenerowych od ostojnic do wnętrza wagonu – naroża kontenerów (rozstaw w poprzek 2 259 mm) leżą bliżej osi niż ostojnice kieszeniowe.",
+      "budowa": "Krótkie belki skrzynkowe (pas górny, dolny i środnik) przyspawane do wewnętrznego środnika ostojnicy, po jednej na każdy zaczep (12 na człon); na górze stoi wspornik zaczepu stałego albo składanego. Konsole przy wózku skrajnym są płytsze, żeby nie zachodziły na ramę wózka.",
+      "typowe_uszkodzenia": "Pęknięcia spoin z ostojnicą, odkształcenie konsoli po osadzeniu kontenera niezgodnie z czopami (GCU 7.7.2); odkształcony wspornik zaczepu w użyciu (6.7.1.4) albo nieużywany (6.7.1.3).",
+      "wymiary_graniczne": "Konsola jest częścią konstrukcji ostoi: pęknięcie spoiny wymaga naprawy przez warsztat uprawniony (GCU Zał. 10 pkt 4.3).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.2, 6.7.1.3–6.7.1.4, 7.7.2; GCU Zał. 10 pkt 4.3; UIC 592.",
+      "zdjecia": [],
+      "zrodla": [
+        "ISO 668 / ISO 1161 – wymiary kontenerów serii 1 (długość 20' 6 058 mm, 30' 9 125 mm, 40' 12 192 mm, 45' 13 716 mm; rozstaw naroży w poprzek 2 259 mm) i rozstaw otworów w narożach; rozstawy otworów 20' / 30' / 40' (5 853 / 8 919 / 11 985 mm) wg rysunku Ermewa Sggrss 80'",
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Sposób mocowania zaczepów kontenerowych w kieszeniowym T3000 (konsole od wewnętrznej strony ostojnic) – ustalony z opisu „zaczepy składane nad ostojnicami”; konstrukcja konsol SZACUNKOWA."
+      ]
+    },
+    "elementy_zgniatane_sdggmrs": {
+      "nazwa_pl": "elementy zgniatane na czole",
+      "nazwa_en": "crash elements",
+      "funkcja": "Pochłaniają energię uderzenia przy zderzeniu, odkształcając się zamiast ostoi i naczepy; chronią podporę siodłową i sworzeń królewski przed przeciążeniem.",
+      "budowa": "Dwie skrzynki z blachy z fałdami (inicjatorami zgniotu) za belką czołową, po obu stronach urządzenia cięgłowego, z płytą oporową od strony czoła. Według Wikipedii (de) wagon ma elementy zgniatane na czołach, a według DB Cargo podpora siodłowa ma elementy zgniatane chroniące sworzeń królewski.",
+      "typowe_uszkodzenia": "Zgniecione albo odkształcone elementy po uderzeniu – wagon z uruchomionym systemem zgniatania nie nadaje się do jazdy (GCU 6.7.6.1 – w użyciu, 6.7.6.2 – nieużywany); pęknięcia mocowania do belki czołowej.",
+      "wymiary_graniczne": "Element zgniatany w stanie nieodkształconym (GCU Zał. 9 Aneks 5, kontrola wzrokowa); odkształcony – wymiana, nie prostowanie.",
+      "przepisy": "GCU Zał. 9 usterki 6.7.6.1–6.7.6.2; Aneks 5 (kontrola systemu zgniatania).",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen",
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Położenie i budowa elementów zgniatanych na czołach w modelu są SZACUNKOWE (źródło podaje tylko, że występują na czołach)."
+      ]
+    },
+    "zaczepy_sdggmrs": {
+      "nazwa_pl": "zaczepy kontenerowe",
+      "nazwa_en": "container spigots",
+      "funkcja": "Ustalają położenie kontenerów i nadwozi wymiennych na członie – czopy wchodzą w otwory dolnych naroży. Zaczepy składane kładzie się na bok tam, gdzie przy danym układzie nie stoi naroże; naczepę trzyma tylko podpora siodłowa.",
+      "budowa": "Na członie 12 zaczepów w 6 rzędach (stałe na końcach, składane między nimi): rząd przy czole (stały), rząd 20' (5 853 mm od rzędu przy czole), drugi rząd 20' w układzie 2 × 20' (6 132 mm), rząd 30' (8 919 mm), rząd 40' (11 985 mm) oraz rząd 45' przy przegubie (13 511 mm, stały). Rozstaw poprzeczny 2 259 mm. Zaczepy stoją na konsolach przyspawanych do ostojnic; składane obracają się na zawiasie na zewnątrz do pionu.",
+      "typowe_uszkodzenia": "Czop lub płyta oporowa odkształcone (GCU 6.7.1.3 – nieużywany, 6.7.1.4 – używany); ruchome części niezabezpieczone (6.7.5); naroża kontenerów nieosadzone na czopach (7.7.2); czopy płyt uchylnych ani podniesione, ani zabezpieczone (7.7.3).",
+      "przepisy": "GCU Zał. 9 Aneks 1 usterki 6.7.1, 6.7.5, 7.7.2, 7.7.3; GCU Zał. 10 kody prac CU61010–CU61012; UIC 571-4, UIC 592.",
+      "zdjecia": [],
+      "zrodla": [
+        "ISO 668 / ISO 1161 – wymiary kontenerów serii 1 (długość 20' 6 058 mm, 30' 9 125 mm, 40' 12 192 mm, 45' 13 716 mm; rozstaw naroży w poprzek 2 259 mm) i rozstaw otworów w narożach; rozstawy otworów 20' / 30' / 40' (5 853 / 8 919 / 11 985 mm) wg rysunku Ermewa Sggrss 80'",
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen",
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba i rozmieszczenie rzędów zaczepów w T3000 – SZACUNKOWE (przyjęte wg rozstawów naroży ISO i wariantów ładunku z DB Cargo: 2 × 20'–24', 23' + 26', 40'–45'); rząd 45' – 13 511 mm = 13 716 − 205 mm.",
+        "Zaczepy stałe na końcach i składane nad ostojnicami (Wikipedia de) – które rzędy są stałe, a które składane – sprawdzić na wagonie."
+      ]
+    },
+    "pomost_przegubu_sdggmrs": {
+      "nazwa_pl": "pomost przegubu (krata)",
+      "nazwa_en": "articulation gangway grating",
+      "funkcja": "Przykrywa przerwę między członami po obu stronach ramienia przegubu; po kracie można przejść nad przegubem (obsługa przegubu, przewodu hamulcowego).",
+      "budowa": "Dwie kraty (rama z płaskowników i poprzeczki) leżące na belkach przegubowych obu członów, po jednej po każdej stronie ramienia przegubu. Kraty nie przenoszą sił – nie mogą krępować skrętu członów na łuku.",
+      "typowe_uszkodzenia": "Zgięte, pęknięte lub niezamocowane kraty; brak kraty (GCU 6.1.7.1 – drabinki, pomosty i poręcze nieużytecznie); skorodowane mocowanie.",
+      "wymiary_graniczne": "Pomost musi być bezpieczny w użyciu i nie może być luźny (GCU Zał. 10 pkt 6.31).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.7.1; GCU Zał. 10 pkt 6.31 (kody prac CU60310–CU60311).",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Kształt i położenie kraty (według Wikipedia de: „przegub z kratą (pomostem) i drabinką”) – SZACUNKOWE; w modelu dwie kraty po bokach ramienia przegubu."
+      ]
+    },
+    "drabinka_przegubu_sdggmrs": {
+      "nazwa_pl": "drabinka przegubu",
+      "nazwa_en": "articulation ladder",
+      "funkcja": "Umożliwia wejście z poziomu toru na pomost przegubu przy obsłudze i kontroli przegubu.",
+      "budowa": "Dwa pionowe boki ze szczeblami, zamocowane na wspornikach do zewnętrznej ściany ostojnicy członu 1 przy przegubie (strona 2).",
+      "typowe_uszkodzenia": "Wygięte lub oderwane szczeble i boki, luźne wsporniki (GCU 6.1.7.1, 6.1.7.3, 6.1.7.4); korozja mocowań.",
+      "wymiary_graniczne": "Drabinka musi być bezpieczna w użyciu i nie może być luźna (GCU Zał. 10 pkt 6.31).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.7.1, 6.1.7.3–6.1.7.4; GCU Zał. 10 pkt 6.31; EN 16116-2 (stopnie, poręcze i dojścia w wagonach towarowych).",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen",
+        "UIC 535-2 / EN 16116-2 – wymagania dla stopni i poręczy manewrowych",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Położenie i budowa drabinki przegubu – SZACUNKOWE (źródło wymienia tylko „drabinkę” przy przegubie)."
+      ]
     }
   },
   "drzewo": {
@@ -124,32 +282,633 @@
     "children": [
       {
         "id": "czlon_1",
-        "szablon": "czlon",
-        "dopisek": "nr 1"
+        "typ": "czlon_sdggmrs",
+        "dopisek": "nr 1",
+        "param": {
+          "dlugosc": 16.125
+        },
+        "children": [
+          {
+            "id": "ostoja",
+            "typ": "ostoja_sdggmrs",
+            "param": {
+              "pol_dlugosci": 7.89,
+              "z_ostojnicy": 1.55,
+              "pol_szerokosci": 1.55,
+              "y_ostojnicy": 0.95,
+              "y_poreczy": 1.08,
+              "y_stopnia": 0.45,
+              "porecz_pionowa": false
+            },
+            "children": [
+              {
+                "id": "ostojnica_1",
+                "typ": "ostojnica_sdggmrs",
+                "dopisek": "strona 1"
+              },
+              {
+                "id": "ostojnica_2",
+                "typ": "ostojnica_sdggmrs",
+                "dopisek": "strona 2",
+                "param": {
+                  "strona": -1
+                }
+              },
+              {
+                "id": "belka_czolowa",
+                "typ": "belka_czolowa_sdggmrs"
+              },
+              {
+                "id": "belka_przegubowa",
+                "typ": "belka_przegubowa_sdggmrs"
+              },
+              {
+                "id": "belka_skretowa",
+                "typ": "belka_skretowa_sdggmrs",
+                "ukryj_otoczenie": true,
+                "children": [
+                  {
+                    "id": "czop_skretu",
+                    "ref": "components/ostoja.json#czop_skretu"
+                  }
+                ]
+              },
+              {
+                "id": "belka_srodkowa",
+                "typ": "belka_srodkowa_sdggmrs"
+              },
+              {
+                "id": "poprzecznice",
+                "typ": "poprzecznice_sdggmrs"
+              },
+              {
+                "id": "konsole_zaczepow",
+                "typ": "konsole_zaczepow_sdggmrs"
+              },
+              {
+                "id": "elementy_zgniatane",
+                "typ": "elementy_zgniatane_sdggmrs"
+              },
+              {
+                "id": "stopien_manewrowy_1",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "dopisek": "narożnik 1",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "stopien_manewrowy_2",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "dopisek": "narożnik 2",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_1",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "dopisek": "narożnik 1",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_2",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "dopisek": "narożnik 2",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              }
+            ]
+          },
+          {
+            "id": "kieszen",
+            "ref": "components/ladunek.json#kieszen_naczepy"
+          },
+          {
+            "id": "podpora",
+            "ref": "components/ladunek.json#podpora_siodlowa",
+            "param": {
+              "podpora": {
+                "y_mocowania": 1.0
+              }
+            }
+          },
+          {
+            "id": "zaczepy",
+            "typ": "zaczepy_sdggmrs",
+            "param": {
+              "kat_skladania": 90,
+              "wysokosc_wspornika": 0.12
+            },
+            "children": [
+              {
+                "id": "zaczep_1",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 1 – rząd przy czole (stały), strona 1"
+              },
+              {
+                "id": "zaczep_2",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 2 – rząd przy czole (stały), strona 2"
+              },
+              {
+                "id": "zaczep_3",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 3 – rząd 20' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_4",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 4 – rząd 20' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_5",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 5 – drugi rząd 20' w układzie 2 × 20' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_6",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 6 – drugi rząd 20' w układzie 2 × 20' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_7",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 7 – rząd 30' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_8",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 8 – rząd 30' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_9",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 9 – rząd 40' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_10",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 10 – rząd 40' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_11",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 11 – rząd 45' przy przegubie (stały), strona 1"
+              },
+              {
+                "id": "zaczep_12",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 12 – rząd 45' przy przegubie (stały), strona 2"
+              }
+            ]
+          },
+          {
+            "id": "hamulec",
+            "ref": "components/hamulec.json",
+            "param": {
+              "dlugosc": 16.125,
+              "x_wozka": 5.7825,
+              "x_wozka_2": 8.4175,
+              "x_konca_2": 8.0625,
+              "koniec_2": "przegub",
+              "ciegla_wozek_2": false,
+              "hamulec_reczny": true,
+              "uklad": {
+                "pipeY": 0.92,
+                "pipeZ": 1.6,
+                "cock": [
+                  8.0925,
+                  0.8,
+                  1.6
+                ],
+                "valve": [
+                  7.62,
+                  0.75,
+                  -0.95
+                ],
+                "valveMountY": 0.98,
+                "reservoir": [
+                  7.08,
+                  0.55,
+                  -0.35
+                ],
+                "resLen": 0.4,
+                "cyl": [
+                  7.25,
+                  0.55,
+                  0.55
+                ],
+                "cylLen": 0.3,
+                "loadValve": [
+                  7.4,
+                  0.9,
+                  -1.2
+                ],
+                "release": [
+                  7.22,
+                  0.86,
+                  -0.55
+                ],
+                "leverY": 0.55,
+                "lever1X": 7.68,
+                "lever2X": 7.78,
+                "leverZ": [
+                  -0.05,
+                  1.3
+                ],
+                "rodZ": 0.1,
+                "slackX": [
+                  7.3,
+                  7.47
+                ],
+                "via1": [
+                  6.45,
+                  0.66,
+                  0.0
+                ],
+                "bogie1": [
+                  6.332499999999999,
+                  0.5,
+                  0.0
+                ],
+                "mountY": 0.98,
+                "sideZ": -1.62,
+                "plateZ": -1.552,
+                "pipeHangersX": [
+                  7.0
+                ],
+                "hb": {
+                  "leverZ": 1.25,
+                  "mocowanie": "wspornik",
+                  "kolo": [
+                    5.4,
+                    0.8,
+                    1.69
+                  ],
+                  "ostojnica_z": 1.55,
+                  "wspornik_y": 1.0,
+                  "kolano_y": 0.78,
+                  "tabliczka": {
+                    "pos": [
+                      5.0,
+                      1.04,
+                      1.553
+                    ],
+                    "wym": [
+                      0.15,
+                      0.15
+                    ]
+                  }
+                }
+              }
+            },
+            "bez": [
+              "kurek_koncowy_2",
+              "sprzeg_hamulcowy_2"
+            ],
+            "nadpisz": {
+              "hamulec_reczny": {
+                "typ": "hamulec_reczny_z_ziemi",
+                "dopisek": "postojowy, obsługiwany z ziemi",
+                "opis": {
+                  "budowa": "W wagonie Sdggmrs: koło ręczne nisko przy ostojnicy członu 1 (obsługa z ziemi), wałek z przekładnią na wsporniku pod ostojnicą i cięgło do dźwigni stałej hamulca członu. Wagon występuje z hamulcem postojowym i bez; ma go tylko jeden wózek (VTG: „jeden wózek z hamulcem ręcznym”). Źródła nie podają, czy hamulec jest obsługiwany z ziemi, czy z pomostu – położenie koła i budowa: układ typowy (jak w Sggmrss).",
+                  "zrodla": [
+                    "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
+                    "VTG, karta Sdggmrss T3000 / T3000e (dane wg indeksu wyszukiwarki, 9.12.2026; plik pod adresem VTG już niedostępny): długość ze zderzakami 34 200 mm, rozstaw czopów 2 × 14 200 mm, wózki Y25 – w środku standardowy, na końcach obniżone Y25 Ls(s)i1, koła 920 mm, jeden wózek z hamulcem ręcznym, długość ładunkowa 2 × 16 185 mm, kieszeń 2 700 mm, długość użytkowa kieszeni 10 490 mm, wysokość platformy ok. 1 135–1 155 mm, wysokości podpory 880 i 980 mm nad dnem kieszeni, masa własna ok. 35 t, ładowność 100 t, nacisk osi 22,5 t, 120 km/h: https://www.vtg.de/fileadmin/VTG/Dokumente/waggon_datenblaetter/r2L_Taschenwagen-Sdggmrss-T3000.pdf",
+                    "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+                    "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+                  ]
+                }
+              }
+            }
+          }
+        ]
       },
       {
         "id": "czlon_2",
-        "szablon": "czlon",
-        "dopisek": "nr 2"
+        "typ": "czlon_sdggmrs",
+        "dopisek": "nr 2",
+        "param": {
+          "dlugosc": 16.125
+        },
+        "children": [
+          {
+            "id": "ostoja",
+            "typ": "ostoja_sdggmrs",
+            "param": {
+              "pol_dlugosci": 7.89,
+              "z_ostojnicy": 1.55,
+              "pol_szerokosci": 1.55,
+              "y_ostojnicy": 0.95,
+              "y_poreczy": 1.08,
+              "y_stopnia": 0.45,
+              "porecz_pionowa": false
+            },
+            "children": [
+              {
+                "id": "ostojnica_1",
+                "typ": "ostojnica_sdggmrs",
+                "dopisek": "strona 1"
+              },
+              {
+                "id": "ostojnica_2",
+                "typ": "ostojnica_sdggmrs",
+                "dopisek": "strona 2",
+                "param": {
+                  "strona": -1
+                }
+              },
+              {
+                "id": "belka_czolowa",
+                "typ": "belka_czolowa_sdggmrs"
+              },
+              {
+                "id": "belka_przegubowa",
+                "typ": "belka_przegubowa_sdggmrs"
+              },
+              {
+                "id": "belka_skretowa",
+                "typ": "belka_skretowa_sdggmrs",
+                "ukryj_otoczenie": true,
+                "children": [
+                  {
+                    "id": "czop_skretu",
+                    "ref": "components/ostoja.json#czop_skretu"
+                  }
+                ]
+              },
+              {
+                "id": "belka_srodkowa",
+                "typ": "belka_srodkowa_sdggmrs"
+              },
+              {
+                "id": "poprzecznice",
+                "typ": "poprzecznice_sdggmrs"
+              },
+              {
+                "id": "konsole_zaczepow",
+                "typ": "konsole_zaczepow_sdggmrs"
+              },
+              {
+                "id": "elementy_zgniatane",
+                "typ": "elementy_zgniatane_sdggmrs"
+              },
+              {
+                "id": "stopien_manewrowy_1",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "dopisek": "narożnik 1",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "stopien_manewrowy_2",
+                "ref": "components/ostoja.json#stopien_manewrowy",
+                "dopisek": "narożnik 2",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_1",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "dopisek": "narożnik 1",
+                "param": {
+                  "sx": 1,
+                  "sz": 1
+                }
+              },
+              {
+                "id": "porecz_manewrowa_2",
+                "ref": "components/ostoja.json#porecz_manewrowa",
+                "dopisek": "narożnik 2",
+                "param": {
+                  "sx": 1,
+                  "sz": -1
+                }
+              }
+            ]
+          },
+          {
+            "id": "kieszen",
+            "ref": "components/ladunek.json#kieszen_naczepy"
+          },
+          {
+            "id": "podpora",
+            "ref": "components/ladunek.json#podpora_siodlowa",
+            "param": {
+              "podpora": {
+                "y_mocowania": 1.0
+              }
+            }
+          },
+          {
+            "id": "zaczepy",
+            "typ": "zaczepy_sdggmrs",
+            "param": {
+              "kat_skladania": 90,
+              "wysokosc_wspornika": 0.12
+            },
+            "children": [
+              {
+                "id": "zaczep_1",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 1 – rząd przy czole (stały), strona 1"
+              },
+              {
+                "id": "zaczep_2",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 2 – rząd przy czole (stały), strona 2"
+              },
+              {
+                "id": "zaczep_3",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 3 – rząd 20' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_4",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 4 – rząd 20' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_5",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 5 – drugi rząd 20' w układzie 2 × 20' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_6",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 6 – drugi rząd 20' w układzie 2 × 20' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_7",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 7 – rząd 30' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_8",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 8 – rząd 30' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_9",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 9 – rząd 40' (składany), strona 1"
+              },
+              {
+                "id": "zaczep_10",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+                "dopisek": "nr 10 – rząd 40' (składany), strona 2"
+              },
+              {
+                "id": "zaczep_11",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 11 – rząd 45' przy przegubie (stały), strona 1"
+              },
+              {
+                "id": "zaczep_12",
+                "ref": "components/ladunek.json#zaczep_kontenerowy_staly",
+                "dopisek": "nr 12 – rząd 45' przy przegubie (stały), strona 2"
+              }
+            ]
+          },
+          {
+            "id": "hamulec",
+            "ref": "components/hamulec.json",
+            "param": {
+              "dlugosc": 16.125,
+              "x_wozka": 5.7825,
+              "x_wozka_2": 8.4175,
+              "x_konca_2": 8.0625,
+              "koniec_2": "przegub",
+              "ciegla_wozek_2": false,
+              "hamulec_reczny": false,
+              "uklad": {
+                "pipeY": 0.92,
+                "pipeZ": -1.6,
+                "cock": [
+                  8.0925,
+                  0.8,
+                  -1.6
+                ],
+                "valve": [
+                  7.62,
+                  0.75,
+                  0.95
+                ],
+                "valveMountY": 0.98,
+                "reservoir": [
+                  7.08,
+                  0.55,
+                  0.35
+                ],
+                "resLen": 0.4,
+                "cyl": [
+                  7.25,
+                  0.55,
+                  -0.55
+                ],
+                "cylLen": 0.3,
+                "loadValve": [
+                  7.4,
+                  0.9,
+                  1.2
+                ],
+                "release": [
+                  7.22,
+                  0.86,
+                  0.55
+                ],
+                "leverY": 0.55,
+                "lever1X": 7.68,
+                "lever2X": 7.78,
+                "leverZ": [
+                  -0.75,
+                  0.05
+                ],
+                "rodZ": -0.1,
+                "slackX": [
+                  7.3,
+                  7.47
+                ],
+                "via1": [
+                  6.45,
+                  0.66,
+                  0.0
+                ],
+                "bogie1": [
+                  6.332499999999999,
+                  0.5,
+                  0.0
+                ],
+                "mountY": 0.98,
+                "sideZ": 1.62,
+                "plateZ": 1.552,
+                "pipeHangersX": [
+                  7.0
+                ]
+              }
+            },
+            "bez": [
+              "kurek_koncowy_2",
+              "sprzeg_hamulcowy_2",
+              "hamulec_reczny"
+            ]
+          }
+        ]
       },
       {
         "id": "przegub",
-        "ref": "components/przegub.json"
+        "ref": "components/przegub.json",
+        "param": {
+          "ramie_1": 0.355,
+          "ramie_2": 0.355,
+          "waz": {
+            "a": [
+              0.405,
+              -0.12,
+              1.6
+            ],
+            "b": [
+              -0.405,
+              -0.12,
+              1.6
+            ]
+          }
+        }
+      },
+      {
+        "id": "pomost_przegubu",
+        "typ": "pomost_przegubu_sdggmrs"
+      },
+      {
+        "id": "drabinka_przegubu",
+        "typ": "drabinka_przegubu_sdggmrs"
       },
       {
         "id": "wozek_1",
         "ref": "components/y25.json",
-        "dopisek": "nr 1"
+        "dopisek": "nr 1 – skrajny, pod członem 1"
       },
       {
         "id": "wozek_2",
         "ref": "components/y25.json",
-        "dopisek": "nr 2 (pod przegubem)"
+        "dopisek": "nr 2 – środkowy, pod przegubem"
       },
       {
         "id": "wozek_3",
         "ref": "components/y25.json",
-        "dopisek": "nr 3"
+        "dopisek": "nr 3 – skrajny, pod członem 2"
       },
       {
         "id": "ciegla_zderzaki_1",
@@ -160,6 +919,814 @@
         "id": "ciegla_zderzaki_2",
         "ref": "components/ciegla_zderzaki.json",
         "dopisek": "koniec 2"
+      },
+      {
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
+        "param": {
+          "dane": {
+            "evn": "315149983019",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Sdggmrs",
+            "tara_kg": 34800,
+            "dlugosc_m": 34.2,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "61,2",
+                  "73,2",
+                  "85,2",
+                  "100,0"
+                ],
+                [
+                  "SS",
+                  "61,2",
+                  "73,2",
+                  "85,2",
+                  "85,2"
+                ]
+              ],
+              "zrodlo": "obliczeniowa"
+            },
+            "hamulec": {
+              "rodzaj": "KE-GP-A",
+              "wstawki": "K"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -4.265,
+                1.02,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                1.1,
+                0.2
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -8.815,
+                1.0,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.7,
+                0.27
+              ]
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -10.365,
+                1.03,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.46,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -10.865,
+                1.03,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.4,
+                0.11
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -11.315,
+                1.03,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                4.315,
+                1.0,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.36,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                4.765,
+                1.0,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                8.865,
+                1.0,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                10.565,
+                1.03,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                4.265,
+                1.02,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                1.1,
+                0.2
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                8.815,
+                1.0,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.7,
+                0.27
+              ]
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                10.365,
+                1.03,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.46,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                10.865,
+                1.03,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.4,
+                0.11
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                11.315,
+                1.03,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -4.315,
+                1.0,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.36,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -4.765,
+                1.0,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -8.865,
+                1.0,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -10.565,
+                1.03,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1"
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, człon 1, czoło",
+            "param": {
+              "pos": [
+                14.6,
+                1.04,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, człon 1, przy przegubie",
+            "param": {
+              "pos": [
+                0.58,
+                1.04,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_3",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, człon 2, przy przegubie",
+            "param": {
+              "pos": [
+                -0.58,
+                1.04,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_4",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, człon 2, czoło",
+            "param": {
+              "pos": [
+                -14.6,
+                1.04,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, człon 1, czoło",
+            "param": {
+              "pos": [
+                14.6,
+                1.04,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, człon 1, przy przegubie",
+            "param": {
+              "pos": [
+                0.58,
+                1.04,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_3",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, człon 2, przy przegubie",
+            "param": {
+              "pos": [
+                -0.58,
+                1.04,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_4",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, człon 2, czoło",
+            "param": {
+              "pos": [
+                -14.6,
+                1.04,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.09
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 1",
+            "param": {
+              "pos": [
+                15.1,
+                1.04,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 1
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 2",
+            "param": {
+              "pos": [
+                13.3,
+                1.04,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 2
+            }
+          },
+          {
+            "id": "numer_zestawu_1_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 3",
+            "param": {
+              "pos": [
+                0.9,
+                1.04,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 3
+            }
+          },
+          {
+            "id": "numer_zestawu_1_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 4",
+            "param": {
+              "pos": [
+                -0.9,
+                1.04,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 4
+            }
+          },
+          {
+            "id": "numer_zestawu_1_5",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 5",
+            "param": {
+              "pos": [
+                -13.3,
+                1.04,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 5
+            }
+          },
+          {
+            "id": "numer_zestawu_1_6",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 6",
+            "param": {
+              "pos": [
+                -15.1,
+                1.04,
+                1.55
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_2/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 6
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 1",
+            "param": {
+              "pos": [
+                15.1,
+                1.04,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 1
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 2",
+            "param": {
+              "pos": [
+                13.3,
+                1.04,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 2
+            }
+          },
+          {
+            "id": "numer_zestawu_2_3",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 3",
+            "param": {
+              "pos": [
+                0.9,
+                1.04,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 3
+            }
+          },
+          {
+            "id": "numer_zestawu_2_4",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 4",
+            "param": {
+              "pos": [
+                -0.9,
+                1.04,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 4
+            }
+          },
+          {
+            "id": "numer_zestawu_2_5",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 5",
+            "param": {
+              "pos": [
+                -13.3,
+                1.04,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 5
+            }
+          },
+          {
+            "id": "numer_zestawu_2_6",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 6",
+            "param": {
+              "pos": [
+                -15.1,
+                1.04,
+                -1.55
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 6
+            }
+          },
+          {
+            "id": "przestawiacz_1",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "dopisek": "bok 2, człon 1",
+            "param": {
+              "pos": [
+                15.818,
+                0.98,
+                -1.554
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_1/hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "przestawiacz_2",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "dopisek": "bok 2, człon 2",
+            "param": {
+              "pos": [
+                -15.818,
+                0.98,
+                -1.554
+              ],
+              "kierunek": "-z",
+              "nosnik": "czlon_2/hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "hamulec_reczny",
+            "ref": "components/oznakowanie.json#hamulec_reczny",
+            "dopisek": "bok 1, człon 1",
+            "param": {
+              "pos": [
+                13.418,
+                1.04,
+                1.555
+              ],
+              "kierunek": "+z",
+              "nosnik": "czlon_1/hamulec/hamulec_reczny",
+              "wym": [
+                0.12,
+                0.12
+              ],
+              "z_ziemi": true
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 1",
+            "param": {
+              "pos": [
+                16.48,
+                1.0,
+                0.37
+              ],
+              "kierunek": "+x",
+              "nosnik": "czlon_1/ostoja/belka_czolowa",
+              "wym": [
+                0.3,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 2",
+            "param": {
+              "pos": [
+                -16.48,
+                1.0,
+                -0.37
+              ],
+              "kierunek": "-x",
+              "nosnik": "czlon_2/ostoja/belka_czolowa",
+              "wym": [
+                0.3,
+                0.2
+              ]
+            }
+          }
+        ]
       }
     ]
   }
