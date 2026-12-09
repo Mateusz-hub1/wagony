@@ -7,10 +7,11 @@
       "nazwa_pl": "Habbiins",
       "nazwa_en": "Habbiins covered sliding-wall wagon",
       "funkcja": "Czteroosiowy wagon kryty dużej pojemności ze ścianami przesuwnymi do przewozu ładunków wrażliwych na warunki atmosferyczne na paletach (np. wyroby papiernicze, napoje, materiały budowlane); po przesunięciu ścian załadunek wózkiem widłowym z boku na połowie długości z każdej strony.",
-      "budowa": "Pudło z dwiema ścianami czołowymi, dachem i dwoma słupami środkowymi; po każdej stronie dwie ściany przesuwne z aluminium (razem cztery) prowadzone górą i jadące na rolkach dołem; podłoga ze sklejki; wewnątrz sześć przesuwnych przegród ładunkowych; ostoja z ostojnic, belek czołowych i czterech zamkniętych skrzyń; dwa wózki Y25, urządzenia cięgłowo-zderzakowe i hamulec zespolony KE-GP-A bez hamulca postojowego. Długość ze zderzakami 23 264 mm, rozstaw czopów skrętu 17 724 mm, podłoga 1,20 m nad szyną, wysokość 4,265 m.",
+      "budowa": "Pudło z dwiema ścianami czołowymi, dachem i dwoma słupami środkowymi; po każdej stronie dwie ściany przesuwne z aluminium (razem cztery), w górnej części zagięte do dachu, prowadzone górą i jadące na rolkach dołem; podłoga ze sklejki; wewnątrz sześć przesuwnych przegród ładunkowych; ostoja z ostojnic, belek czołowych i czterech zamkniętych skrzyń; dwa wózki Y25, urządzenia cięgłowo-zderzakowe i hamulec zespolony KE-GP-A bez hamulca postojowego. Długość ze zderzakami 23 264 mm, rozstaw czopów skrętu 17 724 mm, podłoga 1,20 m nad szyną, wysokość 4,265 m, szerokość nad ścianami 2 920 mm (Transwaggon HB15, skrajnia G1).",
       "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.6 (drzwi i ściany przesuwne), 6.2.3–6.2.4 (dach), 6.1.5.1–6.1.5.2 (podłoga), 6.1.8.1 (wyposażenie wewnętrzne); GCU Zał. 10 pkt 6.1–6.9, 6.17.",
       "zdjecia": [],
       "zrodla": [
+        "Transwaggon, karta wagonu Habbiins (HB15, wersja 09.2025): skrajnia G1, długość ze zderzakami 23 264 mm, długość ładunkowa 22 000 mm, szerokość ładunkowa 2 840 mm, podłoga 1 200 mm nad główką szyny, otwór ściany przesuwnej 10 805 × 2 800 mm; rysunek przekroju: szerokość nad ścianami 2 920 mm, szerokość ładunkowa 2 840 mm do 2 042 mm nad podłogą, dalej zwężająca się (np. 2 442 mm na 2 444 mm, 1 838 mm na 2 749 mm, 1 564 mm na 2 800 mm nad podłogą): https://www.transwaggon.group/images/pdf/wagons-specs/HB15_Habbiins.pdf",
         "Rail Cargo Group, karta wagonu Habbiins I 2739, 2740, 2742, 2743 (2025): masa własna 26,00–27,50 t, rozstaw czopów 17,70–17,73 m, długość ze zderzakami 23,20–23,36 m, długość ładunkowa 22,00 m, szerokość ładunkowa 2,84 m, wysokość ładunkowa 2,80 m, lichta szerokość drzwi 10,81 m, wysokość 2,80 m, wysokość nad główką szyny 4,265–4,279 m, podłoga 1,20 m nad główką szyny, 4 ściany przesuwne, podłoga drewniana, najmniejszy promień łuku 60 m, tabela obciążeń (2739) S: 37,5 / 45,5 / 55,5 / 63,5 t: https://www.railcargo.com/pl/dam/jcr:bbb14b13-097e-4916-a181-f237178425c7/Fact%20sheet%20-%20Habbiins.pdf",
         "Wascosa, karta typu Habbiillnss (typ pokrewny): długość ze zderzakami 23 264 mm, rozstaw czopów 17 724 mm: https://wascosa.alpha.bag.ch/99-datenobjekte/wagenpark/Typenbl%C3%A4tter/de/gedeckte-wagen/schiebewandwagen/Schiebewandwagen%2C%20Habbiillnss_DE.pdf",
         "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
@@ -19,20 +20,20 @@
       ],
       "status": "do weryfikacji",
       "do_sprawdzenia": [
-        "Szerokość dachu (±1,68 m nad prowadnicami górnymi) i odsunięcie ścian przy otwieraniu (10 i 20 cm – dwa tory jazdy, żeby ściana mijała zamkniętą sąsiadkę) przyjęte szacunkowo – sprawdzić z rysunkiem skrajni i budową prowadnic.",
-        "DB opisuje urządzenia uruchamiające na ścianach czołowych (do ścian przesuwnych) – tu nie zamodelowane, sprawdzić jak wyglądają.",
-        "Liczba przegród (6) – DB podaje 6–8; kliny (24 szt.) nie są modelowane."
+        "Przekrój pudła wg rysunku Transwaggon HB15 (2 920 mm nad ścianami, górna część ścian zagięta do dachu); podział na ścianę przesuwną (do załamania ok. 2,75 m nad podłogą) i wąski dach stały nad środkiem przyjęty z rysunku – sprawdzić na wagonie.",
+        "Odsunięcie ścian przy otwieraniu (7 i 14 cm – dwa tory jazdy) przyjęte szacunkowo; w położeniu zamkniętym ściany mieszczą się w obrysie 2 920 mm."
       ]
     },
     "pudlo_habbiins": {
       "nazwa_pl": "pudło",
       "nazwa_en": "body (floor, end walls, centre posts, roof)",
       "funkcja": "Zamknięta część ładunkowa wagonu: podłoga, dwie ściany czołowe, dwa słupy środkowe i dach; boki zamykają ściany przesuwne.",
-      "budowa": "Podłoga z ostoi ze sklejką, dwie ściany czołowe, po jednym słupie środkowym na każdą stronę (do niego zamykają się ściany przesuwne), łukowy dach z prowadnicami przegród pod spodem. Wymiary ładunkowe: długość 22,00 m, szerokość 2,84 m, wysokość 2,80 m.",
+      "budowa": "Podłoga z ostoi ze sklejką, dwie ściany czołowe, po jednym słupie środkowym na każdą stronę (do niego zamykają się ściany przesuwne), wąski dach stały nad środkiem (ściany przesuwne są w górnej części zagięte do dachu) z prowadnicami przegród pod spodem. Wymiary ładunkowe: długość 22,00 m, szerokość 2,84 m (do 2,04 m nad podłogą, wyżej zwężająca się), wysokość 2,80 m; szerokość nad ścianami 2 920 mm.",
       "typowe_uszkodzenia": "Uszkodzona konstrukcja pudła: bez naruszenia skrajni (6.1.3.1), z naruszeniem skrajni – odstawić wagon (6.1.3.2).",
       "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2 (konstrukcja pudła), 6.1.4.1–6.1.4.2 (ściany); GCU Zał. 10 pkt 6.1–6.2.",
       "zdjecia": [],
       "zrodla": [
+        "Transwaggon, karta wagonu Habbiins (HB15, wersja 09.2025): skrajnia G1, długość ze zderzakami 23 264 mm, długość ładunkowa 22 000 mm, szerokość ładunkowa 2 840 mm, podłoga 1 200 mm nad główką szyny, otwór ściany przesuwnej 10 805 × 2 800 mm; rysunek przekroju: szerokość nad ścianami 2 920 mm, szerokość ładunkowa 2 840 mm do 2 042 mm nad podłogą, dalej zwężająca się (np. 2 442 mm na 2 444 mm, 1 838 mm na 2 749 mm, 1 564 mm na 2 800 mm nad podłogą): https://www.transwaggon.group/images/pdf/wagons-specs/HB15_Habbiins.pdf",
         "Rail Cargo Group, karta wagonu Habbiins I 2739, 2740, 2742, 2743 (2025): masa własna 26,00–27,50 t, rozstaw czopów 17,70–17,73 m, długość ze zderzakami 23,20–23,36 m, długość ładunkowa 22,00 m, szerokość ładunkowa 2,84 m, wysokość ładunkowa 2,80 m, lichta szerokość drzwi 10,81 m, wysokość 2,80 m, wysokość nad główką szyny 4,265–4,279 m, podłoga 1,20 m nad główką szyny, 4 ściany przesuwne, podłoga drewniana, najmniejszy promień łuku 60 m, tabela obciążeń (2739) S: 37,5 / 45,5 / 55,5 / 63,5 t: https://www.railcargo.com/pl/dam/jcr:bbb14b13-097e-4916-a181-f237178425c7/Fact%20sheet%20-%20Habbiins.pdf",
         "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
@@ -63,12 +64,13 @@
       "nazwa_pl": "ściana czołowa",
       "nazwa_en": "end wall",
       "funkcja": "Zamyka ładunek od czoła wagonu i podpiera koniec dachu; ściany czołowe sztywnymi słupami spinają pudło z ostoją.",
-      "budowa": "Blacha od podłogi do dachu, użebrowana od zewnątrz profilami pionowymi i dwoma pasami poziomymi. DB Cargo wspomina urządzenia uruchamiające ściany przesuwne umieszczone na ścianach czołowych (tu nie pokazane).",
+      "budowa": "Blacha od podłogi do dachu o obrysie przekroju pudła (pionowo do ok. 2 m nad podłogą, wyżej zwężona jak ściany przesuwne), użebrowana od zewnątrz profilami pionowymi i dwoma pasami poziomymi. DB Cargo wspomina urządzenia uruchamiające ściany przesuwne umieszczone na ścianach czołowych (tu nie pokazane).",
       "typowe_uszkodzenia": "Pęknięcia blachy i żeber po najazdach wózka, wgniecenia, pęknięte spoiny przy podłodze. Wg GCU: ściana dziurawa lub pęknięta bez ryzyka dla ładunku – 6.1.4.1 (K, kl. 3), z ryzykiem zawilgocenia lub utraty ładunku – 6.1.4.2 (naprawić + K, jeśli się nie da – odstawić wagon, kl. 4).",
       "wymiary_graniczne": "Panele ścian nie mogą być dziurawe ani pęknięte tak, żeby ładunek mógł się wysypać lub zawilgocić (GCU Zał. 10 pkt 6.5).",
       "przepisy": "GCU Zał. 9 usterki 6.1.4.1–6.1.4.2; GCU Zał. 10 pkt 6.5.",
       "zdjecia": [],
       "zrodla": [
+        "Transwaggon, karta wagonu Habbiins (HB15, wersja 09.2025): skrajnia G1, długość ze zderzakami 23 264 mm, długość ładunkowa 22 000 mm, szerokość ładunkowa 2 840 mm, podłoga 1 200 mm nad główką szyny, otwór ściany przesuwnej 10 805 × 2 800 mm; rysunek przekroju: szerokość nad ścianami 2 920 mm, szerokość ładunkowa 2 840 mm do 2 042 mm nad podłogą, dalej zwężająca się (np. 2 442 mm na 2 444 mm, 1 838 mm na 2 749 mm, 1 564 mm na 2 800 mm nad podłogą): https://www.transwaggon.group/images/pdf/wagons-specs/HB15_Habbiins.pdf",
         "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
@@ -82,7 +84,7 @@
       "nazwa_pl": "słup środkowy",
       "nazwa_en": "centre post",
       "funkcja": "Pionowy słup w połowie długości wagonu, do którego zamykają się obie ściany przesuwne danej strony; tworzy też zaczep dla ich zamknięć.",
-      "budowa": "Profil zamknięty od podłogi do dachu, z nakładkami pod zaczepy zamknięć ścian (u góry i u dołu). Wagon ma dwa słupy środkowe, po jednym na każdą stronę.",
+      "budowa": "Profil zamknięty od podłogi do dachu, wygięty jak przekrój ściany przesuwnej, z nakładkami pod zaczepy zamknięć ścian (u góry i u dołu części pionowej). Wagon ma dwa słupy środkowe, po jednym na każdą stronę.",
       "typowe_uszkodzenia": "Wygięcie lub pęknięcie słupa po uderzeniu wózkiem widłowym, wyrobione zaczepy zamknięć (ściana nie zamyka się do końca). Wg GCU: uszkodzona konstrukcja pudła – 6.1.3.1–6.1.3.2; uszkodzone elementy prowadzenia i ryglowania – 6.1.6.3 (gdy zagraża bezpieczeństwu lub utracie ładunku – 6.1.6.4).",
       "wymiary_graniczne": "Żadne elementy prowadzenia i ryglowania nie mogą brakować ani być przesunięte, połamane lub zdeformowane (GCU Zał. 10 pkt 6.9); ściany muszą dać się zamknąć i zaryglować całkowicie (pkt 6.7).",
       "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2, 6.1.6.3–6.1.6.4; GCU Zał. 10 pkt 6.7, 6.9.",
@@ -100,13 +102,14 @@
     "dach_habbiins": {
       "nazwa_pl": "dach",
       "nazwa_en": "roof",
-      "funkcja": "Chroni ładunek przed deszczem i śniegiem; po bokach wspiera górne prowadnice ścian przesuwnych, od spodu niesie prowadnice przegród.",
-      "budowa": "Łukowa powłoka z blachy z poprzecznymi łukami od spodu i rynnami wzdłuż okapów; wysokość całego wagonu nad szyną 4,265 m. Dach jest stały (nie otwierany).",
+      "funkcja": "Chroni ładunek przed deszczem i śniegiem nad środkiem wagonu (boki dachu tworzą zagięte górne części ścian przesuwnych); na nim leżą górne prowadnice ścian przesuwnych, od spodu niesie prowadnice przegród.",
+      "budowa": "Wąska powłoka z blachy nad środkiem wagonu (płaski grzbiet i pochyłe boki do krawędzi ścian przesuwnych), z poprzecznymi łukami od spodu i listwami okapowymi; wysokość całego wagonu nad szyną 4,265 m. Dach jest stały (nie otwierany).",
       "typowe_uszkodzenia": "Przecieki (korozja, pęknięte spoiny, uszkodzone rynny), wgniecenia od uderzeń. Wg GCU: dach lub osłona przeciwdeszczowa luźna, zagrażająca bezpieczeństwu lub szczelności – 6.2.3 (odstawić wagon, kl. 4).",
       "wymiary_graniczne": "Pokrycie dachu i osłona przeciwdeszczowa nie mogą być luźne ani zdeformowane (GCU Zał. 10 pkt 6.17).",
       "przepisy": "GCU Zał. 9 usterki 6.2.3; GCU Zał. 10 pkt 6.17.",
       "zdjecia": [],
       "zrodla": [
+        "Transwaggon, karta wagonu Habbiins (HB15, wersja 09.2025): skrajnia G1, długość ze zderzakami 23 264 mm, długość ładunkowa 22 000 mm, szerokość ładunkowa 2 840 mm, podłoga 1 200 mm nad główką szyny, otwór ściany przesuwnej 10 805 × 2 800 mm; rysunek przekroju: szerokość nad ścianami 2 920 mm, szerokość ładunkowa 2 840 mm do 2 042 mm nad podłogą, dalej zwężająca się (np. 2 442 mm na 2 444 mm, 1 838 mm na 2 749 mm, 1 564 mm na 2 800 mm nad podłogą): https://www.transwaggon.group/images/pdf/wagons-specs/HB15_Habbiins.pdf",
         "Rail Cargo Group, karta wagonu Habbiins I 2739, 2740, 2742, 2743 (2025): masa własna 26,00–27,50 t, rozstaw czopów 17,70–17,73 m, długość ze zderzakami 23,20–23,36 m, długość ładunkowa 22,00 m, szerokość ładunkowa 2,84 m, wysokość ładunkowa 2,80 m, lichta szerokość drzwi 10,81 m, wysokość 2,80 m, wysokość nad główką szyny 4,265–4,279 m, podłoga 1,20 m nad główką szyny, 4 ściany przesuwne, podłoga drewniana, najmniejszy promień łuku 60 m, tabela obciążeń (2739) S: 37,5 / 45,5 / 55,5 / 63,5 t: https://www.railcargo.com/pl/dam/jcr:bbb14b13-097e-4916-a181-f237178425c7/Fact%20sheet%20-%20Habbiins.pdf",
         "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
@@ -114,7 +117,7 @@
       ],
       "status": "do weryfikacji",
       "do_sprawdzenia": [
-        "Kształt łuku dachu (okap 4,15 m, kalenica 4,265 m) i jego szerokość (3,36 m) przyjęte szacunkowo; sprawdzić w skrajni."
+        "Szerokość dachu stałego (ok. 1,9 m) i kształt boków odczytane z rysunku przekroju Transwaggon HB15 – sprawdzić na wagonie."
       ]
     },
     "prowadnica_przegrod_habbiins": {
@@ -131,7 +134,7 @@
       ],
       "status": "do weryfikacji",
       "do_sprawdzenia": [
-        "Położenie szyn (1,13 m od osi) i sposób zawieszenia przyjęte szacunkowo."
+        "Położenie szyn (0,4 m od osi, pod wąskim dachem) i sposób zawieszenia przyjęte szacunkowo."
       ]
     },
     "ostoja_habbiins": {
@@ -236,7 +239,9 @@
     "param": {
       "przegroda": {
         "szerokosc": 2.72,
-        "wysokosc": 2.75
+        "wysokosc": 2.75,
+        "profil": [[1.33, 1.95], [1.13, 2.4], [0.93, 2.62], [0.8, 2.72]],
+        "z_rolek": 0.4
       }
     },
     "children": [
@@ -424,9 +429,11 @@
           "prowadnice_scian": {
             "dlugosc": 21.96,
             "y_dol": 1.3,
-            "y_gora": 4.0,
-            "z": 1.42,
-            "zasieg": 0.23
+            "z": 1.435,
+            "zasieg": 0.02,
+            "gora_z": 0.78,
+            "gora_y": 4.085,
+            "gora_wsporniki": 4.03
           }
         }
       },
@@ -438,9 +445,11 @@
           "prowadnice_scian": {
             "dlugosc": 21.96,
             "y_dol": 1.3,
-            "y_gora": 4.0,
-            "z": 1.42,
-            "zasieg": 0.23
+            "z": 1.435,
+            "zasieg": 0.02,
+            "gora_z": 0.78,
+            "gora_y": 4.085,
+            "gora_wsporniki": 4.03
           }
         }
       },
@@ -451,9 +460,12 @@
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 10.86,
-            "wysokosc": 2.7,
-            "wybrzuszenie": 0.02,
-            "odsuniecie": 0.1,
+            "wysokosc": 2.64,
+            "wybrzuszenie": 0,
+            "profil": [[0, 1.89], [-0.23, 2.315], [-0.525, 2.64]],
+            "gleb_ramy": 0.015,
+            "rolka_gora": [-0.655, 2.785],
+            "odsuniecie": 0.07,
             "przesuw": -10.86,
             "zamek": 1
           }
@@ -466,9 +478,12 @@
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 10.86,
-            "wysokosc": 2.7,
-            "wybrzuszenie": 0.02,
-            "odsuniecie": 0.2,
+            "wysokosc": 2.64,
+            "wybrzuszenie": 0,
+            "profil": [[0, 1.89], [-0.23, 2.315], [-0.525, 2.64]],
+            "gleb_ramy": 0.015,
+            "rolka_gora": [-0.655, 2.785],
+            "odsuniecie": 0.14,
             "przesuw": 10.86,
             "zamek": -1
           }
@@ -481,9 +496,12 @@
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 10.86,
-            "wysokosc": 2.7,
-            "wybrzuszenie": 0.02,
-            "odsuniecie": 0.1,
+            "wysokosc": 2.64,
+            "wybrzuszenie": 0,
+            "profil": [[0, 1.89], [-0.23, 2.315], [-0.525, 2.64]],
+            "gleb_ramy": 0.015,
+            "rolka_gora": [-0.655, 2.785],
+            "odsuniecie": 0.07,
             "przesuw": 10.86,
             "zamek": -1
           }
@@ -496,9 +514,12 @@
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 10.86,
-            "wysokosc": 2.7,
-            "wybrzuszenie": 0.02,
-            "odsuniecie": 0.2,
+            "wysokosc": 2.64,
+            "wybrzuszenie": 0,
+            "profil": [[0, 1.89], [-0.23, 2.315], [-0.525, 2.64]],
+            "gleb_ramy": 0.015,
+            "rolka_gora": [-0.655, 2.785],
+            "odsuniecie": 0.14,
             "przesuw": -10.86,
             "zamek": 1
           }
@@ -620,7 +641,7 @@
               "pos": [
                 3.4,
                 2.45,
-                1.451
+                1.446
               ],
               "kierunek": "+z",
               "uklad": "poziomy",
@@ -638,7 +659,7 @@
               "pos": [
                 6.6,
                 2.5,
-                1.451
+                1.446
               ],
               "kierunek": "+z",
               "wym": [
@@ -655,7 +676,7 @@
               "pos": [
                 6.6,
                 2.34,
-                1.45
+                1.445
               ],
               "kierunek": "+z",
               "wym": [
@@ -672,7 +693,7 @@
               "pos": [
                 -3.4,
                 2.4,
-                1.451
+                1.446
               ],
               "kierunek": "+z",
               "wym": [
@@ -689,7 +710,7 @@
               "pos": [
                 -6.6,
                 2.45,
-                1.451
+                1.446
               ],
               "kierunek": "+z",
               "etykieta": "K",
@@ -703,7 +724,7 @@
               "pos": [
                 -3.4,
                 2.45,
-                -1.451
+                -1.446
               ],
               "kierunek": "-z",
               "uklad": "poziomy",
@@ -721,7 +742,7 @@
               "pos": [
                 -6.6,
                 2.5,
-                -1.451
+                -1.446
               ],
               "kierunek": "-z",
               "wym": [
@@ -738,7 +759,7 @@
               "pos": [
                 -6.6,
                 2.34,
-                -1.45
+                -1.445
               ],
               "kierunek": "-z",
               "wym": [
@@ -755,7 +776,7 @@
               "pos": [
                 3.4,
                 2.4,
-                -1.451
+                -1.446
               ],
               "kierunek": "-z",
               "wym": [
@@ -772,7 +793,7 @@
               "pos": [
                 6.6,
                 2.45,
-                -1.451
+                -1.446
               ],
               "kierunek": "-z",
               "etykieta": "K",

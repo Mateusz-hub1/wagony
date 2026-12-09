@@ -8,6 +8,9 @@
 //   Wascosa (Habbiillnss): długość ze zderzakami 23 264 mm, rozstaw czopów 17 724 mm.
 //   Rail Cargo (Habbiins I): długość ładunkowa 22,00 m, szerokość ładunkowa 2,84 m, wysokość
 //   ładunkowa 2,80 m, podłoga 1,20 m nad szyną, wysokość 4,265 m, 4 ściany przesuwne.
+//   Transwaggon (Habbiins HB15, rysunek przekroju): skrajnia G1, szerokość nad ścianami 2 920 mm,
+//   szerokość ładunkowa 2 840 mm do 2 042 mm nad podłogą, wyżej zwężająca się (1 838 mm na wysokości
+//   2 749 mm) – górna część ścian przesuwnych jest zagięta do dachu.
 //   DB Cargo (Habbiins 344): ściany dwuczęściowe z aluminium, prowadzone górą, na rolkach dołem;
 //   pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery
 //   zamknięte skrzynie; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, uchwyty
@@ -35,19 +38,46 @@ const UF_TOP = FLOOR_Y - PLY_T; // góra ostoi
 const UF_BOT = 0.92;            // spód ostojnic – SZACUNKOWE
 const SOLE_Z = 1.3;             // zewnętrzna ściana ostojnicy – SZACUNKOWE (podłoga wystaje poza nią)
 const IN_X = 10.99;             // lico wewnętrzne ścian czołowych (długość ładunkowa ok. 22,0 m)
-const WALL_Z = 1.42;            // wewnętrzna powierzchnia zamkniętych ścian przesuwnych (szerokość ładunkowa 2,84 m)
+const OUT_Z = 1.46;             // pół szerokości nad ścianami (Transwaggon HB15: 2 920 mm)
+const WALL_Z = 1.435;           // wewnętrzna powierzchnia zamkniętych ścian przesuwnych (poszycie + przetłoczenia + zamek do 1,46)
 const FLOOR_Z = 1.36;           // krawędź sklejki (dalej próg – półka prowadnicy ścian)
 const WALL_Y0 = 1.3;            // spód ścian przesuwnych
-const WALL_H = 2.7;             // wysokość ścian (Rail Cargo: wysokość drzwi 2,80 m; tu pomniejszona o rolki i uszczelkę) – SZACUNKOWE
-const CEIL_Y = WALL_Y0 + WALL_H;// 4,0 – góra ścian i spód dachu przy ścianach
-const ROOF_Z = 1.68;            // pół szerokości dachu (nad prowadnicami górnymi) – SZACUNKOWE
-const ROOF_EAVE = 4.15;         // dolna krawędź dachu przy okapie – SZACUNKOWE
+// Przekrój pudła (z, y) po stronie +z – zewnętrzny obrys z rysunku Transwaggon HB15 (część pionowa
+// do ok. 2,0 m nad podłogą, dalej dwa załamania do dachu); punkty pośrednie odczytane z rysunku – SZACUNKOWE
+const SECTION = [[OUT_Z, FLOOR_Y], [OUT_Z, 3.2], [1.225, 3.63], [0.95, 3.96]];
+// Dach stały: wąski pas nad środkiem (zewnętrzny obrys od okapu do grzbietu, wysokość 4,265 m – Rail Cargo)
+const ROOF_OUT = [[0.945, 3.962], [0.42, 4.225], [0.38, 4.265], [0, 4.265]];
+const ROOF_T = 0.004;
+const ROOF_Z = ROOF_OUT[0][0];  // okap dachu
 const ROOF_TOP = 4.265;         // wysokość nad szyną (Rail Cargo: 4,265 m)
 const CROSS_X = [-6.2, -3.6, 3.6, 6.2]; // cztery skrzynie – położenia SZACUNKOWE
+const RAIL_Z = 0.4;             // prowadnice przegród (rolki górne przegród) od osi – SZACUNKOWE
+const RAIL_Y = FLOOR_Y + 2.74;  // oś rolek górnych przegród (góra przegrody 2,72 m nad podłogą)
 export const HEAD_X = HALF_LEN - 0.2;
 
-// Dolna powierzchnia dachu w punkcie z (łuk: okap → grzbiet)
-const roofY = (z) => ROOF_EAVE + (ROOF_TOP - 0.004 - ROOF_EAVE) * (1 - (z / ROOF_Z) ** 2);
+// Zewnętrzna i dolna powierzchnia dachu w punkcie z (|z| ≤ okap)
+function roofOut(z) {
+  const a = Math.abs(z);
+  for (let i = 0; i < ROOF_OUT.length - 1; i++) {
+    const [[z0, y0], [z1, y1]] = [ROOF_OUT[i], ROOF_OUT[i + 1]];
+    if (a <= z0 && a >= z1) return y0 + ((y1 - y0) * (z0 - a)) / (z0 - z1);
+  }
+  return a > ROOF_Z ? ROOF_OUT[0][1] : ROOF_TOP;
+}
+const roofY = (z) => roofOut(z) - ROOF_T;
+// Górna krawędź przekroju wnętrza pudła w punkcie z (ściana albo dach)
+function sectionTop(z) {
+  const a = Math.abs(z);
+  if (a <= ROOF_Z) return roofY(a);
+  for (let i = SECTION.length - 1; i > 0; i--) {
+    const [[z0, y0], [z1, y1]] = [SECTION[i - 1], SECTION[i]];
+    if (a <= z0 && a >= z1) return y1 + ((y0 - y1) * (a - z1)) / (z0 - z1);
+  }
+  return SECTION[1][1];
+}
+// Linia wewnętrznej powierzchni zamkniętych ścian przesuwnych (od podłogi do góry ściany) – jak
+// param.sciana_przesuwna.profil w data/habbiins.json
+const WALL_PATH = [[WALL_Z, FLOOR_Y], [WALL_Z, 3.19], [1.205, 3.615], [0.91, 3.94]];
 const sorted = (a, b) => (a < b ? [a, b] : [b, a]);
 // Blacha o obrysie w płaszczyźnie (z, y), wyciągnięta wzdłuż x od x0 do x1
 const alongX = (u, v, w) => [w, v, u];
@@ -133,16 +163,18 @@ export function buildFloor() {
 export function buildEndWall() {
   const g = part('sciana_czolowa');
   const P = M.paintBody;
-  const a = 1.5, N = 24;
-  const pts = [[-a, FLOOR_Y], [a, FLOOR_Y]];
-  for (let i = 0; i <= N; i++) { const z = a - (2 * a * i) / N; pts.push([z, roofY(z)]); }
+  const N = 24;
+  // obrys: przekrój pudła (zewnętrzny) i spód dachu
+  const pts = SECTION.map(([z, y]) => [z, y]);
+  for (let i = 1; i <= N; i++) { const z = ROOF_Z - (2 * ROOF_Z * i) / N; pts.push([z, roofY(z)]); }
+  for (const [z, y] of SECTION.slice().reverse()) pts.push([-z, y]);
   mesh(plateGeom(pts, IN_X, IN_X + 0.012, alongX), P, { parent: g });
   // użebrowanie zewnętrzne: pionowe profile i dwa pasy poziome
   const ribs = [];
-  for (const z of [-1.1, -0.55, 0, 0.55, 1.1]) ribs.push(boxGeom(0.018, roofY(z) - 0.06 - (FLOOR_Y + 0.1), 0.08, [IN_X + 0.021, (roofY(z) - 0.06 + FLOOR_Y + 0.1) / 2, z], 0.004));
-  for (const y of [2.0, 3.2]) ribs.push(boxGeom(0.018, 0.08, 2 * a - 0.1, [IN_X + 0.021, y, 0], 0.004));
+  for (const z of [-1.1, -0.55, 0, 0.55, 1.1]) ribs.push(boxGeom(0.018, sectionTop(z) - 0.06 - (FLOOR_Y + 0.1), 0.08, [IN_X + 0.021, (sectionTop(z) - 0.06 + FLOOR_Y + 0.1) / 2, z], 0.004));
+  for (const y of [2.0, 3.2]) ribs.push(boxGeom(0.018, 0.08, 2 * (OUT_Z - 0.08), [IN_X + 0.021, y, 0], 0.004));
   merged(ribs, P, { parent: g });
-  weld([IN_X + 0.014, FLOOR_Y + 0.02, -a + 0.02], [IN_X + 0.014, FLOOR_Y + 0.02, a - 0.02], 0.005, { parent: g });
+  weld([IN_X + 0.014, FLOOR_Y + 0.02, -OUT_Z + 0.02], [IN_X + 0.014, FLOOR_Y + 0.02, OUT_Z - 0.02], 0.005, { parent: g });
   return g;
 }
 
@@ -151,40 +183,48 @@ export function buildEndWall() {
 export function buildCenterPost() {
   const g = part('slup_srodkowy');
   const P = M.paintBody;
-  boxFromTo([-0.1, 0.1], [FLOOR_Y, CEIL_Y], [WALL_Z - 0.09, WALL_Z], P, { r: 0.006, parent: g });
-  // nakładki pod zaczepy zamknięć ścian (górna i dolna)
-  merged([FLOOR_Y + 0.12, CEIL_Y - 0.12].map((y) => boxGeom(0.14, 0.1, 0.02, [0, y, WALL_Z + 0.01], 0.004)), M.paintDark, { parent: g });
+  // profil zamknięty wzdłuż przekroju ściany (pionowo, dalej zagięty do dachu), 9 cm do środka
+  mesh(plateGeom(bandIn(WALL_PATH, 0.09), -0.1, 0.1, alongX), P, { parent: g });
+  // nakładki pod zaczepy zamknięć ścian (dolna i górna, na części pionowej)
+  merged([FLOOR_Y + 0.12, 3.0].map((y) => boxGeom(0.14, 0.1, 0.02, [0, y, WALL_Z + 0.01], 0.004)), M.paintDark, { parent: g });
   weld([-0.1, FLOOR_Y + 0.02, WALL_Z - 0.09], [0.1, FLOOR_Y + 0.02, WALL_Z - 0.09], 0.005, { parent: g });
   return g;
+}
+// Pas wzdłuż linii (z, y) od linii do środka wagonu o grubość t – obrys do plateGeom
+function bandIn(path, t) {
+  const a = [], b = [];
+  path.forEach((p, i) => {
+    const q0 = path[Math.max(0, i - 1)], q1 = path[Math.min(path.length - 1, i + 1)];
+    const dz = q1[0] - q0[0], dy = q1[1] - q0[1], l = Math.hypot(dz, dy);
+    a.push(p);
+    b.push([p[0] - (dy / l) * t, p[1] + (dz / l) * t]);
+  });
+  return [...a, ...b.reverse()];
 }
 
 // Dach: łukowa powłoka z blachy z łukami poprzecznymi od spodu (nad przegrodami i prowadnicami).
 export function buildRoof() {
   const g = part('dach');
   const P = M.paintBody;
-  const Lx = IN_X + 0.012, N = 28, t = 0.004;
-  const outer = [], inner = [];
-  for (let i = 0; i <= N; i++) {
-    const z = -ROOF_Z + (2 * ROOF_Z * i) / N;
-    inner.push([z, roofY(z)]);
-    outer.push([z, roofY(z) + t]);
-  }
+  const Lx = IN_X + 0.012, t = ROOF_T;
+  const outer = [...ROOF_OUT.map(([z, y]) => [z, y]), ...ROOF_OUT.slice(0, -1).reverse().map(([z, y]) => [-z, y])];
+  const inner = outer.map(([z, y]) => [z, y - t]);
   mesh(plateGeom([...inner, ...outer.reverse()], -Lx, Lx, alongX), P, { parent: g });
-  // łuki poprzeczne od spodu: co 1,3 m, tylko między prowadnicami górnymi (|z| ≤ 1,25)
+  // łuki poprzeczne od spodu: co 1,3 m
   const arcs = [];
   for (let x = -10.4; x <= 10.41; x += 1.3) {
     const a = [], b = [];
-    for (let i = 0; i <= 14; i++) {
-      const z = -1.25 + (2.5 * i) / 14;
+    for (let i = 0; i <= 16; i++) {
+      const z = -0.85 + (1.7 * i) / 16;
       a.push([z, roofY(z) - 0.05]);
       b.push([z, roofY(z)]);
     }
     arcs.push(plateGeom([...a, ...b.reverse()], x - 0.006, x + 0.006, alongX));
   }
   merged(arcs, P, { parent: g });
-  // rynny: wzdłuż okapów, od zewnątrz
-  for (const s of [1, -1]) boxFromTo([-Lx, Lx], [ROOF_EAVE, ROOF_EAVE + 0.025], sorted(s * (ROOF_Z - 0.02), s * (ROOF_Z + 0.006)), P, { r: 0.004, parent: g });
-  weld([-Lx + 0.1, ROOF_EAVE + 0.027, ROOF_Z - 0.03], [Lx - 0.1, ROOF_EAVE + 0.027, ROOF_Z - 0.03], 0.004, { parent: g });
+  // okapy: listwy wzdłuż krawędzi dachu, od spodu
+  for (const s of [1, -1]) boxFromTo([-Lx, Lx], [ROOF_OUT[0][1] - t - 0.012, ROOF_OUT[0][1] - t], sorted(s * (ROOF_Z - 0.04), s * (ROOF_Z - 0.005)), P, { r: 0.003, parent: g });
+  weld([-Lx + 0.1, ROOF_TOP + 0.002, 0.3], [Lx - 0.1, ROOF_TOP + 0.002, 0.3], 0.004, { parent: g });
   return g;
 }
 
@@ -192,12 +232,12 @@ export function buildRoof() {
 // w szynach jadą rolki górne przegród (param.przegroda: szerokosc, wysokosc).
 export function buildPartitionRail() {
   const g = part('prowadnica_przegrod');
-  const zr = 1.13, y = FLOOR_Y + 2.75 - 0.06 + 0.05; // oś rolek przegrody (wysokość 2,75 m)
+  const zr = RAIL_Z, y = RAIL_Y; // oś rolek przegrody
   const parts = [];
   for (const s of [1, -1]) {
-    parts.push(boxGeom(2 * IN_X - 0.1, 0.012, 0.12, [0, y + 0.07, s * zr], 0.002));            // półka górna
-    for (const dz of [-0.05, 0.05]) parts.push(boxGeom(2 * IN_X - 0.1, 0.07, 0.008, [0, y + 0.035 - 0.0, s * (zr + dz)], 0.002)); // ścianki
-    for (let x = -10.2; x < 10.3; x += 1.3) parts.push(boxGeom(0.03, roofY(zr) - (y + 0.076), 0.03, [x + 0.65, (roofY(zr) + y + 0.076) / 2, s * zr], 0.003)); // wieszaki
+    parts.push(boxGeom(2 * IN_X - 0.1, 0.012, 0.12, [0, y + 0.066, s * zr], 0.002));            // półka górna
+    for (const dz of [-0.05, 0.05]) parts.push(boxGeom(2 * IN_X - 0.1, 0.07, 0.008, [0, y + 0.025, s * (zr + dz)], 0.002)); // ścianki
+    for (let x = -10.2; x < 10.3; x += 1.3) parts.push(boxGeom(0.03, roofY(zr + 0.015) - (y + 0.072), 0.03, [x + 0.65, (roofY(zr + 0.015) + y + 0.072) / 2, s * zr], 0.003)); // wieszaki
   }
   merged(parts, M.paintDark, { parent: g });
   return g;

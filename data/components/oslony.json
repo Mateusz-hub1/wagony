@@ -149,7 +149,7 @@
       "nazwa_pl": "ściana przesuwna",
       "nazwa_en": "sliding wall",
       "funkcja": "Zamyka bok wagonu krytego, a po odsunięciu i przesunięciu wzdłuż wagonu odsłania połowę długości ładunkowej z jednej strony – wózek widłowy ładuje palety z boku przez cały otwór.",
-      "budowa": "Wypukła ściana z aluminium (poszycie z przetłoczeniami na ramie z profili), wózki jezdne z rolkami dolnymi na szynie jezdnej, rolki prowadzące w prowadnicy górnej, zamknięcie z drążkiem ryglującym. Wg DB Cargo (Habbiins 344) ściany są dwuczęściowe: każda odsłania ok. 50 % długości ładunkowej, jest prowadzona górą, jedzie na rolkach dołem równolegle do pudła i jest zabezpieczona przed przesunięciem w obu położeniach krańcowych.",
+      "budowa": "Ściana z aluminium (poszycie z przetłoczeniami na ramie z profili), w wagonach o obrysie zwężonym ku górze zagięta w górnej części do dachu (Habbiins: przekrój wg rysunku Transwaggon HB15); wózki jezdne z rolkami dolnymi na szynie jezdnej i rolki prowadzące w prowadnicy górnej, połączone ze ścianą łącznikami, które przy otwieraniu wysuwają ścianę na zewnątrz; zamknięcie z drążkiem ryglującym. Wg DB Cargo (Habbiins 344) ściany są dwuczęściowe: każda odsłania ok. 50 % długości ładunkowej, jest prowadzona górą, jedzie na rolkach dołem równolegle do pudła i jest zabezpieczona przed przesunięciem w obu położeniach krańcowych.",
       "typowe_uszkodzenia": "Ściana niedomknięta lub niezabezpieczona (6.1.6.1), ściana zeszła z prowadnic lub brak ściany (6.1.6.2), uszkodzone elementy prowadzenia i ryglowania (6.1.6.3, a gdy grozi to bezpieczeństwu lub utratą ładunku – 6.1.6.4), wgniecenia i przebicia poszycia, przez które ładunek może zamoknąć (6.1.4.2).",
       "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.4, 6.1.4.2; GCU Zał. 10 pkt 6.6–6.9.",
       "zrodla": [
@@ -165,7 +165,7 @@
       "nazwa_pl": "poszycie ściany przesuwnej",
       "nazwa_en": "sliding wall panel",
       "funkcja": "Tworzy zewnętrzną, szczelną powierzchnię ściany przesuwnej i chroni ładunek przed opadami.",
-      "budowa": "Wypukła blacha aluminiowa z pionowymi przetłoczeniami, rama z profili pionowych, pas górny i dolny, słupki końcowe z uszczelkami gumowymi.",
+      "budowa": "Blacha aluminiowa z przetłoczeniami (prosta albo wypukła, w górnej części może być zagięta do dachu), rama z profili poprzecznych, pas górny i dolny, słupki końcowe z uszczelkami gumowymi.",
       "typowe_uszkodzenia": "Wgniecenia i przebicia poszycia (zamoknięcie lub utrata ładunku – 6.1.4.2), pęknięte lub odkształcone profile ramy, zerwane uszczelki.",
       "przepisy": "GCU Zał. 9 usterka 6.1.4.2; GCU Zał. 10 pkt 6.8 (bez odkształceń i otworów, przez które może wypaść ładunek), 6.53 (części z tworzywa i sklejki nie naprawia się gwoździami).",
       "zrodla": [
@@ -180,7 +180,7 @@
       "nazwa_pl": "wózki jezdne ściany przesuwnej",
       "nazwa_en": "sliding wall rollers",
       "funkcja": "Przenoszą ciężar ściany na szynę jezdną i prowadzą ją u góry, żeby przesuwała się równolegle do pudła i nie wypadła z prowadnic.",
-      "budowa": "Dwa wózki z rolkami dolnymi pod pasem dolnym ściany (przy jej końcach) oraz rolki prowadzące z osią pionową na wspornikach nad pasem górnym.",
+      "budowa": "Dwa wózki z rolkami dolnymi pod pasem dolnym ściany (przy jej końcach) oraz rolki prowadzące z osią pionową – nad pasem górnym albo (ściana zagięta do dachu) w prowadnicy na dachu, na wspornikach od górnej krawędzi ściany. Wózki i rolki zostają w prowadnicach, a ścianę wysuwają na zewnątrz łączniki.",
       "typowe_uszkodzenia": "Zatarte lub zużyte rolki, luźne lub urwane jarzma, ściana zeszła z szyny (6.1.6.2), elementy prowadzenia w złym stanie (6.1.6.3).",
       "przepisy": "GCU Zał. 9 usterki 6.1.6.2–6.1.6.3; GCU Zał. 10 pkt 6.6–6.7.",
       "zrodla": [
@@ -210,7 +210,7 @@
       "nazwa_pl": "prowadnice ściany przesuwnej",
       "nazwa_en": "sliding wall guide rails",
       "funkcja": "Szyna jezdna u dołu niesie rolki ścian, a prowadnica u góry trzyma ściany w torze ruchu przy odsuwaniu i przesuwaniu.",
-      "budowa": "Szyna jezdna na wspornikach wzdłuż ostojnicy z bieżnią rolek i prowadnica górna (ceownik) pod okapem dachu, na całej długości boku wagonu; tor jest szerszy od ściany, bo ściana przed przesuwem odsuwa się na zewnątrz.",
+      "budowa": "Szyna jezdna na wspornikach wzdłuż ostojnicy z bieżnią rolek i prowadnica górna (ceownik) nad ścianami albo na dachu, na całej długości boku wagonu. Prowadnice mieszczą się w obrysie wagonu; ściana odsuwa się przy otwieraniu na łącznikach wózków.",
       "typowe_uszkodzenia": "Odkształcona lub zanieczyszczona bieżnia (ściana się zacina), luźne mocowania, ściana zeszła z prowadnic (6.1.6.2).",
       "przepisy": "GCU Zał. 9 usterki 6.1.6.2–6.1.6.3; GCU Zał. 10 pkt 6.6–6.7.",
       "zrodla": [
@@ -225,7 +225,7 @@
       "nazwa_pl": "przegroda ładunkowa",
       "nazwa_en": "sliding partition wall",
       "funkcja": "Dzieli wnętrze wagonu na przedziały i podpiera ładunek od czoła, żeby palety nie przesuwały się przy hamowaniu i uderzeniach w czasie manewrów.",
-      "budowa": "Rama z rur prostokątnych z blachą, rolki jezdne w prowadnicy pod dachem, rygle górne i dolne zakładane do listew ryglujących w podłodze i dachu, dźwignia ryglowania. Wg DB Cargo (Habbiins 344) wagon jest przygotowany do 6–8 przesuwnych, ryglowanych przegród.",
+      "budowa": "Rama z rur prostokątnych z blachą (górą zwężona jak przekrój pudła), rolki jezdne w prowadnicy pod dachem, rygle górne i dolne zakładane do listew ryglujących w podłodze i dachu, dźwignia ryglowania. Wg DB Cargo (Habbiins 344) wagon jest przygotowany do 6–8 przesuwnych, ryglowanych przegród.",
       "typowe_uszkodzenia": "Rygle nie wchodzą w listwy lub są urwane, odkształcona rama, zatarte rolki – przegroda nie trzyma ładunku (wyposażenie wnętrza uszkodzone: 6.1.8.1, nie do naprawy: 6.1.8.2).",
       "przepisy": "GCU Zał. 9 usterki 6.1.8.1–6.1.8.2.",
       "zrodla": [
