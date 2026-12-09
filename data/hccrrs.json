@@ -478,6 +478,7 @@
           {
             "id": "slupy",
             "ref": "components/poklad.json#slupy_pokladu",
+            "dopisek": "nad wózkami",
             "param": {
               "slupy": {
                 "x": [
@@ -494,6 +495,7 @@
           {
             "id": "slupy_srodkowe",
             "ref": "components/poklad.json#slupy_pokladu",
+            "dopisek": "między wózkami",
             "param": {
               "slupy": {
                 "x": [
@@ -824,6 +826,7 @@
           {
             "id": "slupy",
             "ref": "components/poklad.json#slupy_pokladu",
+            "dopisek": "nad wózkami",
             "param": {
               "slupy": {
                 "x": [
@@ -840,6 +843,7 @@
           {
             "id": "slupy_srodkowe",
             "ref": "components/poklad.json#slupy_pokladu",
+            "dopisek": "między wózkami",
             "param": {
               "slupy": {
                 "x": [
