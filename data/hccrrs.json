@@ -1,0 +1,218 @@
+{
+  "seria": "Hccrrs",
+  "uwagi": "SZKIELET etapu 18 (do rozbudowy przez agenta serii). Wzór: DB Cargo Hccrrs 332 (rysunek). WERSJA TYPOWA NA WÓZKACH Y25 – oryginał ma wózki z kołami Ø760 mm (Hccrrs 328: Ø730 mm); decyzja: w atlasie Y25 (jak Faccpp). Wspólne moduły etapu 18: pokłady, najazdy, słupy (components/poklad.json), drzwi czołowe i portal (components/oslony.json#drzwi_czolowe, #portal_czolowy), sprzęg stały członów (components/ciegla_zderzaki.json#sprzeg_staly).",
+  "szablony": {
+    "czlon": {
+      "typ": "czlon_hccrrs",
+      "children": [
+        {
+          "id": "poklad_dolny",
+          "ref": "components/poklad.json#poklad_dolny",
+          "param": {
+            "poklad": {
+              "profil": [
+                [
+                  -6.36,
+                  1.16
+                ],
+                [
+                  -3.0,
+                  1.16
+                ],
+                [
+                  -2.4,
+                  0.85
+                ],
+                [
+                  2.4,
+                  0.85
+                ],
+                [
+                  3.0,
+                  1.16
+                ],
+                [
+                  6.36,
+                  1.16
+                ]
+              ],
+              "szerokosc": 2.7,
+              "grubosc": 0.03,
+              "material": "sklejka",
+              "listwy": [
+                0.75
+              ]
+            }
+          }
+        },
+        {
+          "id": "poklad_gorny",
+          "ref": "components/poklad.json#poklad_gorny",
+          "param": {
+            "poklad": {
+              "profil": [
+                [
+                  -6.3,
+                  2.6
+                ],
+                [
+                  6.3,
+                  2.6
+                ]
+              ],
+              "szerokosc": 2.7,
+              "luk": 0.05,
+              "grubosc": 0.012,
+              "listwy": [
+                0.75
+              ]
+            }
+          }
+        },
+        {
+          "id": "slupy",
+          "ref": "components/poklad.json#slupy_pokladu",
+          "param": {
+            "slupy": {
+              "x": [
+                -4.5,
+                0,
+                4.5
+              ],
+              "z": 1.42,
+              "y0": 1.16,
+              "y1": 3.4,
+              "wspornik": 2.47
+            }
+          }
+        },
+        {
+          "id": "najazd",
+          "ref": "components/poklad.json#najazd",
+          "dopisek": "pokład dolny, przy drugim członie",
+          "param": {
+            "najazd": {
+              "dlugosc": 0.45,
+              "szerokosc": 2.4
+            }
+          }
+        },
+        {
+          "id": "portal",
+          "ref": "components/oslony.json#portal_czolowy"
+        },
+        {
+          "id": "drzwi",
+          "ref": "components/oslony.json#drzwi_czolowe"
+        }
+      ]
+    }
+  },
+  "opisy": {
+    "hccrrs": {
+      "nazwa_pl": "Hccrrs",
+      "nazwa_en": "Hccrrs covered double-deck car carrier",
+      "funkcja": "Kryta dwupoziomowa jednostka dwuczłonowa do przewozu samochodów osobowych (np. z fabryk do portów i centrów dystrybucji): samochody wjeżdżają na pokład dolny i górny przez drzwi czołowe i pomosty przejazdowe, w pudle są chronione przed pogodą i kradzieżą.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670",
+        "DB Cargo, katalog wagonów – Hccrrs 328: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ładunkowa obu pokładów 26 990 mm, masa własna średnio 36 000 kg, ładowność 28 000 kg, hamulec klockowy (K), kliny pod koła 24 szt. na pokład, wysokość 110 mm, najmniejszy promień łuku 75 m; rysunek: rozstaw czopów członu 10 000 mm, czopy wewnętrzne w odstępie 3 960 mm, koła Ø730 mm, długość ze zderzakami 28 520 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-328-9120666"
+      ],
+      "status": "do weryfikacji"
+    },
+    "czlon_hccrrs": {
+      "nazwa_pl": "człon",
+      "nazwa_en": "unit",
+      "funkcja": "Jedna z dwóch części jednostki: ostoja na dwóch wózkach, pudło z drzwiami czołowymi, pokład dolny i górny.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "hccrrs",
+    "typ": "hccrrs",
+    "param": {
+      "drzwi": {
+        "obrys": [
+          [
+            1.38,
+            1.19
+          ],
+          [
+            1.38,
+            3.4
+          ],
+          [
+            1.1,
+            3.85
+          ],
+          [
+            0.6,
+            4.12
+          ],
+          [
+            0,
+            4.2
+          ]
+        ],
+        "grubosc": 0.05,
+        "kat": 100,
+        "portal": 0.1
+      }
+    },
+    "children": [
+      {
+        "id": "czlon_1",
+        "szablon": "czlon",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "czlon_2",
+        "szablon": "czlon",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "sprzeg",
+        "ref": "components/ciegla_zderzaki.json#sprzeg_staly",
+        "param": {
+          "sprzeg": {
+            "odstep": 0.64
+          }
+        }
+      },
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "wozek_3",
+        "ref": "components/y25.json",
+        "dopisek": "nr 3"
+      },
+      {
+        "id": "wozek_4",
+        "ref": "components/y25.json",
+        "dopisek": "nr 4"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      }
+    ]
+  }
+}

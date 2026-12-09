@@ -1,0 +1,166 @@
+{
+  "seria": "Sdggmrs",
+  "uwagi": "SZKIELET etapu 18 (do rozbudowy przez agenta serii). Wzór: T3000 / T3000e (DB Cargo Sdggmrs(s) 738, VTG, Wikipedia de). Wózki Y25 – w atlasie wszystkie zwykłe Y25 (skrajne w oryginale obniżone Y25 Ls(s)i1). Wspólne moduły etapu 18: kieszeń i podpora siodłowa (components/ladunek.json#kieszen_naczepy, #podpora_siodlowa), ostojnica kieszeniowa (src/components/ostoja/pocketFrame.js), przegub (components/przegub.json).",
+  "szablony": {
+    "czlon": {
+      "typ": "czlon_sdggmrs",
+      "children": [
+        {
+          "id": "ostoja",
+          "typ": "ostoja_sdggmrs",
+          "children": [
+            {
+              "id": "ostojnica_1",
+              "typ": "ostojnica_sdggmrs",
+              "dopisek": "strona 1"
+            },
+            {
+              "id": "ostojnica_2",
+              "typ": "ostojnica_sdggmrs",
+              "dopisek": "strona 2",
+              "param": {
+                "strona": -1
+              }
+            },
+            {
+              "id": "belka_czolowa",
+              "typ": "belka_czolowa_sdggmrs"
+            },
+            {
+              "id": "belka_skretowa",
+              "typ": "belka_skretowa_sdggmrs",
+              "children": [
+                {
+                  "id": "czop_skretu",
+                  "ref": "components/ostoja.json#czop_skretu"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kieszen",
+          "ref": "components/ladunek.json#kieszen_naczepy"
+        },
+        {
+          "id": "podpora",
+          "ref": "components/ladunek.json#podpora_siodlowa",
+          "param": {
+            "podpora": {
+              "y_mocowania": 1.0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "opisy": {
+    "sdggmrs": {
+      "nazwa_pl": "Sdggmrs",
+      "nazwa_en": "Sdggmrs articulated double pocket wagon",
+      "funkcja": "Sześcioosiowy wagon przegubowy kieszeniowy do transportu kombinowanego: przewozi dwie naczepy podnoszone dźwigiem (koła naczepy w kieszeni między wózkami, przód na podporze siodłowej), a także kontenery i nadwozia wymienne.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
+        "VTG, karta Sdggmrss T3000 / T3000e (dane wg indeksu wyszukiwarki, 9.12.2026; plik pod adresem VTG już niedostępny): długość ze zderzakami 34 200 mm, rozstaw czopów 2 × 14 200 mm, wózki Y25 – w środku standardowy, na końcach obniżone Y25 Ls(s)i1, koła 920 mm, jeden wózek z hamulcem ręcznym, długość ładunkowa 2 × 16 185 mm, kieszeń 2 700 mm, długość użytkowa kieszeni 10 490 mm, wysokość platformy ok. 1 135–1 155 mm, wysokości podpory 880 i 980 mm nad dnem kieszeni, masa własna ok. 35 t, ładowność 100 t, nacisk osi 22,5 t, 120 km/h: https://www.vtg.de/fileadmin/VTG/Dokumente/waggon_datenblaetter/r2L_Taschenwagen-Sdggmrss-T3000.pdf",
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+      ],
+      "status": "do weryfikacji"
+    },
+    "czlon_sdggmrs": {
+      "nazwa_pl": "człon",
+      "nazwa_en": "unit",
+      "funkcja": "Jedna połowa wagonu przegubowego: ostoja z kieszenią na koła naczepy i podporą siodłową.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostoja_sdggmrs": {
+      "nazwa_pl": "ostoja członu",
+      "nazwa_en": "unit underframe",
+      "funkcja": "Nośna konstrukcja członu: przenosi ładunek na wózki i siły pociągowe i zderzakowe.",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostojnica_sdggmrs": {
+      "nazwa_pl": "ostojnica",
+      "nazwa_en": "solebar",
+      "funkcja": "Skrzynkowa belka boczna członu: nad wózkami płytka, wzdłuż kieszeni głęboka; między ostojnicami wisi kieszeń na koła naczepy (szkielet – opis do uzupełnienia przez agenta serii).",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_czolowa_sdggmrs": {
+      "nazwa_pl": "belka czołowa",
+      "nazwa_en": "headstock",
+      "funkcja": "Poprzeczna belka na czole członu, przenosi siły z urządzeń cięgłowo-zderzakowych (szkielet – opis do uzupełnienia).",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_skretowa_sdggmrs": {
+      "nazwa_pl": "belka skrętowa",
+      "nazwa_en": "body bolster",
+      "funkcja": "Poprzeczna belka nad wózkiem skrajnym, przenosi ciężar członu na wózek przez czop skrętu (szkielet – opis do uzupełnienia).",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+      ],
+      "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "sdggmrs",
+    "typ": "sdggmrs",
+    "children": [
+      {
+        "id": "czlon_1",
+        "szablon": "czlon",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "czlon_2",
+        "szablon": "czlon",
+        "dopisek": "nr 2"
+      },
+      {
+        "id": "przegub",
+        "ref": "components/przegub.json"
+      },
+      {
+        "id": "wozek_1",
+        "ref": "components/y25.json",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "wozek_2",
+        "ref": "components/y25.json",
+        "dopisek": "nr 2 (pod przegubem)"
+      },
+      {
+        "id": "wozek_3",
+        "ref": "components/y25.json",
+        "dopisek": "nr 3"
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      }
+    ]
+  }
+}
