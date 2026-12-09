@@ -39,7 +39,7 @@
       "dlugosc_mm": 21640, "rozstaw_czopow_mm": 16600, "osie": 4, "wozki": "2 × Y25", "tara_kg": 25000, "wysokosc_mm": 4260, "sylwetka": "dach_wahliwy" },
     { "id": "sdggmrs", "seria": "Sdggmrs", "opis": "Wagon przegubowy kieszeniowy do naczep: dwa człony na trzech wózkach Y25 (T3000)", "plik": "sdggmrs.json", "modul": "./src/wagons/sdggmrs.js", "aktywny": true,
       "dlugosc_mm": 34200, "czop_przegub_mm": 14200, "osie": 6, "wozki": "3 × Y25", "tara_kg": 34800, "predkosc_kmh": 120, "sylwetka": "kieszeniowa" },
-    { "id": "hccrrs", "seria": "Hccrrs", "opis": "Kryta dwupoziomowa jednostka do samochodów: dwa człony na czterech wózkach (wersja typowa na Y25)", "plik": "hccrrs.json", "modul": "./src/wagons/hccrrs.js", "aktywny": false,
+    { "id": "hccrrs", "seria": "Hccrrs", "opis": "Kryta dwupoziomowa jednostka do samochodów: dwa człony na czterech wózkach (wersja typowa na Y25)", "plik": "hccrrs.json", "modul": "./src/wagons/hccrrs.js", "aktywny": true,
       "dlugosc_mm": 27400, "rozstaw_czopow_mm": 9000, "czopy_mm": [-11200, -2200, 2200, 11200], "osie": 8, "wozki": "4 × Y25", "tara_kg": 35000, "wysokosc_mm": 4291, "sylwetka": "kryty_dwupoziomowy" }
   ]
 }
