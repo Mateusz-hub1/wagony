@@ -106,7 +106,7 @@ export function buildFloor() {
     weld([s * (IN_L - 0.004), FLOOR_Y + 0.003, -IN_W + 0.01], [s * (IN_L - 0.004), FLOOR_Y + 0.003, IN_W - 0.01], 0.005, { parent: g });
   }
   // podłużnice usztywniające pod blachą (między poprzecznicami)
-  merged([-0.7, 0.7].map((z) => boxGeom(2 * IN_L - 0.1, 0.05, 0.06, [0, FLOOR_Y - FLOOR_T - 0.025, z])), M.paintBody, { parent: g });
+  merged([-0.7, 0.7].map((z) => boxGeom(2 * (HEAD_X - 0.005), 0.05, 0.06, [0, FLOOR_Y - FLOOR_T - 0.025, z])), M.paintBody, { parent: g }); // do tylnej ścianki belek czołowych
   return g;
 }
 
