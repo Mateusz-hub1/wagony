@@ -134,7 +134,7 @@ export class Navigator extends EventTarget {
 }
 
 // Grupa otwierania części: param.grupa_otwierania jej albo najbliższego przodka (np. zsuwni)
-function openGroup(node) {
+export function openGroup(node) {
   for (let n = node; n; n = n.parent) if (n.param?.grupa_otwierania) return n.param.grupa_otwierania;
   return null;
 }

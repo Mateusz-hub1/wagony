@@ -104,6 +104,22 @@ node tools/check-data.mjs --zweryfikuj components/pudlo   # wspólny podzespół
 
 zmienia status wszystkich opisów w pliku (także w `nadpisz`) na „zweryfikowane”, bez zmiany reszty formatowania.
 
+### Kolizje i wygląd modeli
+
+```
+tools/overlaps.sh                  # wszystkie wagony (wymaga python3 -m http.server 8000)
+tools/overlaps.sh habbiins faccpp  # wybrane
+```
+
+Headless Chrome liczy kolizje części (`?debug&overlaps&states=…`, `src/engine/debug.js`): w profilu komputera stan zamknięty, wszystkie części z „Otwórz” otwarte naraz i każda grupa otwierania osobno, w profilu telefonu (`?mobile`) stan zamknięty i wszystko otwarte. Każde uruchomienie ma limit 90 s (`LIMIT=…`); zawieszone jest w tabeli jako „timeout”. Błędy konsoli (`[model]`, `[dane]`, `Uncaught`, `TypeError`) są liczone w ostatniej kolumnie.
+
+```
+node tools/fingerprint.mjs > przed.json         # odcisk geometrii wszystkich części
+node tools/fingerprint.mjs --diff przed.json    # po zmianie: które części wyglądają inaczej
+```
+
+Odcisk (wierzchołki siatek i gniazda każdej części, budowane w Node) pokazuje, że zmiana w kodzie nie zmieniła wyglądu innych wagonów.
+
 ## Budowa projektu
 
 - `index.html`, `src/main.js` – strona i start aplikacji,
