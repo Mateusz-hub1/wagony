@@ -313,7 +313,7 @@
             "id": "zaczep_3",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
             "param": {
-              "wysokosc_wspornika": 0.1,
+              "wysokosc_wspornika": 0.085,
               "spoiny_wspornika_z": [
                 0.06,
                 0.12
@@ -325,7 +325,7 @@
             "id": "zaczep_4",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
             "param": {
-              "wysokosc_wspornika": 0.1,
+              "wysokosc_wspornika": 0.085,
               "spoiny_wspornika_z": [
                 0.06,
                 0.12
@@ -337,7 +337,7 @@
             "id": "zaczep_5",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
             "param": {
-              "wysokosc_wspornika": 0.1,
+              "wysokosc_wspornika": 0.085,
               "spoiny_wspornika_z": [
                 0.06,
                 0.12
@@ -349,7 +349,7 @@
             "id": "zaczep_6",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
             "param": {
-              "wysokosc_wspornika": 0.1,
+              "wysokosc_wspornika": 0.085,
               "spoiny_wspornika_z": [
                 0.06,
                 0.12
@@ -441,7 +441,7 @@
             "id": "zaczep_23",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
             "param": {
-              "wysokosc_wspornika": 0.1,
+              "wysokosc_wspornika": 0.085,
               "spoiny_wspornika_z": [
                 0.06,
                 0.12
@@ -453,7 +453,7 @@
             "id": "zaczep_24",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
             "param": {
-              "wysokosc_wspornika": 0.1,
+              "wysokosc_wspornika": 0.085,
               "spoiny_wspornika_z": [
                 0.06,
                 0.12
@@ -465,7 +465,7 @@
             "id": "zaczep_25",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
             "param": {
-              "wysokosc_wspornika": 0.1,
+              "wysokosc_wspornika": 0.085,
               "spoiny_wspornika_z": [
                 0.06,
                 0.12
@@ -477,7 +477,7 @@
             "id": "zaczep_26",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
             "param": {
-              "wysokosc_wspornika": 0.1,
+              "wysokosc_wspornika": 0.085,
               "spoiny_wspornika_z": [
                 0.06,
                 0.12
