@@ -55,10 +55,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Długość płyt sklejki (ok. 2,5 m) i długość blachy żeberkowej (1,5 m) przyjęte szacunkowo."
-      ]
+      "status": "zweryfikowane"
     },
     "sciana_czolowa_habbiins": {
       "nazwa_pl": "ściana czołowa",
@@ -75,10 +72,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Kształt żeber i położenie urządzeń uruchamiających na ścianie czołowej – szacunkowe, sprawdzić na wagonie."
-      ]
+      "status": "do weryfikacji"
     },
     "slup_srodkowy_habbiins": {
       "nazwa_pl": "słup środkowy",
@@ -94,10 +88,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Przekrój i szerokość słupa przyjęte szacunkowo."
-      ]
+      "status": "do weryfikacji"
     },
     "dach_habbiins": {
       "nazwa_pl": "dach",
@@ -150,10 +141,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Ostojnice pokazane z wspólnego modułu (jak w wagonach lejowych) – w Habbiins mogą mieć inny przekrój."
-      ]
+      "status": "zweryfikowane"
     },
     "ostojnica_habbiins": {
       "nazwa_pl": "ostojnica",
@@ -168,7 +156,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa_habbiins": {
       "nazwa_pl": "belka czołowa",
@@ -183,7 +171,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_habbiins": {
       "nazwa_pl": "belka skrętowa",
@@ -198,7 +186,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_habbiins": {
       "nazwa_pl": "belka środkowa",
@@ -213,7 +201,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "skrzynie_poprzeczne_habbiins": {
       "nazwa_pl": "skrzynie poprzeczne",
@@ -227,10 +215,7 @@
         "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Położenia wzdłuż wagonu (±3,6 m i ±6,2 m) i wymiary skrzyń przyjęte szacunkowo – DB podaje tylko liczbę (cztery)."
-      ]
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {

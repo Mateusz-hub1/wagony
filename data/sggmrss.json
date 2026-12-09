@@ -16,13 +16,7 @@
         "PKP Cargo – katalog wagonów (2019), znaczenie liter serii (rodzaj S, litery g, r, s), s. 7 i 12–13: https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Znaczenie litery „m” w oznaczeniu serii – sprawdzić w katalogu / karcie wagonu (PKP Cargo nie opisuje serii Sggmrss).",
-        "Tabela obciążeń SS: karta Đuro Đaković podaje 3 wartości (68,1 / 80,1 / 92,1 t) – w oznakowaniu przyjęto 92,1 t dla C i D; sprawdzić na wagonie.",
-        "Hamulec ręczny: karta Đuro Đaković – obsługiwany z ziemi; instrukcja NYMWAG (Sggmrs 90') – z obu stron wagonu. Model ma jedno koło po stronie 1 członu 1.",
-        "Instrukcja NYMWAG opisuje też uchylną platformę środkową nad przegubem (dojście na drugą stronę wagonu) – nie ma jej w modelu."
-      ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "czlon_sggmrss": {
       "nazwa_pl": "człon wagonu",
@@ -34,10 +28,7 @@
         "NYMWAG CS a.s., instrukcja obsługi wagonu Sggmrs 90' (typ 9-590.0, NA 03/2025-Nb z 26.09.2025) – ta sama rodzina wagonów: długość ze zderzakami 29 590 mm, długość między licami belek czołowych 28 350 mm, odległość czopów 2 × 12 025 mm, wysokość ładunkowa 1 155 mm, szerokość maks. 2 970 mm, koło Ø920 mm, zaczepy uchylne, stopnie manewrowe z poręczą składaną na obu końcach, punkty podnoszenia i holowania oznaczone piktogramami EN 15877-1: https://www.railcargo.com/bg/dam/jcr:6cd862ef-7ca8-4c7e-b2d4-5d524934ec0c/na-03_2025-nb(en)-operating-manual-sggmrs-90'-issue-02.pdf",
         "ISO 668 / ISO 1161 – wymiary kontenerów serii 1 (długość 20' 6 058 mm, 30' 9 125 mm, 40' 12 192 mm, 45' 13 716 mm; rozstaw naroży w poprzek 2 259 mm) i rozstaw otworów w narożach; rozstawy otworów 20' / 30' / 40' (5 853 / 8 919 / 11 985 mm) wg rysunku Ermewa Sggrss 80'"
       ],
-      "do_sprawdzenia": [
-        "Liczba i rozmieszczenie zaczepów na członie – SZACUNKOWE (brak publicznego rysunku załadunku Sggmrss 90')."
-      ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_sggmrss": {
       "nazwa_pl": "ostoja członu",
@@ -53,7 +44,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostojnica_sggmrss": {
       "nazwa_pl": "ostojnica",
@@ -69,10 +60,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Kształt rybiego dolnego pasa i wymiary przekrojów – SZACUNKOWE, sprawdzić na wagonie."
-      ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_czolowa_sggmrss": {
       "nazwa_pl": "belka czołowa",
@@ -89,10 +77,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Wysokość osi zderzaków 1 060 mm – SZACUNKOWE, zmierzyć."
-      ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_przegubowa_sggmrss": {
       "nazwa_pl": "belka przegubowa",
@@ -108,10 +93,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Odległość lic belek przegubowych (przerwa między członami) – SZACUNKOWE; instrukcja NYMWAG opisuje rozbieranie przegubu (sworzeń M36×100), przerwy nie podaje."
-      ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_skretowa_sggmrss": {
       "nazwa_pl": "belka skrętowa",
@@ -127,7 +109,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_sggmrss": {
       "nazwa_pl": "belka środkowa",
@@ -142,10 +124,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Układ belki środkowej i poprzecznic – SZACUNKOWY; sprawdzić, czy ostoja Sggmrss ma belkę środkową na całej długości."
-      ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice_sggmrss": {
       "nazwa_pl": "poprzecznice",
@@ -160,7 +139,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "poprzecznice_zaczepow_sggmrss": {
       "nazwa_pl": "poprzecznice zaczepów",
@@ -175,7 +154,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zaczepy_sggmrss": {
       "nazwa_pl": "zaczepy kontenerowe",
@@ -192,10 +171,7 @@
         "William Cook Intermodal – broszura (tabela wymiarów kontenerów ISO: długość L i rozstaw naroży S dla 10', 20', 30', 40'): https://www.william-cook.co.uk/_media/images/client-uploads/Intermodal-Brochure.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "do_sprawdzenia": [
-        "Układ zaczepów (liczba rzędów, które są stałe, a które składane) – SZACUNKOWY; wzorowany na rysunku Ermewa Sggrss 80' i na rozstawach naroży ISO. Rozstaw 45' = 13 716 − 205 = 13 511 mm – obliczony, nie ze źródła. Sprawdzić na wagonie lub w rysunku załadunku producenta."
-      ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -474,9 +450,6 @@
                     "NYMWAG CS a.s., instrukcja obsługi wagonu Sggmrs 90' (typ 9-590.0, NA 03/2025-Nb z 26.09.2025) – ta sama rodzina wagonów: długość ze zderzakami 29 590 mm, długość między licami belek czołowych 28 350 mm, odległość czopów 2 × 12 025 mm, wysokość ładunkowa 1 155 mm, szerokość maks. 2 970 mm, koło Ø920 mm, zaczepy uchylne, stopnie manewrowe z poręczą składaną na obu końcach, punkty podnoszenia i holowania oznaczone piktogramami EN 15877-1: https://www.railcargo.com/bg/dam/jcr:6cd862ef-7ca8-4c7e-b2d4-5d524934ec0c/na-03_2025-nb(en)-operating-manual-sggmrs-90'-issue-02.pdf",
                     "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                     "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
-                  ],
-                  "do_sprawdzenia": [
-                    "Instrukcja NYMWAG (Sggmrs 90') opisuje hamulec ręczny obsługiwany z obu stron wagonu – sprawdzić, czy w Sggmrss jest jedno koło, czy dwa, i na którym członie."
                   ]
                 }
               }

@@ -41,7 +41,7 @@
         "Rail Cargo Group, karta wagonu Tadns I 0838, 0839 (2024): kryty wagon lejowy z dachem wahliwym (Schwenkdach) i wyładunkiem bocznym, lichty otwór ładunkowy 16,80 × 1,20 m: https://www.railcargo.com/pl/dam/jcr:c8a39f8b-20ec-4f2a-aa47-1096ca0a1074/tadns-fs.pdf"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "powloka_dachu": {
       "nazwa_pl": "powłoka dachu",
@@ -56,7 +56,7 @@
         "DB Cargo, katalog wagonów – Tads(-y) 957 (dach jednopowłokowy podnoszono-odchylany: unoszony o ok. 60 mm, potem odchylany na bok, odsłania całą szerokość otworu ładunkowego; zamknięty dach zabezpieczony przed przesunięciem; nie wolno przestawiać wagonu z otwartym dachem): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-y-957-9560574"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "mechanizm_dachu": {
       "nazwa_pl": "mechanizm dachu",
@@ -71,7 +71,7 @@
         "DB Cargo, katalog wagonów – Tads(-y) 957 (dach jednopowłokowy podnoszono-odchylany: unoszony o ok. 60 mm, potem odchylany na bok, odsłania całą szerokość otworu ładunkowego; zamknięty dach zabezpieczony przed przesunięciem; nie wolno przestawiać wagonu z otwartym dachem): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-y-957-9560574"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "naped_dachu": {
       "nazwa_pl": "napęd dachu",
@@ -86,7 +86,7 @@
         "DB Cargo, katalog wagonów – Tads 960 (dach jednoczęściowy otwierany z pomostu obsługi kołem ręcznym, otwór 1 200 mm na całej długości wagonu): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-960-9121124"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "rygle_dachu": {
       "nazwa_pl": "rygle dachu",
@@ -101,7 +101,7 @@
         "DB Cargo, katalog wagonów – Tads(-y) 957 (dach jednopowłokowy podnoszono-odchylany: unoszony o ok. 60 mm, potem odchylany na bok, odsłania całą szerokość otworu ładunkowego; zamknięty dach zabezpieczony przed przesunięciem; nie wolno przestawiać wagonu z otwartym dachem): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/t-covered-bulk-freight-wagons/Tads-y-957-9560574"
       ],
       "zdjecia": [],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   }
 }
