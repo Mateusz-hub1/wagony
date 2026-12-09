@@ -40,7 +40,7 @@ export function layout(c) {
     ciegla2: c.ciegla_wozek_2 !== false,
     pipeY: 0.93, pipeZ: 0.32,                // przewód główny
     cock: [L + 0.03, 0.8, 0.32],             // kurek końcowy (koniec 1; koniec 2 symetrycznie względem środka)
-    valve: [-0.7, 0.86, 0.6],                // zawór rozrządczy
+    valve: [-0.7, 0.86, 0.6],                // zawór rozrządczy (valveMountY – góra wspornika, domyślnie y + 0,3)
     reservoir: [-1.9, 0.82, 0.72], resR: 0.2, resLen: 0.9, // zbiornik pomocniczy (oś wzdłuż x)
     cyl: [0.3, 0.82, 0.62], cylR: 0.203, cylLen: 0.45,     // cylinder hamulcowy: środek tylnej pokrywy, oś +x
     loadValve: [-0.25, 0.86, 1.0],           // przestawiacz próżny/ładowny

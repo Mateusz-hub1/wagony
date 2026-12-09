@@ -17,8 +17,9 @@ export function buildDistributor(node) {
   // przestawiacz G/P (towarowy / osobowy) – rękojeść na boku zaworu
   cylinder(0.02, 0.04, M.steelRaw, { axis: 'x', pos: [x + 0.16, y + 0.05, z], parent: g });
   box(0.02, 0.12, 0.025, M.paintRed, { pos: [x + 0.185, y + 0.0, z], r: 0.006, parent: g });
-  // wspornik do poprzecznicy
-  merged([-0.12, 0.12].map((dx) => boxGeom(0.02, 0.2, 0.18, [x + dx, y + 0.2, z - 0.05])), M.paintDark, { parent: g });
+  // wspornik do poprzecznicy (od korpusu do valveMountY – domyślnie 0,3 m nad osią zaworu)
+  const lay = layout(cfg(node)), top = lay.valveMountY ?? y + 0.3;
+  merged([-0.12, 0.12].map((dx) => boxGeom(0.02, top - y - 0.1, 0.18, [x + dx, (y + 0.1 + top) / 2, z - 0.05])), M.paintDark, { parent: g });
   return g;
 }
 
