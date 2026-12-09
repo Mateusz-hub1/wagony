@@ -1,6 +1,72 @@
 {
-  "uwaga": "Wspornik zaczepu kontenerowego: param.wysokosc_wspornika [m] (domyślnie 0,2) i param.spoiny_wspornika_z [z0, z1] (domyślnie [-0,12, 0,12]) – ustawiane w węźle zaczepu (dziedziczone przez wspornik), np. płytszy wspornik nad wózkiem w Sgnss. Koryta (muldy) na kręgi blachy (Shimmns): \"ref\": \"components/ladunek.json#koryto_kregow\", param: orientacja (poprzek | wzdluz), dlugosc, szerokosc, glebokosc, dno, przegrody (położenia przegród – dzieci #przegroda_koryta dopisuje wagon).",
+  "uwaga": "Wspornik zaczepu kontenerowego: param.wysokosc_wspornika [m] (domyślnie 0,2) i param.spoiny_wspornika_z [z0, z1] (domyślnie [-0,12, 0,12]) – ustawiane w węźle zaczepu (dziedziczone przez wspornik), np. płytszy wspornik nad wózkiem w Sgnss. Koryta (muldy) na kręgi blachy (Shimmns): \"ref\": \"components/ladunek.json#koryto_kregow\", param: orientacja (poprzek | wzdluz), dlugosc, szerokosc, glebokosc, dno, przegrody (położenia przegród – dzieci #przegroda_koryta dopisuje wagon). Wagony kieszeniowe (etap 18, src/components/ladunek/pocket.js): kieszeń na koła naczepy (#kieszen_naczepy, param.kieszen: dlugosc, szerokosc, y_dna, skos, poprzecznice; początek w środku kieszeni na główce szyny) i podpora siodłowa (#podpora_siodlowa, param.podpora: y_bazy, wysokosci, wysokosc, y_mocowania, szerokosc; „Otwórz” głowicy podnosi ją do najwyższego położenia).",
   "opisy": {
+    "kieszen_naczepy": {
+      "nazwa_pl": "kieszeń na koła naczepy",
+      "nazwa_en": "semi-trailer pocket",
+      "funkcja": "Obniżone miejsce między wózkami, w którym stoją koła naczepy podniesionej dźwigiem: dzięki niemu naczepa mieści się w skrajni mimo wysokości ok. 4 m.",
+      "budowa": "Dno z dwóch półpowłok z blachy z otworami odwadniającymi, leżących na obniżonych poprzecznicach kieszeni i podłużnicy w osi; na końcach skosy do belek końcowych, wzdłuż boków krawężniki. Kieszeń wisi między głębokimi częściami ostojnic. W wagonie T3000 kieszeń ma szerokość 2 700 mm, a koła naczepy stoją 270 mm nad główką szyny; klinów pod koła nie ma (naczepę trzyma podpora siodłowa).",
+      "typowe_uszkodzenia": "Wgniecione lub pęknięte blachy dna i skosy (uszkodzona podłoga: 6.1.5.1, z ryzykiem utraty ładunku: 6.1.5.2), pęknięcia poprzecznic i spoin, zatkane otwory odwadniające; ślady uderzeń kół naczepy przy załadunku. Naczepa dotykająca wagonu w innym miejscu niż koła i podpora – 7.7.6.",
+      "wymiary_graniczne": "Ostoja nie może być pęknięta ani odkształcona (GCU Zał. 10 pkt 4.1 i 6.1); w kieszeni nie może być części luźnych ani wystających ponad dno.",
+      "przepisy": "GCU Zał. 9 usterki 6.1.5.1–6.1.5.2, 7.7.6; GCU Zał. 10 pkt 6.1.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+      ],
+      "status": "do weryfikacji"
+    },
+    "podpora_siodlowa": {
+      "nazwa_pl": "podpora siodłowa naczepy",
+      "nazwa_en": "semi-trailer trestle (kingpin support)",
+      "funkcja": "Podpiera przód naczepy i trzyma ją za sworzeń królewski – jedyne zamocowanie naczepy w wagonie kieszeniowym; wysokość ustawia się do wysokości siodła naczepy.",
+      "budowa": "Kozioł (rama) na konstrukcji wagonu nad wózkiem z kolumną, w której przesuwa się głowica z płytą siodłową i zamkiem sworznia; elementy zgniatane chronią sworzeń przed przeciążeniem przy uderzeniach. W T3000 podpora stoi w stałym miejscu i ma trzy wysokości: 880, 980 i 1 130 mm nad poziomem kół naczepy (przy kontenerach i nadwoziach wymiennych – 880 mm), nastawiane korbą.",
+      "typowe_uszkodzenia": "Odkształcona albo uszkodzona podpora (w użyciu: 6.7.1.2, nieużywana: 6.7.1.1), sworzeń naczepy niezablokowany w podporze (6.7.2), nieużywana podpora niezablokowana (6.7.3), zgniecione elementy chroniące (podpora w użyciu: 6.7.6.1, nieużywana: 6.7.6.2), luźne części ruchome (6.7.5.1–6.7.5.2).",
+      "wymiary_graniczne": "Podpora, jej sworznie, łańcuchy i ucha zabezpieczające muszą być sprawne (GCU Zał. 10 pkt 6.42).",
+      "przepisy": "GCU Zał. 9 usterki 6.7.1.1–6.7.1.2, 6.7.2, 6.7.3, 6.7.5.1–6.7.5.2, 6.7.6.1–6.7.6.2; GCU Zał. 10 pkt 6.42.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 5: wymagania jakości przy kontroli technicznej (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+      ],
+      "status": "do weryfikacji"
+    },
+    "rama_podpory": {
+      "nazwa_pl": "rama podpory siodłowej",
+      "nazwa_en": "trestle frame",
+      "funkcja": "Przenosi nacisk przodu naczepy na konstrukcję wagonu nad wózkiem i prowadzi głowicę przy zmianie wysokości.",
+      "budowa": "Podstawa przyspawana do konstrukcji wagonu, kolumna skrzynkowa z nogami skośnymi, elementy zgniatane (rury) od strony kieszeni i korba z przekładnią do nastawiania wysokości.",
+      "typowe_uszkodzenia": "Pęknięcia spoin podstawy i nóg, odkształcona kolumna, zgniecione elementy chroniące (podpora w użyciu: 6.7.6.1, nieużywana: 6.7.6.2), zatarta przekładnia korby.",
+      "przepisy": "GCU Zał. 9 usterki 6.7.1.1–6.7.1.2, 6.7.6.1–6.7.6.2; GCU Zał. 10 pkt 6.42.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260"
+      ],
+      "status": "do weryfikacji"
+    },
+    "glowica_podpory": {
+      "nazwa_pl": "głowica podpory z płytą siodłową",
+      "nazwa_en": "trestle head with fifth-wheel plate",
+      "funkcja": "Na płycie siodłowej opiera się przód naczepy, a zamek trzyma jej sworzeń królewski; wskaźnik pokazuje ustawioną wysokość.",
+      "budowa": "Płyta siodłowa z wycięciem prowadzącym sworzeń, zamek ze szczękami i dźwignią, rura wysuwna w kolumnie ramy, wskaźnik wysokości.",
+      "typowe_uszkodzenia": "Sworzeń niezablokowany w podporze (6.7.2), zużyta lub pęknięta płyta, zatarty zamek, nieczytelny wskaźnik, głowica niezablokowana na wysokości (6.7.5.1).",
+      "przepisy": "GCU Zał. 9 usterki 6.7.2, 6.7.5.1–6.7.5.2; GCU Zał. 10 pkt 6.42.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
+        "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen"
+      ],
+      "status": "do weryfikacji"
+    },
     "zaczep_kontenerowy_staly": {
       "nazwa_pl": "zaczep kontenerowy stały",
       "nazwa_en": "fixed container spigot",
@@ -160,6 +226,23 @@
     }
   },
   "szablony": {
+    "kieszen_naczepy": {
+      "typ": "kieszen_naczepy"
+    },
+    "podpora_siodlowa": {
+      "typ": "podpora_siodlowa",
+      "children": [
+        {
+          "id": "rama",
+          "typ": "rama_podpory"
+        },
+        {
+          "id": "glowica",
+          "typ": "glowica_podpory",
+          "zdejmowalny": true
+        }
+      ]
+    },
     "zaczep_kontenerowy_staly": {
       "typ": "zaczep_kontenerowy_staly",
       "children": [

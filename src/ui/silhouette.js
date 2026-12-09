@@ -5,7 +5,7 @@
 // Pozostałe wymiary sylwetki są SZACUNKOWE – to tylko rysunek poglądowy, nie rysunek techniczny.
 const NS = 'http://www.w3.org/2000/svg';
 
-const VIEW_W = 30.6;      // szerokość pola widoku [m] (najdłuższy wagon: Sggmrss 29,59 m)
+const VIEW_W = 35.2;      // szerokość pola widoku [m] (najdłuższy wagon: Sdggmrs 34,2 m)
 const VIEW_TOP = 4.4;     // wysokość pola widoku [m]
 const BUFFER = 0.62;      // długość zderzaka – SZACUNKOWE (jak w modelach 3D)
 const AXLE_HALF = 0.9;    // pół rozstawu osi wózka Y25 (1 800 mm)
@@ -38,9 +38,11 @@ export function silhouette(w) {
 
   // położenie wózków
   const kind = w.sylwetka;
-  const bogies = kind === 'przegubowa'
-    ? [-(w.czop_przegub_mm ?? 10395) / 1000, 0, (w.czop_przegub_mm ?? 10395) / 1000]
-    : [-(w.rozstaw_czopow_mm ?? 9000) / 2000, (w.rozstaw_czopow_mm ?? 9000) / 2000];
+  // czopy_mm – jawna lista położeń czopów (np. dwa człony na czterech wózkach – Hccrrs)
+  const bogies = w.czopy_mm ? w.czopy_mm.map((x) => x / 1000)
+    : kind === 'przegubowa' || kind === 'kieszeniowa'
+      ? [-(w.czop_przegub_mm ?? 10395) / 1000, 0, (w.czop_przegub_mm ?? 10395) / 1000]
+      : [-(w.rozstaw_czopow_mm ?? 9000) / 2000, (w.rozstaw_czopow_mm ?? 9000) / 2000];
 
   // zderzaki na obu czołach (wysokość osi ok. 1,06 m – SZACUNKOWE)
   for (const s of [-1, 1]) {
@@ -108,6 +110,26 @@ export function silhouette(w) {
       poly([[a, top], [b, top], [b, top - 0.3], [mid2, top - 0.65], [mid1, top - 0.65], [p - s * 1.3, top - 0.3], [a, top - 0.3]]);
     }
     rect(-j, top - 0.28, j, top - 0.08, 'd');                 // przegub
+  } else if (kind === 'kieszeniowa') {
+    // wagon kieszeniowy przegubowy: ostojnice wysokie nad wózkami, kieszeń nisko między wózkami,
+    // podpory siodłowe nad wózkami skrajnymi
+    const top = 1.155, j = 0.35;
+    for (const s of [-1, 1]) {
+      const a = s * hf, b = s * j, p = bogies[s < 0 ? 0 : 2];
+      const k0 = p - s * 1.6, k1 = s * 1.6;                  // zakres kieszeni
+      poly([[a, top], [b, top], [b, top - 0.3], [k1 + s * 0.6, top - 0.3], [k1, 0.27], [k0, 0.27], [k0 - s * 0.6, top - 0.3], [a, top - 0.3]]);
+      rect(p - 0.25, top, p + 0.25, top + 0.12, 'd');        // podpora siodłowa
+    }
+    rect(-j, top - 0.28, j, top - 0.08, 'd');                 // przegub
+  } else if (kind === 'kryty_dwupoziomowy') {
+    // kryty dwupoziomowy do samochodów: dwa człony, pokład dolny obniżony między wózkami, dach łukowy
+    const H = (w.wysokosc_mm ?? 4291) / 1000, j = 0.32, hi = 1.16, lo = 0.85, eave = H - 0.5;
+    for (const s of [-1, 1]) {
+      const a = s * hf, b = s * j, [pi, po] = s < 0 ? [bogies[1], bogies[0]] : [bogies[2], bogies[3]];
+      poly([[a, hi], [po - s * 1.4, hi], [po - s * 2.0, lo], [pi + s * 2.0, lo], [pi + s * 1.4, hi], [b, hi], [b, hi - 0.3], [a, hi - 0.3]]);
+      poly([[a, hi], [a, eave], [a - s * 0.4, H], [b + s * 0.4, H], [b, eave], [b, hi]], 'd');      // pudło
+      line(a, 2.55, b, 2.55);                                 // pokład górny
+    }
   } else if (kind === 'lejowy') {
     // wagon lejowy z wyładunkiem sterowanym: pudło z pochyłymi czołami, leje i zsuwnie pod spodem
     const H = (w.wysokosc_mm ?? 3600) / 1000, ft = 1.05;

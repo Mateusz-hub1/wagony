@@ -1,0 +1,86 @@
+{
+  "podzespol": "Pokłady wagonów do przewozu samochodów",
+  "uwaga": "Wspólne pokłady (src/components/poklad/index.js): pokład dolny i górny (param.poklad: profil, szerokosc, luk, grubosc, material, listwy), pomost przejazdowy – najazd (param.najazd, gniazdo z removeRot), słupy pokładu górnego (param.slupy). Opisy etapu 18 – do weryfikacji.",
+  "szablony": {
+    "poklad_dolny": {
+      "typ": "poklad_dolny"
+    },
+    "poklad_gorny": {
+      "typ": "poklad_gorny"
+    },
+    "najazd": {
+      "typ": "najazd",
+      "zdejmowalny": true
+    },
+    "slupy_pokladu": {
+      "typ": "slupy_pokladu"
+    }
+  },
+  "opisy": {
+    "poklad_dolny": {
+      "nazwa_pl": "pokład dolny",
+      "nazwa_en": "lower loading deck",
+      "funkcja": "Pokład, na który wjeżdżają samochody dolnej warstwy; między wózkami obniżony, żeby obie warstwy zmieściły się w skrajni.",
+      "budowa": "Płyty pokładu na ostoi (w Hccrrs 332 sklejka 30 mm z powłoką przeciwpoślizgową) z listwami z otworami na kliny pod koła i krawężnikami prowadzącymi wzdłuż boków; nad wózkami wyżej, między wózkami niżej, przejścia pochyłe. W Hccrrs 332 pokład dolny leży 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami.",
+      "typowe_uszkodzenia": "Uszkodzone lub dziurawe płyty pokładu (6.1.5.1–6.1.5.2), urwane albo odkształcone listwy na kliny i prowadnice kół, brakujące lub uszkodzone kliny (6.6.5.2, 6.1.8.2).",
+      "wymiary_graniczne": "Kliny, ich listwy prowadzące, korby i urządzenia do podnoszenia nie mogą być luźne (GCU Zał. 10 pkt 6.49).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.5.1–6.1.5.2, 6.6.5.2, 6.1.8.2; GCU Zał. 10 pkt 6.49.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670"
+      ],
+      "status": "do weryfikacji"
+    },
+    "poklad_gorny": {
+      "nazwa_pl": "pokład górny",
+      "nazwa_en": "upper loading deck",
+      "funkcja": "Pokład dla górnej warstwy samochodów; leży na wspornikach słupów i musi być zabezpieczony, żeby w czasie jazdy nie opadł ani nie przekroczył skrajni.",
+      "budowa": "Płyty z blachy z przetłoczeniami na podłużnicach, lekko wypukłe w przekroju, z listwami na kliny i krawężnikami; opiera się na wspornikach słupów, ma wskaźnik zabezpieczenia. W Hccrrs 332 nad pokładem górnym jest 1 675 mm wysokości ładunkowej (położenie transportowe G1).",
+      "typowe_uszkodzenia": "Pokład niezabezpieczony (6.6.5.5) albo nieleżący na wspornikach – zawieszony na linach (6.6.5.6), wskaźnik zabezpieczenia niezałączony (6.6.5.4), pokład załadowany przekraczający skrajnię (6.6.5.7), uszkodzone urządzenia podnoszenia i opuszczania (6.6.5.1).",
+      "wymiary_graniczne": "Pokład górny musi leżeć na wspornikach i być zabezpieczony, wskaźnik musi działać (GCU Zał. 10 pkt 6.48); osprzęt nie może być luźny (pkt 6.49).",
+      "przepisy": "GCU Zał. 9 usterki 6.6.5.1, 6.6.5.4–6.6.5.7; GCU Zał. 10 pkt 6.48–6.49.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 5: wymagania jakości przy kontroli technicznej (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670"
+      ],
+      "status": "do weryfikacji"
+    },
+    "najazd": {
+      "nazwa_pl": "pomost przejazdowy (najazd)",
+      "nazwa_en": "crossing gangway / end flap",
+      "funkcja": "Łączy pokłady sąsiednich członów albo wagonów, żeby samochody mogły przejechać przez cały skład przy załadunku z rampy czołowej; na czas jazdy podniesiony i zabezpieczony.",
+      "budowa": "Klapa z blachy z przetłoczeniami i żebrami od spodu, na zawiasach przy końcu pokładu, z zatrzaskiem do zabezpieczenia w położeniu podniesionym.",
+      "typowe_uszkodzenia": "Pomost niepodniesiony lub niezabezpieczony (6.6.5.3), uszkodzone zawiasy, odkształcona klapa, uszkodzone mocowanie pomostów nad osiami (6.6.5.9–6.6.5.10).",
+      "wymiary_graniczne": "Musi się dać podnieść i zabezpieczyć klapy końcowe i pomosty przejazdowe (GCU Zał. 10 pkt 6.47).",
+      "przepisy": "GCU Zał. 9 usterki 6.6.5.3, 6.6.5.8–6.6.5.10; GCU Zał. 10 pkt 6.47, 6.49.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670"
+      ],
+      "status": "do weryfikacji"
+    },
+    "slupy_pokladu": {
+      "nazwa_pl": "słupy pokładu górnego",
+      "nazwa_en": "upper deck posts",
+      "funkcja": "Przenoszą obciążenie pokładu górnego na ostoję; ich wsporniki wyznaczają położenie pokładu.",
+      "budowa": "Słupy z kształtowników przyspawane do ostojnic, ze wspornikami pod pokład górny i wskaźnikami zabezpieczenia pokładu.",
+      "typowe_uszkodzenia": "Pęknięte lub odkształcone słupy i wsporniki, pokład nieleżący na wspornikach (6.6.5.6), uszkodzone wskaźniki (6.6.5.4).",
+      "wymiary_graniczne": "Pokład górny musi leżeć na wspornikach (GCU Zał. 10 pkt 6.48).",
+      "przepisy": "GCU Zał. 9 usterki 6.6.5.4, 6.6.5.6; GCU Zał. 10 pkt 6.48.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670"
+      ],
+      "status": "do weryfikacji"
+    }
+  }
+}

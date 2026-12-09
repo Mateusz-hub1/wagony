@@ -21,6 +21,7 @@
 // Wymiary – SZACUNKOWE (brak publicznych rysunków). Kształt czopu dopasowany do otworu
 // w dolnym narożu kontenera (ISO 1161) – do sprawdzenia.
 import { THREE, M, part, slot, mesh, box, cylinder, lathe, merged, boxGeom, weld, plateGeom, inheritedParam } from '../../lib/geom.js';
+import { pocketBuilders } from './pocket.js';
 
 const HINGE = [0, -0.08, 0.15]; // oś zawiasu zaczepu składanego (wzdłuż x) – SZACUNKOWE
 
@@ -259,6 +260,7 @@ export function buildTroughWedge(node) {
 }
 
 export const cargoBuilders = {
+  ...pocketBuilders, // kieszeń na koła naczepy i podpora siodłowa (pocket.js)
   zaczep_kontenerowy_staly: buildFixedSpigot,
   zaczep_kontenerowy_skladany: buildFoldingSpigot,
   wspornik_zaczepu: buildSpigotBracket,

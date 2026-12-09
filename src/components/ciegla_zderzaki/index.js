@@ -9,6 +9,7 @@
 import { part, slot } from '../../lib/geom.js';
 import { bufferBuilders } from './buffer.js';
 import { couplingBuilders, PIN_X } from './coupling.js';
+import { drawbarBuilders } from './drawbar.js';
 
 export function buildDrawBuffingGear(node) {
   const g = part('urzadzenia_ciaglowo_zderzakowe');
@@ -26,4 +27,5 @@ export const drawGearBuilders = {
   urzadzenia_ciaglowo_zderzakowe: buildDrawBuffingGear,
   ...bufferBuilders,
   ...couplingBuilders,
+  ...drawbarBuilders, // sprzęg stały członów (drążek) – drawbar.js
 };

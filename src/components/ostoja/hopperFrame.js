@@ -9,7 +9,8 @@
 //      sillFrom – początek odcinków belki środkowej (od środka wagonu) [m]
 //      SOLE_Z, UF_TOP, UF_BOT – zewnętrzna ściana ostojnicy, góra i spód ostoi [m] (opcjonalnie)
 //      BUF_Y, BUF_Z – oś zderzaków nad główką szyny i pół rozstawu zderzaków [m] (opcjonalnie)
-//      SILL_BOT, SILL_TOP – spód i góra belki środkowej [m] (opcjonalnie) }
+//      SILL_BOT, SILL_TOP – spód i góra belki środkowej [m] (opcjonalnie)
+//      BOLSTER_Z – koniec belki skrętowej w poprzek [m] (opcjonalnie, domyślnie SOLE_Z − 0,012) }
 import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, weld } from '../../lib/geom.js';
 
 // Wartości domyślne = Facns
@@ -74,7 +75,7 @@ export function hopperFrameBuilders(c, suf) {
     const g = part('belka_skretowa');
     slot(g, 'czop_skretu', { pos: [0, 0.865, 0], explode: [0, -0.35, 0] });
     const sh = new THREE.Shape();
-    const zc = 0.95, ze = SOLE_Z - 0.012, yb = 0.95, ye = 1.06;
+    const zc = 0.95, ze = c.BOLSTER_Z ?? SOLE_Z - 0.012, yb = 0.95, ye = 1.06;
     sh.moveTo(-ze, UF_TOP); sh.lineTo(ze, UF_TOP); sh.lineTo(ze, ye); sh.lineTo(zc, yb);
     sh.lineTo(-zc, yb); sh.lineTo(-ze, ye); sh.closePath();
     const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.36, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 1 });

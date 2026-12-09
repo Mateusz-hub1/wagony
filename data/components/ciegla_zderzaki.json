@@ -1,6 +1,6 @@
 {
   "podzespol": "Urządzenia cięgłowo-zderzakowe",
-  "uwaga": "Opisy potwierdzone przez mechaników (3.12.2026). Liczby tylko ze źródeł; pola bez danych są pomijane. Parametry złożenia (param w węźle wagonu, np. ciegla_zderzaki_1): rozstaw_zderzakow [m] (domyślnie 1,75) i hak_wzgledem_zderzakow [m] – oś haka względem osi zderzaków, domyślnie 0 (przy innej wartości przesuń też otwór haka w belce czołowej wagonu).",
+  "uwaga": "Opisy potwierdzone przez mechaników (3.12.2026). Liczby tylko ze źródeł; pola bez danych są pomijane. Parametry złożenia (param w węźle wagonu, np. ciegla_zderzaki_1): rozstaw_zderzakow [m] (domyślnie 1,75) i hak_wzgledem_zderzakow [m] – oś haka względem osi zderzaków, domyślnie 0 (przy innej wartości przesuń też otwór haka w belce czołowej wagonu). Sprzęg stały członów (Hccrrs, drawbar.js): \"ref\": \"components/ciegla_zderzaki.json#sprzeg_staly\", param.sprzeg.odstep – odległość lic belek czołowych członów [m]; gniazdo w połowie odstępu, na wysokości osi drążka.",
   "szablony": {
     "zderzak": {
       "typ": "zderzak",
@@ -24,6 +24,31 @@
               "typ": "talerz_zderzaka"
             }
           ]
+        }
+      ]
+    },
+    "sprzeg_staly": {
+      "typ": "sprzeg_staly",
+      "children": [
+        {
+          "id": "drazek",
+          "typ": "drazek_sprzegowy"
+        },
+        {
+          "id": "obudowa_1",
+          "typ": "obudowa_drazka",
+          "dopisek": "człon 1",
+          "param": {
+            "strona": 1
+          }
+        },
+        {
+          "id": "obudowa_2",
+          "typ": "obudowa_drazka",
+          "dopisek": "człon 2",
+          "param": {
+            "strona": -1
+          }
         }
       ]
     }
@@ -308,6 +333,51 @@
       "zdjecia": [],
       "zrodla": [],
       "status": "zweryfikowane"
+    },
+    "sprzeg_staly": {
+      "nazwa_pl": "sprzęg stały członów",
+      "nazwa_en": "permanent coupling (drawbar)",
+      "funkcja": "Łączy na stałe dwa człony jednostki (bez sprzęgu śrubowego i zderzaków między nimi), przenosi siły pociągowe i ściskające.",
+      "budowa": "Drążek sprzęgowy z okami i sworzniami w dwóch obudowach z amortyzatorami, przyspawanych do belek czołowych członów.",
+      "typowe_uszkodzenia": "Pęknięty, złamany lub odkształcony drążek, brakujące lub pęknięte sworznie, tuleje i zawleczki (5.8.1).",
+      "wymiary_graniczne": "Drążki nie mogą być złamane ani pęknięte; tuleje, sworznie i zawleczki nie mogą być złamane ani brakujące (GCU Zał. 10 pkt 5.15).",
+      "przepisy": "GCU Zał. 9 usterka 5.8.1; GCU Zał. 10 pkt 5.15.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670"
+      ],
+      "status": "do weryfikacji"
+    },
+    "drazek_sprzegowy": {
+      "nazwa_pl": "drążek sprzęgowy",
+      "nazwa_en": "drawbar",
+      "funkcja": "Przenosi siły między członami jednostki.",
+      "budowa": "Płaskownik z okami na końcach, sworznie pionowe z podkładkami i zawleczkami.",
+      "typowe_uszkodzenia": "Pęknięcie przy oku, wyrobione otwory oczu, brak zawleczki (5.8.1).",
+      "wymiary_graniczne": "Drążek nie może być złamany ani pęknięty, sworznie i zawleczki nie mogą brakować (GCU Zał. 10 pkt 5.15).",
+      "przepisy": "GCU Zał. 9 usterka 5.8.1; GCU Zał. 10 pkt 5.15.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "obudowa_drazka": {
+      "nazwa_pl": "obudowa drążka z amortyzatorem",
+      "nazwa_en": "drawbar housing with draft gear",
+      "funkcja": "Mocuje drążek do belki czołowej członu i łagodzi uderzenia między członami.",
+      "budowa": "Skrzynka z blach przyspawana kołnierzem do belki czołowej, w środku zespół sprężyn.",
+      "typowe_uszkodzenia": "Pęknięte spoiny kołnierza, pęknięte lub osiadłe sprężyny (5.8.1).",
+      "przepisy": "GCU Zał. 9 usterka 5.8.1; GCU Zał. 10 pkt 5.15.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
     }
   }
 }

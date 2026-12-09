@@ -1,5 +1,5 @@
 {
-  "uwaga": "Wspólne osłony przesuwne ładunku (src/components/oslony/index.js): plandeka na łukach składana harmonijkowo (Rils) i pokrywy teleskopowe (Shimmns). Wagon wstawia zespół \"ref\": \"components/oslony.json#oslona_przesuwna\" i podaje własną listę children: \"prowadnice\" (ref #prowadnice_oslony) oraz sekcje (ref #sekcja_plandeki albo #pokrywa_teleskopowa) w kolejności od końca +x do −x. Parametry (dlugosc, szerokosc, wysokosc, sciana, sekcje…) w param zespołu – opis w nagłówku modułu. Ściany przesuwne wagonów krytych (Habbiins, src/components/oslony/slidingWall.js): zespół \"ref\": \"components/oslony.json#sciana_przesuwna\" w gnieździe z openMove [0, 0, 0], parametry w param.sciana_przesuwna; prowadnice (#prowadnica_sciany, param.prowadnice_scian) i przegrody (#przegroda_ladunkowa, param.przegroda, gniazdo z openMove [przesuw, 0, 0]) z prowadnicą pod dachem (#prowadnica_przegrod, param.prowadnica_przegrod).",
+  "uwaga": "Wspólne osłony przesuwne ładunku (src/components/oslony/index.js): plandeka na łukach składana harmonijkowo (Rils) i pokrywy teleskopowe (Shimmns). Wagon wstawia zespół \"ref\": \"components/oslony.json#oslona_przesuwna\" i podaje własną listę children: \"prowadnice\" (ref #prowadnice_oslony) oraz sekcje (ref #sekcja_plandeki albo #pokrywa_teleskopowa) w kolejności od końca +x do −x. Parametry (dlugosc, szerokosc, wysokosc, sciana, sekcje…) w param zespołu – opis w nagłówku modułu. Ściany przesuwne wagonów krytych (Habbiins, src/components/oslony/slidingWall.js): zespół \"ref\": \"components/oslony.json#sciana_przesuwna\" w gnieździe z openMove [0, 0, 0], parametry w param.sciana_przesuwna; prowadnice (#prowadnica_sciany, param.prowadnice_scian) i przegrody (#przegroda_ladunkowa, param.przegroda, gniazdo z openMove [przesuw, 0, 0]) z prowadnicą pod dachem (#prowadnica_przegrod, param.prowadnica_przegrod). Drzwi czołowe wagonów krytych (Hccrrs, src/components/oslony/endDoor.js): zespół \"ref\": \"components/oslony.json#drzwi_czolowe\" (skrzydła z param.strona, param.drzwi.obrys – połowa obrysu otworu; param.grupa_otwierania w węźle drzwi otwiera oba skrzydła) i rama \"#portal_czolowy\".",
   "opisy": {
     "oslona_przesuwna": {
       "nazwa_pl": "osłona przesuwna",
@@ -251,6 +251,67 @@
       "do_sprawdzenia": [
         "Habbiins: położenie szyn (0,4 m od osi, pod wąskim dachem) i sposób zawieszenia przyjęte szacunkowo."
       ]
+    },
+    "drzwi_czolowe": {
+      "nazwa_pl": "drzwi czołowe",
+      "nazwa_en": "end doors",
+      "funkcja": "Zamykają czoło wagonu krytego do samochodów; po otwarciu samochody wjeżdżają i zjeżdżają przez czoło (z rampy czołowej, przez kolejne wagony składu).",
+      "budowa": "Dwa skrzydła na zawiasach pionowych przy krawędziach otworu, otwierane na zewnątrz, z drążkami ryglującymi zachodzącymi w zaczepy u góry i u dołu otworu; obrys skrzydeł zgodny z przekrojem pudła.",
+      "typowe_uszkodzenia": "Drzwi niezamknięte lub niezaryglowane (6.1.6.1), uszkodzone zawiasy, zamknięcia i prowadnice (6.1.6.3–6.1.6.4), wypaczone lub dziurawe skrzydła (6.1.6.5–6.1.6.6).",
+      "wymiary_graniczne": "Drzwi muszą się dać całkowicie zamknąć i zaryglować (GCU Zał. 10 pkt 6.7), bez odkształceń i dziur (pkt 6.8); zawiasy, zamki i rygle nie mogą brakować ani być uszkodzone (pkt 6.9).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.6; GCU Zał. 10 pkt 6.7–6.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 5: wymagania jakości przy kontroli technicznej (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "DB Cargo, katalog wagonów – Hccrrs 332: dwuczłonowa kryta dwupoziomowa jednostka do przewozu samochodów, długość ze zderzakami 27 400 mm, długość ładunkowa pokładu dolnego 26 160 mm, górnego 25 870 mm, masa własna średnio 35 000 kg, ładowność 25 000 kg (pokład dolny 13 000 kg, górny 12 000 kg), kliny pod koła 48 szt. o wysokości 110 mm, podłoga ze sklejki 30 mm z powłoką przeciwpoślizgową, ostoja spawana z dwiema ciągłymi ostojnicami i poprzecznicami, najmniejszy promień łuku 100 m, skrajnia G2 (UIC 505-1, zał. D); rysunek: rozstaw czopów członu 9 000 mm, czop 1 880 mm od lica belki czołowej, czopy wewnętrzne w odstępie 4 400 mm, odstęp lic belek członów 640 mm, koła Ø760 mm, pokład dolny 850 mm nad główką szyny między wózkami i 1 160 mm nad wózkami, wysokości ładunkowe pokładów 1 655 / 1 675 mm (przekrój B–B), wysokość 4 291 mm w położeniu transportowym G1 i 4 606 mm w G2, szerokość 3 083 mm: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Hccrrs-332-9120670"
+      ],
+      "status": "do weryfikacji"
+    },
+    "skrzydlo_drzwi_czolowych": {
+      "nazwa_pl": "skrzydło drzwi czołowych",
+      "nazwa_en": "end door leaf",
+      "funkcja": "Połowa drzwi czołowych; otwiera się na zewnątrz na zawiasach przy narożniku wagonu.",
+      "budowa": "Poszycie z blachy na ramie z kształtowników z ryglami poziomymi, żebra zewnętrzne, trzy zawiasy, drążek ryglujący z dźwignią przy krawędzi w osi wagonu.",
+      "typowe_uszkodzenia": "Wypaczone lub dziurawe poszycie (6.1.6.5–6.1.6.6), pęknięte zawiasy, wygięty drążek ryglujący (6.1.6.3).",
+      "wymiary_graniczne": "Skrzydło bez odkształceń i dziur, przez które mógłby wypaść lub zawilgocić się ładunek (GCU Zał. 10 pkt 6.8).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.3, 6.1.6.5–6.1.6.6; GCU Zał. 10 pkt 6.8–6.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "zamkniecie_drzwi_czolowych": {
+      "nazwa_pl": "zamknięcie drzwi czołowych",
+      "nazwa_en": "end door locking",
+      "funkcja": "Trzyma drążki ryglujące skrzydeł w położeniu zamkniętym.",
+      "budowa": "Zaczepy drążków ryglujących u góry otworu i w progu.",
+      "typowe_uszkodzenia": "Urwane lub odkształcone zaczepy, drzwi niedające się zaryglować (6.1.6.1, 6.1.6.3).",
+      "wymiary_graniczne": "Zamki i rygle nie mogą brakować ani być uszkodzone (GCU Zał. 10 pkt 6.9).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1, 6.1.6.3; GCU Zał. 10 pkt 6.7, 6.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "portal_czolowy": {
+      "nazwa_pl": "portal czołowy",
+      "nazwa_en": "end portal frame",
+      "funkcja": "Rama otworu drzwi czołowych: usztywnia czoło pudła i niesie zawiasy oraz zaczepy drzwi.",
+      "budowa": "Słupy narożne i łuk górny wzdłuż obrysu otworu, próg z blachą żeberkową, uchwyty na słupach.",
+      "typowe_uszkodzenia": "Pęknięcia spoin i odkształcenia ramy (drzwi nie domykają się – 6.1.6.3), uszkodzone uchwyty (6.1.7.4).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.3, 6.1.7.4; GCU Zał. 10 pkt 6.9–6.10.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
     }
   },
   "szablony": {
@@ -333,6 +394,36 @@
     },
     "prowadnica_przegrod": {
       "typ": "prowadnica_przegrod"
+    },
+    "drzwi_czolowe": {
+      "typ": "drzwi_czolowe",
+      "children": [
+        {
+          "id": "skrzydlo_1",
+          "typ": "skrzydlo_drzwi_czolowych",
+          "zdejmowalny": true,
+          "dopisek": "strona +z",
+          "param": {
+            "strona": 1
+          }
+        },
+        {
+          "id": "skrzydlo_2",
+          "typ": "skrzydlo_drzwi_czolowych",
+          "zdejmowalny": true,
+          "dopisek": "strona −z",
+          "param": {
+            "strona": -1
+          }
+        },
+        {
+          "id": "zamkniecie",
+          "typ": "zamkniecie_drzwi_czolowych"
+        }
+      ]
+    },
+    "portal_czolowy": {
+      "typ": "portal_czolowy"
     }
   }
 }

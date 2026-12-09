@@ -1,7 +1,8 @@
 // Wspólne osłony przesuwne ładunku (etap 16):
 //   – plandeka przesuwna na łukach, składana harmonijkowo (Rils) – typ "sekcja_plandeki",
 //   – pokrywy teleskopowe (Shimmns) – typ "pokrywa_teleskopowa",
-//   – ściany przesuwne i przegrody ładunkowe wagonów krytych (Habbiins) – slidingWall.js (etap 17).
+//   – ściany przesuwne i przegrody ładunkowe wagonów krytych (Habbiins) – slidingWall.js (etap 17),
+//   – drzwi czołowe dwuskrzydłowe z portalem (Hccrrs) – endDoor.js (etap 18).
 // Klucz = "typ" części w data/components/oslony.json (tam opisy i szablony).
 //
 // Wagon wstawia zespół "oslona_przesuwna" (ref: components/oslony.json#oslona_przesuwna)
@@ -32,6 +33,7 @@
 // Wszystkie wymiary – SZACUNKOWE (brak publicznych rysunków warsztatowych).
 import { THREE, M, part, slot, mesh, box, boxGeom, cylGeom, merged, plateGeom, paint, tarp, inheritedParam } from '../../lib/geom.js';
 import { slidingWallBuilders } from './slidingWall.js';
+import { endDoorBuilders } from './endDoor.js';
 
 const SECTION_TYPES = new Set(['sekcja_plandeki', 'pokrywa_teleskopowa']);
 const STEP = 0.05;      // krok poziomu pokryw teleskopowych (szerzej i wyżej) – SZACUNKOWE
@@ -366,4 +368,6 @@ export const coverBuilders = {
   naciag_plandeki: buildTensioner,
   // ściany przesuwne i przegrody wagonów krytych (Habbiins) – slidingWall.js
   ...slidingWallBuilders,
+  // drzwi czołowe wagonów krytych (Hccrrs) – endDoor.js
+  ...endDoorBuilders,
 };
