@@ -8,7 +8,8 @@
 //      pivot    – pół rozstawu czopów skrętu [m]
 //      sillFrom – początek odcinków belki środkowej (od środka wagonu) [m]
 //      SOLE_Z, UF_TOP, UF_BOT – zewnętrzna ściana ostojnicy, góra i spód ostoi [m] (opcjonalnie)
-//      BUF_Y, BUF_Z – oś zderzaków nad główką szyny i pół rozstawu zderzaków [m] (opcjonalnie) }
+//      BUF_Y, BUF_Z – oś zderzaków nad główką szyny i pół rozstawu zderzaków [m] (opcjonalnie)
+//      SILL_BOT, SILL_TOP – spód i góra belki środkowej [m] (opcjonalnie) }
 import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, weld } from '../../lib/geom.js';
 
 // Wartości domyślne = Facns
@@ -16,13 +17,14 @@ const DEF = {
   SOLE_Z: 1.4, UF_TOP: 1.16, UF_BOT: 0.92, // ostoja – SZACUNKOWE
   BUF_Y: 1.064,                            // oś zderzaków nad główką szyny (jak w innych wagonach, SZACUNKOWE)
   BUF_Z: 0.875,                            // pół rozstawu osi zderzaków (1750 / 2, UIC 528)
+  SILL_BOT: 0.92, SILL_TOP: 1.22,          // belka środkowa – SZACUNKOWE
 };
 
 const sorted = (a, b) => (a < b ? [a, b] : [b, a]);
 
 export function hopperFrameBuilders(c, suf) {
   const { half, pivot } = c;
-  const { SOLE_Z, UF_TOP, UF_BOT, BUF_Y, BUF_Z } = { ...DEF, ...c };
+  const { SOLE_Z, UF_TOP, UF_BOT, BUF_Y, BUF_Z, SILL_BOT, SILL_TOP } = { ...DEF, ...c };
   const headX = half - 0.2;
   const P = M.paintBody;
 
@@ -91,7 +93,7 @@ export function hopperFrameBuilders(c, suf) {
   // cięgłowe); między nimi pod lejem miejsce na zsuwnie, siły przenoszą ostojnice (SZACUNKOWE)
   function buildCenterSill() {
     const g = part('belka_srodkowa');
-    const y0 = 0.92, y1 = 1.22, t = 0.01, fl = 0.08;
+    const y0 = SILL_BOT, y1 = SILL_TOP, t = 0.01, fl = 0.08;
     for (const e of [1, -1]) for (const s of [1, -1]) {
       const xs = sorted(e * c.sillFrom, e * headX);
       boxFromTo(xs, [y0, y1], sorted(s * 0.13, s * (0.13 + t)), P, { r: 0.003, parent: g });

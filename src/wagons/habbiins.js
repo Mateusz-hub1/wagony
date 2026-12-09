@@ -17,9 +17,8 @@
 //   mocujące co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród; bez hamulca postojowego.
 // Pozostałe wymiary (profile, grubości blach, kształt dachu, położenie prowadnic) – SZACUNKOWE.
 //
-// Bryły ostoi (ostojnica, belka czołowa, belka skrętowa) – wspólny moduł
-// src/components/ostoja/hopperFrame.js; belka środkowa i skrzynie – własne (podłoga leży niżej
-// niż w wagonach lejowych).
+// Bryły ostoi (ostojnica, belka czołowa, belka skrętowa, belka środkowa na całej długości – niżej
+// niż w wagonach lejowych) – wspólny moduł src/components/ostoja/hopperFrame.js; skrzynie – własne.
 import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, cylGeom, rodGeom, weld, plateGeom } from '../lib/geom.js';
 import { y25Builders } from '../components/y25/index.js';
 import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
@@ -246,22 +245,6 @@ export function buildUnderframe() {
   return g;
 }
 
-// Belka środkowa: dwa ceowniki wzdłuż osi na całej długości (na końcach mieszczą urządzenie cięgłowe)
-export function buildCenterSill() {
-  const g = part('belka_srodkowa');
-  const P = M.paintBody;
-  const y0 = 0.95, y1 = UF_TOP, t = 0.01, fl = 0.08;
-  for (const s of [1, -1]) {
-    boxFromTo([-HEAD_X, HEAD_X], [y0, y1], sorted(s * 0.13, s * (0.13 + t)), P, { r: 0.003, parent: g });
-    boxFromTo([-HEAD_X, HEAD_X], [y0, y0 + t], sorted(s * 0.13, s * (0.13 + fl)), P, { r: 0.003, parent: g });
-    boxFromTo([-HEAD_X, HEAD_X], [y1 - t, y1], sorted(s * 0.13, s * (0.13 + fl)), P, { r: 0.003, parent: g });
-  }
-  const ties = [];
-  for (let x = -HEAD_X + 0.9; x < HEAD_X - 0.5; x += 1.5) ties.push(boxGeom(0.08, 0.01, 0.26, [x, y0 - 0.005, 0]));
-  merged(ties, P, { parent: g });
-  return g;
-}
-
 // Cztery zamknięte skrzynie w poprzek wagonu między ostojnicami (DB Cargo): kształtowniki
 // skrzynkowe z blachami nośnymi pod podłogą; położenia wzdłuż wagonu SZACUNKOWE.
 export function buildCrossBoxes() {
@@ -286,7 +269,7 @@ export const builders = {
   ...underframeBuilders,
   ...coverBuilders,
   ...markingBuilders,
-  ...hopperFrameBuilders({ half: HALF_LEN, pivot: PIVOT_X, sillFrom: 0, SOLE_Z, UF_TOP, UF_BOT, BUF_Y, BUF_Z }, 'habbiins'),
+  ...hopperFrameBuilders({ half: HALF_LEN, pivot: PIVOT_X, sillFrom: 0, SOLE_Z, UF_TOP, UF_BOT, BUF_Y, BUF_Z, SILL_BOT: 0.95, SILL_TOP: UF_TOP }, 'habbiins'),
   habbiins: buildHabbiins,
   pudlo_habbiins: buildBody,
   podloga_habbiins: buildFloor,
@@ -294,6 +277,5 @@ export const builders = {
   slup_srodkowy_habbiins: buildCenterPost,
   dach_habbiins: buildRoof,
   ostoja_habbiins: buildUnderframe,
-  belka_srodkowa_habbiins: buildCenterSill,
   skrzynie_poprzeczne_habbiins: buildCrossBoxes,
 };
