@@ -266,7 +266,9 @@ body.resizing canvas { pointer-events: none; }
   white-space: nowrap; overflow: hidden;
 }
 #statusbar .cell { display: flex; align-items: center; gap: 6px; padding: 0 10px; border-right: 1px solid var(--line); min-width: 0; }
-#statusbar .cell.grow { flex: 1; }
+#statusbar .cell { flex: none; }
+/* przy wąskim widoku kurczy się tylko pole „Zaznaczona” (tekst przycięty, nie nachodzi na sąsiednie pola) */
+#statusbar .cell.grow { flex: 1 1 0; overflow: hidden; }
 #statusbar .cell:last-child { border-right: 0; border-left: 1px solid var(--line); }
 #statusbar b { color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 #statusbar .mono { color: var(--text); }
