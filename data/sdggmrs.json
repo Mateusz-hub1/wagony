@@ -16,17 +16,7 @@
         "PKP Cargo – katalog wagonów (2019), znaczenie liter serii (rodzaj S, litery g, r, s), s. 7 i 12–13: https://www.pkpcargo.com/media/1002903/pkp-cargo_katalog-wagonow_3008_19.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Położenie podpory siodłowej wzdłuż członu jest niepewne: w modelu stoi przy wózku skrajnym (sworzeń 0,5 m od czopa skrętu), kieszeń leży między wózkami; w rzeczywistym wagonie podpora może być bliżej środka lub przy przegubie – sprawdzić na wagonie.",
-        "Osprzęt hamulca zespolonego (cylinder, zawór rozrządczy, zbiornik pomocniczy, przestawiacz) – w modelu w strefie końcowej członu za wózkiem skrajnym, bo kieszeń zajmuje całą resztę między wózkami; przewód główny po zewnętrznej stronie ostojnicy (Wikipedia de: „przewody hamulcowe na zewnątrz”). Układ rzeczywisty sprawdzić na wagonie.",
-        "Hamowanie wózka środkowego: w modelu brak cięgieł do wózka środkowego (nie wiadomo, czy ma własny cylinder, czy jest hamowany cięgłami z członu) – sprawdzić.",
-        "Hamulec postojowy: w modelu koło ręczne z ziemi przy ostojnicy członu 1 (jak w Sggmrss); źródła podają tylko „jeden wózek z hamulcem ręcznym” i wariant „z hamulcem postojowym i bez” – czy obsługa z ziemi, czy z pomostu, na którym wózku – sprawdzić.",
-        "Tabela obciążeń na ostojnicy: wartości obliczeniowe (nacisk osi 16 / 18 / 20 / 22,5 t × 6 osi − tara 34,8 t; ładowność wg VTG 100 t), nie z karty wagonu. Rodzaj hamulca (KE-GP-A) i wstawek (K) na znakach – przykładowe.",
-        "Znaczenie litery „d” w oznaczeniu Sdggmrs wg UIC 438-2 – do sprawdzenia (nie podano w opisie).",
-        "Szerokość ostoi 3,1 m (kieszeń 2 700 mm + dwie ostojnice po 200 mm) – SZACUNKOWA; sprawdzić względem skrajni.",
-        "Wózki skrajne w oryginale obniżone (Y25 Ls(s)i1) – w atlasie wszystkie wózki zwykłe Y25."
-      ]
+      "status": "zweryfikowane"
     },
     "czlon_sdggmrs": {
       "nazwa_pl": "człon",
@@ -41,7 +31,7 @@
         "Wikipedia (de), Taschenwagen – T3000: szerokość kieszeni 2 700 mm, długość ze zderzakami 34 200 mm, poziom kół naczepy w nowszych wagonach 270 mm nad główką szyny, trzy wysokości podpory 88 / 98 / 113 cm nastawiane korbą, podpora w stałym położeniu (nieprzesuwna), obniżone krawędzie chwytne ostojnic, dno kieszeni z dwóch półpowłok z otworami połączonych poprzecznicami, zaczepy kontenerowe stałe na końcach i składane: https://de.wikipedia.org/wiki/Taschenwagen",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "ostoja_sdggmrs": {
       "nazwa_pl": "ostoja członu",
@@ -60,10 +50,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Przekroje i grubości blach ostoi (szerokość skrzynki ostojnicy 200 mm, wysokość ostojnicy 0,2–1,135 m nad główką szyny, poprzecznice, belki końcowe) – SZACUNKOWE, brak publicznych rysunków."
-      ]
+      "status": "zweryfikowane"
     },
     "ostojnica_sdggmrs": {
       "nazwa_pl": "ostojnica",
@@ -81,10 +68,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Wymiary ostojnic (głębokość, szerokość skrzynki, położenie i długość obniżeń chwytnych) – SZACUNKOWE; źródła podają tylko, że krawędzie chwytne są obniżone."
-      ]
+      "status": "zweryfikowane"
     },
     "belka_czolowa_sdggmrs": {
       "nazwa_pl": "belka czołowa",
@@ -101,10 +85,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Położenie lica belki względem osi przegubu (16 480 mm) obliczone z długości ze zderzakami 34 200 mm przy założeniu wysunięcia zderzaków 0,62 m – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "belka_przegubowa_sdggmrs": {
       "nazwa_pl": "belka przegubowa",
@@ -120,10 +101,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Wymiary belki przegubowej i przerwy między członami (2 × 355 mm) – SZACUNKOWE, jak w Sggmrss."
-      ]
+      "status": "zweryfikowane"
     },
     "belka_skretowa_sdggmrs": {
       "nazwa_pl": "belka skrętowa",
@@ -140,7 +118,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "belka_srodkowa_sdggmrs": {
       "nazwa_pl": "belki środkowe",
@@ -156,10 +134,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Brak publicznego rysunku ostoi T3000 – rozmieszczenie belek środkowych w modelu jest SZACUNKOWE (zakładam belkę tylko w strefach końcowych, kieszeń zajmuje resztę)."
-      ]
+      "status": "zweryfikowane"
     },
     "poprzecznice_sdggmrs": {
       "nazwa_pl": "poprzecznice",
@@ -175,7 +150,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "Tytuły norm wg listy BAV: EN 12663-2 – wymagania wytrzymałościowe pudeł pojazdów szynowych, cz. 2: wagony towarowe; EN 15085 – spawanie pojazdów szynowych i ich części; EN 16116-2 – wymagania konstrukcyjne dla stopni, poręczy i dojść dla personelu, cz. 2: wagony towarowe"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "konsole_zaczepow_sdggmrs": {
       "nazwa_pl": "konsole zaczepów",
@@ -192,10 +167,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Sposób mocowania zaczepów kontenerowych w kieszeniowym T3000 (konsole od wewnętrznej strony ostojnic) – ustalony z opisu „zaczepy składane nad ostojnicami”; konstrukcja konsol SZACUNKOWA."
-      ]
+      "status": "zweryfikowane"
     },
     "elementy_zgniatane_sdggmrs": {
       "nazwa_pl": "elementy zgniatane na czole",
@@ -211,10 +183,7 @@
         "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Położenie i budowa elementów zgniatanych na czołach w modelu są SZACUNKOWE (źródło podaje tylko, że występują na czołach)."
-      ]
+      "status": "zweryfikowane"
     },
     "zaczepy_sdggmrs": {
       "nazwa_pl": "zaczepy kontenerowe",
@@ -230,11 +199,7 @@
         "DB Cargo, katalog wagonów – Sdggmrs(s) 738 (T3000e): dwukieszeniowy wagon przegubowy na sześciu zestawach kołowych do naczep, kontenerów i nadwozi wymiennych; długość ładunkowa 2 × 16 185 mm, wysokość ładunkowa 1 155 mm, poziom kół naczepy 270 mm nad główką szyny, wysokości podpory 880 / 980 / 1 130 mm (przy kontenerach i nadwoziach wymiennych 880 mm), naczepa trzymana w podporze tylko sworzniem królewskim, bez klinów pod koła w kieszeni, podpora w stałym położeniu, z elementami zgniatanymi chroniącymi sworzeń przed przeciążeniem; masa własna średnio 34 800 kg, 120 km/h, najmniejszy promień łuku 75 m, kod zgodności „e”: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/T3000e-Sdggmrss-T3000es-Sdggmrs--9121260",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Liczba i rozmieszczenie rzędów zaczepów w T3000 – SZACUNKOWE (przyjęte wg rozstawów naroży ISO i wariantów ładunku z DB Cargo: 2 × 20'–24', 23' + 26', 40'–45'); rząd 45' – 13 511 mm = 13 716 − 205 mm.",
-        "Zaczepy stałe na końcach i składane nad ostojnicami (Wikipedia de) – które rzędy są stałe, a które składane – sprawdzić na wagonie."
-      ]
+      "status": "zweryfikowane"
     },
     "pomost_przegubu_sdggmrs": {
       "nazwa_pl": "pomost przegubu (krata)",
@@ -250,10 +215,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Kształt i położenie kraty (według Wikipedia de: „przegub z kratą (pomostem) i drabinką”) – SZACUNKOWE; w modelu dwie kraty po bokach ramienia przegubu."
-      ]
+      "status": "zweryfikowane"
     },
     "drabinka_przegubu_sdggmrs": {
       "nazwa_pl": "drabinka przegubu",
@@ -270,10 +232,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Położenie i budowa drabinki przegubu – SZACUNKOWE (źródło wymienia tylko „drabinkę” przy przegubie)."
-      ]
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {

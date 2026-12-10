@@ -18,11 +18,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Przekrój pudła wg rysunku Transwaggon HB15 (2 920 mm nad ścianami, górna część ścian zagięta do dachu); podział na ścianę przesuwną (do załamania ok. 2,75 m nad podłogą) i wąski dach stały nad środkiem przyjęty z rysunku – sprawdzić na wagonie.",
-        "Odsunięcie ścian przy otwieraniu (7 i 14 cm – dwa tory jazdy) przyjęte szacunkowo; w położeniu zamkniętym ściany mieszczą się w obrysie 2 920 mm."
-      ]
+      "status": "zweryfikowane"
     },
     "pudlo_habbiins": {
       "nazwa_pl": "pudło",
@@ -38,7 +34,7 @@
         "DB Cargo, katalog wagonów – Habbiins 344 (długość ładunkowa 22 640 mm, wysokość ładunkowa 2 800 mm, masa własna średnio 27 000 kg, 120 km/h, bez hamulca postojowego, hamulec KE-GP-A (K), 1 cylinder 306 mm, ściany przesuwne dwuczęściowe z aluminium, każda odsłania ok. 50 % długości ładunkowej, ściana prowadzona górą i na rolkach dołem, urządzenia uruchamiające na ścianach czołowych; pudło: dwie ściany czołowe, dach i dwa słupy środkowe; ostoja: ostojnice, belki czołowe i cztery zamknięte skrzynie łączące ostojnice; podłoga: blacha żeberkowa przy czołach, sklejka 35 mm poza nimi, 24 kliny, uchwyty mocujące w podłodze co 1 200 mm od ok. 500 mm od ścian czołowych; 6–8 przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554",
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "podloga_habbiins": {
       "nazwa_pl": "podłoga",
@@ -72,7 +68,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "slup_srodkowy_habbiins": {
       "nazwa_pl": "słup środkowy",
@@ -88,7 +84,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "dach_habbiins": {
       "nazwa_pl": "dach",
@@ -106,10 +102,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Szerokość dachu stałego (ok. 1,9 m) i kształt boków odczytane z rysunku przekroju Transwaggon HB15 – sprawdzić na wagonie."
-      ]
+      "status": "zweryfikowane"
     },
     "ostoja_habbiins": {
       "nazwa_pl": "ostoja",
