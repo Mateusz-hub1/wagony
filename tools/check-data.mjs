@@ -6,7 +6,7 @@
 //
 // Kontrole:
 //   1. każdy plik data/**/*.json jest poprawnym JSON-em
-//   2. data/wagons.json: pliki danych i moduły wagonów istnieją
+//   2. data/wagons.json: pliki danych i moduły wagonów istnieją (wagony testowe z data/wagony_testowe.json – w kontroli 5)
 //   3. "ref" i "opis_wspolny" wskazują istniejący plik i istniejący szablon / opis
 //   4. id części: tylko małe litery łacińskie, cyfry i "_" (bez polskich znaków), bez powtórzeń wśród rodzeństwa
 //   5. zgodność z builderami: każda część ma builder, gniazda buildera = id dzieci w JSON
@@ -270,7 +270,9 @@ const VKM_FIKCYJNE = ['XATL'];
   for (const [k, o] of Object.entries(oz?.opisy ?? {})) if (!o.status) err(`[oznakowanie] data/components/oznakowanie.json opis "${k}": brak pola status`);
 }
 let builderChecked = 0;
-for (const w of wagons) {
+// wagony testowe wspólnych modułów (tylko ?debug) – też sprawdzane z builderami
+const testWagons = data.get('wagony_testowe.json')?.wagony ?? [];
+for (const w of [...wagons, ...testWagons]) {
   if (!data.has(w.plik) || !w.modul) continue;
   warnPrefix = `[${w.id}] `;
   let root, builders;

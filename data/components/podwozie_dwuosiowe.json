@@ -1,0 +1,424 @@
+{
+  "opisy": {
+    "podwozie_dwuosiowe": {
+      "nazwa_pl": "podwozie wagonu dwuosiowego",
+      "nazwa_en": "two-axle running gear",
+      "funkcja": "Prowadzi wagon po torze i przenosi nacisk ostoi na szyny bez wózków: każdy zestaw kołowy jest prowadzony bezpośrednio w widłach maźnicowych ostoi i usprężynowany resorami piórowymi.",
+      "budowa": "Dwa zespoły osi, każdy: zestaw kołowy z dwiema maźnicami, dwa resory piórowe w zawieszeniu dwuogniwowym, dwoje wideł maźnicowych z prowadnicami i rozpórką, belka hamulcowa z klockami. Zestawy są równoległe (sztywny rozstaw osi), skręt w łuku umożliwia luz i wychylenie ogniw zawieszenia.",
+      "typowe_uszkodzenia": "Pęknięte lub przesunięte pióra resoru (GCU Zał. 9 usterki 2.1.1–2.1.4); obluzowana obejma (2.1.6); ślady styku obejmy z ostoją (2.1.5); przemieszczone ogniwa lub brak sworznia (2.4.2–2.4.4); pęknięte lub zdeformowane widły (4.2.1–4.2.4.3); brak rozpórki wideł (4.3.1).",
+      "wymiary_graniczne": "Odległość powierzchni czynnych obrzeży kół (10 mm poniżej okręgów pomiarowych): min. 1418 mm dla zestawów wagonów dwuosiowych z zawieszeniem dwuogniwowym, dopuszczonych do 100 km/h przy nacisku 22,5 t i rozstawie osi co najmniej 8 m; w pozostałych wagonach min. 1410 mm (koła > 840 mm); maks. 1426 mm (GCU Zał. 10 pkt 1.1.1).",
+      "przepisy": "GCU Zał. 9 usterki 2.1.1–2.1.6, 2.4.1–2.4.4, 4.2.1–4.2.4.3, 4.3.1, 4.5.1; GCU Zał. 10 pkt 1.1.1, 1.21, 2.1–2.12, 4.8–4.11, 4.31–4.32.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "uklad_biegowy": {
+      "nazwa_pl": "zespół osi",
+      "nazwa_en": "axle assembly",
+      "funkcja": "Jedna oś wagonu dwuosiowego razem z jej usprężynowaniem, prowadzeniem i hamulcem.",
+      "budowa": "Zestaw kołowy z maźnicami, dwa resory piórowe (po jednym nad każdą maźnicą) zawieszone dwuogniwowo na wspornikach ostojnicy, dwoje wideł maźnicowych, belka hamulcowa z dwoma klockami.",
+      "przepisy": "GCU Zał. 9 usterki 1.7–1.8, 2.1, 2.4, 4.2–4.3; GCU Zał. 10 pkt 1, 2, 4.8–4.11.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Czy w naszym serwisie zespół osi (zestaw + resory + widły + belka hamulcowa) to dobry podział do nauki, czy lepiej osobno „usprężynowanie” i „hamulec osi”."
+      ]
+    },
+    "resor_piorowy": {
+      "nazwa_pl": "resor piórowy",
+      "nazwa_en": "leaf spring",
+      "funkcja": "Usprężynowanie wagonu dwuosiowego: łagodzi uderzenia od toru i rozkłada nacisk ostoi na maźnicę. Tarcie między piórami tłumi drgania (nie ma osobnego tłumika).",
+      "budowa": "Pakiet stalowych piór o malejącej długości (pióro główne najdłuższe, na górze), ściśnięty w środku obejmą z czopem osadzonym w gnieździe maźnicy; pióra prowadzone uchwytami (spinkami). Końce pióra głównego zawieszone na ogniwach przy wspornikach ostojnicy.",
+      "typowe_uszkodzenia": "Pióra przesunięte względem obejmy o 10 mm lub więcej (GCU Zał. 9 usterka 2.1.1); złamane lub widocznie pęknięte pióro główne (2.1.2); brak części (2.1.3); pęknięcie innego pióra bliżej niż ¼ długości pióra od środka obejmy (2.1.4.1) albo dalej (2.1.4.2); za mały luz nad obejmą, świeże ślady styku (2.1.5); obejma luźna albo brak klina (2.1.6). Resor paraboliczny: pęknięcie (2.2.1.1), pióra nie przylegają w obejmie na ponad 50% długości (2.2.1.2), przesunięcie piór ponad 10 mm (2.2.2.1).",
+      "wymiary_graniczne": "Przesunięcie wzdłużne piór względem obejmy maks. 10 mm (GCU Zał. 10 pkt 2.1; Zał. 9 usterka 2.1.1). Odległość obejmy od części pudła, ostoi lub ramy, z którymi może się zetknąć, min. 15 mm (Zał. 10 pkt 2.5.1; Zał. 9 usterka 2.1.5).",
+      "przepisy": "GCU Zał. 9 usterki 2.1.1–2.1.6, 2.2.1.1–2.2.3; GCU Zał. 10 pkt 2.1–2.2, 2.4, 2.5.1, 2.6–2.7, 2.9 (luzu nad obejmą nie wolno przywracać podkładkami między wspornikiem a ogniwami ani napawaniem wsporników), 2.10 (wagon ze sztywną ostoją: przy uszkodzeniu resoru wymienia się oba resory tej samej osi na resory o równoważnym ugięciu; nie dotyczy resorów o progresywnej sztywności), 2.11 (zakaz naprawy resorów spawaniem), 2.12 (normalne resory paraboliczne na 22 lub 22,5 t są zamienne); GCU Zał. 11 pkt 7.9.3 (resory na nacisk ponad 20 t oznaczone „2Q = 00,0 t” na obejmie).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 11: oznakowanie części zamiennych, pkt 7.9.3: https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Długość resoru 1200 mm, liczba piór 8, przekrój pióra 120 × 16 mm i strzałka ugięcia 50 mm w modelu są SZACUNKOWE – sprawdzić na resorach w serwisie (karta UIC 517).",
+        "Czy w GCU tłumaczymy „spring clearance” (2.1.5) jako luz nad obejmą – sprawdzić z polskim wydaniem GCU.",
+        "Czy któraś z serii Es, Fcs, Kbs, Lgs, Gbs, Hbbins jeździ w serwisie na resorach parabolicznych."
+      ]
+    },
+    "piora_resoru": {
+      "nazwa_pl": "pióra resoru",
+      "nazwa_en": "spring leaves",
+      "funkcja": "Uginają się pod obciążeniem i przenoszą je z ogniw na obejmę; tarcie między piórami tłumi drgania.",
+      "budowa": "Płaskowniki ze stali sprężynowej o malejącej długości, ułożone w pakiet; pióro główne (najdłuższe) na końcach współpracuje z kamieniami w ogniwach.",
+      "typowe_uszkodzenia": "Przesunięcie piór względem obejmy o 10 mm lub więcej (GCU Zał. 9 usterka 2.1.1); złamane lub widocznie pęknięte pióro główne (2.1.2); brak pióra (2.1.3); pęknięte inne pióro bliżej niż ¼ długości od środka obejmy (2.1.4.1) lub dalej (2.1.4.2).",
+      "wymiary_graniczne": "Przesunięcie wzdłużne piór względem obejmy maks. 10 mm (GCU Zał. 10 pkt 2.1). Żadne pióro nie może być brakujące, złamane ani pęknięte (pkt 2.2).",
+      "przepisy": "GCU Zał. 9 usterki 2.1.1–2.1.4.2; GCU Zał. 10 pkt 2.1–2.2, 2.11.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "obejma_resoru": {
+      "nazwa_pl": "obejma resoru",
+      "nazwa_en": "spring buckle",
+      "funkcja": "Ściska pióra w środku resoru i przenosi nacisk resoru na maźnicę; czop obejmy ustala resor w gnieździe maźnicy.",
+      "budowa": "Stalowa tuleja (obejma) zaciśnięta na pakiecie piór, od spodu czop osadzony w gnieździe na korpusie maźnicy, na wierzchu klin zabezpieczający.",
+      "typowe_uszkodzenia": "Obejma pęknięta albo luźna, brak lub nieskuteczny klin (GCU Zał. 9 usterka 2.1.6); czop obejmy wysunięty z gniazda maźnicy (2.4.1); świeże ślady styku obejmy z ostoją (2.1.5).",
+      "wymiary_graniczne": "Odległość obejmy od części pudła, ostoi lub ramy, z którymi może się zetknąć, min. 15 mm (GCU Zał. 10 pkt 2.5.1). Czop obejmy prawidłowo osadzony w gnieździe, maźnica nie może być przez to skręcona (pkt 2.7).",
+      "przepisy": "GCU Zał. 9 usterki 2.1.5–2.1.6, 2.4.1; GCU Zał. 10 pkt 2.4, 2.5.1, 2.6–2.7, 2.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "uchwyty_resoru": {
+      "nazwa_pl": "uchwyty piór (spinki)",
+      "nazwa_en": "spring clips",
+      "funkcja": "Utrzymują pióra w jednej linii, żeby nie rozchodziły się na boki przy odbiciu resoru.",
+      "budowa": "Opaski z płaskownika obejmujące kilka górnych piór, zamknięte śrubą z tulejką dystansową; po jednej z każdej strony obejmy.",
+      "typowe_uszkodzenia": "Brak uchwytu lub śruby (GCU Zał. 9 usterka 2.1.3 – brak części resoru); uchwyt rozgięty, pióra rozsunięte na boki.",
+      "przepisy": "GCU Zał. 9 usterka 2.1.3; GCU Zał. 10 pkt 2.4.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba i położenie uchwytów (po jednym z każdej strony obejmy) – SZACUNKOWE, sprawdzić na resorach w serwisie."
+      ]
+    },
+    "zawieszenie_dwuogniwowe": {
+      "nazwa_pl": "zawieszenie dwuogniwowe",
+      "nazwa_en": "double-link suspension",
+      "funkcja": "Łączy koniec resoru z ostojnicą tak, że resor może się wydłużać przy ugięciu, a wagon wychylać na boki i wzdłużnie – wychylone ogniwa działają jak wahadło i cofają pudło do położenia środkowego.",
+      "budowa": "Wspornik (wieszak) przy ostojnicy ze sworzniem, ogniwo dolne zawieszone na sworzniu, ogniwo górne obejmujące koniec pióra głównego przez kamień; oba ogniwa połączone jak ogniwa łańcucha, ułożone w poprzek siebie.",
+      "typowe_uszkodzenia": "Ogniwo przemieszczone, uszkodzone lub poza swoim położeniem (GCU Zał. 9 usterka 2.4.2); sworzeń niezabezpieczony lub przesunięty (2.4.3); ogniwa zużyte lub za długie (2.4.4); wspornik luźny, pęknięty lub zdeformowany (4.5.1).",
+      "wymiary_graniczne": "Części zawieszenia (ogniwa, kamienie, sworznie) nie mogą być przesunięte, brakujące ani złamane, sworznie zabezpieczone (GCU Zał. 10 pkt 2.8).",
+      "przepisy": "GCU Zał. 9 usterki 2.4.2–2.4.4, 4.5.1; GCU Zał. 10 pkt 2.8–2.9, 4.11, 4.31.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Ogniwa w modelu są pionowe; w rzeczywistości bywają pochylone – sprawdzić na wagonie.",
+        "Nazwy części zawieszenia w serwisie: wieszak / wspornik resoru, ogniwo, kamień – sprawdzić z mechanikami."
+      ]
+    },
+    "wieszak_resoru": {
+      "nazwa_pl": "wieszak (wspornik) resoru",
+      "nazwa_en": "spring bracket",
+      "funkcja": "Mocuje zawieszenie resoru do ostojnicy; na jego sworzniu wisi ogniwo dolne.",
+      "budowa": "Dwa policzki ze ścianką tylną i płytą mocowaną pod ostojnicą (nitami lub śrubami), w policzkach otwory na sworzeń.",
+      "typowe_uszkodzenia": "Wspornik luźny, pęknięty, złamany albo widocznie zdeformowany (GCU Zał. 9 usterka 4.5.1).",
+      "wymiary_graniczne": "Wsporniki resorów nie mogą być luźne, złamane, pęknięte ani widocznie zdeformowane (GCU Zał. 10 pkt 4.11). Pęknięcia wzdłużne między półką a środnikiem ostojnicy w miejscu mocowania wsporników maks. 100 mm (pkt 4.2).",
+      "przepisy": "GCU Zał. 9 usterka 4.5.1; GCU Zał. 10 pkt 2.9 (zakaz podkładek i napawania), 4.2, 4.11, 4.31 (uszkodzone wsporniki nitowane do ostoi warsztat może prostować lub wymieniać).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ogniwa_zawieszenia": {
+      "nazwa_pl": "ogniwa zawieszenia",
+      "nazwa_en": "suspension links",
+      "funkcja": "Zawieszają koniec resoru na sworzniu wspornika; wychylają się przy ruchach wagonu i cofają go do położenia środkowego.",
+      "budowa": "Dwa zamknięte ogniwa kute połączone jak ogniwa łańcucha: dolne w płaszczyźnie podłużnej na sworzniu wspornika, górne w płaszczyźnie poprzecznej obejmujące koniec pióra głównego; między piórem a ogniwem górnym kamień.",
+      "typowe_uszkodzenia": "Ogniwo przemieszczone, uszkodzone lub poza swoim położeniem, brak ogniwa (GCU Zał. 9 usterka 2.4.2); ogniwa zużyte lub za długie (2.4.4); wytarty lub brakujący kamień.",
+      "wymiary_graniczne": "Ogniwa i kamienie nie mogą być przesunięte, brakujące ani złamane (GCU Zał. 10 pkt 2.8).",
+      "przepisy": "GCU Zał. 9 usterki 2.4.2, 2.4.4; GCU Zał. 10 pkt 2.8.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Graniczne zużycie ogniw (wymiar „za długie”) – w GCU bez liczby; sprawdzić, czy w serwisie jest sprawdzian lub wymiar."
+      ]
+    },
+    "sworzen_zawieszenia": {
+      "nazwa_pl": "sworzeń wspornika resoru",
+      "nazwa_en": "link pin",
+      "funkcja": "Łączy ogniwo dolne z wspornikiem resoru.",
+      "budowa": "Sworzeń stalowy z łbem, podkładką i zawleczką.",
+      "typowe_uszkodzenia": "Brak sworznia, sworzeń niezabezpieczony (brak zawleczki) albo przesunięty (GCU Zał. 9 usterka 2.4.3); zużycie sworznia i otworów.",
+      "wymiary_graniczne": "Sworznie zawieszenia muszą być prawidłowo zabezpieczone (GCU Zał. 10 pkt 2.8).",
+      "przepisy": "GCU Zał. 9 usterka 2.4.3; GCU Zał. 10 pkt 2.8.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "widly_maznicowe": {
+      "nazwa_pl": "widły maźnicowe",
+      "nazwa_en": "axle guard",
+      "funkcja": "Prowadzą maźnicę (a przez nią zestaw kołowy) w ostoi wagonu dwuosiowego: pozwalają na ruch pionowy przy uginaniu resoru, ograniczają ruch wzdłużny i poprzeczny.",
+      "budowa": "Dwa ramiona po obu stronach maźnicy, połączone u góry płytą mocowaną do ostojnicy (nity lub śruby), na wewnętrznych powierzchniach ramion prowadnice (nakładki ślizgowe), u dołu rozpórka pod maźnicą.",
+      "typowe_uszkodzenia": "Deformacja zagrażająca bezpieczeństwu (GCU Zał. 9 usterka 4.2.1); złamane widły (4.2.2); nieskuteczne lub luźne mocowanie (4.2.3.1), luźne nity lub śruby (4.2.3.2); pęknięcie na ponad ¼ przekroju poziomego (4.2.4.1), inne pęknięcia (4.2.4.2), pęknięcie przy punkcie mocowania lub biegnące w jego stronę (4.2.4.3).",
+      "wymiary_graniczne": "Pęknięcia wideł maks. ¼ przekroju, nie w stronę ani w pobliżu punktu mocowania (GCU Zał. 10 pkt 4.8). Spoiny między widłami a ostojnicami bez pęknięć (pkt 4.3). Boczne powierzchnie maźnicy zachodzą na powierzchnie prowadzące wideł we wszystkich położeniach na co najmniej 5 mm (pkt 1.21).",
+      "przepisy": "GCU Zał. 9 usterki 4.2.1–4.2.4.3; GCU Zał. 10 pkt 1.21, 4.3, 4.8–4.10, 4.31 (uszkodzone widły nitowane do ostoi warsztat może prostować lub wymieniać), 4.32 (luźne lub brakujące nity i śruby wideł zastępuje się śrubami samozabezpieczającymi albo zabezpieczonymi zawleczkami).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Kształt wideł (ramiona z płyty, skośne łączniki do płyty mocowania) i położenie po stronie koła względem resoru – SZACUNKOWE, sprawdzić na wagonie.",
+        "Luzy maźnicy w widłach (wzdłużny i poprzeczny) – w GCU tylko zachodzenie min. 5 mm (Zał. 10 pkt 1.21); sprawdzić, czy serwis stosuje wymiary graniczne luzów z dokumentacji posiadacza.",
+        "GCU Zał. 9 usterka 4.4.1.3 – „check plate (non-bogie wagon)” obecna: ustalić polską nazwę i gdzie jest na wagonie dwuosiowym (w modelu jej nie ma)."
+      ]
+    },
+    "prowadnice_widel": {
+      "nazwa_pl": "prowadnice wideł",
+      "nazwa_en": "axle guard wear liners",
+      "funkcja": "Nakładki ślizgowe, po których przesuwa się maźnica; zużywają się zamiast ramion wideł.",
+      "budowa": "Płytki stalowe na wewnętrznych powierzchniach obu ramion wideł, naprzeciw powierzchni prowadzących maźnicy.",
+      "typowe_uszkodzenia": "Brak prowadnicy (GCU Zał. 10 pkt 4.9); zużycie, obluzowanie.",
+      "wymiary_graniczne": "Żadnej prowadnicy (nakładki ślizgowej) nie może brakować w widłach (GCU Zał. 10 pkt 4.9). Zachodzenie maźnicy na powierzchnie prowadzące min. 5 mm (pkt 1.21).",
+      "przepisy": "GCU Zał. 10 pkt 1.21, 4.9; kody prac GCU Zał. 10: CU40180 (sprawdzenie powierzchni prowadzącej wideł), CU40183 (napawanie powierzchni prowadzącej wideł).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 10 (punkty i kody prac podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "rozporka_widel": {
+      "nazwa_pl": "rozpórka wideł",
+      "nazwa_en": "axle guard tie bar",
+      "funkcja": "Łączy dolne końce ramion wideł pod maźnicą – usztywnia widły i nie pozwala im się rozgiąć.",
+      "budowa": "Płaskownik przykręcony do dolnych końców obu ramion wideł.",
+      "typowe_uszkodzenia": "Brak rozpórki, złamana albo widocznie zdeformowana (GCU Zał. 9 usterka 4.3.1).",
+      "wymiary_graniczne": "Rozpórek wideł nie może brakować ani nie mogą być złamane (GCU Zał. 10 pkt 4.10).",
+      "przepisy": "GCU Zał. 9 usterka 4.3.1; GCU Zał. 10 pkt 4.10; kod prac CU40102 (wymiana rozpórki wideł).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "belka_hamulcowa_dwuosiowa": {
+      "nazwa_pl": "belka hamulcowa osi",
+      "nazwa_en": "brake beam (two-axle wagon)",
+      "funkcja": "Dociska klocki do obu kół zestawu; siłę dostaje przez dźwignię od cięgieł hamulca wagonu.",
+      "budowa": "Belka kratowa (rura ściskana, cięgno, rozpórka) z głowicami i klockami na końcach, zawieszona na dwóch wieszakach pod ostoją; pośrodku dźwignia (dwa płaskowniki ze sworzniami), pod belką strzemiona zabezpieczające.",
+      "typowe_uszkodzenia": "Części układu dźwigniowego luźne, zwisające lub uszkodzone (GCU Zał. 9 usterka 3.1.1); brak lub uszkodzone strzemię zabezpieczające (3.1.2); cięgła lub inne części ocierające o oś (Zał. 10 pkt 1.24).",
+      "wymiary_graniczne": "Żadne strzemię zabezpieczające układu hamulcowego nie może być złamane, luźne ani brakujące (GCU Zał. 10 pkt 3.5). Po wymianie wstawek sprawdzić regulację układu dźwigniowego i działanie nastawiacza (pkt 3.21).",
+      "przepisy": "GCU Zał. 9 usterki 3.1.1–3.1.2; GCU Zał. 10 pkt 1.24, 3.5, 3.21.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9 i 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Hamowanie jednostronne (jeden klocek na koło, od strony środka wagonu) czy obustronne / podwójne oprawy Bgu – sprawdzić dla każdej serii.",
+        "Zawieszenie belki (wieszaki do wsporników pod ostojnicą) i liczba strzemion – SZACUNKOWE."
+      ]
+    },
+    "klocek_hamulcowy": {
+      "opis_wspolny": "components/y25.json#klocek_hamulcowy"
+    },
+    "wstawka_hamulcowa": {
+      "opis_wspolny": "components/y25.json#wstawka_hamulcowa"
+    }
+  },
+  "szablony": {
+    "os": {
+      "typ": "uklad_biegowy",
+      "param": {
+        "maznica": "widly"
+      },
+      "children": [
+        {
+          "id": "zestaw",
+          "ref": "components/y25.json#zestaw_kolowy",
+          "opis": {
+            "wymiary_graniczne": "Odległość wewnętrznych powierzchni kół E: 1357–1363 mm dla kół > 840 mm; Emax − Emin ≤ 2 mm (GCU Zał. 10 pkt 1.1.2). Odległość powierzchni czynnych obrzeży (10 mm poniżej okręgów pomiarowych): maks. 1426 mm; min. 1418 mm dla wagonów dwuosiowych z zawieszeniem dwuogniwowym dopuszczonych do 100 km/h przy nacisku 22,5 t i rozstawie osi co najmniej 8 m, min. 1410 mm dla pozostałych (koła > 840 mm) (pkt 1.1.1). Owalizacja koła maks. 0,6 mm (pkt 1.19).",
+            "status": "do weryfikacji"
+          },
+          "nadpisz": {
+            "maznica_1": {
+              "opis": {
+                "funkcja": "Obudowa łożyska na czopie osi; przenosi nacisk resoru piórowego na oś i prowadzi zestaw kołowy w widłach maźnicowych ostoi.",
+                "budowa": "Korpus z gniazdem czopa obejmy resoru i prowadnicami na ramiona wideł, pokrywa przednia, płytka czołowa osi, łożysko toczne, smar, uszczelnienie (pierścień labiryntowy).",
+                "typowe_uszkodzenia": "Korpus nieszczelny – pęknięty, złamany, brak korka (GCU Zał. 9 usterka 1.8.1.1); wyciek smaru na tarczę koła (1.8.1.2) albo ślady smaru przy pokrywie (1.8.1.3); maźnica nieprowadzona w widłach albo w nieprawidłowym położeniu (1.8.2); gorąca maźnica (1.8.3); skręcenie maźnicy przez źle osadzony czop obejmy resoru (Zał. 10 pkt 2.7); luźne lub brakujące śruby.",
+                "wymiary_graniczne": "Boczne powierzchnie maźnicy zachodzą na powierzchnie prowadzące wideł we wszystkich położeniach na co najmniej 5 mm (GCU Zał. 10 pkt 1.21).",
+                "przepisy": "EN 12080 (łożyska), EN 12081 (smary), EN 12082-1 i EN 12082-2 (badania i wdrożenie maźnic); GCU Zał. 9 usterki 1.8.1–1.8.3; GCU Zał. 10 pkt 1.20–1.21, 1.27, 1.32–1.34, 2.7.",
+                "status": "do weryfikacji"
+              },
+              "nadpisz": {
+                "korpus": {
+                  "opis": {
+                    "funkcja": "Mieści łożysko, na górze przyjmuje czop obejmy resoru, z przodu i z tyłu ślizga się po prowadnicach wideł maźnicowych.",
+                    "budowa": "Odlew staliwny: obudowa cylindryczna, płyta z pierścieniem gniazda czopa obejmy, żebra, prowadnice z policzkami obejmującymi ramiona wideł i obrobionymi powierzchniami prowadzącymi.",
+                    "typowe_uszkodzenia": "Pęknięty lub złamany korpus, przez który wnika woda lub pył (GCU Zał. 9 usterka 1.8.1.1); zużycie powierzchni prowadzących, maźnica w nieprawidłowym położeniu (1.8.2); czop obejmy wysunięty z gniazda (2.4.1).",
+                    "wymiary_graniczne": "Zachodzenie bocznych powierzchni maźnicy na prowadnice wideł min. 5 mm (GCU Zał. 10 pkt 1.21).",
+                    "przepisy": "GCU Zał. 9 usterki 1.8.1.1, 1.8.2, 2.4.1; GCU Zał. 10 pkt 1.20–1.21, 1.34, 2.7.",
+                    "status": "do weryfikacji",
+                    "do_sprawdzenia": [
+                      "Kształt korpusu maźnicy wagonu dwuosiowego (gniazdo obejmy, policzki prowadnic) – SZACUNKOWE, wnętrze (łożysko, smar, uszczelnienie) jak w Y25 – sprawdzić, czy w serwisie są maźnice z łożyskami walcowymi zamiast stożkowych kasetowych."
+                    ]
+                  }
+                }
+              }
+            },
+            "maznica_2": {
+              "opis": {
+                "funkcja": "Obudowa łożyska na czopie osi; przenosi nacisk resoru piórowego na oś i prowadzi zestaw kołowy w widłach maźnicowych ostoi.",
+                "budowa": "Korpus z gniazdem czopa obejmy resoru i prowadnicami na ramiona wideł, pokrywa przednia, płytka czołowa osi, łożysko toczne, smar, uszczelnienie (pierścień labiryntowy).",
+                "typowe_uszkodzenia": "Korpus nieszczelny – pęknięty, złamany, brak korka (GCU Zał. 9 usterka 1.8.1.1); wyciek smaru na tarczę koła (1.8.1.2) albo ślady smaru przy pokrywie (1.8.1.3); maźnica nieprowadzona w widłach albo w nieprawidłowym położeniu (1.8.2); gorąca maźnica (1.8.3); skręcenie maźnicy przez źle osadzony czop obejmy resoru (Zał. 10 pkt 2.7); luźne lub brakujące śruby.",
+                "wymiary_graniczne": "Boczne powierzchnie maźnicy zachodzą na powierzchnie prowadzące wideł we wszystkich położeniach na co najmniej 5 mm (GCU Zał. 10 pkt 1.21).",
+                "przepisy": "EN 12080 (łożyska), EN 12081 (smary), EN 12082-1 i EN 12082-2 (badania i wdrożenie maźnic); GCU Zał. 9 usterki 1.8.1–1.8.3; GCU Zał. 10 pkt 1.20–1.21, 1.27, 1.32–1.34, 2.7.",
+                "status": "do weryfikacji"
+              },
+              "nadpisz": {
+                "korpus": {
+                  "opis": {
+                    "funkcja": "Mieści łożysko, na górze przyjmuje czop obejmy resoru, z przodu i z tyłu ślizga się po prowadnicach wideł maźnicowych.",
+                    "budowa": "Odlew staliwny: obudowa cylindryczna, płyta z pierścieniem gniazda czopa obejmy, żebra, prowadnice z policzkami obejmującymi ramiona wideł i obrobionymi powierzchniami prowadzącymi.",
+                    "typowe_uszkodzenia": "Pęknięty lub złamany korpus, przez który wnika woda lub pył (GCU Zał. 9 usterka 1.8.1.1); zużycie powierzchni prowadzących, maźnica w nieprawidłowym położeniu (1.8.2); czop obejmy wysunięty z gniazda (2.4.1).",
+                    "wymiary_graniczne": "Zachodzenie bocznych powierzchni maźnicy na prowadnice wideł min. 5 mm (GCU Zał. 10 pkt 1.21).",
+                    "przepisy": "GCU Zał. 9 usterki 1.8.1.1, 1.8.2, 2.4.1; GCU Zał. 10 pkt 1.20–1.21, 1.34, 2.7.",
+                    "status": "do weryfikacji",
+                    "do_sprawdzenia": [
+                      "Kształt korpusu maźnicy wagonu dwuosiowego (gniazdo obejmy, policzki prowadnic) – SZACUNKOWE, wnętrze (łożysko, smar, uszczelnienie) jak w Y25 – sprawdzić, czy w serwisie są maźnice z łożyskami walcowymi zamiast stożkowych kasetowych."
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "resor_1",
+          "szablon": "resor",
+          "dopisek": "strona 1"
+        },
+        {
+          "id": "resor_2",
+          "szablon": "resor",
+          "dopisek": "strona 2"
+        },
+        {
+          "id": "widly_1",
+          "szablon": "widly",
+          "dopisek": "strona 1"
+        },
+        {
+          "id": "widly_2",
+          "szablon": "widly",
+          "dopisek": "strona 2"
+        },
+        {
+          "id": "hamulec_osi",
+          "typ": "belka_hamulcowa_dwuosiowa",
+          "children": [
+            {
+              "id": "klocek_1",
+              "typ": "klocek_hamulcowy",
+              "dopisek": "strona 1",
+              "children": [
+                {
+                  "id": "wstawka",
+                  "typ": "wstawka_hamulcowa"
+                }
+              ]
+            },
+            {
+              "id": "klocek_2",
+              "typ": "klocek_hamulcowy",
+              "dopisek": "strona 2",
+              "children": [
+                {
+                  "id": "wstawka",
+                  "typ": "wstawka_hamulcowa"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "resor": {
+      "typ": "resor_piorowy",
+      "children": [
+        {
+          "id": "piora",
+          "typ": "piora_resoru"
+        },
+        {
+          "id": "obejma",
+          "typ": "obejma_resoru"
+        },
+        {
+          "id": "uchwyty",
+          "typ": "uchwyty_resoru"
+        },
+        {
+          "id": "zawieszenie_1",
+          "szablon": "zawieszenie",
+          "dopisek": "koniec 1"
+        },
+        {
+          "id": "zawieszenie_2",
+          "szablon": "zawieszenie",
+          "dopisek": "koniec 2"
+        }
+      ]
+    },
+    "zawieszenie": {
+      "typ": "zawieszenie_dwuogniwowe",
+      "children": [
+        {
+          "id": "wieszak",
+          "typ": "wieszak_resoru"
+        },
+        {
+          "id": "ogniwa",
+          "typ": "ogniwa_zawieszenia"
+        },
+        {
+          "id": "sworzen",
+          "typ": "sworzen_zawieszenia"
+        }
+      ]
+    },
+    "widly": {
+      "typ": "widly_maznicowe",
+      "children": [
+        {
+          "id": "prowadnice",
+          "typ": "prowadnice_widel"
+        },
+        {
+          "id": "rozporka",
+          "typ": "rozporka_widel"
+        }
+      ]
+    }
+  },
+  "drzewo": {
+    "id": "podwozie",
+    "typ": "podwozie_dwuosiowe",
+    "children": [
+      {
+        "id": "os_1",
+        "szablon": "os",
+        "dopisek": "nr 1"
+      },
+      {
+        "id": "os_2",
+        "szablon": "os",
+        "dopisek": "nr 2"
+      }
+    ]
+  }
+}

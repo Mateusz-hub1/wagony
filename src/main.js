@@ -1,7 +1,7 @@
 // Punkt startowy strony: ekran wyboru wagonu i przeglądarka 3D.
 import * as THREE from 'three';
 import { Viewer } from './engine/scene.js';
-import { loadWagonList, loadWagonData, walk } from './engine/dataLoader.js';
+import { loadWagonList, loadWagonData, loadJSON, walk } from './engine/dataLoader.js';
 import { buildModel, materialize } from './engine/partRegistry.js';
 import { perf, onNarrowChange } from './engine/device.js';
 import { Navigator } from './engine/navigator.js';
@@ -92,7 +92,9 @@ async function route() {
   if (id === 'pokaz') { await routeShow(list, partPath); return; }
   // w trybie ?debug można otworzyć też wagon jeszcze nieaktywny (do sprawdzania w trakcie budowy)
   const debug = new URLSearchParams(location.search).has('debug');
-  const w = list.wagony.find((x) => x.id === id && (x.aktywny || (debug && x.modul)));
+  let w = list.wagony.find((x) => x.id === id && (x.aktywny || (debug && x.modul)));
+  // wagony testowe wspólnych modułów (data/wagony_testowe.json) – tylko w ?debug, nie ma ich na liście wyboru
+  if (!w && debug) w = (await loadJSON('./data/wagony_testowe.json').catch(() => ({ wagony: [] }))).wagony.find((x) => x.id === id);
   if (!w) { showSelect(list); return; }
   // ten sam wagon już otwarty: tylko przejście do części, bez ponownego budowania modelu
   if (current?.wagon.id !== w.id) await openWagon(w);

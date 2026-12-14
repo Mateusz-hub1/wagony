@@ -9,6 +9,7 @@
 // obsługiwanego z ziemi – patrz opis w handbrakeGround.js).
 import { THREE, rodGeom } from '../../lib/geom.js';
 import { LEVER_ROD_END } from '../y25/brake.js';
+import { BEAM_OFF, LEVER_X, LEVER_TOP_Y } from '../podwozie_dwuosiowe/config.js';
 
 export const DEFAULTS = {
   dlugosc: 12.8,          // odległość między licami belek czołowych [m]
@@ -68,9 +69,32 @@ export function layout(c) {
     plateZ: 1.402,                           // tabliczka próżny/ładowny na zewnętrznej ścianie ostojnicy (Eaos)
     pipeHangersX: [-3.3, -2.0, -0.7, 0.7, 2.0, 3.3, 5.45, -5.45], // wieszaki przewodu głównego (pod poprzecznicami Eaos)
   };
+  // Wagon dwuosiowy (param.rozstaw_osi): bez wózków – cięgła biegną do dźwigni belek hamulcowych
+  // obu osi (src/components/podwozie_dwuosiowe), układ zwarty między osiami – SZACUNKOWE.
+  if (c.rozstaw_osi) Object.assign(base, twoAxle(c));
   // nadpisania z wagonu (param.uklad)
   const u = c.uklad ?? {};
   return { ...base, ...u, hb: { ...base.hb, ...(u.hb ?? {}) } };
+}
+
+// Położenia hamulca wagonu dwuosiowego. Punkt końcowy cięgła = górny sworzeń dźwigni belki hamulcowej
+// (oś belki BEAM_OFF od osi zestawu w stronę środka, dźwignia LEVER_X od osi belki).
+function twoAxle(c) {
+  const xl = c.rozstaw_osi / 2 - BEAM_OFF + LEVER_X; // dźwignia belki osi 1
+  const end = [xl, LEVER_TOP_Y, 0];
+  return {
+    cyl: [-0.25, 0.82, 0.62],
+    lever1X: 0.65, lever2X: -0.45,
+    slackX: [0.85, xl - 0.4],
+    via1: [xl - 0.3, 0.8, 0.45],
+    via2: [-(xl - 0.3), 0.8, 0.45],
+    bogie1: end,
+    bogie2: [-xl, LEVER_TOP_Y, 0],
+    // zawór, zbiornik i luzownik po drugiej stronie osi wagonu niż cięgła
+    valve: [-0.7, 0.86, -0.45],
+    reservoir: [-(xl - 0.5), 0.82, -0.62],
+    release: [-(xl - 0.5) + 0.65, 0.86, -0.7],
+  };
 }
 
 // Rura po łamanej: odcinki + kulki w załamaniach (do połączenia przez merged)

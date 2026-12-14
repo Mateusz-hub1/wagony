@@ -1,0 +1,29 @@
+{
+  "opisy": {
+    "test_dwuosiowy": {
+      "nazwa_pl": "wagon testowy – podwozie dwuosiowe",
+      "nazwa_en": "test wagon – two-axle running gear",
+      "funkcja": "Sprawdzanie wspólnego modułu podwozia dwuosiowego (tylko w trybie ?debug).",
+      "zdjecia": [], "zrodla": [], "status": "do weryfikacji"
+    },
+    "ostoja_test_dwuosiowy": {
+      "nazwa_pl": "ostoja (testowa)",
+      "nazwa_en": "underframe (test)",
+      "funkcja": "Uproszczona ostoja z miejscami mocowania wideł, wsporników resorów i wieszaków belek hamulcowych.",
+      "zdjecia": [], "zrodla": [], "status": "do weryfikacji"
+    }
+  },
+  "drzewo": {
+    "id": "test_dwuosiowy",
+    "typ": "test_dwuosiowy",
+    "children": [
+      { "id": "ostoja", "typ": "ostoja_test_dwuosiowy" },
+      { "id": "podwozie", "ref": "components/podwozie_dwuosiowe.json", "param": { "rozstaw_osi": 6.0, "y_ostojnicy": 0.95 } },
+      {
+        "id": "hamulec", "ref": "components/hamulec.json",
+        "param": { "dlugosc": 9.0, "x_wozka": 3.0, "rozstaw_osi": 6.0, "hamulec_reczny": false, "uklad": { "pipeHangersX": [-1.6, -0.7, 0.8, 1.6] } },
+        "bez": ["hamulec_reczny"]
+      }
+    ]
+  }
+}

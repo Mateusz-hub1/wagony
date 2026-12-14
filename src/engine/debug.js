@@ -12,6 +12,7 @@
 //                                     zamknięty, wszystko otwarte, każda grupa otwierania osobno
 //                                     (wynik: „[debug] stan …: kolizje N”, na końcu „[debug] koniec”)
 //   ?debug&explode                  – rozłóż bieżący poziom
+//   ?debug&nonum                    – bez numerów pozycji (do zrzutów)
 //   ?debug&cam=x,y,z,tx,ty,tz       – ustaw kamerę (pozycja i punkt, na który patrzy)
 //   ?debug&props                   – podgląd rekwizytów pokazu (src/show/preview.js), &angle=3.5 – kąt podniesienia
 //   ?debug&mobile&lazy              – profil telefonu z leniwym budowaniem szczegółów
@@ -30,6 +31,7 @@ export async function installDebug(cur, viewer, params) {
 
   if (params.has('focus')) { const n = find(params.get('focus')); if (n) nav.enter(n) || nav.select(n); }
   if (params.has('explode')) nav.explodeCurrent();
+  if (params.has('nonum')) cur.callouts?.setEnabled(false);
   for (const p of (params.get('open') ?? '').split(',').filter(Boolean)) {
     if (p === '*') { for (const [, list] of openables(root)) for (const n of list) n.removed = true; nav.emit('visibility'); continue; }
     const n = find(p);

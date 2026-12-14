@@ -1,0 +1,12 @@
+{
+  "opis": "Wagony testowe wspólnych modułów – otwierane tylko w trybie ?debug (#<id>), nie ma ich na liście wyboru ani w wyszukiwarce.",
+  "wagony": [
+    {
+      "id": "test_dwuosiowy",
+      "seria": "Test podwozia dwuosiowego",
+      "plik": "test_dwuosiowy.json",
+      "modul": "./src/wagons/test_dwuosiowy.js",
+      "aktywny": false
+    }
+  ]
+}

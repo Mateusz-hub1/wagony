@@ -1,7 +1,7 @@
 // Maźnica (axle box) z łożyskiem tocznym kasetowym.
 // Układ lokalny maźnicy: początek w środku łożyska na osi czopa, +Z na zewnątrz wagonu.
 // Wymiary łożyska przyjęte szacunkowo: 130 × 230 × 160 mm (otwór × średnica zewn. × szerokość).
-import { THREE, M, part, slot, mesh, box, boxFromTo, lathe, latheGeom, ringGeom, boltCircle, merged, boxGeom, cylGeom } from '../../lib/geom.js';
+import { THREE, M, part, slot, mesh, box, boxFromTo, lathe, latheGeom, ringGeom, boltCircle, merged, boxGeom, cylGeom, inheritedParam } from '../../lib/geom.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Wymiary łożyska
@@ -18,8 +18,12 @@ export function buildAxlebox() {
   return g;
 }
 
-// Korpus maźnicy: staliwna obudowa łożyska z gniazdem sprężyn na górze
-export function buildAxleboxBody() {
+// Korpus maźnicy: staliwna obudowa łożyska z gniazdem sprężyn na górze.
+// Wariant dla wagonu dwuosiowego (param "maznica": "widly" u przodka, np. w zespole osi
+// z src/components/podwozie_dwuosiowe): gniazdo obejmy resoru piórowego i prowadnice na widły.
+// Bez tego parametru – korpus maźnicy wózka Y25 (geometria bez zmian).
+export function buildAxleboxBody(node) {
+  if (node && inheritedParam(node).maznica === 'widly') return buildGuidedAxleboxBody();
   const g = part('korpus');
   // obudowa cylindryczna (wewnątrz siedzi pierścień zewnętrzny łożyska)
   lathe([
@@ -43,6 +47,52 @@ export function buildAxleboxBody() {
   }
   // dolny występ (zaczep)
   box(0.12, 0.03, 0.14, M.paintDark, { pos: [0, -0.158, 0], parent: g });
+  return g;
+}
+
+// Położenie wideł maźnicowych względem maźnicy wagonu dwuosiowego (układ maźnicy, +z na zewnątrz).
+// Widły leżą od strony koła, resor od strony zewnętrznej – SZACUNKOWE.
+export const GUIDE = {
+  legZ: -0.06,      // płaszczyzna ramion wideł
+  legT: 0.018,      // grubość ramienia wideł
+  face: 0.165,      // powierzchnia prowadząca maźnicy (od środka, wzdłuż x)
+  cheekX: [0.14, 0.205], // policzki prowadnicy (zachodzą na ramię wideł – GCU Zał. 10 pkt 1.21: min. 5 mm)
+  gap: 0.0015,      // luz policzek – ramię (w poprzek)
+  seatTop: 0.17,    // góra gniazda obejmy resoru
+  seatZ: 0.025,     // środek gniazda (i resoru) w poprzek
+  socketTop: 0.012, // wysokość pierścienia gniazda czopa obejmy
+};
+
+// Korpus maźnicy wagonu dwuosiowego: ta sama obudowa łożyska, na górze gniazdo obejmy resoru
+// (pierścień, w którym siedzi czop obejmy), z przodu i z tyłu prowadnice na ramiona wideł.
+function buildGuidedAxleboxBody() {
+  const g = part('korpus');
+  lathe([
+    [B.rOut, -0.095], [0.142, -0.095], [0.148, -0.088], [0.148, 0.085],
+    [0.162, 0.088], [0.162, 0.100], [B.rOut + 0.012, 0.100], [B.rOut, 0.092], [B.rOut, -0.095],
+  ], M.paintDarkRound, { seg: 64, parent: g });
+  const { legZ, legT, face, cheekX, gap, seatTop, seatZ, socketTop } = GUIDE;
+  // płyta gniazda resoru na obudowie + żebra (SZACUNKOWE)
+  box(0.24, 0.026, 0.14, M.paintDark, { pos: [0, seatTop - 0.013, seatZ], r: 0.006, parent: g });
+  merged([
+    boxGeom(0.022, 0.06, 0.13, [-0.08, 0.125, seatZ]),
+    boxGeom(0.022, 0.06, 0.13, [0.08, 0.125, seatZ]),
+  ], M.paintDark, { parent: g });
+  // pierścień gniazda czopa obejmy
+  mesh(ringGeom(0.033, 0.05, 0, socketTop, 48).rotateX(-Math.PI / 2), M.paintDarkRound, { pos: [0, seatTop, seatZ], parent: g });
+  // prowadnice: po dwa policzki z przodu i z tyłu, między nimi obrobiona powierzchnia prowadząca
+  const zIn = legZ - legT / 2 - gap, zOut = legZ + legT / 2 + gap;
+  const cheeks = [], faces = [];
+  for (const s of [1, -1]) {
+    const xr = [s * cheekX[0], s * cheekX[1]].sort((a, b) => a - b);
+    cheeks.push(boxGeom(xr[1] - xr[0], 0.26, 0.014, [(xr[0] + xr[1]) / 2, 0, zIn - 0.007]));
+    cheeks.push(boxGeom(xr[1] - xr[0], 0.26, 0.014, [(xr[0] + xr[1]) / 2, 0, zOut + 0.007]));
+    // most łączący policzki z obudową (za powierzchnią prowadzącą)
+    cheeks.push(boxGeom(0.02, 0.26, zOut - zIn, [s * (face - 0.017), 0, legZ]));
+    faces.push(boxGeom(0.007, 0.24, zOut - zIn, [s * (face - 0.0035), 0, legZ]));
+  }
+  merged(cheeks, M.paintDark, { parent: g });
+  merged(faces, M.steelMachined, { parent: g });
   return g;
 }
 
