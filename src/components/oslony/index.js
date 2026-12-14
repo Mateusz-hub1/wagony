@@ -34,6 +34,7 @@
 import { THREE, M, part, slot, mesh, box, boxGeom, cylGeom, merged, plateGeom, paint, tarp, inheritedParam } from '../../lib/geom.js';
 import { slidingWallBuilders } from './slidingWall.js';
 import { endDoorBuilders } from './endDoor.js';
+import { slidingDoorBuilders } from './slidingDoor.js';
 
 const SECTION_TYPES = new Set(['sekcja_plandeki', 'pokrywa_teleskopowa']);
 const STEP = 0.05;      // krok poziomu pokryw teleskopowych (szerzej i wyżej) – SZACUNKOWE
@@ -370,4 +371,5 @@ export const coverBuilders = {
   ...slidingWallBuilders,
   // drzwi czołowe wagonów krytych (Hccrrs) – endDoor.js
   ...endDoorBuilders,
+  ...slidingDoorBuilders,
 };

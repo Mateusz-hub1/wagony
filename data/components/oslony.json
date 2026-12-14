@@ -309,6 +309,87 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "zweryfikowane"
+    },
+    "drzwi_przesuwne": {
+      "nazwa_pl": "drzwi przesuwne",
+      "nazwa_en": "sliding door",
+      "funkcja": "Zamykają otwór ładunkowy w ścianie bocznej wagonu krytego; otwierają się przez przesunięcie wzdłuż ściany.",
+      "budowa": "Skrzydło z blachy z ramą obwodową i użebrowaniem, zawieszone na wózkach z rolkami w prowadnicy górnej, prowadzone dołem w prowadnicy dolnej; zamknięcie z drążkiem, dźwignią i uchem plomby.",
+      "typowe_uszkodzenia": "Drzwi i ściany przesuwne nie w pełni zamknięte i zabezpieczone (GCU Zał. 9 usterka 6.1.6.1); brak drzwi, drzwi wypadły z prowadnic albo przekraczają skrajnię (6.1.6.2); uszkodzone elementy prowadzenia lub zamknięcia (6.1.6.3); odkształcenia i dziury grożące utratą ładunku.",
+      "wymiary_graniczne": "Drzwi przesuwne zawieszone tak, żeby nie mogły spaść z prowadnic (GCU Zał. 10 pkt 6.6); musi się dać je całkowicie zamknąć i zabezpieczyć, nie mogą brakować ani wypaść z prowadnic (pkt 6.7); bez odkształceń i dziur grożących utratą ładunku (pkt 6.8); żaden element prowadzenia ani zamknięcia (rama, zawiasy, rygle, zaczepy, uchwyty) nie może brakować, być wypadnięty, złamany ani odkształcony (pkt 6.9).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.3; GCU Zał. 10 pkt 6.6–6.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wymiary skrzydła, rolek i prowadnic – SZACUNKOWE; wymiary otworu z tabeli UIC 571-1 (wysokość 2,15 m niepewna wg źródła)."
+      ]
+    },
+    "wozki_drzwi": {
+      "nazwa_pl": "wózki drzwi",
+      "nazwa_en": "door rollers",
+      "funkcja": "Utrzymują skrzydło drzwi na prowadnicy górnej i pozwalają je przesuwać.",
+      "budowa": "Dwa wieszaki przykręcone do skrzydła z rolkami jezdnymi w prowadnicy górnej oraz prowadnik dolny w prowadnicy dolnej.",
+      "typowe_uszkodzenia": "Zużyte lub zablokowane rolki, wygięte wieszaki, drzwi wypadnięte z prowadnicy (GCU Zał. 9 usterki 6.1.6.2–6.1.6.3).",
+      "wymiary_graniczne": "Drzwi nie mogą spaść z prowadnic (GCU Zał. 10 pkt 6.6–6.7).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.3; GCU Zał. 10 pkt 6.6–6.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "zamkniecie_drzwi_przesuwnych": {
+      "nazwa_pl": "zamknięcie drzwi przesuwnych",
+      "nazwa_en": "sliding door lock",
+      "funkcja": "Utrzymuje drzwi zamknięte w czasie jazdy; ucho pozwala założyć plombę.",
+      "budowa": "Drążek pionowy w uchwytach, dźwignia zamykająca, ucho plomby.",
+      "typowe_uszkodzenia": "Drzwi niezamknięte lub niezabezpieczone (GCU Zał. 9 usterka 6.1.6.1); uszkodzone elementy zamknięcia (6.1.6.3).",
+      "wymiary_graniczne": "Zamknięcia nie mogą brakować, być złamane ani odkształcone (GCU Zał. 10 pkt 6.7, 6.9).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.3; GCU Zał. 10 pkt 6.6–6.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "prowadnice_drzwi": {
+      "nazwa_pl": "prowadnice drzwi",
+      "nazwa_en": "door runners",
+      "funkcja": "Prowadzą drzwi przesuwne przy otwieraniu i zamykaniu.",
+      "budowa": "Prowadnica górna – ceownik na wspornikach przy ścianie nad otworem i drogą otwarcia; prowadnica dolna przy krawędzi podłogi.",
+      "typowe_uszkodzenia": "Wygięte lub oderwane prowadnice, drzwi wypadnięte z prowadnic (GCU Zał. 9 usterka 6.1.6.2), uszkodzone elementy prowadzenia (6.1.6.3).",
+      "wymiary_graniczne": "Drzwi nie mogą wypaść z prowadnic (GCU Zał. 10 pkt 6.6–6.7); elementy prowadzenia kompletne i nieodkształcone (pkt 6.9).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.3; GCU Zał. 10 pkt 6.6–6.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "klapa_wentylacyjna": {
+      "nazwa_pl": "klapa wentylacyjna",
+      "nazwa_en": "ventilation flap",
+      "funkcja": "Przewietrza wnętrze wagonu krytego (np. przy przewozie towarów wymagających wentylacji); zamknięta chroni ładunek przed wilgocią.",
+      "budowa": "Blacha z ramą zawieszona na zawiasach u góry otworu w ścianie, zasuwka i element ustalający położenie.",
+      "typowe_uszkodzenia": "Brak lub uszkodzenie klapy (GCU Zał. 9 usterki 6.2.1.1–6.2.1.2 – z ryzykiem zawilgocenia ładunku lub przekroczenia skrajni kl. 5); mechanizm lub zaczep ustalający odczepiony, odkształcony, luźny (6.2.2.1–6.2.2.2).",
+      "wymiary_graniczne": "Klapy wentylacyjne nie mogą brakować ani być uszkodzone; mechanizmy, zasuwy i zaczepy nie mogą być odczepione, przesunięte ani odkształcone (GCU Zał. 10 pkt 6.15–6.16).",
+      "przepisy": "GCU Zał. 9 usterki 6.2.1.1–6.2.2.2; GCU Zał. 10 pkt 6.15–6.16.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba (8 wg tabeli UIC 571-1), wielkość i położenie klap – SZACUNKOWE."
+      ]
     }
   },
   "szablony": {
@@ -421,6 +502,25 @@
     },
     "portal_czolowy": {
       "typ": "portal_czolowy"
+    },
+    "drzwi_przesuwne": {
+      "typ": "drzwi_przesuwne",
+      "children": [
+        {
+          "id": "wozki_drzwi",
+          "typ": "wozki_drzwi"
+        },
+        {
+          "id": "zamkniecie_drzwi_przesuwnych",
+          "typ": "zamkniecie_drzwi_przesuwnych"
+        }
+      ]
+    },
+    "prowadnice_drzwi": {
+      "typ": "prowadnice_drzwi"
+    },
+    "klapa_wentylacyjna": {
+      "typ": "klapa_wentylacyjna"
     }
   }
 }

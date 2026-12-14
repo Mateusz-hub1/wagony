@@ -1,0 +1,206 @@
+{
+  "opisy": {
+    "hbbins": {
+      "nazwa_pl": "wagon kryty Hbbins",
+      "nazwa_en": "sliding wall wagon Hbbins",
+      "funkcja": "Przewóz towarów paletowych wymagających ochrony przed warunkami atmosferycznymi; ściany przesuwne odsłaniają połowę długości ładunkowej – załadunek wózkiem widłowym z boku.",
+      "budowa": "Wagon kryty dwuosiowy wielkopojemny bez wózków (zawieszenie dwuogniwowe), ściany przesuwne, podłoga drewniana grubości 30 mm. Rozstaw osi 9 000 mm, długość ze zderzakami 15 500 mm, tara 15,5 t, długość ładunkowa 14 240 mm, szerokość 2 900 mm, wysokość ładunkowa 2 800 mm, powierzchnia 41,3 m², pojemność 115,6 m³, podłoga 1 200 mm i wysokość całkowita 4 265 mm nad główką szyny, 40 miejsc paletowych, najmniejszy promień łuku 35 m.",
+      "przepisy": "GCU Zał. 9 i 10 – w opisach części; UIC 571 (wagony normalne).",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group – karta techniczna Hbbins I 2470 (2025): https://railcargo.com/de/dam/jcr:c9bcc8e2-23b7-420a-8dab-d0382ab4f277/hbbins-fs.pdf",
+        "GCU (wydanie 1.01.2022) – Załączniki 9 i 10 (punkty podane w opisach części): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostoja_hbbins": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja wagonu: przenosi masę pudła i ładunku przez wsporniki resorów i widły maźnicowe na zestawy kołowe oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama: dwie ostojnice nad widłami maźnicowymi z nakładkami pod wspornikami resorów, dwie belki czołowe, belka środkowa (cięgłowa), poprzecznice i belki krawędziowe na wspornikach; na końcach stopnie i poręcze manewrowe.",
+      "zdjecia": [],
+      "zrodla": [
+        "Rail Cargo Group – karta techniczna Hbbins I 2470 (2025): https://railcargo.com/de/dam/jcr:c9bcc8e2-23b7-420a-8dab-d0382ab4f277/hbbins-fs.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Profile i rozmieszczenie poprzecznic – SZACUNKOWE (wspólna ostoja dwuosiowa)."
+      ]
+    },
+    "ostojnica_hbbins": {
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "status": "do weryfikacji",
+      "zdjecia": [],
+      "zrodla": []
+    },
+    "belka_czolowa_hbbins": {
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "status": "do weryfikacji",
+      "zdjecia": [],
+      "zrodla": []
+    },
+    "belka_srodkowa_hbbins": {
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "status": "do weryfikacji",
+      "zdjecia": [],
+      "zrodla": []
+    },
+    "poprzecznice_hbbins": {
+      "opis_wspolny": "components/ostoja.json#poprzecznice",
+      "status": "do weryfikacji",
+      "zdjecia": [],
+      "zrodla": []
+    }
+  },
+  "drzewo": {
+    "id": "hbbins",
+    "typ": "hbbins",
+    "children": [
+      {
+        "id": "ostoja",
+        "typ": "ostoja_hbbins",
+        "param": {
+          "pol_dlugosci": 7.13,
+          "z_ostojnicy": 1.45,
+          "pol_szerokosci": 1.45,
+          "porecz_pionowa": "belka"
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_hbbins",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_hbbins",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_hbbins",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_hbbins",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_hbbins"
+          },
+          {
+            "id": "poprzecznice",
+            "typ": "poprzecznice_hbbins"
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "podwozie",
+        "ref": "components/podwozie_dwuosiowe.json#podwozie_z_oslonami",
+        "param": {
+          "rozstaw_osi": 9.0,
+          "y_ostojnicy": 0.95,
+          "y_podlogi": 1.17
+        }
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
+        "param": {
+          "dlugosc": 14.26,
+          "x_wozka": 4.5,
+          "rozstaw_osi": 9.0,
+          "hamulec_reczny": false
+        },
+        "bez": [
+          "hamulec_reczny"
+        ]
+      }
+    ]
+  }
+}

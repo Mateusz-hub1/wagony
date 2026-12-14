@@ -17,6 +17,7 @@
 // 2 760 mm), Srbija Kargo Eas-z (wysokość ścian 2,00 m, podłoga 1,19–1,23 m nad główką szyny).
 // Profile, łożyska, zamknięcia i kąt otwarcia – SZACUNKOWE.
 import { M, part, slot, box, boxFromTo, boxGeom, merged, mesh, cylinder, ringGeom, rod, bolts, weld, inheritedParam } from '../../lib/geom.js';
+import { dropSideBuilders } from './dropSide.js';
 
 const DEF = { x_wew: 6.4, w: 1.38, y_dol: 1.2, y_gora: 3.2, zebra: 0.07 };
 const HINGE_DX = 0.035;   // oś łożysk na zewnątrz od wewnętrznej powierzchni klapy (SZACUNKOWE)
@@ -138,6 +139,7 @@ export function buildFlapLock(node) {
 }
 
 export const bodyBuilders = {
+  ...dropSideBuilders,
   sciana_czolowa_uchylna: buildHingedEndWall,
   rama_klapy: buildFlapFrame,
   klapa_czolowa: buildFlap,

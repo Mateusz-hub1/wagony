@@ -6,7 +6,7 @@
 // Układ zespołu osi: początek nad środkiem osi na wysokości główki szyny, −x = strona środka wagonu
 // (zespół osi 2 jest obrócony o 180°). Wymiary i położenia – SZACUNKOWE (z rysunków poglądowych
 // wagonów dwuosiowych UIC), parametry w config.js.
-import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, cylinder, rod, rodGeom, beamGeom, cylGeom } from '../../lib/geom.js';
+import { THREE, M, part, slot, mesh, box, boxFromTo, merged, boxGeom, cylinder, rod, rodGeom, beamGeom, cylGeom, inheritedParam } from '../../lib/geom.js';
 import { pcfg, R, SEAT_Y, SPRING_Z, LEG_Z, BEAM_OFF, LEVER_X, LEVER_TOP_Y, springGeo, linkGeo } from './config.js';
 import { GUIDE } from '../y25/axlebox.js';
 import { BACK_TO_BACK } from '../y25/wheelset.js';
@@ -19,6 +19,29 @@ export function buildRunningGear(node) {
   const a = pcfg(node).rozstaw_osi / 2;
   slot(g, 'os_1', { pos: [a, 0, 0], explode: [0.9, 0, 0] });
   slot(g, 'os_2', { pos: [-a, 0, 0], rot: [0, Math.PI, 0], explode: [-0.9, 0, 0] });
+  // wariant "podwozie_z_oslonami" (szablon w JSON) – osłony przeciwiskrowe nad kołami
+  if (node?.children?.some((c) => c.id === 'oslony_przeciwiskrowe')) slot(g, 'oslony_przeciwiskrowe', { explode: [0, 0.5, 0] });
+  return g;
+}
+
+// Osłony przeciwiskrowe: blachy nad hamowanymi kołami, pod podłogą palną (drewnianą) albo w wagonie
+// bez podłogi (kontenery) – GCU Zał. 10 pkt 4.6. Układ wagonu. param.y_podlogi – spód podłogi /
+// góra ostoi [m] (dziedziczony, domyślnie 1,2). Wymiary i mocowanie – SZACUNKOWE.
+export function buildSparkGuards(node) {
+  const g = part('oslony_przeciwiskrowe');
+  const c = pcfg(node), a = c.rozstaw_osi / 2;
+  const top = inheritedParam(node).y_podlogi ?? 1.2;
+  const y = Math.max(R * 2 + 0.06, top - 0.2);          // blacha nad wierzchołkiem obrzeża koła
+  const plates = [], straps = [];
+  for (const sa of [1, -1]) for (const sz of [1, -1]) {
+    const x0 = sa * a - sa * 0.4, x1 = sa * a + sa * 0.5, z = sz * 0.74;
+    const xc = (x0 + x1) / 2, len = Math.abs(x1 - x0);
+    plates.push(boxGeom(len, 0.004, 0.19, [xc, y, z], 0.0015));
+    for (const ze of [-0.093, 0.093]) plates.push(boxGeom(len, 0.03, 0.004, [xc, y - 0.013, z + ze], 0.0015)); // zagięcia
+    for (const xe of [x0, x1]) straps.push(boxGeom(0.03, top - y, 0.006, [xe - sa * Math.sign(x1 - x0) * 0.02, (y + top) / 2, z]));
+  }
+  merged(plates, M.paintDark, { parent: g });
+  merged(straps, M.paintDark, { parent: g });
   return g;
 }
 
@@ -291,4 +314,5 @@ export const runningGearBuilders = {
   prowadnice_widel: buildGuardLiners,
   rozporka_widel: buildGuardTie,
   belka_hamulcowa_dwuosiowa: buildAxleBrake,
+  oslony_przeciwiskrowe: buildSparkGuards,
 };

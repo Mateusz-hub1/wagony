@@ -94,6 +94,8 @@ function twoAxle(c) {
     valve: [-0.7, 0.86, -0.45],
     reservoir: [-(xl - 0.5), 0.82, -0.62],
     release: [-(xl - 0.5) + 0.65, 0.86, -0.7],
+    // wieszaki przewodu głównego pod zwykłymi poprzecznicami ostoi dwuosiowej (ostoja/twoAxleFrame.js, crossX)
+    pipeHangersX: [-(0.7 + xl - LEVER_X) / 2, -0.7, 0.7, (0.7 + xl - LEVER_X) / 2],
   };
 }
 

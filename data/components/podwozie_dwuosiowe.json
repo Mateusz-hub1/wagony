@@ -201,6 +201,23 @@
     },
     "wstawka_hamulcowa": {
       "opis_wspolny": "components/y25.json#wstawka_hamulcowa"
+    },
+    "oslony_przeciwiskrowe": {
+      "nazwa_pl": "osłony przeciwiskrowe",
+      "nazwa_en": "spark arrestors",
+      "funkcja": "Chronią palną (drewnianą) podłogę albo ładunek wagonu bez podłogi przed iskrami i rozgrzanymi cząstkami spod hamowanych kół.",
+      "budowa": "Blachy z zagiętymi krawędziami nad każdym hamowanym kołem, zawieszone na płaskownikach pod ostoją.",
+      "typowe_uszkodzenia": "Osłona przesunięta, przegniła (przerdzewiała na wskroś) albo brak osłony (GCU Zał. 10 pkt 4.6).",
+      "wymiary_graniczne": "Wagony z podłogą palną, także z blachą od spodu, muszą mieć osłony przeciwiskrowe nad hamowanymi kołami; osłony mocowane bezpośrednio pod podłogą nie są dopuszczalne; dotyczy też platform bez podłogi lub z podłogą szkieletową do kontenerów i naczep. Osłony nie mogą być przesunięte ani przerdzewiałe na wskroś (GCU Zał. 10 pkt 4.6). Wagony dwuosiowe ze znakiem z Zał. 11 pkt 2.10 – osłony specjalne (pkt 4.7).",
+      "przepisy": "GCU Zał. 10 pkt 4.6–4.7.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 10 (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wielkość i mocowanie osłon (blachy na płaskownikach pod ostoją, nad każdym kołem) – SZACUNKOWE."
+      ]
     }
   },
   "szablony": {
@@ -368,6 +385,25 @@
         {
           "id": "rozporka",
           "typ": "rozporka_widel"
+        }
+      ]
+    },
+    "podwozie_z_oslonami": {
+      "typ": "podwozie_dwuosiowe",
+      "children": [
+        {
+          "id": "os_1",
+          "szablon": "os",
+          "dopisek": "nr 1"
+        },
+        {
+          "id": "os_2",
+          "szablon": "os",
+          "dopisek": "nr 2"
+        },
+        {
+          "id": "oslony_przeciwiskrowe",
+          "typ": "oslony_przeciwiskrowe"
         }
       ]
     }

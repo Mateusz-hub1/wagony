@@ -7,6 +7,8 @@ import { y25Builders } from '../components/y25/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
 import { runningGearBuilders, BEAM_OFF } from '../components/podwozie_dwuosiowe/index.js';
 import { LEG_Z } from '../components/podwozie_dwuosiowe/config.js';
+import { bodyBuilders } from '../components/pudlo/index.js';
+import { coverBuilders } from '../components/oslony/index.js';
 
 const HALF_LEN = 4.5;       // lico belki czołowej (param.dlugosc hamulca = 9,0)
 const AXLE_X = 3.0;         // pół rozstawu osi (param.rozstaw_osi = 6,0)
@@ -19,6 +21,12 @@ export function buildTestWagon() {
   slot(g, 'ostoja', { explode: [0, 0.8, 0] });
   slot(g, 'podwozie', {});
   slot(g, 'hamulec', { explode: [0, 0.1, 0] });
+  // wspólne części pudła etapu 19 (tylko do sprawdzenia): burty opuszczane, drzwi przesuwne, klapa
+  slot(g, 'burta_boczna', { pos: [1.5, TOP - 0.035, 1.3], explode: [0, 0.15, 0.35], removeRot: [Math.PI / 2, 0, 0] });
+  slot(g, 'burta_czolowa', { pos: [HALF_LEN + 0.01, TOP - 0.035, 0], explode: [0.4, 0.2, 0], removeRot: [0, 0, -Math.PI / 2] });
+  slot(g, 'drzwi', { pos: [-1.5, TOP + 0.1, -1.25], rot: [0, Math.PI, 0], explode: [0, 0, -0.4], openMove: [2.5, 0, 0] });
+  slot(g, 'prowadnice_drzwi', { pos: [-1.5, TOP + 0.1, -1.25], rot: [0, Math.PI, 0], explode: [0, 0.3, -0.3] });
+  slot(g, 'klapa', { pos: [2.5, TOP + 1.6, -1.25], rot: [0, Math.PI, 0], explode: [0, 0, -0.3], removeRot: [-1.0, 0, 0] });
   return g;
 }
 
@@ -49,6 +57,8 @@ export const builders = {
   ...y25Builders,
   ...airBrakeBuilders,
   ...runningGearBuilders,
+  ...bodyBuilders,
+  ...coverBuilders,
   test_dwuosiowy: buildTestWagon,
   ostoja_test_dwuosiowy: buildTestFrame,
 };

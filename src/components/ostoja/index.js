@@ -123,6 +123,7 @@ export function buildPlatform(node) {
 // Bryły ostoi wagonów lejowych (Facns, Faccpp) – osobny plik, wagon dokłada je pod własnymi typami
 export { hopperFrameBuilders } from './hopperFrame.js';
 export { pocketFrameBuilders } from './pocketFrame.js';
+export { twoAxleFrameBuilders } from './twoAxleFrame.js';
 
 export const underframeBuilders = {
   pomost: buildPlatform,

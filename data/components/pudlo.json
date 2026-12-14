@@ -5,10 +5,94 @@
     "sciana_czolowa_uchylna": {
       "typ": "sciana_czolowa_uchylna",
       "children": [
-        { "id": "rama_klapy", "typ": "rama_klapy" },
-        { "id": "klapa_czolowa", "typ": "klapa_czolowa", "zdejmowalny": true },
-        { "id": "zamkniecie_klapy_1", "typ": "zamkniecie_klapy", "dopisek": "strona 1", "param": { "sz": 1 } },
-        { "id": "zamkniecie_klapy_2", "typ": "zamkniecie_klapy", "dopisek": "strona 2", "param": { "sz": -1 } }
+        {
+          "id": "rama_klapy",
+          "typ": "rama_klapy"
+        },
+        {
+          "id": "klapa_czolowa",
+          "typ": "klapa_czolowa",
+          "zdejmowalny": true
+        },
+        {
+          "id": "zamkniecie_klapy_1",
+          "typ": "zamkniecie_klapy",
+          "dopisek": "strona 1",
+          "param": {
+            "sz": 1
+          }
+        },
+        {
+          "id": "zamkniecie_klapy_2",
+          "typ": "zamkniecie_klapy",
+          "dopisek": "strona 2",
+          "param": {
+            "sz": -1
+          }
+        }
+      ]
+    },
+    "burta_boczna_opuszczana": {
+      "typ": "burta_opuszczana",
+      "zdejmowalny": true,
+      "children": [
+        {
+          "id": "zawias_1",
+          "typ": "zawias_burty_opuszczanej"
+        },
+        {
+          "id": "zawias_2",
+          "typ": "zawias_burty_opuszczanej"
+        },
+        {
+          "id": "zamkniecie_1",
+          "typ": "zamkniecie_burty_opuszczanej",
+          "dopisek": "koniec 1",
+          "param": {
+            "sx": 1
+          }
+        },
+        {
+          "id": "zamkniecie_2",
+          "typ": "zamkniecie_burty_opuszczanej",
+          "dopisek": "koniec 2",
+          "param": {
+            "sx": -1
+          }
+        }
+      ]
+    },
+    "burta_czolowa_opuszczana": {
+      "typ": "burta_opuszczana",
+      "zdejmowalny": true,
+      "param": {
+        "czolowa": true
+      },
+      "children": [
+        {
+          "id": "zawias_1",
+          "typ": "zawias_burty_opuszczanej"
+        },
+        {
+          "id": "zawias_2",
+          "typ": "zawias_burty_opuszczanej"
+        },
+        {
+          "id": "zamkniecie_1",
+          "typ": "zamkniecie_burty_opuszczanej",
+          "dopisek": "koniec 1",
+          "param": {
+            "sx": 1
+          }
+        },
+        {
+          "id": "zamkniecie_2",
+          "typ": "zamkniecie_burty_opuszczanej",
+          "dopisek": "koniec 2",
+          "param": {
+            "sx": -1
+          }
+        }
       ]
     }
   },
@@ -75,6 +159,51 @@
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
       "status": "zweryfikowane"
+    },
+    "burta_opuszczana": {
+      "nazwa_pl": "burta opuszczana",
+      "nazwa_en": "drop side / drop end",
+      "funkcja": "Stalowa ściana boczna albo czołowa platformy, opuszczana na zawiasach przy dolnej krawędzi; opuszczona ułatwia załadunek z boku lub z czoła.",
+      "budowa": "Blacha poszycia z przetłoczeniami, rama z profili zamkniętych (górna rama, słupki końcowe, dolny kątownik przerwany przy zawiasach), okucia zawiasów, zamknięcia (rygle) przy końcach.",
+      "typowe_uszkodzenia": "Odkształcenia po uderzeniach ładunkiem lub wózkiem widłowym, dziury, pęknięte spoiny ramy, wygięte okucia. Wg katalogu GCU: odkształcona bez ryzyka utraty ładunku i przekroczenia skrajni – 6.4.1.3 (M, kl. 3); dziurawa lub odkształcona z ryzykiem utraty ładunku – 6.4.1.4 (naprawić + K, jeśli się nie da – odstawić, kl. 4); odkształcona z ryzykiem przekroczenia skrajni – 6.4.1.5 (naprawić + K / odstawić, kl. 5).",
+      "wymiary_graniczne": "Burty muszą dać się podnieść i zabezpieczyć (GCU Zał. 10 pkt 6.24) i być zabezpieczone tak, żeby nie odpadły od zawiasów ani zamknięć (pkt 6.6). Bez odkształceń zagrażających utratą ładunku lub przekroczeniem skrajni (Zał. 9 Aneks 5, 6.4.1.3–6.4.1.5).",
+      "przepisy": "GCU Zał. 9 usterki 6.4.1.1–6.4.1.5; GCU Zał. 10 pkt 6.6, 6.24 oraz kody prac CU60240 (sprawdzenie burt) i CU60241 (przywrócenie sprawności burty); GCU Zał. 11 pkt 2.13 (znak akcesoriów zdejmowanych: nr 2 – zdejmowana burta boczna platformy – dotyczy burt zdejmowanych).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "zawias_burty_opuszczanej": {
+      "nazwa_pl": "zawias burty",
+      "nazwa_en": "drop side hinge",
+      "funkcja": "Łączy burtę z ostojnicą i pozwala ją opuścić.",
+      "budowa": "Kolanko (tuleja) z okuciem przykręconym do ramy burty; kolanko obraca się na sworzniu osadzonym w uchach przyspawanych do ostojnicy.",
+      "typowe_uszkodzenia": "Brakujący, złamany lub niesprawny zawias albo sworzeń – GCU 6.4.2.1 (bez zagrożenia bezpieczeństwa i utraty ładunku – naprawić prowizorycznie + K, jeśli się nie da – odstawić, kl. 3) lub 6.4.2.2 (z zagrożeniem – kl. 4). Wyrobione otwory, zatarcie, luźne śruby okucia.",
+      "wymiary_graniczne": "Zawiasy, sworznie i zamknięcia burt nie mogą brakować ani być złamane i mają być sprawne (GCU Zał. 10 pkt 6.25).",
+      "przepisy": "GCU Zał. 9 usterki 6.4.2.1–6.4.2.2; GCU Zał. 10 pkt 6.25 oraz kody prac CU60250 (sprawdzenie zawiasów, sworzni i zamknięć burt) i CU60251 (naprawa).",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "zamkniecie_burty_opuszczanej": {
+      "nazwa_pl": "zamknięcie burty",
+      "nazwa_en": "drop side locking device",
+      "funkcja": "Utrzymuje podniesioną burtę w położeniu zamkniętym, żeby nie opadła w czasie jazdy.",
+      "budowa": "Rygiel przesuwany w dwóch prowadnicach przyspawanych do burty, z rękojeścią opuszczaną w zaczep; rygiel zabezpieczony zawleczką.",
+      "typowe_uszkodzenia": "Brakujący, złamany lub niesprawny rygiel albo zabezpieczenie – GCU 6.4.2.1 (kl. 3) lub 6.4.2.2 (z zagrożeniem bezpieczeństwa lub utraty ładunku, kl. 4). Wygięty rygiel, zerwany łańcuszek, brak zawleczki.",
+      "wymiary_graniczne": "Zamknięcia burt nie mogą brakować ani być złamane i mają być sprawne (GCU Zał. 10 pkt 6.25).",
+      "przepisy": "GCU Zał. 9 usterki 6.4.2.1–6.4.2.2; GCU Zał. 10 pkt 6.6, 6.25 oraz kody prac CU60250–CU60251.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
     }
   }
 }

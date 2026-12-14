@@ -1,7 +1,7 @@
 // Schematyczna sylwetka wagonu z boku (miniatura na karcie wyboru), rysowana w SVG.
 // Wszystkie wagony w tej samej skali (pole widoku 27,6 m), więc widać różnice długości.
 // Układ: x wzdłuż wagonu w metrach (0 = środek), y w górę od główki szyny (w SVG odwrócone).
-// Długość, rozstaw czopów i wysokość (jeśli jest) pochodzą z data/wagons.json.
+// Długość, rozstaw czopów (albo osi – wagony dwuosiowe) i wysokość (jeśli jest) pochodzą z data/wagons.json.
 // Pozostałe wymiary sylwetki są SZACUNKOWE – to tylko rysunek poglądowy, nie rysunek techniczny.
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -39,7 +39,11 @@ export function silhouette(w) {
   // położenie wózków
   const kind = w.sylwetka;
   // czopy_mm – jawna lista położeń czopów (np. dwa człony na czterech wózkach – Hccrrs)
-  const bogies = w.czopy_mm ? w.czopy_mm.map((x) => x / 1000)
+  // wagon dwuosiowy (rozstaw_osi_mm): zamiast czopów wózków – położenia osi (rysunek pudła jak dla wózków)
+  const twoAxle = w.osie === 2;
+  const ra = (w.rozstaw_osi_mm ?? 8000) / 2000; // bez danych – 8 m (SZACUNKOWE, tylko rysunek)
+  const bogies = twoAxle ? [-ra, ra]
+    : w.czopy_mm ? w.czopy_mm.map((x) => x / 1000)
     : kind === 'przegubowa' || kind === 'kieszeniowa'
       ? [-(w.czop_przegub_mm ?? 10395) / 1000, 0, (w.czop_przegub_mm ?? 10395) / 1000]
       : [-(w.rozstaw_czopow_mm ?? 9000) / 2000, (w.rozstaw_czopow_mm ?? 9000) / 2000];
@@ -162,6 +166,15 @@ export function silhouette(w) {
       const x = bogies[0] + 1.1 + span * (i + 0.5) / n;
       poly([[x - 0.3, ft + 0.15], [x + 0.3, ft + 0.15], [x + 0.2, 0.72], [x - 0.2, 0.72]], 'd');
     }
+  } else if (kind === 'kryty') {
+    // wagon kryty: pudło ze ścianami z blachy, drzwi przesuwne w środku, dach łukowy, klapy wentylacyjne
+    const floor = 1.2, H = (w.wysokosc_mm ?? 4000) / 1000, eave = H - 0.35;
+    rect(-hf, floor - 0.3, hf, floor);                        // ostoja
+    rect(-(hf - 0.05), floor, hf - 0.05, eave);               // pudło
+    rect(-1.25, floor + 0.02, 1.25, floor + 2.2, 'd');        // drzwi przesuwne
+    line(1.25, floor + 2.35, 3.9, floor + 2.35);              // prowadnica górna
+    for (const x of [-(hf - 0.9), hf - 0.9]) rect(x - 0.3, eave - 0.6, x + 0.3, eave - 0.2, 'd'); // klapy wentylacyjne
+    poly([[-(hf - 0.05), eave], [hf - 0.05, eave], [hf - 0.5, H], [-(hf - 0.5), H]]); // dach
   } else if (kind === 'plandeka' || kind === 'pokrywy') {
     // platforma z osłoną: plandeka na łukach (pionowe linie łuków) albo pokrywy teleskopowe (stopnie)
     const floor = 1.23, H = (w.wysokosc_mm ?? 4250) / 1000;
@@ -180,6 +193,14 @@ export function silhouette(w) {
     }
   }
 
+  // wagon dwuosiowy: koła z resorem piórowym nad maźnicą
+  if (twoAxle) {
+    for (const x of bogies) {
+      add('circle', { cx: x, cy: -WHEEL_R, r: WHEEL_R }, 'w');
+      rect(x - 0.6, 0.66, x + 0.6, 0.78);
+    }
+    return svg;
+  }
   // wózki Y25: rama + dwa koła
   for (const x of bogies) {
     rect(x - 1.25, 0.5, x + 1.25, 0.82);

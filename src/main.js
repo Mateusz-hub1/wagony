@@ -238,6 +238,7 @@ function wagonCard(w) {
   const rows = [];
   if (w.dlugosc_mm) rows.push(['Długość ze zderzakami', mm(w.dlugosc_mm)]);
   if (w.rozstaw_czopow_mm) rows.push(['Rozstaw czopów skrętu', mm(w.rozstaw_czopow_mm)]);
+  if (w.rozstaw_osi_mm) rows.push(['Rozstaw osi', mm(w.rozstaw_osi_mm)]);
   if (w.czop_przegub_mm) rows.push(['Czop skrajny – przegub', mm(w.czop_przegub_mm)]);
   if (w.osie) rows.push(['Osie / wózki', `${w.osie}${w.wozki ? ` · ${w.wozki}` : ''}`]);
   if (w.tara_kg) rows.push(['Masa własna (tara)', `${String(Math.round(w.tara_kg)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')} kg`]);

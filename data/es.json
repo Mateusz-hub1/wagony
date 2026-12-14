@@ -1,0 +1,206 @@
+{
+  "opisy": {
+    "es": {
+      "nazwa_pl": "węglarka Es",
+      "nazwa_en": "open wagon Es",
+      "funkcja": "Przewóz ładunków masowych odpornych na warunki atmosferyczne (węgiel, kruszywo, złom, drewno); wagon wywrotny przez czoło (brak litery „o” w oznaczeniu).",
+      "budowa": "Wagon dwuosiowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych). Wersja typowa wg karty UIC 571-1 (typ 2 „niemiecki”): rozstaw osi 5 400 mm, długość ze zderzakami 10 000 mm, długość ładunkowa min. 8 760 mm, powierzchnia ładunkowa ok. 24 m², pojemność ok. 36 m³, tara maks. 12,5 t; po jednych drzwiach na stronę o szerokości 1 800 mm.",
+      "przepisy": "GCU Zał. 9 i 10 – w opisach części; UIC 571 (wagony normalne).",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (en) – Open wagon, tabela wagonów normalnych UIC 571-1 („Ordinary class two axles”, Es typ 2): https://en.wikipedia.org/wiki/Open_wagon",
+        "GCU (wydanie 1.01.2022) – Załączniki 9 i 10 (punkty podane w opisach części): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "ostoja_es": {
+      "nazwa_pl": "ostoja",
+      "nazwa_en": "underframe",
+      "opis_wspolny": "components/ostoja.json#ostoja",
+      "funkcja": "Nośna konstrukcja wagonu: przenosi masę pudła i ładunku przez wsporniki resorów i widły maźnicowe na zestawy kołowe oraz siły pociągowe i zderzakowe.",
+      "budowa": "Spawana rama: dwie ostojnice nad widłami maźnicowymi z nakładkami pod wspornikami resorów, dwie belki czołowe, belka środkowa (cięgłowa), poprzecznice i belki krawędziowe na wspornikach; na końcach stopnie i poręcze manewrowe.",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (en) – Open wagon, tabela wagonów normalnych UIC 571-1 („Ordinary class two axles”, Es typ 2): https://en.wikipedia.org/wiki/Open_wagon"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Profile i rozmieszczenie poprzecznic – SZACUNKOWE (wspólna ostoja dwuosiowa)."
+      ]
+    },
+    "ostojnica_es": {
+      "opis_wspolny": "components/ostoja.json#ostojnica",
+      "status": "do weryfikacji",
+      "zdjecia": [],
+      "zrodla": []
+    },
+    "belka_czolowa_es": {
+      "opis_wspolny": "components/ostoja.json#belka_czolowa",
+      "status": "do weryfikacji",
+      "zdjecia": [],
+      "zrodla": []
+    },
+    "belka_srodkowa_es": {
+      "opis_wspolny": "components/ostoja.json#belka_srodkowa",
+      "status": "do weryfikacji",
+      "zdjecia": [],
+      "zrodla": []
+    },
+    "poprzecznice_es": {
+      "opis_wspolny": "components/ostoja.json#poprzecznice",
+      "status": "do weryfikacji",
+      "zdjecia": [],
+      "zrodla": []
+    }
+  },
+  "drzewo": {
+    "id": "es",
+    "typ": "es",
+    "children": [
+      {
+        "id": "ostoja",
+        "typ": "ostoja_es",
+        "param": {
+          "pol_dlugosci": 4.38,
+          "z_ostojnicy": 1.4,
+          "pol_szerokosci": 1.4,
+          "porecz_pionowa": "belka"
+        },
+        "children": [
+          {
+            "id": "ostojnica_1",
+            "typ": "ostojnica_es",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "ostojnica_2",
+            "typ": "ostojnica_es",
+            "dopisek": "strona 2"
+          },
+          {
+            "id": "belka_czolowa_1",
+            "typ": "belka_czolowa_es",
+            "dopisek": "nr 1"
+          },
+          {
+            "id": "belka_czolowa_2",
+            "typ": "belka_czolowa_es",
+            "dopisek": "nr 2"
+          },
+          {
+            "id": "belka_srodkowa",
+            "typ": "belka_srodkowa_es"
+          },
+          {
+            "id": "poprzecznice",
+            "typ": "poprzecznice_es"
+          },
+          {
+            "id": "stopien_manewrowy_1",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_2",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_3",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "stopien_manewrowy_4",
+            "ref": "components/ostoja.json#stopien_manewrowy",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_1",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 1",
+            "param": {
+              "sx": 1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_2",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 2",
+            "param": {
+              "sx": 1,
+              "sz": -1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_3",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 3",
+            "param": {
+              "sx": -1,
+              "sz": 1
+            }
+          },
+          {
+            "id": "porecz_manewrowa_4",
+            "ref": "components/ostoja.json#porecz_manewrowa",
+            "dopisek": "narożnik 4",
+            "param": {
+              "sx": -1,
+              "sz": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "podwozie",
+        "ref": "components/podwozie_dwuosiowe.json",
+        "param": {
+          "rozstaw_osi": 5.4,
+          "y_ostojnicy": 0.95,
+          "y_podlogi": 1.2
+        }
+      },
+      {
+        "id": "ciegla_zderzaki_1",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 1"
+      },
+      {
+        "id": "ciegla_zderzaki_2",
+        "ref": "components/ciegla_zderzaki.json",
+        "dopisek": "koniec 2"
+      },
+      {
+        "id": "hamulec",
+        "ref": "components/hamulec.json",
+        "param": {
+          "dlugosc": 8.76,
+          "x_wozka": 2.7,
+          "rozstaw_osi": 5.4,
+          "hamulec_reczny": false
+        },
+        "bez": [
+          "hamulec_reczny"
+        ]
+      }
+    ]
+  }
+}
