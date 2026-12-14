@@ -51,15 +51,16 @@ export function buildAxleboxBody(node) {
 }
 
 // Położenie wideł maźnicowych względem maźnicy wagonu dwuosiowego (układ maźnicy, +z na zewnątrz).
-// Widły leżą od strony koła, resor od strony zewnętrznej – SZACUNKOWE.
+// Resor stoi nad środkiem maźnicy (jak sprężyny Y25 – ten sam zestaw kołowy, maźnica 1,0 m od osi toru),
+// ramiona wideł leżą od strony koła, obok resoru – SZACUNKOWE.
 export const GUIDE = {
-  legZ: -0.06,      // płaszczyzna ramion wideł
+  legZ: -0.08,      // płaszczyzna ramion wideł
   legT: 0.018,      // grubość ramienia wideł
   face: 0.165,      // powierzchnia prowadząca maźnicy (od środka, wzdłuż x)
   cheekX: [0.14, 0.205], // policzki prowadnicy (zachodzą na ramię wideł – GCU Zał. 10 pkt 1.21: min. 5 mm)
   gap: 0.0015,      // luz policzek – ramię (w poprzek)
   seatTop: 0.17,    // góra gniazda obejmy resoru
-  seatZ: 0.025,     // środek gniazda (i resoru) w poprzek
+  seatZ: 0,         // środek gniazda (i resoru) w poprzek – nad środkiem maźnicy
   socketTop: 0.012, // wysokość pierścienia gniazda czopa obejmy
 };
 

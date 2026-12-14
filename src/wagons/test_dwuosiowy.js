@@ -6,12 +6,13 @@ import { M, part, slot, boxFromTo, merged, boxGeom } from '../lib/geom.js';
 import { y25Builders } from '../components/y25/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
 import { runningGearBuilders, BEAM_OFF } from '../components/podwozie_dwuosiowe/index.js';
+import { LEG_Z } from '../components/podwozie_dwuosiowe/config.js';
 
 const HALF_LEN = 4.5;       // lico belki czołowej (param.dlugosc hamulca = 9,0)
 const AXLE_X = 3.0;         // pół rozstawu osi (param.rozstaw_osi = 6,0)
 const Y_SOLE = 0.95;        // spód ostojnicy (param.y_ostojnicy podwozia)
 const TOP = 1.25;           // góra ostoi
-const WEB_Z = 0.94;         // środnik ostojnicy (nad płaszczyzną wideł)
+const WEB_Z = LEG_Z;        // środnik ostojnicy nad płaszczyzną wideł (ostojnica dopasowana do maźnic)
 
 export function buildTestWagon() {
   const g = part('test_dwuosiowy');
