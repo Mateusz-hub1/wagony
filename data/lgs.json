@@ -391,6 +391,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
+              "status": "do weryfikacji",
               "do_sprawdzenia": [
                 "Położenie koła i rodzaj mocowania hamulca ręcznego – SZACUNKOWE; katalog nie opisuje hamulca postojowego poza informacją, że występuje."
               ]
@@ -402,6 +403,7 @@
               "zrodla": [
                 "DB Cargo – katalog wagonów, Lgs 580 (długość ładunkowa 12 500 mm, pomost 1 200 mm, KE-GP-A, zawieszenie dwuogniwowe, warianty 2 × 20' / 1 × 20–26' / 1 × 30–31' / 1 × 40', składane zaczepy, 120 km/h, tara średnio 12,5 t): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254"
               ],
+              "status": "do weryfikacji",
               "do_sprawdzenia": [
                 "Podwójny cylinder 255/300 mm (katalog) przedstawiony jako pojedynczy cylinder Ø300 mm."
               ]
