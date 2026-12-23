@@ -11,7 +11,7 @@
 //   wentylacyjnych, dach stały.
 // Pozostałe wymiary (grubości blach, profile, kształt dachu, szerokość i wysokość pudła, położenie
 // klap) – SZACUNKOWE; szerokość pudła i profil dachu zgodne z obrysem wagonów krytych UIC.
-import { THREE, M, part, slot, mesh, box, merged, boxGeom, hatV, weld, plateGeom } from '../lib/geom.js';
+import { M, part, slot, mesh, box, merged, boxGeom, hatV, weld, plateGeom } from '../lib/geom.js';
 import { y25Builders } from '../components/y25/index.js';
 import { drawGearBuilders } from '../components/ciegla_zderzaki/index.js';
 import { airBrakeBuilders } from '../components/hamulec/index.js';
@@ -132,7 +132,7 @@ export function buildSideWall() {
   // słupki wewnętrzne co ok. 0,9 m (z pominięciem otworów)
   const free = (x) => holes.every((h) => x < h[0] - 0.1 || x > h[1] + 0.1);
   const ribs = [];
-  for (let x = -IN_X + 0.35; x < IN_X - 0.2; x += 0.9) if (free(x)) ribs.push(...hatV(x, y0 + 0.01, y1 - 0.07, WALL_IN - RIB_D, 0.09, RIB_D, 0.004).map((q) => q.translate(0, 0, 0)));
+  for (let x = -IN_X + 0.35; x < IN_X - 0.2; x += 0.9) if (free(x)) ribs.push(...hatV(x, y0 + 0.01, y1 - 0.07, WALL_IN - RIB_D, 0.09, RIB_D, 0.004));
   // ościeżnica drzwi: słupki po obu stronach i nadproże od wewnątrz
   for (const s of [1, -1]) ribs.push(boxGeom(0.1, DOOR_H, 0.06, [s * (DOOR_HALF + 0.05), FLOOR_Y + DOOR_H / 2, WALL_IN - 0.03], 0.004));
   ribs.push(boxGeom(DOOR_W + 0.2, 0.1, 0.06, [0, FLOOR_Y + DOOR_H + 0.05, WALL_IN - 0.03], 0.004));

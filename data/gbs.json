@@ -17,6 +17,7 @@
         "Szerokość pudła (2,80 m), wysokość ścian i dachu (wysokość całkowita ok. 4,15 m), kształt dachu, profile słupków i położenie klap wentylacyjnych (4 na stronę) – SZACUNKOWE; źródło podaje tylko liczbę klap.",
         "Wysokość otworu drzwi 2,15 m – niepewna wg źródła (tabela UIC 571-1).",
         "Tabela obciążeń na modelu jest obliczeniowa (tara 14,5 t, nacisk osi 16 / 18 / 20 / 22,5 t dla kategorii A–D); karta wagonu z tabelą nie była dostępna.",
+        "Rodzaj hamulca (KE-GP) i wstawki (K) na oznakowaniu – przyjęte jak w innych wagonach, źródło ich nie podaje.",
         "Numer EVN na modelu (21 51 1500 123-6) i zakład XA 01 są fikcyjne; kod serii Gbs (1500–1559) z tabeli ERA."
       ]
     },
@@ -456,7 +457,11 @@
           "pol_dlugosci": 6.39,
           "z_ostojnicy": 1.4,
           "pol_szerokosci": 1.4,
-          "porecz_pionowa": "belka"
+          "porecz_pionowa": "belka",
+          "y_poreczy_belka": [
+            0.92,
+            1.18
+          ]
         },
         "children": [
           {
@@ -605,6 +610,7 @@
               "ostojnica_z": 0.926,
               "mocowanie": "wspornik",
               "wspornik_y": 1.02,
+              "leverZ": 0.75,
               "tabliczka": {
                 "pos": [
                   -1.5,
