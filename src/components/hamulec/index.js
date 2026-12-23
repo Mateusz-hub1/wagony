@@ -3,7 +3,7 @@
 // Złożenie jest w układzie wagonu (gniazdo w wagonie bez przesunięcia); rozmieszczenie
 // zależy od parametrów wagonu – patrz config.js.
 import { part, slot } from '../../lib/geom.js';
-import { cfg, layout } from './config.js';
+import { cfg, layout, hasPart } from './config.js';
 import { valveBuilders } from './valves.js';
 import { cylinderBuilders } from './cylinder.js';
 import { pipingBuilders } from './piping.js';
@@ -19,7 +19,8 @@ export function buildAirBrake(node) {
   slot(g, 'zawor_rozrzadczy', { explode: [0, -0.45, 0.35] });
   slot(g, 'cylinder_hamulcowy', { pos: lay.cyl, explode: [0, -0.6, 0.25] });
   slot(g, 'nastawiacz', { explode: [0, -0.5, 0.2] });
-  slot(g, 'przestawiacz_prozny_ladowny', { explode: [0, -0.35, 0.55] });
+  // przestawiacz ręczny – wagon z samoczynną regulacją siły hamowania pomija go ("bez" w JSON)
+  if (hasPart(node, 'przestawiacz_prozny_ladowny')) slot(g, 'przestawiacz_prozny_ladowny', { explode: [0, -0.35, 0.55] });
   slot(g, 'luzownik', { explode: [0, -0.4, 0] });
   slot(g, 'zbiornik_pomocniczy', { explode: [0, -0.55, 0.5] });
   slot(g, 'przewod_glowny', { explode: [0, -0.15, 0] });

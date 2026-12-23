@@ -219,7 +219,6 @@
           {
             "id": "drzwi_1",
             "ref": "components/oslony.json#drzwi_przesuwne",
-            "zdejmowalny": true,
             "dopisek": "strona 1",
             "param": {
               "drzwi": {
@@ -243,7 +242,6 @@
           {
             "id": "drzwi_2",
             "ref": "components/oslony.json#drzwi_przesuwne",
-            "zdejmowalny": true,
             "dopisek": "strona 2",
             "param": {
               "drzwi": {
@@ -267,7 +265,6 @@
           {
             "id": "klapa_1",
             "ref": "components/oslony.json#klapa_wentylacyjna",
-            "zdejmowalny": true,
             "dopisek": "strona 1, nr 1",
             "param": {
               "klapa": {
@@ -290,7 +287,6 @@
           {
             "id": "klapa_2",
             "ref": "components/oslony.json#klapa_wentylacyjna",
-            "zdejmowalny": true,
             "dopisek": "strona 1, nr 2",
             "param": {
               "klapa": {
@@ -313,7 +309,6 @@
           {
             "id": "klapa_3",
             "ref": "components/oslony.json#klapa_wentylacyjna",
-            "zdejmowalny": true,
             "dopisek": "strona 1, nr 3",
             "param": {
               "klapa": {
@@ -336,7 +331,6 @@
           {
             "id": "klapa_4",
             "ref": "components/oslony.json#klapa_wentylacyjna",
-            "zdejmowalny": true,
             "dopisek": "strona 1, nr 4",
             "param": {
               "klapa": {
@@ -359,7 +353,6 @@
           {
             "id": "klapa_5",
             "ref": "components/oslony.json#klapa_wentylacyjna",
-            "zdejmowalny": true,
             "dopisek": "strona 2, nr 5",
             "param": {
               "klapa": {
@@ -382,7 +375,6 @@
           {
             "id": "klapa_6",
             "ref": "components/oslony.json#klapa_wentylacyjna",
-            "zdejmowalny": true,
             "dopisek": "strona 2, nr 6",
             "param": {
               "klapa": {
@@ -405,7 +397,6 @@
           {
             "id": "klapa_7",
             "ref": "components/oslony.json#klapa_wentylacyjna",
-            "zdejmowalny": true,
             "dopisek": "strona 2, nr 7",
             "param": {
               "klapa": {
@@ -428,7 +419,6 @@
           {
             "id": "klapa_8",
             "ref": "components/oslony.json#klapa_wentylacyjna",
-            "zdejmowalny": true,
             "dopisek": "strona 2, nr 8",
             "param": {
               "klapa": {
@@ -594,13 +584,6 @@
           "rozstaw_osi": 8.0,
           "hamulec_reczny": true,
           "uklad": {
-            "loadValve": [
-              -0.7,
-              0.9,
-              0.6
-            ],
-            "sideZ": 1.46,
-            "plateZ": 0.93,
             "hb": {
               "kolo": [
                 -2.3,

@@ -19,7 +19,6 @@
         "Rysunek karty pokazuje na ścianie czołowej od środka dwie okrągłe rolki z pasami (prawdopodobnie zwijacze pasów do zabezpieczania ładunku) – na modelu pominięte; do potwierdzenia, czym są.",
         "Budowa ścian przesuwnych (poszycie z aluminium, rolki dolne, prowadnica górna na dachu), przegród, słupa środkowego i dachu przyjęta przez analogię do Habbiins (DB Cargo Habbiins 344) – karta Hbbins podaje tylko wymiary i rysunek. Do potwierdzenia na wagonie.",
         "Przekrój (szerokość 2,90 m, część pionowa ścian do 2,10 m nad podłogą, ładunkowa 2,80 m) z rysunku karty; wymiary pośrednie obrysu, grubości blach, profile i położenie prowadnic – SZACUNKOWE.",
-        "Tabela obciążeń z karty (S: 16,5 / 20,5 / 25,5 / 29,5 t) – przy tabeli na karcie jest znak ** bez objaśnienia w tekście; sprawdzić.",
         "Rodzaj hamulca (KE-GP) i wstawki (K) na oznakowaniu – przyjęte jak w innych wagonach, źródło ich nie podaje.",
         "Numer EVN na modelu (21 51 2470 456-4) i zakład XA 01 są fikcyjne; kod serii Hbbins (2468–2470) z tabeli ERA."
       ]
@@ -358,13 +357,6 @@
           "rozstaw_osi": 9.0,
           "hamulec_reczny": true,
           "uklad": {
-            "loadValve": [
-              -0.7,
-              0.9,
-              0.6
-            ],
-            "sideZ": 1.46,
-            "plateZ": 0.93,
             "hb": {
               "kolo": [
                 -1.9,
@@ -677,7 +669,8 @@
                   "29,5"
                 ]
               ],
-              "zrodlo": "karta"
+              "zrodlo": "karta",
+              "gwiazdki": "**"
             },
             "hamulec": {
               "rodzaj": "KE-GP",

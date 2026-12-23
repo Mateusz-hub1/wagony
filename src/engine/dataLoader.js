@@ -39,6 +39,10 @@ export async function loadWagonData(file) {
   return resolveNode(data.drzewo, ctxOf(data, file), null);
 }
 
+// Parametry szablonu uzupełniane parametrami wagonu (pole po polu), np. burta czołowa z szablonu
+// zachowuje "czolowa": true, gdy wagon poda tylko własną długość
+const mergeParam = (a, b) => (a || b ? { ...(a ?? {}), ...(b ?? {}) } : undefined);
+
 const ctxOf = (data, file) => ({ opisy: data.opisy ?? {}, szablony: data.szablony ?? {}, file });
 
 async function resolveNode(raw, ctx, parent) {
@@ -50,14 +54,14 @@ async function resolveNode(raw, ctx, parent) {
     const { ref, ...over } = raw;
     const base = anchor ? comp.szablony?.[anchor] : comp.drzewo;
     if (!base) console.warn(`[dane] Brak ${anchor ? `szablonu "${anchor}"` : 'drzewa'} w ${file}`);
-    src = { ...(base ?? {}), ...over };
+    src = { ...(base ?? {}), ...over, param: mergeParam(base?.param, over.param) };
     ctx = ctxOf(comp, file);
   }
   if (src.szablon) {
     const t = ctx.szablony[src.szablon];
     if (!t) console.warn(`[dane] Brak szablonu "${src.szablon}" w ${ctx.file}`);
     const { szablon, ...over } = src;
-    src = { ...(t ?? {}), ...over };
+    src = { ...(t ?? {}), ...over, param: mergeParam(t?.param, over.param) };
   }
 
   const sourceFile = ctx.file;

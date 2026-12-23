@@ -505,6 +505,7 @@
     },
     "drzwi_przesuwne": {
       "typ": "drzwi_przesuwne",
+      "zdejmowalny": true,
       "children": [
         {
           "id": "wozki_drzwi",
@@ -520,7 +521,8 @@
       "typ": "prowadnice_drzwi"
     },
     "klapa_wentylacyjna": {
-      "typ": "klapa_wentylacyjna"
+      "typ": "klapa_wentylacyjna",
+      "zdejmowalny": true
     }
   }
 }

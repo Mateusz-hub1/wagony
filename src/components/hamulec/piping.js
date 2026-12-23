@@ -1,7 +1,7 @@
 // Przewody hamulca: przewód główny, rury łączące, sprzęgi hamulcowe (węże) i zbiornik pomocniczy.
 // Średnice rur – SZACUNKOWE.
 import { THREE, M, part, mesh, box, lathe, latheGeom, cylinder, merged, boxGeom } from '../../lib/geom.js';
-import { cfg, layout, pipeGeoms } from './config.js';
+import { cfg, layout, pipeGeoms, hasPart } from './config.js';
 
 const ALONG_X = [0, Math.PI / 2, 0];
 
@@ -55,9 +55,11 @@ export function buildBranchPipes(node) {
     ...pipeGeoms([[vx + 0.1, vy + 0.02, vz - 0.13], [cx - 0.12, vy + 0.02, cz], [cx - 0.04, cy, cz]], r),
     // zawór → zbiornik pomocniczy (przez luzownik)
     ...pipeGeoms([[vx - 0.1, vy, vz - 0.13], [vx - 0.3, vy, rz], [rx + lay.resLen / 2 + 0.04, ry, rz]], r),
-    // przestawiacz próżny/ładowny → zawór
-    ...pipeGeoms([[lx - 0.08, ly, lz], [vx + 0.14, vy, lz], [vx + 0.14, vy, vz + 0.1]], 0.01),
   ];
+  // przestawiacz próżny/ładowny → zawór (gdy wagon go ma)
+  if (hasPart(node, 'przestawiacz_prozny_ladowny')) {
+    geoms.push(...pipeGeoms([[lx - 0.08, ly, lz], [vx + 0.14, vy, lz], [vx + 0.14, vy, vz + 0.1]], 0.01));
+  }
   merged(geoms, M.paintDarkRound, { parent: g });
   // kurek odcinający na odgałęzieniu do zaworu (rękojeść czerwona)
   mesh(new THREE.SphereGeometry(0.025, 14, 10), M.paintDark, { pos: [vx, lay.pipeY, (lay.pipeZ + vz - 0.2) / 2], parent: g });

@@ -9,7 +9,7 @@
 // obsługiwanego z ziemi – patrz opis w handbrakeGround.js).
 import { THREE, rodGeom } from '../../lib/geom.js';
 import { LEVER_ROD_END } from '../y25/brake.js';
-import { BEAM_OFF, LEVER_X, LEVER_TOP_Y } from '../podwozie_dwuosiowe/config.js';
+import { BEAM_OFF, LEVER_X, LEVER_TOP_Y, LEG_Z } from '../podwozie_dwuosiowe/config.js';
 
 export const DEFAULTS = {
   dlugosc: 12.8,          // odległość między licami belek czołowych [m]
@@ -28,6 +28,13 @@ export const DEFAULTS = {
 export function cfg(node) {
   for (let n = node; n; n = n.parent) if (n.param?.dlugosc) return { ...DEFAULTS, ...n.param };
   return { ...DEFAULTS };
+}
+
+// Czy hamulec wagonu ma daną część (wagon może ją pominąć w JSON przez "bez", np. przestawiacz
+// próżny/ładowny przy samoczynnej regulacji siły hamowania) – dla części, które się z nią łączą
+export function hasPart(node, id) {
+  for (let n = node; n; n = n.parent) if (n.typ === 'hamulec') return (n.children ?? []).some((ch) => ch.id === id);
+  return true;
 }
 
 // Rozmieszczenie elementów (wszystko w metrach, w układzie wagonu)
@@ -94,6 +101,11 @@ function twoAxle(c) {
     valve: [-0.7, 0.86, -0.45],
     reservoir: [-(xl - 0.5), 0.82, -0.62],
     release: [-(xl - 0.5) + 0.65, 0.86, -0.7],
+    // przestawiacz próżny/ładowny przy zaworze, po stronie cięgien, wewnątrz ostojnicy; dźwignia
+    // przez środnik ostojnicy na bok wagonu, tabliczka na zewnętrznej ścianie środnika (ostojnica nad
+    // ramionami wideł – LEG_Z, ostoja/twoAxleFrame.js; blacha 12 mm)
+    loadValve: [-0.7, 0.9, 0.6],
+    plateZ: LEG_Z + 0.006 + 0.002,
     // wieszaki przewodu głównego pod zwykłymi poprzecznicami ostoi dwuosiowej (ostoja/twoAxleFrame.js, crossX)
     pipeHangersX: [-(0.7 + xl - LEVER_X) / 2, -0.7, 0.7, (0.7 + xl - LEVER_X) / 2],
   };
