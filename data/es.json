@@ -3,15 +3,24 @@
     "es": {
       "nazwa_pl": "węglarka Es",
       "nazwa_en": "open wagon Es",
-      "funkcja": "Przewóz ładunków masowych odpornych na warunki atmosferyczne (węgiel, kruszywo, złom, drewno); wagon wywrotny przez czoło (brak litery „o” w oznaczeniu).",
-      "budowa": "Wagon dwuosiowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych). Wersja typowa wg karty UIC 571-1 (typ 2 „niemiecki”): rozstaw osi 5 400 mm, długość ze zderzakami 10 000 mm, długość ładunkowa min. 8 760 mm, powierzchnia ładunkowa ok. 24 m², pojemność ok. 36 m³, tara maks. 12,5 t; po jednych drzwiach na stronę o szerokości 1 800 mm.",
-      "przepisy": "GCU Zał. 9 i 10 – w opisach części; UIC 571 (wagony normalne).",
+      "funkcja": "Przewóz ładunków masowych odpornych na warunki atmosferyczne (węgiel, kruszywo, złom, drewno) i ładunków w sztukach; ściany czołowe są uchylnymi klapami, więc wagon można wyładować na wywrotnicy czołowej (przez czoło).",
+      "budowa": "Wagon dwuosiowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych). Pudło stalowe: podłoga z desek, dwie ściany boczne z jednymi drzwiami dwuskrzydłowymi (otwór 1 800 mm), dwie uchylne ściany czołowe (klapy w łożyskach u góry, zamykane zaczepami), pas górny; spawana ostoja dwuosiowa; urządzenia cięgłowo-zderzakowe; hamulec zespolony z hamulcem postojowym obsługiwanym z ziemi. Wersja typowa wg karty UIC 571-1 (typ 2 „niemiecki”): rozstaw osi 5 400 mm, długość ze zderzakami 10 000 mm, długość ładunkowa min. 8 760 mm, powierzchnia ładunkowa ok. 24 m², pojemność ok. 36 m³, tara maks. 12,5 t.",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2: E – zwykły wagon odkryty wysokoburtowy, s – dopuszczony do pociągów do 100 km/h; brak litery „a” – dwie osie. UIC 571-1 (wagony normalne). GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu), 6.1.2 (tabliczka utrzymania), 6.1.3–6.1.6 (pudło, podłoga, drzwi), 6.3.1–6.3.3 (ściany, klapy, zamknięcia, pas górny); GCU Zał. 10 pkt 6.1–6.14, 6.20–6.23; EN 12663-2.",
       "zdjecia": [],
       "zrodla": [
         "Wikipedia (en) – Open wagon, tabela wagonów normalnych UIC 571-1 („Ordinary class two axles”, Es typ 2): https://en.wikipedia.org/wiki/Open_wagon",
-        "GCU (wydanie 1.01.2022) – Załączniki 9 i 10 (punkty podane w opisach części): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+        "DB Cargo – katalog wagonów, Eas 066 (wagon pokrewny: klapa czołowa w dwóch łożyskach, drzwi dwuskrzydłowe, podłoga z desek 45 mm, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "Wikipedia – UIC classification of goods wagons (znaczenie liter E, s): https://en.wikipedia.org/wiki/UIC_classification_of_goods_wagons",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wysokość burt 1,5 m obliczona z pojemności i powierzchni (36 m³ / 24 m²), szerokość wnętrza 2,74 m z powierzchni (24 m² / 8,76 m) – sprawdzić z rysunkiem wagonu Es.",
+        "Wysokość podłogi (1,245 m), wysokość otworu drzwiowego (1,40 m), położenie drzwi (środek wagonu), słupków i pierścieni – SZACUNKOWE.",
+        "Hamulec ręczny: źródło (Wikipedia, UIC 571-1) go nie opisuje; w modelu przyjęto obsługę z ziemi (jedno koło przy belce krawędziowej, strona 1) jak w Eas, Res, Rils – do potwierdzenia przez mechaników (czy Es ma hamulec ręczny z ziemi, czy na pomoście/ścianie czołowej).",
+        "Tabela obciążeń na modelu – wartości obliczeniowe (A 16 t/oś, B 18 t/oś, C 20 t/oś minus tara 12,5 t), nie z karty wagonu."
+      ]
     },
     "ostoja_es": {
       "nazwa_pl": "ostoja",
@@ -51,12 +60,214 @@
       "status": "do weryfikacji",
       "zdjecia": [],
       "zrodla": []
+    },
+    "pudlo_es": {
+      "nazwa_pl": "pudło",
+      "nazwa_en": "body",
+      "funkcja": "Przestrzeń ładunkowa wagonu; ściany przenoszą parcie ładunku, klapy czołowe pozwalają wysypać ładunek przez czoło.",
+      "budowa": "Podłoga z desek, dwie ściany boczne (każda z jednymi drzwiami dwuskrzydłowymi o otworze 1 800 mm), dwie uchylne ściany czołowe (klapy) i pas górny po obu stronach. Długość ładunkowa min. 8 760 mm, szerokość wnętrza ok. 2,74 m, wysokość burt ok. 1,5 m (obliczone z powierzchni ok. 24 m² i pojemności ok. 36 m³). Na zewnątrz pierścienie do mocowania siatek i plandek.",
+      "typowe_uszkodzenia": "Wgniecenia i wybrzuszenia ścian, pęknięcia spoin słupków, korozja dolnej części ścian. Wg katalogu GCU: uszkodzona część szkieletu pudła – bez naruszenia skrajni (6.1.3.1) lub z naruszeniem skrajni – odstawienie (6.1.3.2); dziurawe lub złamane poszycie ścian (6.1.4); ściany boczne lub klapy czołowe uszkodzone (6.3.1.1–6.3.1.3).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.20–6.23, 6.52 (sprawdzanie skrajni po odkształceniu); EN 12663-2.",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (en) – Open wagon, tabela wagonów normalnych UIC 571-1 („Ordinary class two axles”, Es typ 2): https://en.wikipedia.org/wiki/Open_wagon",
+        "DB Cargo – katalog wagonów, Eas 066 (wagon pokrewny: klapa czołowa w dwóch łożyskach, drzwi dwuskrzydłowe, podłoga z desek 45 mm, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Grubość poszycia 5 mm i profile słupków – SZACUNKOWE (Eas: 6 mm u dołu, 4 mm u góry)."
+      ]
+    },
+    "podloga_es": {
+      "nazwa_pl": "podłoga drewniana",
+      "nazwa_en": "wooden floor",
+      "funkcja": "Przenosi masę ładunku na ostoję.",
+      "budowa": "Deski z drewna twardego grubości ok. 45 mm ułożone wzdłuż wagonu na styk, przykręcone do poprzecznic ostoi; na końcach stalowe kątowniki pod klapami czołowymi. Materiał, grubość desek i wysokość podłogi (ok. 1,25 m nad główką szyny) – przyjęte jak w pokrewnym Eas, bez źródła dla Es.",
+      "typowe_uszkodzenia": "Złamane, przegniłe lub wybite deski, luźne lub brakujące śruby, szczeliny, przez które sypie się ładunek. Wg katalogu GCU: podłoga uszkodzona bez ryzyka utraty ładunku (6.1.5.1) lub z ryzykiem utraty ładunku (6.1.5.2).",
+      "przepisy": "GCU Zał. 9 usterka 6.1.5; GCU Zał. 10 pkt 6.5.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (wagon pokrewny: klapa czołowa w dwóch łożyskach, drzwi dwuskrzydłowe, podłoga z desek 45 mm, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Materiał podłogi Es (drewno czy stal) – brak w źródle; przyjęto drewno jak w Eas. Grubość 45 mm i wysokość 1,245 m SZACUNKOWE."
+      ]
+    },
+    "sciana_boczna_es": {
+      "nazwa_pl": "ściana boczna",
+      "nazwa_en": "side wall",
+      "funkcja": "Zamyka przestrzeń ładunkową z boku i przenosi parcie ładunku.",
+      "budowa": "Poszycie z blachy, słupki pośrednie z profili kapeluszowych, wzmocnione słupki drzwiowe, listwa dolna z pierścieniami do mocowania. Jeden otwór drzwiowy 1 800 mm pośrodku wagonu (UIC 571-1). Na końcach ściana łączy się ze słupkami narożnymi ramy klapy czołowej; u góry – pas górny.",
+      "typowe_uszkodzenia": "Wybrzuszenia poszycia, pęknięte lub odgięte słupki, pęknięcia spoin przy ostoi. Wg katalogu GCU: ściana uszkodzona bez ryzyka (6.3.1.1), z ryzykiem utraty ładunku (6.3.1.2) lub naruszenia skrajni (6.3.1.3); dziurawe lub złamane poszycie (6.1.4).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.20.",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (en) – Open wagon, tabela wagonów normalnych UIC 571-1 („Ordinary class two axles”, Es typ 2): https://en.wikipedia.org/wiki/Open_wagon",
+        "DB Cargo – katalog wagonów, Eas 066 (wagon pokrewny: klapa czołowa w dwóch łożyskach, drzwi dwuskrzydłowe, podłoga z desek 45 mm, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "drzwi_es": {
+      "nazwa_pl": "drzwi dwuskrzydłowe",
+      "nazwa_en": "double-leaf door",
+      "funkcja": "Umożliwiają załadunek i ręczny wyładunek z boku wagonu oraz czyszczenie wnętrza.",
+      "budowa": "Dwa skrzydła na zawiasach przy słupkach drzwiowych, zamykane ryglami pionowymi zaczepiającymi o podłogę i pas górny. Szerokość otworu 1 800 mm (UIC 571-1), jedne drzwi na każdym boku; wysokość otworu – brak w źródle.",
+      "typowe_uszkodzenia": "Wygięte skrzydła, zatarte lub urwane zawiasy, niedomykające się rygle, brak zabezpieczenia zamknięcia. Wg katalogu GCU: drzwi niedomknięte lub niezabezpieczone (6.1.6.1); drzwi brakujące lub wypadnięte z prowadzenia (6.1.6.2); uszkodzone zawiasy, zamki, zaczepy, uchwyty lub rama drzwi (6.1.6.3–6.1.6.4); drzwi połamane lub wypaczone (6.1.6.5–6.1.6.6).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.1–6.1.6.6; GCU Zał. 10 pkt 6.7–6.9, 6.20; kody prac CU60200, CU60201 (zamknięcia drzwi).",
+      "zdjecia": [],
+      "zrodla": [
+        "Wikipedia (en) – Open wagon, tabela wagonów normalnych UIC 571-1 („Ordinary class two axles”, Es typ 2): https://en.wikipedia.org/wiki/Open_wagon",
+        "DB Cargo – katalog wagonów, Eas 066 (wagon pokrewny: klapa czołowa w dwóch łożyskach, drzwi dwuskrzydłowe, podłoga z desek 45 mm, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Wysokość otworu drzwiowego 1,40 m SZACUNKOWA (źródło podaje tylko szerokość 1,80 m)."
+      ]
+    },
+    "skrzydlo_drzwi_es": {
+      "nazwa_pl": "skrzydło drzwi",
+      "nazwa_en": "door leaf",
+      "funkcja": "Ruchoma część drzwi; otwiera się na zewnątrz wagonu.",
+      "budowa": "Blacha z ramą i użebrowaniem z profili, trzy zawiasy, rygiel pionowy z dźwignią.",
+      "typowe_uszkodzenia": "Odkształcenia, pęknięcia przy zawiasach, luzy w zawiasach, uszkodzony rygiel. Wg katalogu GCU: skrzydło połamane lub wypaczone (6.1.6.5–6.1.6.6); uszkodzone zawiasy, rygle, zaczepy lub uchwyty (6.1.6.3).",
+      "przepisy": "GCU Zał. 9 usterki 6.1.6.3, 6.1.6.5–6.1.6.6; GCU Zał. 10 pkt 6.8–6.9.",
+      "zdjecia": [],
+      "zrodla": [
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
+    },
+    "pas_gorny_es": {
+      "nazwa_pl": "pas górny",
+      "nazwa_en": "top chord (cantrail)",
+      "funkcja": "Usztywnia górną krawędź ściany bocznej (także nad otworem drzwiowym) i łączy ją z ramami klap czołowych.",
+      "budowa": "Ciągły profil zamknięty przyspawany do poszycia i słupków na całej długości ściany, zakończony przy słupkach narożnych ram klap; razem z belkami górnymi ram klap tworzy zamknięty obwód górny pudła.",
+      "typowe_uszkodzenia": "Wygięcia od chwytaków i urządzeń wyładowczych, pęknięcia, korozja wewnątrz profilu. Wg katalogu GCU: pas górny złamany lub odkształcony – bez naruszenia skrajni (6.3.3.1) lub z naruszeniem skrajni (6.3.3.2).",
+      "przepisy": "GCU Zał. 9 usterki 6.3.3.1–6.3.3.2; GCU Zał. 10 pkt 6.23; kody prac CU60230, CU60231.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Eas 066 (wagon pokrewny: klapa czołowa w dwóch łożyskach, drzwi dwuskrzydłowe, podłoga z desek 45 mm, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji"
     }
   },
   "drzewo": {
     "id": "es",
     "typ": "es",
     "children": [
+      {
+        "id": "pudlo",
+        "typ": "pudlo_es",
+        "param": {
+          "sciana_uchylna": {
+            "x_wew": 4.38,
+            "w": 1.37,
+            "y_dol": 1.245,
+            "y_gora": 2.745,
+            "zebra": 0.07
+          }
+        },
+        "children": [
+          {
+            "id": "podloga",
+            "typ": "podloga_es"
+          },
+          {
+            "id": "sciana_boczna_1",
+            "typ": "sciana_boczna_es",
+            "dopisek": "strona 1",
+            "children": [
+              {
+                "id": "drzwi_1",
+                "typ": "drzwi_es",
+                "children": [
+                  {
+                    "id": "skrzydlo_1",
+                    "typ": "skrzydlo_drzwi_es",
+                    "dopisek": "nr 1",
+                    "zdejmowalny": true,
+                    "param": {
+                      "strona": 1
+                    }
+                  },
+                  {
+                    "id": "skrzydlo_2",
+                    "typ": "skrzydlo_drzwi_es",
+                    "dopisek": "nr 2",
+                    "zdejmowalny": true,
+                    "param": {
+                      "strona": -1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sciana_boczna_2",
+            "typ": "sciana_boczna_es",
+            "dopisek": "strona 2",
+            "children": [
+              {
+                "id": "drzwi_1",
+                "typ": "drzwi_es",
+                "children": [
+                  {
+                    "id": "skrzydlo_1",
+                    "typ": "skrzydlo_drzwi_es",
+                    "dopisek": "nr 1",
+                    "zdejmowalny": true,
+                    "param": {
+                      "strona": 1
+                    }
+                  },
+                  {
+                    "id": "skrzydlo_2",
+                    "typ": "skrzydlo_drzwi_es",
+                    "dopisek": "nr 2",
+                    "zdejmowalny": true,
+                    "param": {
+                      "strona": -1
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "sciana_czolowa_1",
+            "ref": "components/pudlo.json#sciana_czolowa_uchylna",
+            "dopisek": "koniec 1"
+          },
+          {
+            "id": "sciana_czolowa_2",
+            "ref": "components/pudlo.json#sciana_czolowa_uchylna",
+            "dopisek": "koniec 2"
+          },
+          {
+            "id": "pas_gorny_1",
+            "typ": "pas_gorny_es",
+            "dopisek": "strona 1"
+          },
+          {
+            "id": "pas_gorny_2",
+            "typ": "pas_gorny_es",
+            "dopisek": "strona 2"
+          }
+        ]
+      },
       {
         "id": "ostoja",
         "typ": "ostoja_es",
@@ -137,7 +348,13 @@
             "dopisek": "narożnik 1",
             "param": {
               "sx": 1,
-              "sz": 1
+              "sz": 1,
+              "pol_dlugosci": 4.54,
+              "pol_szerokosci": 1.52,
+              "y_poreczy_pion": [
+                1.5,
+                2.25
+              ]
             }
           },
           {
@@ -146,7 +363,13 @@
             "dopisek": "narożnik 2",
             "param": {
               "sx": 1,
-              "sz": -1
+              "sz": -1,
+              "pol_dlugosci": 4.54,
+              "pol_szerokosci": 1.52,
+              "y_poreczy_pion": [
+                1.5,
+                2.25
+              ]
             }
           },
           {
@@ -155,7 +378,13 @@
             "dopisek": "narożnik 3",
             "param": {
               "sx": -1,
-              "sz": 1
+              "sz": 1,
+              "pol_dlugosci": 4.54,
+              "pol_szerokosci": 1.52,
+              "y_poreczy_pion": [
+                1.5,
+                2.25
+              ]
             }
           },
           {
@@ -164,7 +393,13 @@
             "dopisek": "narożnik 4",
             "param": {
               "sx": -1,
-              "sz": -1
+              "sz": -1,
+              "pol_dlugosci": 4.54,
+              "pol_szerokosci": 1.52,
+              "y_poreczy_pion": [
+                1.5,
+                2.25
+              ]
             }
           }
         ]
@@ -195,10 +430,580 @@
           "dlugosc": 8.76,
           "x_wozka": 2.7,
           "rozstaw_osi": 5.4,
-          "hamulec_reczny": false
+          "hamulec_reczny": true,
+          "uklad": {
+            "sideZ": 1.46,
+            "plateZ": 1.402,
+            "hb": {
+              "mocowanie": "wspornik",
+              "kolo": [
+                -1.3,
+                0.8,
+                1.47
+              ],
+              "ostojnica_z": 1.4,
+              "wspornik_y": 1.05
+            }
+          }
         },
-        "bez": [
-          "hamulec_reczny"
+        "nadpisz": {
+          "hamulec_reczny": {
+            "typ": "hamulec_reczny_z_ziemi",
+            "dopisek": "postojowy, obsługiwany z ziemi",
+            "opis": {
+              "budowa": "Koło ręczne przy belce krawędziowej ostoi (obsługa z ziemi, strona 1), wałek z przekładnią na wsporniku pod belką i cięgło do dźwigni stałej hamulca wagonu. Źródło (UIC 571-1) nie opisuje hamulca postojowego Es – rozwiązanie przyjęte jak w wagonach Eas i Res.",
+              "zrodla": [
+                "DB Cargo – katalog wagonów, Eas 066 (wagon pokrewny: klapa czołowa w dwóch łożyskach, drzwi dwuskrzydłowe, podłoga z desek 45 mm, pierścienie na zewnątrz): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/e-open-wagons/Eas-066-9120464",
+                "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+                "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+              ],
+              "status": "do weryfikacji",
+              "do_sprawdzenia": [
+                "Sposób obsługi hamulca ręcznego Es (z ziemi, pomost, ściana czołowa) – wybrano obsługę z ziemi, bo źródło milczy; potwierdzić z wagonem."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
+        "param": {
+          "dane": {
+            "evn": "215152350017",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Es",
+            "tara_kg": 12500,
+            "dlugosc_m": 10.0,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B",
+                "C"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "19,5",
+                  "23,5",
+                  "27,5"
+                ]
+              ],
+              "zrodlo": "obliczeniowa"
+            },
+            "hamulec": {
+              "rodzaj": "KE-GP",
+              "wstawki": "LL"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "param": {
+              "pos": [
+                -3.4,
+                2.4,
+                1.375
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1",
+              "wym": [
+                1.05,
+                0.27
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "param": {
+              "pos": [
+                -3.4,
+                2.05,
+                1.375
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1",
+              "wym": [
+                0.8,
+                0.27
+              ]
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "param": {
+              "pos": [
+                -3.85,
+                1.75,
+                1.375
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "param": {
+              "pos": [
+                -3.2,
+                1.75,
+                1.375
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "param": {
+              "pos": [
+                -3.4,
+                1.45,
+                1.375
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "param": {
+              "pos": [
+                -1.8,
+                2.4,
+                1.375
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "param": {
+              "pos": [
+                -2.1,
+                2.05,
+                1.375
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "param": {
+              "pos": [
+                -1.75,
+                1.75,
+                1.375
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1"
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "param": {
+              "pos": [
+                -1.35,
+                1.75,
+                1.375
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1",
+              "wym": [
+                0.14,
+                0.14
+              ]
+            }
+          },
+          {
+            "id": "siec_1",
+            "ref": "components/oznakowanie.json#siec",
+            "param": {
+              "pos": [
+                2.2,
+                2.3,
+                1.375
+              ],
+              "kierunek": "+z",
+              "nosnik": "pudlo/sciana_boczna_1",
+              "wym": [
+                0.12,
+                0.108
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                1.75,
+                1.12,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.14,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -1.75,
+                1.12,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.14,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                2.7,
+                1.12,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 1
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -2.7,
+                1.12,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 2
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "param": {
+              "pos": [
+                3.4,
+                2.4,
+                -1.375
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2",
+              "wym": [
+                1.05,
+                0.27
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "param": {
+              "pos": [
+                3.4,
+                2.05,
+                -1.375
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2",
+              "wym": [
+                0.8,
+                0.27
+              ]
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "param": {
+              "pos": [
+                3.85,
+                1.75,
+                -1.375
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "param": {
+              "pos": [
+                3.2,
+                1.75,
+                -1.375
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "param": {
+              "pos": [
+                3.4,
+                1.45,
+                -1.375
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2",
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "param": {
+              "pos": [
+                1.8,
+                2.4,
+                -1.375
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "param": {
+              "pos": [
+                2.1,
+                2.05,
+                -1.375
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "param": {
+              "pos": [
+                1.75,
+                1.75,
+                -1.375
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2"
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "param": {
+              "pos": [
+                1.35,
+                1.75,
+                -1.375
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2",
+              "wym": [
+                0.14,
+                0.14
+              ]
+            }
+          },
+          {
+            "id": "siec_2",
+            "ref": "components/oznakowanie.json#siec",
+            "param": {
+              "pos": [
+                -2.2,
+                2.3,
+                -1.375
+              ],
+              "kierunek": "-z",
+              "nosnik": "pudlo/sciana_boczna_2",
+              "wym": [
+                0.12,
+                0.108
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                -1.75,
+                1.12,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.14,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "param": {
+              "pos": [
+                1.75,
+                1.12,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.14,
+                0.12
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                -2.7,
+                1.12,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 1
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "param": {
+              "pos": [
+                2.7,
+                1.12,
+                -1.4
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.1,
+                0.1
+              ],
+              "nr": 2
+            }
+          },
+          {
+            "id": "hamulec_reczny_1",
+            "ref": "components/oznakowanie.json#hamulec_reczny",
+            "param": {
+              "pos": [
+                -0.95,
+                1.12,
+                1.4
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "z_ziemi": true,
+              "wym": [
+                0.13,
+                0.13
+              ]
+            }
+          },
+          {
+            "id": "przestawiacz",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "param": {
+              "pos": [
+                -0.25,
+                0.94,
+                1.404
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "param": {
+              "pos": [
+                4.385,
+                1.9,
+                0.637
+              ],
+              "kierunek": "+x",
+              "nosnik": "pudlo/sciana_czolowa_1"
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "param": {
+              "pos": [
+                -4.385,
+                1.9,
+                -0.637
+              ],
+              "kierunek": "-x",
+              "nosnik": "pudlo/sciana_czolowa_2"
+            }
+          }
         ]
       }
     ]
