@@ -2,23 +2,35 @@
   "opisy": {
     "lgs": {
       "nazwa_pl": "wagon do kontenerów Lgs",
-      "nazwa_en": "container flat wagon Lgs",
-      "funkcja": "Przewóz kontenerów i nadwozi wymiennych: 2 × 20 ft, 1 × 20–26 ft, 1 × 30–31 ft albo 1 × 40 ft.",
-      "budowa": "Wagon dwuosiowy bez wózków i bez podłogi (zawieszenie dwuogniwowe), rama z zaczepami kontenerowymi składanymi. Wg DB Cargo (Lgs 580): długość ładunkowa 12 500 mm, wysokość pomostu ładunkowego 1 200 mm nad główką szyny, tara średnio 12,5 t, prędkość 120 km/h, hamulec KE-GP-A z ciągłą regulacją siły hamowania zależnie od ładunku, najmniejszy promień łuku 75 m, przygotowany do sprzęgu samoczynnego.",
-      "przepisy": "GCU Zał. 9 i 10 – w opisach części; UIC 571 (wagony normalne).",
+      "nazwa_en": "two-axle container flat wagon Lgs",
+      "funkcja": "Przewóz kontenerów i nadwozi wymiennych w transporcie kombinowanym: 2 × 20 ft, 1 × 20–26 ft, 1 × 30–31 ft albo 1 × 40 ft. Jednostki ładunkowe ustalają składane zaczepy na ostoi.",
+      "budowa": "Wagon dwuosiowy bez wózków i bez podłogi: spawana ostoja dwuosiowa (ostojnice nad widłami maźnicowymi, belki czołowe, belka środkowa, poprzecznice) z konsolami, na których stoją 12 składanych zaczepów kontenerowych; podwozie dwuosiowe (zestawy kołowe w widłach maźnicowych, resory piórowe w zawieszeniu dwuogniwowym, osłony przeciwiskrowe nad kołami), urządzenia cięgłowo-zderzakowe, hamulec zespolony KE-GP-A z hamulcem postojowym obsługiwanym z ziemi. Wg DB Cargo (Lgs 580): długość ładunkowa 12 500 mm, wysokość pomostu ładunkowego 1 200 mm nad główką szyny, tara średnio 12,5 t, prędkość 120 km/h, rama z walcowanych i giętych profili ze stali S335J2G3, największa średnica okręgu tocznego kół 900 mm, najmniejszy promień łuku 75 m, talerze zderzaków 450 × 340 mm, przygotowany do sprzęgu samoczynnego; wagon powstał w 1998 r. z przebudowy wagonów Hbis 297 i 299. Rozstaw osi 8 000 mm i długość ze zderzakami 13 860 mm – wymiary orientacyjne (katalog ich nie podaje; przyjęto jak w platformie Kbs o tej samej długości ładunkowej).",
+      "przepisy": "Oznaczenie literowe wg UIC 438-2: L – platforma dwuosiowa specjalna, g – przystosowana do kontenerów, s – dopuszczona do pociągów do 100 km/h (wg katalogu DB Cargo wagon jest dopuszczony do 120 km/h). GCU Zał. 9 usterki 6.7.1, 6.7.5, 7.7.2–7.7.3 (zaczepy kontenerowe i mocowanie jednostek ładunkowych); GCU Zał. 10 pkt 4.6 (osłony przeciwiskrowe platform bez podłogi do kontenerów), kody prac CU61010–CU61012; UIC 571, UIC 592.",
       "zdjecia": [],
       "zrodla": [
-        "DB Cargo – katalog wagonów, Lgs 580: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254",
-        "GCU (wydanie 1.01.2022) – Załączniki 9 i 10 (punkty podane w opisach części): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+        "DB Cargo – katalog wagonów, Lgs 580 (długość ładunkowa 12 500 mm, pomost 1 200 mm, KE-GP-A, zawieszenie dwuogniwowe, warianty 2 × 20' / 1 × 20–26' / 1 × 30–31' / 1 × 40', składane zaczepy, 120 km/h, tara średnio 12,5 t): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254",
+        "William Cook Intermodal – broszura (tabela wymiarów kontenerów ISO: długość L i rozstaw naroży S dla 10', 20', 30', 40'): https://www.william-cook.co.uk/_media/images/client-uploads/Intermodal-Brochure.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba zaczepów kontenerowych: opis ogólny w katalogu DB Cargo mówi o 12 składanych zaczepach, a „Additional information” w tym samym wpisie – o 16. Przyjęto 12 (zgodnie z decyzją przy sprzecznym źródle). Uwaga: 16 zaczepów (8 stanowisk po 2 strony) pasowałoby do wszystkich wymienionych wariantów (2 × 20', 20–26', 30–31', 40'); przy 12 w modelu są stanowiska pod 40' / skrajne naroża 2 × 20' (±5,99 m), 30' (±4,46 m) i 20' (±2,93 m), a środkowe naroża 2 × 20' (±0,14 m) pominięto.",
+        "Rozstaw osi (8 000 mm) i długość ze zderzakami (13 860 mm) – katalog DB Cargo ich nie podaje; przyjęto jak w Kbs (ta sama długość ładunkowa 12 500 mm) – wymiary orientacyjne.",
+        "Tabela granic obciążenia (znak): wg katalogu z hamulcem postojowym A 19,0 / B1 23,0 / B2 23,0 / C 27,0 t, bez hamulca postojowego o 0,5 t więcej; przy wierszu „S” katalog podaje liczbę 120 – sprawdzić, czy to wiersz prędkości (120 km/h, litera „ss”) czy wiersz S.",
+        "Wagon w katalogu występuje „z hamulcem postojowym i bez” – w modelu z hamulcem obsługiwanym z ziemi (decyzja projektowa).",
+        "Model hamulca zawiera wspólny przestawiacz próżny/ładowny (ręczny); wg katalogu KE-GP-A ma ciągłą, samoczynną regulację siły hamowania (zawór rozrządczy KE 2adSL-ALD) – różnica nieodwzorowana.",
+        "Wstawki hamulcowe na znakach (LL) – katalog nie podaje; wersja typowa.",
+        "Konstrukcja ostoi (wąska rama z konsolami pod zaczepami) – SZACUNKOWA; katalog podaje tylko materiał (S335J2G3) i że rama jest z profili walcowanych i giętych.",
+        "Numer EVN (21 – 51 – 4425 – …) i dane znaków są fikcyjne; cyfry 5–8 odpowiadają literom „gs” (platforma dwuosiowa specjalna, kontenerowa)."
+      ]
     },
     "ostoja_lgs": {
       "nazwa_pl": "ostoja",
       "nazwa_en": "underframe",
       "opis_wspolny": "components/ostoja.json#ostoja",
       "funkcja": "Nośna konstrukcja wagonu: przenosi masę pudła i ładunku przez wsporniki resorów i widły maźnicowe na zestawy kołowe oraz siły pociągowe i zderzakowe.",
-      "budowa": "Spawana rama: dwie ostojnice nad widłami maźnicowymi z nakładkami pod wspornikami resorów, dwie belki czołowe, belka środkowa (cięgłowa), poprzecznice i belki krawędziowe na wspornikach; na końcach stopnie i poręcze manewrowe.",
+      "budowa": "Spawana rama z profili walcowanych i giętych (wg DB Cargo: stal S335J2G3): dwie ostojnice nad widłami maźnicowymi z nakładkami pod wspornikami resorów, dwie belki czołowe, belka środkowa (cięgłowa) i poprzecznice; bez podłogi i bez pudła. Na zewnętrznych ścianach ostojnic konsole zaczepów kontenerowych; na końcach stopnie i poręcze manewrowe.",
       "zdjecia": [],
       "zrodla": [
         "DB Cargo – katalog wagonów, Lgs 580: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254"
@@ -51,6 +63,44 @@
       "status": "do weryfikacji",
       "zdjecia": [],
       "zrodla": []
+    },
+    "zaczepy_lgs": {
+      "nazwa_pl": "zaczepy kontenerowe",
+      "nazwa_en": "container spigots",
+      "funkcja": "Ustalają położenie kontenerów i nadwozi wymiennych na wagonie – czopy wchodzą w otwory dolnych naroży jednostki ładunkowej. Składane zaczepy kładzie się na bok tam, gdzie przy danym układzie jednostek nie stoi naroże.",
+      "budowa": "Wg DB Cargo (Lgs 580) pomost ładunkowy ma 12 składanych zaczepów (opis ogólny; informacja dodatkowa podaje 16). W modelu 12 zaczepów w 6 położeniach wzdłuż wagonu, wyliczonych z wymiarów kontenerów ISO (rozstaw naroży 20' – 5 853 mm, 30' – 8 918 mm, 40' – 11 985 mm): naroża 40' (i skrajne naroża 2 × 20'), naroża 30' oraz naroża 20' na środku. Zaczepy stoją na konsolach przy ostojnicach, na wysokości pomostu 1 200 mm.",
+      "typowe_uszkodzenia": "Czop lub płyta oporowa odkształcone (GCU 6.7.1.3 – nieużywany, 6.7.1.4 – używany); ruchome części niezabezpieczone (6.7.5); naroża kontenerów nieosadzone na czopach (7.7.2); czopy płyt uchylnych ani podniesione, ani zabezpieczone (7.7.3).",
+      "przepisy": "GCU Zał. 9 Aneks 1 usterki 6.7.1, 6.7.5, 7.7.2, 7.7.3; GCU Zał. 10 kody prac CU61010–CU61012; UIC 592.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Lgs 580 (długość ładunkowa 12 500 mm, pomost 1 200 mm, KE-GP-A, zawieszenie dwuogniwowe, warianty 2 × 20' / 1 × 20–26' / 1 × 30–31' / 1 × 40', składane zaczepy, 120 km/h, tara średnio 12,5 t): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254",
+        "William Cook Intermodal – broszura (tabela wymiarów kontenerów ISO: długość L i rozstaw naroży S dla 10', 20', 30', 40'): https://www.william-cook.co.uk/_media/images/client-uploads/Intermodal-Brochure.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Liczba zaczepów: 12 (opis ogólny w katalogu DB Cargo) albo 16 („Additional information”) – przyjęto 12; rozmieszczenie wzdłuż wagonu i rozstaw poprzeczny naroży 2 259 mm – SZACUNKOWE."
+      ]
+    },
+    "konsole_zaczepow_lgs": {
+      "nazwa_pl": "konsole zaczepów",
+      "nazwa_en": "spigot brackets (outriggers)",
+      "funkcja": "Przenoszą ciężar naroża kontenera ze wspornika zaczepu na ostojnicę – zaczep leży poza ostojnicą (rozstaw naroży kontenera jest większy niż rozstaw ostojnic).",
+      "budowa": "Krótkie belki skrzynkowe przyspawane do zewnętrznej ściany środnika ostojnicy, z węzłówką pod belką; na górze belki przykręcony wspornik zaczepu.",
+      "typowe_uszkodzenia": "Pęknięcia spoin przy środniku ostojnicy, odkształcenie po uderzeniu kontenerem przy załadunku, korozja. Wg katalogu GCU: ostoja odkształcona – 4.1.1; pęknięcia elementów ostoi i spoin – 4.1.2.",
+      "wymiary_graniczne": "Spoiny nie mogą mieć pęknięć (GCU Zał. 10 pkt 4.3); pęknięcia ostoi spawa tylko warsztat wybrany przez posiadacza (pkt 4.29–4.30).",
+      "przepisy": "GCU Zał. 9 usterki 4.1.1–4.1.2; GCU Zał. 10 pkt 4.1–4.3, 4.29–4.30; EN 12663-2, EN 15085.",
+      "zdjecia": [],
+      "zrodla": [
+        "DB Cargo – katalog wagonów, Lgs 580 (długość ładunkowa 12 500 mm, pomost 1 200 mm, KE-GP-A, zawieszenie dwuogniwowe, warianty 2 × 20' / 1 × 20–26' / 1 × 30–31' / 1 × 40', składane zaczepy, 120 km/h, tara średnio 12,5 t): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254",
+        "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+        "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+      ],
+      "status": "do weryfikacji",
+      "do_sprawdzenia": [
+        "Kształt i wymiary konsol – SZACUNKOWE (katalog DB Cargo nie podaje rysunku ostoi)."
+      ]
     }
   },
   "drzewo": {
@@ -62,9 +112,14 @@
         "typ": "ostoja_lgs",
         "param": {
           "pol_dlugosci": 6.31,
-          "z_ostojnicy": 1.25,
-          "pol_szerokosci": 1.25,
-          "porecz_pionowa": "belka"
+          "z_ostojnicy": 0.926,
+          "pol_szerokosci": 1.155,
+          "porecz_pionowa": "belka",
+          "y_poreczy": 1.12,
+          "y_poreczy_belka": [
+            0.75,
+            1.15
+          ]
         },
         "children": [
           {
@@ -137,7 +192,9 @@
             "dopisek": "narożnik 1",
             "param": {
               "sx": 1,
-              "sz": 1
+              "sz": 1,
+              "z_ostojnicy": 1.2,
+              "y_poreczy": 0.9
             }
           },
           {
@@ -146,7 +203,9 @@
             "dopisek": "narożnik 2",
             "param": {
               "sx": 1,
-              "sz": -1
+              "sz": -1,
+              "z_ostojnicy": 1.2,
+              "y_poreczy": 0.9
             }
           },
           {
@@ -155,7 +214,9 @@
             "dopisek": "narożnik 3",
             "param": {
               "sx": -1,
-              "sz": 1
+              "sz": 1,
+              "z_ostojnicy": 1.2,
+              "y_poreczy": 0.9
             }
           },
           {
@@ -164,8 +225,84 @@
             "dopisek": "narożnik 4",
             "param": {
               "sx": -1,
-              "sz": -1
+              "sz": -1,
+              "z_ostojnicy": 1.2,
+              "y_poreczy": 0.9
             }
+          }
+        ]
+      },
+      {
+        "id": "zaczepy",
+        "typ": "zaczepy_lgs",
+        "param": {
+          "kat_skladania": 180,
+          "wysokosc_wspornika": 0.1
+        },
+        "children": [
+          {
+            "id": "konsole_zaczepow",
+            "typ": "konsole_zaczepow_lgs"
+          },
+          {
+            "id": "zaczep_1",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 1 – stanowisko 1, strona 1"
+          },
+          {
+            "id": "zaczep_2",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 2 – stanowisko 1, strona 2"
+          },
+          {
+            "id": "zaczep_3",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 3 – stanowisko 2, strona 1"
+          },
+          {
+            "id": "zaczep_4",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 4 – stanowisko 2, strona 2"
+          },
+          {
+            "id": "zaczep_5",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 5 – stanowisko 3, strona 1"
+          },
+          {
+            "id": "zaczep_6",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 6 – stanowisko 3, strona 2"
+          },
+          {
+            "id": "zaczep_7",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 7 – stanowisko 4, strona 1"
+          },
+          {
+            "id": "zaczep_8",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 8 – stanowisko 4, strona 2"
+          },
+          {
+            "id": "zaczep_9",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 9 – stanowisko 5, strona 1"
+          },
+          {
+            "id": "zaczep_10",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 10 – stanowisko 5, strona 2"
+          },
+          {
+            "id": "zaczep_11",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 11 – stanowisko 6, strona 1"
+          },
+          {
+            "id": "zaczep_12",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 12 – stanowisko 6, strona 2"
           }
         ]
       },
@@ -175,7 +312,7 @@
         "param": {
           "rozstaw_osi": 8.0,
           "y_ostojnicy": 0.95,
-          "y_podlogi": 1.16
+          "y_podlogi": 1.175
         }
       },
       {
@@ -195,10 +332,672 @@
           "dlugosc": 12.62,
           "x_wozka": 4.0,
           "rozstaw_osi": 8.0,
-          "hamulec_reczny": false
+          "hamulec_reczny": true,
+          "uklad": {
+            "loadValve": [
+              -0.25,
+              0.9,
+              1.04
+            ],
+            "plateZ": 0.928,
+            "cylR": 0.15,
+            "hb": {
+              "leverZ": 0.9,
+              "mocowanie": "wspornik",
+              "kolo": [
+                -2.4,
+                0.78,
+                1.09
+              ],
+              "ostojnica_z": 0.926,
+              "wspornik_y": 1.0,
+              "tabliczka": {
+                "pos": [
+                  -2.4,
+                  1.1,
+                  0.929
+                ],
+                "wym": [
+                  0.13,
+                  0.13
+                ]
+              }
+            }
+          }
         },
-        "bez": [
-          "hamulec_reczny"
+        "nadpisz": {
+          "hamulec_reczny": {
+            "typ": "hamulec_reczny_z_ziemi",
+            "dopisek": "postojowy, obsługiwany z ziemi",
+            "opis": {
+              "budowa": "W wagonie Lgs: koło ręczne przy ostojnicy (obsługa z ziemi), wałek z przekładnią na wsporniku pod ostojnicą i cięgło do dźwigni stałej hamulca wagonu. Wg DB Cargo (Lgs 580) wagon występuje z hamulcem postojowym i bez niego; sposób obsługi (z ziemi) – przyjęty jak w platformach Res.",
+              "zrodla": [
+                "DB Cargo – katalog wagonów, Lgs 580 (długość ładunkowa 12 500 mm, pomost 1 200 mm, KE-GP-A, zawieszenie dwuogniwowe, warianty 2 × 20' / 1 × 20–26' / 1 × 30–31' / 1 × 40', składane zaczepy, 120 km/h, tara średnio 12,5 t): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254",
+                "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
+                "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
+              ],
+              "do_sprawdzenia": [
+                "Położenie koła i rodzaj mocowania hamulca ręcznego – SZACUNKOWE; katalog nie opisuje hamulca postojowego poza informacją, że występuje."
+              ]
+            }
+          },
+          "cylinder_hamulcowy": {
+            "opis": {
+              "budowa": "W Lgs wg DB Cargo: 1 podwójny cylinder hamulcowy 255/300 mm (hamulec KE-GP-A). W modelu uproszczenie – jeden cylinder o średnicy 300 mm.",
+              "zrodla": [
+                "DB Cargo – katalog wagonów, Lgs 580 (długość ładunkowa 12 500 mm, pomost 1 200 mm, KE-GP-A, zawieszenie dwuogniwowe, warianty 2 × 20' / 1 × 20–26' / 1 × 30–31' / 1 × 40', składane zaczepy, 120 km/h, tara średnio 12,5 t): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254"
+              ],
+              "do_sprawdzenia": [
+                "Podwójny cylinder 255/300 mm (katalog) przedstawiony jako pojedynczy cylinder Ø300 mm."
+              ]
+            }
+          },
+          "przestawiacz_prozny_ladowny": {
+            "opis": {
+              "budowa": "W modelu wspólny przestawiacz ręczny (zawór z dźwignią wyprowadzoną na bok wagonu i tabliczką). Wg DB Cargo wagon Lgs ma hamulec KE-GP-A z ciągłą, samoczynną regulacją siły hamowania zależnie od obciążenia (zawór rozrządczy KE 2adSL-ALD) – w rzeczywistym wagonie ręcznego przestawiacza nie ma.",
+              "zrodla": [
+                "DB Cargo – katalog wagonów, Lgs 580 (długość ładunkowa 12 500 mm, pomost 1 200 mm, KE-GP-A, zawieszenie dwuogniwowe, warianty 2 × 20' / 1 × 20–26' / 1 × 30–31' / 1 × 40', składane zaczepy, 120 km/h, tara średnio 12,5 t): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254"
+              ],
+              "do_sprawdzenia": [
+                "Przestawiacz ręczny w modelu zamiast samoczynnej regulacji obciążeniowej KE-GP-A – uproszczenie wspólnego modułu hamulca."
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "oznakowanie",
+        "ref": "components/oznakowanie.json",
+        "param": {
+          "dane": {
+            "evn": "215144251075",
+            "ten": true,
+            "kraj": "PL",
+            "vkm": "XATL",
+            "seria": "Lgs",
+            "tara_kg": 12500,
+            "dlugosc_m": 13.86,
+            "tabela": {
+              "kolumny": [
+                "A",
+                "B1",
+                "B2",
+                "C"
+              ],
+              "wiersze": [
+                [
+                  "S",
+                  "19,0",
+                  "23,0",
+                  "23,0",
+                  "27,0"
+                ]
+              ],
+              "zrodlo": "karta"
+            },
+            "hamulec": {
+              "rodzaj": "KE-GP-A",
+              "wstawki": "LL"
+            },
+            "utrzymanie": {
+              "okres": "6",
+              "zaklad": "XA 01",
+              "data": "14.05.25",
+              "nastepna_etykieta": "NASTĘPNA REWIZJA",
+              "nastepna": "05.2031"
+            },
+            "obwodzina": {
+              "data": "14.05.25",
+              "zaklad": "XA 01"
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "evn_1",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                0.75,
+                1.065,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.84,
+                0.2
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_1",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.15,
+                1.065,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.62,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "tara_1",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                1.75,
+                1.12,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.4,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_1",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                1.75,
+                1.0,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.44,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_1",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                2.45,
+                1.065,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.14,
+                0.2
+              ],
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "hamulec_1",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.95,
+                1.12,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.36,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "wstawki_1",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -1.58,
+                1.1,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.15,
+                0.15
+              ]
+            }
+          },
+          {
+            "id": "utrzymanie_1",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -5.25,
+                1.065,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.72,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "obwodzina_1",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                5.25,
+                1.065,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.36,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, oś 1",
+            "param": {
+              "pos": [
+                3.7,
+                1.12,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_1_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 1, oś 2",
+            "param": {
+              "pos": [
+                -3.7,
+                1.12,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_1_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 1",
+            "param": {
+              "pos": [
+                4.0,
+                1.0,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nr": 1
+            }
+          },
+          {
+            "id": "numer_zestawu_1_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 1, zestaw 2",
+            "param": {
+              "pos": [
+                -4.0,
+                1.0,
+                0.926
+              ],
+              "kierunek": "+z",
+              "nosnik": "ostoja/ostojnica_1",
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nr": 2
+            }
+          },
+          {
+            "id": "evn_2",
+            "ref": "components/oznakowanie.json#evn",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -0.75,
+                1.065,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.84,
+                0.2
+              ],
+              "uklad": "poziomy"
+            }
+          },
+          {
+            "id": "tabela_obciazen_2",
+            "ref": "components/oznakowanie.json#tabela_obciazen",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.15,
+                1.065,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.62,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "tara_2",
+            "ref": "components/oznakowanie.json#tara",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -1.75,
+                1.12,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.4,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "dlugosc_2",
+            "ref": "components/oznakowanie.json#dlugosc",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -1.75,
+                1.0,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.44,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "naklejka_serwisowa_2",
+            "ref": "components/oznakowanie.json#naklejka_serwisowa",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -2.45,
+                1.065,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.14,
+                0.2
+              ],
+              "etykieta": "K"
+            }
+          },
+          {
+            "id": "hamulec_2",
+            "ref": "components/oznakowanie.json#hamulec",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.95,
+                1.12,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.36,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "wstawki_2",
+            "ref": "components/oznakowanie.json#wstawki",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                1.58,
+                1.1,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.15,
+                0.15
+              ]
+            }
+          },
+          {
+            "id": "utrzymanie_2",
+            "ref": "components/oznakowanie.json#utrzymanie",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                5.25,
+                1.065,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.72,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "obwodzina_2",
+            "ref": "components/oznakowanie.json#obwodzina",
+            "dopisek": "bok 2",
+            "param": {
+              "pos": [
+                -5.25,
+                1.065,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.36,
+                0.2
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_1",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, oś 1",
+            "param": {
+              "pos": [
+                -3.7,
+                1.12,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "podnoszenie_2_2",
+            "ref": "components/oznakowanie.json#podnoszenie",
+            "dopisek": "bok 2, oś 2",
+            "param": {
+              "pos": [
+                3.7,
+                1.12,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.14,
+                0.1
+              ]
+            }
+          },
+          {
+            "id": "numer_zestawu_2_1",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 1",
+            "param": {
+              "pos": [
+                4.0,
+                1.0,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nr": 1
+            }
+          },
+          {
+            "id": "numer_zestawu_2_2",
+            "ref": "components/oznakowanie.json#numer_zestawu",
+            "dopisek": "bok 2, zestaw 2",
+            "param": {
+              "pos": [
+                -4.0,
+                1.0,
+                -0.926
+              ],
+              "kierunek": "-z",
+              "nosnik": "ostoja/ostojnica_2",
+              "wym": [
+                0.09,
+                0.09
+              ],
+              "nr": 2
+            }
+          },
+          {
+            "id": "przestawiacz",
+            "ref": "components/oznakowanie.json#przestawiacz",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -0.25,
+                0.98,
+                0.928
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
+            }
+          },
+          {
+            "id": "hamulec_reczny",
+            "ref": "components/oznakowanie.json#hamulec_reczny",
+            "dopisek": "bok 1",
+            "param": {
+              "pos": [
+                -2.4,
+                1.1,
+                0.93
+              ],
+              "kierunek": "+z",
+              "nosnik": "hamulec/hamulec_reczny",
+              "wym": [
+                0.12,
+                0.12
+              ],
+              "z_ziemi": true
+            }
+          },
+          {
+            "id": "kontrolny_1",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 1",
+            "param": {
+              "pos": [
+                6.298,
+                1.0,
+                0.42
+              ],
+              "kierunek": "+x",
+              "nosnik": "ostoja/belka_czolowa_1",
+              "wym": [
+                0.24,
+                0.16
+              ]
+            }
+          },
+          {
+            "id": "kontrolny_2",
+            "ref": "components/oznakowanie.json#kontrolny",
+            "dopisek": "czoło 2",
+            "param": {
+              "pos": [
+                -6.298,
+                1.0,
+                -0.42
+              ],
+              "kierunek": "-x",
+              "nosnik": "ostoja/belka_czolowa_2",
+              "wym": [
+                0.24,
+                0.16
+              ]
+            }
+          }
         ]
       }
     ]
