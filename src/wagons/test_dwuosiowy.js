@@ -23,7 +23,8 @@ export function buildTestWagon() {
   slot(g, 'hamulec', { explode: [0, 0.1, 0] });
   // wspólne części pudła etapu 19 (tylko do sprawdzenia): burty opuszczane, drzwi przesuwne, klapa
   slot(g, 'burta_boczna', { pos: [1.5, TOP - 0.035, 1.3], explode: [0, 0.15, 0.35], removeRot: [Math.PI / 2, 0, 0] });
-  slot(g, 'burta_czolowa', { pos: [HALF_LEN + 0.01, TOP - 0.035, 0], explode: [0.4, 0.2, 0], removeRot: [0, 0, -Math.PI / 2] });
+  slot(g, 'burta_czolowa', { pos: [HALF_LEN + 0.09, TOP - 0.035, 0], // burta przed licem czołownicy (blacha i ramy nie wchodzą w belkę) – SZACUNKOWE
+    explode: [0.4, 0.2, 0], removeRot: [0, 0, -Math.PI / 2] });
   slot(g, 'drzwi', { pos: [-1.5, TOP + 0.1, -1.25], rot: [0, Math.PI, 0], explode: [0, 0, -0.4], openMove: [2.5, 0, 0] });
   slot(g, 'prowadnice_drzwi', { pos: [-1.5, TOP + 0.1, -1.25], rot: [0, Math.PI, 0], explode: [0, 0.3, -0.3] });
   slot(g, 'klapa', { pos: [2.5, TOP + 1.6, -1.25], rot: [0, Math.PI, 0], explode: [0, 0, -0.3], removeRot: [-1.0, 0, 0] });

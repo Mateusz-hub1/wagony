@@ -71,7 +71,9 @@
         "param": {
           "burta": {
             "dlugosc": 2.3,
-            "wysokosc": 0.44
+            "wysokosc": 0.44,
+            "os_pod_podloga": 0.03,
+            "gleb": 0.06
           }
         }
       },

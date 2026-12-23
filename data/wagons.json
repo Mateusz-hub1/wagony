@@ -41,17 +41,17 @@
       "dlugosc_mm": 34200, "czop_przegub_mm": 14200, "osie": 6, "wozki": "3 × Y25", "tara_kg": 34800, "predkosc_kmh": 120, "sylwetka": "kieszeniowa" },
     { "id": "hccrrs", "seria": "Hccrrs", "opis": "Kryta dwupoziomowa jednostka do samochodów: dwa człony na czterech wózkach (wersja typowa na Y25)", "plik": "hccrrs.json", "modul": "./src/wagons/hccrrs.js", "aktywny": true,
       "dlugosc_mm": 27400, "rozstaw_czopow_mm": 9000, "czopy_mm": [-11200, -2200, 2200, 11200], "osie": 8, "wozki": "4 × Y25", "tara_kg": 35000, "wysokosc_mm": 4291, "sylwetka": "kryty_dwupoziomowy" },
-    { "id": "es", "seria": "Es", "opis": "Węglarka dwuosiowa (wersja typowa UIC 571-1)", "plik": "es.json", "modul": "./src/wagons/es.js", "aktywny": false,
+    { "id": "es", "seria": "Es", "opis": "Węglarka dwuosiowa (wersja typowa UIC 571-1)", "plik": "es.json", "modul": "./src/wagons/es.js", "aktywny": true,
       "dlugosc_mm": 10000, "rozstaw_osi_mm": 5400, "osie": 2, "wozki": "bez wózków", "tara_kg": 12500, "sylwetka": "weglarka" },
-    { "id": "fcs", "seria": "Fcs", "opis": "Wagon samowyładowczy dwuosiowy z wyładunkiem bocznym dozowanym", "plik": "fcs.json", "modul": "./src/wagons/fcs.js", "aktywny": false,
+    { "id": "fcs", "seria": "Fcs", "opis": "Wagon samowyładowczy dwuosiowy z wyładunkiem bocznym dozowanym", "plik": "fcs.json", "modul": "./src/wagons/fcs.js", "aktywny": true,
       "dlugosc_mm": 9640, "rozstaw_osi_mm": 6000, "osie": 2, "wozki": "bez wózków", "tara_kg": 12500, "sylwetka": "lejowy" },
-    { "id": "kbs", "seria": "Kbs", "opis": "Platforma dwuosiowa z kłonicami i opuszczanymi burtami", "plik": "kbs.json", "modul": "./src/wagons/kbs.js", "aktywny": false,
+    { "id": "kbs", "seria": "Kbs", "opis": "Platforma dwuosiowa z kłonicami i opuszczanymi burtami", "plik": "kbs.json", "modul": "./src/wagons/kbs.js", "aktywny": true,
       "dlugosc_mm": 13860, "rozstaw_osi_mm": 8000, "osie": 2, "wozki": "bez wózków", "tara_kg": 13100, "sylwetka": "platforma" },
-    { "id": "lgs", "seria": "Lgs", "opis": "Wagon dwuosiowy do kontenerów (2 × 20 ft albo 1 × 40 ft)", "plik": "lgs.json", "modul": "./src/wagons/lgs.js", "aktywny": false,
+    { "id": "lgs", "seria": "Lgs", "opis": "Wagon dwuosiowy do kontenerów (2 × 20 ft albo 1 × 40 ft)", "plik": "lgs.json", "modul": "./src/wagons/lgs.js", "aktywny": true,
       "osie": 2, "wozki": "bez wózków", "tara_kg": 12500, "predkosc_kmh": 120, "sylwetka": "kontenerowa" },
-    { "id": "gbs", "seria": "Gbs", "opis": "Wagon kryty dwuosiowy z drzwiami przesuwnymi (wersja typowa UIC 571-1)", "plik": "gbs.json", "modul": "./src/wagons/gbs.js", "aktywny": false,
+    { "id": "gbs", "seria": "Gbs", "opis": "Wagon kryty dwuosiowy z drzwiami przesuwnymi (wersja typowa UIC 571-1)", "plik": "gbs.json", "modul": "./src/wagons/gbs.js", "aktywny": true,
       "dlugosc_mm": 14020, "rozstaw_osi_mm": 8000, "osie": 2, "wozki": "bez wózków", "tara_kg": 14500, "sylwetka": "kryty" },
-    { "id": "hbbins", "seria": "Hbbins", "opis": "Wagon kryty dwuosiowy ze ścianami przesuwnymi, do palet", "plik": "hbbins.json", "modul": "./src/wagons/hbbins.js", "aktywny": false,
+    { "id": "hbbins", "seria": "Hbbins", "opis": "Wagon kryty dwuosiowy ze ścianami przesuwnymi, do palet", "plik": "hbbins.json", "modul": "./src/wagons/hbbins.js", "aktywny": true,
       "dlugosc_mm": 15500, "rozstaw_osi_mm": 9000, "osie": 2, "wozki": "bez wózków", "tara_kg": 15500, "wysokosc_mm": 4265, "sylwetka": "sciany_przesuwne" }
   ]
 }
