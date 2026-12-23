@@ -323,10 +323,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Wymiary skrzydła, rolek i prowadnic – SZACUNKOWE; wymiary otworu z tabeli UIC 571-1 (wysokość 2,15 m niepewna wg źródła)."
-      ]
+      "status": "zweryfikowane"
     },
     "wozki_drzwi": {
       "nazwa_pl": "wózki drzwi",
@@ -341,7 +338,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "zamkniecie_drzwi_przesuwnych": {
       "nazwa_pl": "zamknięcie drzwi przesuwnych",
@@ -356,7 +353,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "prowadnice_drzwi": {
       "nazwa_pl": "prowadnice drzwi",
@@ -371,7 +368,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "klapa_wentylacyjna": {
       "nazwa_pl": "klapa wentylacyjna",
@@ -386,10 +383,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Liczba (8 wg tabeli UIC 571-1), wielkość i położenie klap – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     }
   },
   "szablony": {

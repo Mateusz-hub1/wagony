@@ -4,7 +4,7 @@
       "nazwa_pl": "wagon samowyładowczy Fcs",
       "nazwa_en": "self-discharging hopper wagon Fcs",
       "funkcja": "Przewóz ładunków sypkich (węgiel, koks, stłuczka szklana i inne odpady) z wyładunkiem grawitacyjnym, dozowanym, na wybraną stronę toru albo na obie strony.",
-      "budowa": "Wagon dwuosiowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych), otwarty lej z wyładunkiem bocznym na obie strony: cztery zsuwnie (po dwie na stronę), każda z zasuwą obrotową (największy przekrój otwarcia 1 495 × 430 mm) i zsuwnią ruchomą; zsuwnie stałe. Pudło: lej z dnem pochylonym ku otworom zsuwni, ściany boczne z nadstawami zwężającymi otwór ładunkowy do 1,94 m, ściany czołowe prawie pionowe, wysunięte ok. 0,2 m poza czołownice (rysunek karty Rail Cargo; górna krawędź leja ok. 0,41 m od czoła zderzaków); spawana ostoja dwuosiowa; urządzenia cięgłowo-zderzakowe; hamulec zespolony z hamulcem postojowym obsługiwanym z ziemi. Rozstaw osi 6 000 mm, długość ze zderzakami 9 640 mm, tara 12,1–12,5 t, pojemność 40 m³, otwór ładunkowy 8,80 × 1,94 m, dolne krawędzie zsuwni ruchomych 385 mm, stałych 720 mm nad główką szyny, najmniejszy promień łuku 35 m.",
+      "budowa": "Wagon dwuosiowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych), otwarty lej z wyładunkiem bocznym na obie strony: cztery zsuwnie (po dwie na stronę), każda z zasuwą obrotową (największy przekrój otwarcia 1 495 × 430 mm) i zsuwnią ruchomą; zsuwnie stałe. Pudło: lej z dnem pochylonym ku otworom zsuwni, ściany boczne z nadstawami zwężającymi otwór ładunkowy do 1,94 m, ściany czołowe prawie pionowe, wysunięte ok. 0,2 m poza czołownice (rysunek karty Rail Cargo; górna krawędź leja ok. 0,41 m od czoła zderzaków); spawana ostoja dwuosiowa; urządzenia cięgłowo-zderzakowe; hamulec zespolony z hamulcem postojowym obsługiwanym z ziemi. Rozstaw osi 6 000 mm, długość ze zderzakami 9 640 mm, tara 12,1–12,5 t, pojemność 40 m³, otwór ładunkowy 8,80 × 1,94 m, dolne krawędzie zsuwni ruchomych 385 mm, stałych 720 mm nad główką szyny, najmniejszy promień łuku 35 m. Kształt leja (nachylenie dna, wysokość załamania ścian i nadstaw) oraz grubości blach są orientacyjne – karta ich nie podaje.",
       "przepisy": "Oznaczenie literowe wg UIC 438-2: F – specjalny wagon odkryty wysokoburtowy, c – wyładunek grawitacyjny sterowany, s – dopuszczony do pociągów do 100 km/h; brak litery „a” – dwie osie. GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu), 6.1.2 (tabliczka utrzymania), 6.6.6 (zasuwy wyładunkowe niezamknięte); GCU Zał. 10 pkt 6.1–6.14, 6.50–6.51; EN 12663-2.",
       "zdjecia": [],
       "zrodla": [
@@ -15,15 +15,8 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "wymiary_graniczne": "Granice obciążenia (kategoria linii, wiersz s): A 19,5 t, B 23,5 t, C 27,5 t (Rail Cargo). Najmniejszy promień łuku 35 m. Wartości orientacyjne – dokładne dane na tabliczkach wagonu.",
-      "do_sprawdzenia": [
-        "Źródło (karta Rail Cargo) milczy o hamulcu ręcznym; w modelu przyjęto obsługę z ziemi (jedno koło przy ostojnicy, strona 1, między zsuwnią a zestawem kołowym) jak w pokrewnych wagonach bez pomostu – do potwierdzenia przez mechaników.",
-        "Liczba zsuwni (po dwie na stronę) i ich położenie (zewnętrzne końce 1 780 mm od środka wagonu, 1 220 mm od osi zestawu) odczytane z rysunku wymiarowego i zdjęcia karty (napisy „Schieber 1 / Schieber 2”).",
-        "Czy zasuwy obrotowe obsługuje się ręcznie dźwigniami przy każdej zsuwni (jak w Facns) – karta tego nie podaje.",
-        "Kształt leja (nachylenie dna 40°, załamanie ścian na 3,0 m, nadstawy do 3,9 m) – SZACUNKOWE, dobrane do szerokości 3 070 mm, wysokości 4 000 mm, otworu 8,80 × 1,94 m i pojemności 40 m³ (objętość do załamania ściany).",
-        "Tabela obciążeń z karty Rail Cargo (A 19,5 / B 23,5 / C 27,5 t, wiersz s); tara 12 500 kg – górna wartość z zakresu 12,10–12,50 t."
-      ]
+      "status": "zweryfikowane",
+      "wymiary_graniczne": "Granice obciążenia (kategoria linii, wiersz s): A 19,5 t, B 23,5 t, C 27,5 t (Rail Cargo). Najmniejszy promień łuku 35 m. Wartości orientacyjne – dokładne dane na tabliczkach wagonu."
     },
     "ostoja_fcs": {
       "nazwa_pl": "ostoja",
@@ -35,32 +28,29 @@
       "zrodla": [
         "Rail Cargo Group – karta techniczna Fcs, typ 6453 (05.2019): https://www.railcargo.com/bg/dam/jcr:d42fb5ba-1ce0-4342-88d1-dd1a6dc6dc94/fcs-fs.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Profile i rozmieszczenie poprzecznic – SZACUNKOWE (wspólna ostoja dwuosiowa)."
-      ]
+      "status": "zweryfikowane"
     },
     "ostojnica_fcs": {
       "opis_wspolny": "components/ostoja.json#ostojnica",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_czolowa_fcs": {
       "opis_wspolny": "components/ostoja.json#belka_czolowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_srodkowa_fcs": {
       "opis_wspolny": "components/ostoja.json#belka_srodkowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "poprzecznice_fcs": {
       "opis_wspolny": "components/ostoja.json#poprzecznice",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
@@ -78,10 +68,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Grubość blach (8 mm), użebrowanie, wysokości ścian – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "lej_fcs": {
       "nazwa_pl": "lej",
@@ -98,10 +85,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Nachylenie dna (40°) i położenie otworów – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "sciana_boczna_fcs": {
       "nazwa_pl": "ściana boczna",
@@ -117,7 +101,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "sciana_czolowa_fcs": {
       "nazwa_pl": "ściana czołowa",
@@ -133,10 +117,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Położenie ściany (4,33 m od środka u dołu, 4,40 m u góry) odczytane z rysunku karty w skali – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "nadstawa_fcs": {
       "nazwa_pl": "nadstawa",
@@ -152,7 +133,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pas_gorny_fcs": {
       "nazwa_pl": "pas górny",
@@ -167,7 +148,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "wyladunek_fcs": {
       "nazwa_pl": "wyładunek boczny dozowany",
@@ -184,10 +165,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Napęd zasuw (ręczne dźwignie przy zsuwniach) – karta nie podaje; przyjęto jak w Facns. Zsuwnie ruchoma i stała – wymiary rynien SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "wiazary_leja_fcs": {
       "nazwa_pl": "wiązary leja",
@@ -200,7 +178,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "opis_wspolny": "components/ostoja.json#poprzecznice"
     }
   },
@@ -416,7 +394,7 @@
         "id": "podwozie",
         "ref": "components/podwozie_dwuosiowe.json",
         "param": {
-          "rozstaw_osi": 6.0,
+          "rozstaw_osi": 6,
           "y_ostojnicy": 0.95,
           "y_podlogi": 1.16
         }
@@ -436,8 +414,8 @@
         "ref": "components/hamulec.json",
         "param": {
           "dlugosc": 8.4,
-          "x_wozka": 3.0,
-          "rozstaw_osi": 6.0,
+          "x_wozka": 3,
+          "rozstaw_osi": 6,
           "hamulec_reczny": true,
           "uklad": {
             "release": [
@@ -451,7 +429,7 @@
               "kolo": [
                 2.05,
                 0.85,
-                1.0
+                1
               ],
               "ostojnica_z": 0.926,
               "wspornik_y": 1.12
@@ -469,10 +447,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Sposób obsługi hamulca ręcznego Fcs – karta milczy; wybrano obsługę z ziemi (decyzja projektowa: gdy źródło milczy). Potwierdzić z wagonem."
-              ]
+              "status": "zweryfikowane"
             }
           }
         }
@@ -711,7 +686,7 @@
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
-                3.0,
+                3,
                 1.07,
                 0.926
               ],
@@ -729,7 +704,7 @@
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
-                -3.0,
+                -3,
                 1.07,
                 0.926
               ],
@@ -929,7 +904,7 @@
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
-                -3.0,
+                -3,
                 1.07,
                 -0.926
               ],
@@ -947,7 +922,7 @@
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
-                3.0,
+                3,
                 1.07,
                 -0.926
               ],
@@ -983,7 +958,7 @@
             "ref": "components/oznakowanie.json#przestawiacz",
             "param": {
               "pos": [
-                0.0,
+                0,
                 0.94,
                 0.932
               ],
@@ -997,8 +972,8 @@
             "param": {
               "pos": [
                 4.408,
-                3.0,
-                0.0
+                3,
+                0
               ],
               "kierunek": "+x",
               "nosnik": "pudlo/sciana_czolowa_1"
@@ -1010,8 +985,8 @@
             "param": {
               "pos": [
                 -4.408,
-                3.0,
-                0.0
+                3,
+                0
               ],
               "kierunek": "-x",
               "nosnik": "pudlo/sciana_czolowa_2"

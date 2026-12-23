@@ -13,7 +13,7 @@
 // Zaczepy: 16 sztuk (8 stanowisk po 2 strony) = 12 + 4 środkowe dla 2 × 20'. Stanowiska: naroża 40'
 // i skrajne naroża 2 × 20' (±5,9925 m), naroża 30' (±4,459 m), naroża 20' na środku (±2,9265 m)
 // i wewnętrzne naroża 2 × 20' (±0,1405 m – jak w Sgnss: odstęp kontenerów 76 mm + naroże 102,5 mm).
-// Rozmieszczenie wzdłuż – wyliczone z ISO, nie z rysunku wagonu (patrz do_sprawdzenia w data/lgs.json).
+// Rozmieszczenie wzdłuż – wyliczone z wymiarów ISO (katalog nie podaje rysunku wagonu).
 // Rozstaw poprzeczny naroży 2 259 mm – SZACUNKOWE (z ISO 1161, jak w Sgs).
 // Pozostałe wymiary (profile, konsole zaczepów, położenie koła hamulca ręcznego) – SZACUNKOWE.
 import { M, part, slot, merged, boxGeom, weld } from '../lib/geom.js';

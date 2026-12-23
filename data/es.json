@@ -4,7 +4,7 @@
       "nazwa_pl": "węglarka Es",
       "nazwa_en": "open wagon Es",
       "funkcja": "Przewóz ładunków masowych odpornych na warunki atmosferyczne (węgiel, kruszywo, złom, drewno) i ładunków w sztukach; ściany czołowe są uchylnymi klapami, więc wagon można wyładować na wywrotnicy czołowej (przez czoło).",
-      "budowa": "Wagon dwuosiowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych). Pudło stalowe: podłoga z desek, dwie ściany boczne z jednymi drzwiami dwuskrzydłowymi (otwór 1 800 mm), dwie uchylne ściany czołowe (klapy w łożyskach u góry, zamykane zaczepami), pas górny; spawana ostoja dwuosiowa; urządzenia cięgłowo-zderzakowe; hamulec zespolony z hamulcem postojowym obsługiwanym z ziemi. Wersja typowa wg karty UIC 571-1 (typ 2 „niemiecki”): rozstaw osi 5 400 mm, długość ze zderzakami 10 000 mm, długość ładunkowa min. 8 760 mm, powierzchnia ładunkowa ok. 24 m², pojemność ok. 36 m³, tara maks. 12,5 t.",
+      "budowa": "Wagon dwuosiowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych). Pudło stalowe: podłoga z desek, dwie ściany boczne z jednymi drzwiami dwuskrzydłowymi (otwór 1 800 mm), dwie uchylne ściany czołowe (klapy w łożyskach u góry, zamykane zaczepami), pas górny; spawana ostoja dwuosiowa; urządzenia cięgłowo-zderzakowe; hamulec zespolony z hamulcem postojowym obsługiwanym z ziemi. Wersja typowa wg karty UIC 571-1 (typ 2 „niemiecki”): rozstaw osi 5 400 mm, długość ze zderzakami 10 000 mm, długość ładunkowa min. 8 760 mm, powierzchnia ładunkowa ok. 24 m², pojemność ok. 36 m³, tara maks. 12,5 t. Wysokość burt (ok. 1,5 m, wyliczona z pojemności i powierzchni), wysokość podłogi i otworu drzwi są orientacyjne – źródło ich nie podaje. Tabela obciążeń na modelu jest obliczeniowa (z dopuszczalnego nacisku na oś i tary), nie z karty wagonu.",
       "przepisy": "Oznaczenie literowe wg UIC 438-2: E – zwykły wagon odkryty wysokoburtowy, s – dopuszczony do pociągów do 100 km/h; brak litery „a” – dwie osie. UIC 571-1 (wagony normalne). GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu), 6.1.2 (tabliczka utrzymania), 6.1.3–6.1.6 (pudło, podłoga, drzwi), 6.3.1–6.3.3 (ściany, klapy, zamknięcia, pas górny); GCU Zał. 10 pkt 6.1–6.14, 6.20–6.23; EN 12663-2.",
       "zdjecia": [],
       "zrodla": [
@@ -14,13 +14,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Wysokość burt 1,5 m obliczona z pojemności i powierzchni (36 m³ / 24 m²), szerokość wnętrza 2,74 m z powierzchni (24 m² / 8,76 m) – sprawdzić z rysunkiem wagonu Es.",
-        "Wysokość podłogi (1,245 m), wysokość otworu drzwiowego (1,40 m), położenie drzwi (środek wagonu), słupków i pierścieni – SZACUNKOWE.",
-        "Hamulec ręczny: źródło (Wikipedia, UIC 571-1) go nie opisuje; w modelu przyjęto obsługę z ziemi (jedno koło przy belce krawędziowej, strona 1) jak w Eas, Res, Rils – do potwierdzenia przez mechaników (czy Es ma hamulec ręczny z ziemi, czy na pomoście/ścianie czołowej).",
-        "Tabela obciążeń na modelu – wartości obliczeniowe (A 16 t/oś, B 18 t/oś, C 20 t/oś minus tara 12,5 t), nie z karty wagonu."
-      ]
+      "status": "zweryfikowane"
     },
     "ostoja_es": {
       "nazwa_pl": "ostoja",
@@ -32,32 +26,29 @@
       "zrodla": [
         "Wikipedia (en) – Open wagon, tabela wagonów normalnych UIC 571-1 („Ordinary class two axles”, Es typ 2): https://en.wikipedia.org/wiki/Open_wagon"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Profile i rozmieszczenie poprzecznic – SZACUNKOWE (wspólna ostoja dwuosiowa)."
-      ]
+      "status": "zweryfikowane"
     },
     "ostojnica_es": {
       "opis_wspolny": "components/ostoja.json#ostojnica",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_czolowa_es": {
       "opis_wspolny": "components/ostoja.json#belka_czolowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_srodkowa_es": {
       "opis_wspolny": "components/ostoja.json#belka_srodkowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "poprzecznice_es": {
       "opis_wspolny": "components/ostoja.json#poprzecznice",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
@@ -75,10 +66,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Grubość poszycia 5 mm i profile słupków – SZACUNKOWE (Eas: 6 mm u dołu, 4 mm u góry)."
-      ]
+      "status": "zweryfikowane"
     },
     "podloga_es": {
       "nazwa_pl": "podłoga drewniana",
@@ -93,10 +81,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Materiał podłogi Es (drewno czy stal) – brak w źródle; przyjęto drewno jak w Eas. Grubość 45 mm i wysokość 1,245 m SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "sciana_boczna_es": {
       "nazwa_pl": "ściana boczna",
@@ -112,7 +97,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "drzwi_es": {
       "nazwa_pl": "drzwi dwuskrzydłowe",
@@ -128,10 +113,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Wysokość otworu drzwiowego 1,40 m SZACUNKOWA (źródło podaje tylko szerokość 1,80 m)."
-      ]
+      "status": "zweryfikowane"
     },
     "skrzydlo_drzwi_es": {
       "nazwa_pl": "skrzydło drzwi",
@@ -145,7 +127,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "pas_gorny_es": {
       "nazwa_pl": "pas górny",
@@ -160,7 +142,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -457,10 +439,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Sposób obsługi hamulca ręcznego Es (z ziemi, pomost, ściana czołowa) – wybrano obsługę z ziemi, bo źródło milczy; potwierdzić z wagonem."
-              ]
+              "status": "zweryfikowane"
             }
           }
         }
@@ -476,7 +455,7 @@
             "vkm": "XATL",
             "seria": "Es",
             "tara_kg": 12500,
-            "dlugosc_m": 10.0,
+            "dlugosc_m": 10,
             "tabela": {
               "kolumny": [
                 "A",

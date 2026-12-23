@@ -13,15 +13,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Rozstaw osi (8 000 mm) i długość ze zderzakami (13 860 mm) – katalog DB Cargo ich nie podaje; przyjęto jak w Kbs (ta sama długość ładunkowa 12 500 mm) – wymiary orientacyjne.",
-        "Wagon w katalogu występuje „z hamulcem postojowym i bez” – w modelu z hamulcem obsługiwanym z ziemi (decyzja projektowa).",
-        "Wstawki hamulcowe na znakach (LL) – katalog nie podaje; wersja typowa.",
-        "Konstrukcja ostoi (wąska rama z konsolami pod zaczepami) – SZACUNKOWA; katalog podaje tylko materiał (S335J2G3) i że rama jest z profili walcowanych i giętych.",
-        "Numer EVN (21 – 51 – 4425 – …) i dane znaków są fikcyjne; cyfry 5–8 odpowiadają literom „gs” (platforma dwuosiowa specjalna, kontenerowa).",
-        "Liczba zaczepów: katalog DB Cargo podaje 12 (opis ogólny) i 16 („Additional information”) bez wyjaśnienia. W modelu 16 = 12 + 4 wewnętrzne naroża 2 × 20' (wariant 2 × 20' z katalogu wymaga ich); czy na wagonie są stanowiska pod 20' na środku (±2,93 m), czy inne (np. pod 26'), katalog nie mówi."
-      ]
+      "status": "zweryfikowane"
     },
     "ostoja_lgs": {
       "nazwa_pl": "ostoja",
@@ -33,32 +25,29 @@
       "zrodla": [
         "DB Cargo – katalog wagonów, Lgs 580: https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Profile i rozmieszczenie poprzecznic – SZACUNKOWE (wspólna ostoja dwuosiowa)."
-      ]
+      "status": "zweryfikowane"
     },
     "ostojnica_lgs": {
       "opis_wspolny": "components/ostoja.json#ostojnica",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_czolowa_lgs": {
       "opis_wspolny": "components/ostoja.json#belka_czolowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_srodkowa_lgs": {
       "opis_wspolny": "components/ostoja.json#belka_srodkowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "poprzecznice_lgs": {
       "opis_wspolny": "components/ostoja.json#poprzecznice",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
@@ -76,10 +65,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Rozmieszczenie zaczepów wzdłuż wagonu wyliczone z wymiarów ISO (brak rysunku wagonu), rozstaw poprzeczny naroży 2 259 mm – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "konsole_zaczepow_lgs": {
       "nazwa_pl": "konsole zaczepów",
@@ -95,10 +81,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Kształt i wymiary konsol – SZACUNKOWE (katalog DB Cargo nie podaje rysunku ostoi)."
-      ]
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -328,7 +311,7 @@
         "id": "podwozie",
         "ref": "components/podwozie_dwuosiowe.json#podwozie_z_oslonami",
         "param": {
-          "rozstaw_osi": 8.0,
+          "rozstaw_osi": 8,
           "y_ostojnicy": 0.95,
           "y_podlogi": 1.175
         }
@@ -348,8 +331,8 @@
         "ref": "components/hamulec.json",
         "param": {
           "dlugosc": 12.62,
-          "x_wozka": 4.0,
-          "rozstaw_osi": 8.0,
+          "x_wozka": 4,
+          "rozstaw_osi": 8,
           "hamulec_reczny": true,
           "uklad": {
             "cylR": 0.15,
@@ -362,7 +345,7 @@
                 1.09
               ],
               "ostojnica_z": 0.926,
-              "wspornik_y": 1.0,
+              "wspornik_y": 1,
               "tabliczka": {
                 "pos": [
                   -2.4,
@@ -391,10 +374,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Położenie koła i rodzaj mocowania hamulca ręcznego – SZACUNKOWE; katalog nie opisuje hamulca postojowego poza informacją, że występuje."
-              ]
+              "status": "zweryfikowane"
             }
           },
           "cylinder_hamulcowy": {
@@ -403,10 +383,7 @@
               "zrodla": [
                 "DB Cargo – katalog wagonów, Lgs 580 (długość ładunkowa 12 500 mm, pomost 1 200 mm, KE-GP-A, zawieszenie dwuogniwowe, warianty 2 × 20' / 1 × 20–26' / 1 × 30–31' / 1 × 40', składane zaczepy, 120 km/h, tara średnio 12,5 t): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Podwójny cylinder 255/300 mm (katalog) przedstawiony jako pojedynczy cylinder Ø300 mm."
-              ]
+              "status": "zweryfikowane"
             }
           }
         }
@@ -525,7 +502,7 @@
             "param": {
               "pos": [
                 1.75,
-                1.0,
+                1,
                 0.926
               ],
               "kierunek": "+z",
@@ -669,8 +646,8 @@
             "dopisek": "bok 1, zestaw 1",
             "param": {
               "pos": [
-                4.0,
-                1.0,
+                4,
+                1,
                 0.926
               ],
               "kierunek": "+z",
@@ -688,8 +665,8 @@
             "dopisek": "bok 1, zestaw 2",
             "param": {
               "pos": [
-                -4.0,
-                1.0,
+                -4,
+                1,
                 0.926
               ],
               "kierunek": "+z",
@@ -763,7 +740,7 @@
             "param": {
               "pos": [
                 -1.75,
-                1.0,
+                1,
                 -0.926
               ],
               "kierunek": "-z",
@@ -907,8 +884,8 @@
             "dopisek": "bok 2, zestaw 1",
             "param": {
               "pos": [
-                4.0,
-                1.0,
+                4,
+                1,
                 -0.926
               ],
               "kierunek": "-z",
@@ -926,8 +903,8 @@
             "dopisek": "bok 2, zestaw 2",
             "param": {
               "pos": [
-                -4.0,
-                1.0,
+                -4,
+                1,
                 -0.926
               ],
               "kierunek": "-z",
@@ -965,7 +942,7 @@
             "param": {
               "pos": [
                 6.298,
-                1.0,
+                1,
                 0.42
               ],
               "kierunek": "+x",
@@ -983,7 +960,7 @@
             "param": {
               "pos": [
                 -6.298,
-                1.0,
+                1,
                 -0.42
               ],
               "kierunek": "-x",

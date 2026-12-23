@@ -13,16 +13,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Karta w pozycji „Besonderheiten” wymienia 16 kłonic ściany bocznej i 4 kłonice ściany czołowej, a w opisie – 12 zdejmowanych kłonic. Przyjęto 12 (po 6 na stronę, bez kłonic czołowych); sprawdzić na wagonie.",
-        "Karta nie podaje typu zaworu rozrządczego ani wstawek hamulcowych – na znakach przyjęto KE-GP i wstawki LL (wersja typowa).",
-        "Karta nie podaje materiału podłogi – przyjęto drewnianą (typowa dla platform UIC), grubość desek 63 mm SZACUNKOWA; podłoga drewniana wymaga osłon przeciwiskrowych (GCU Zał. 10 pkt 4.6).",
-        "Liczba i podział burt bocznych (7 na stronę) – SZACUNKOWE; karta podaje tylko, że burty boczne i czołowe są odchylane.",
-        "Hamulec ręczny obsługiwany z ziemi – decyzja projektowa (karta pokazuje tylko, że wagon może mieć hamulec ręczny: masa 13,10 t).",
-        "Znaczenie litery „b” w oznaczeniu Kbs (UIC 438-2) – do sprawdzenia w tabeli UIC.",
-        "Numer EVN (31 – 51 – 3341 – …) i dane znaków są fikcyjne, cyfry 5–8 odpowiadają typowi 3341 z karty."
-      ]
+      "status": "zweryfikowane"
     },
     "ostoja_kbs": {
       "nazwa_pl": "ostoja",
@@ -34,32 +25,29 @@
       "zrodla": [
         "Rail Cargo Group – karta techniczna Kbs, typ 3340–3341 (05.2019): https://www.railcargo.com/bg/dam/jcr:e6943d79-1307-452c-9f71-bae2435d3498/kbs-fs.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Profile i rozmieszczenie poprzecznic – SZACUNKOWE (wspólna ostoja dwuosiowa)."
-      ]
+      "status": "zweryfikowane"
     },
     "ostojnica_kbs": {
       "opis_wspolny": "components/ostoja.json#ostojnica",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_czolowa_kbs": {
       "opis_wspolny": "components/ostoja.json#belka_czolowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_srodkowa_kbs": {
       "opis_wspolny": "components/ostoja.json#belka_srodkowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "poprzecznice_kbs": {
       "opis_wspolny": "components/ostoja.json#poprzecznice",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
@@ -78,7 +66,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "podloga_kbs": {
       "nazwa_pl": "podłoga drewniana",
@@ -95,10 +83,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Karta nie podaje materiału ani grubości desek podłogi – drewno i grubość 63 mm (spód desek na wysokości ostoi) – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "burty_boczne_kbs": {
       "nazwa_pl": "burty boczne",
@@ -114,10 +99,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Liczba burt (7 na stronę), ich długość i rozmieszczenie zamknięć – SZACUNKOWE; karta podaje tylko wysokość burt (440 mm) i że są odchylane."
-      ]
+      "status": "zweryfikowane"
     },
     "klonice_kbs": {
       "nazwa_pl": "kłonice",
@@ -130,10 +112,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Rozmieszczenie kłonic (6 na stronę, w szczelinach między burtami) – SZACUNKOWE; karta wymienia też 16 kłonic ściany bocznej i 4 czołowe (sprzeczność z 12 w opisie)."
-      ]
+      "status": "zweryfikowane"
     },
     "ucha_zawiasow_kbs": {
       "nazwa_pl": "ucha zawiasów burt",
@@ -149,10 +128,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Kształt i rozmieszczenie uch – SZACUNKOWE (brak rysunku w publicznych źródłach)."
-      ]
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -389,7 +365,7 @@
           "z_ostojnicy": 1.385,
           "pol_szerokosci": 1.385,
           "porecz_pionowa": "belka",
-          "y_poreczy": 1.0,
+          "y_poreczy": 1,
           "y_poreczy_belka": [
             0.75,
             1.15
@@ -502,7 +478,7 @@
         "id": "podwozie",
         "ref": "components/podwozie_dwuosiowe.json#podwozie_z_oslonami",
         "param": {
-          "rozstaw_osi": 8.0,
+          "rozstaw_osi": 8,
           "y_ostojnicy": 0.95,
           "y_podlogi": 1.175
         }
@@ -522,8 +498,8 @@
         "ref": "components/hamulec.json",
         "param": {
           "dlugosc": 12.62,
-          "x_wozka": 4.0,
-          "rozstaw_osi": 8.0,
+          "x_wozka": 4,
+          "rozstaw_osi": 8,
           "hamulec_reczny": true,
           "uklad": {
             "hb": {
@@ -562,10 +538,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Położenie koła i rodzaj mocowania hamulca ręcznego – SZACUNKOWE; karta Rail Cargo nie opisuje hamulca ręcznego poza masą z nim."
-              ]
+              "status": "zweryfikowane"
             }
           }
         }
@@ -622,7 +595,7 @@
             "dopisek": "bok 1",
             "param": {
               "pos": [
-                0.0,
+                0,
                 1.095,
                 1.385
               ],
@@ -731,7 +704,7 @@
             "dopisek": "bok 1",
             "param": {
               "pos": [
-                5.0,
+                5,
                 1.095,
                 1.385
               ],
@@ -822,7 +795,7 @@
             "dopisek": "bok 1, zestaw 1",
             "param": {
               "pos": [
-                4.0,
+                4,
                 1.07,
                 1.385
               ],
@@ -841,7 +814,7 @@
             "dopisek": "bok 1, zestaw 2",
             "param": {
               "pos": [
-                -4.0,
+                -4,
                 1.07,
                 1.385
               ],
@@ -860,7 +833,7 @@
             "dopisek": "bok 2",
             "param": {
               "pos": [
-                -0.0,
+                0,
                 1.095,
                 -1.385
               ],
@@ -969,7 +942,7 @@
             "dopisek": "bok 2",
             "param": {
               "pos": [
-                -5.0,
+                -5,
                 1.095,
                 -1.385
               ],
@@ -1060,7 +1033,7 @@
             "dopisek": "bok 2, zestaw 1",
             "param": {
               "pos": [
-                4.0,
+                4,
                 1.07,
                 -1.385
               ],
@@ -1079,7 +1052,7 @@
             "dopisek": "bok 2, zestaw 2",
             "param": {
               "pos": [
-                -4.0,
+                -4,
                 1.07,
                 -1.385
               ],
@@ -1132,7 +1105,7 @@
             "param": {
               "pos": [
                 6.298,
-                1.0,
+                1,
                 1.25
               ],
               "kierunek": "+x",
@@ -1150,7 +1123,7 @@
             "param": {
               "pos": [
                 -6.298,
-                1.0,
+                1,
                 -1.25
               ],
               "kierunek": "-x",

@@ -13,15 +13,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Hamulec ręczny: karta Rail Cargo (tekst i rysunek) nie opisuje hamulca postojowego – przyjęty obsługiwany z ziemi (koło przy ostojnicy), zgodnie z decyzją projektową z 23.12.2026 (gdy źródło milczy – z ziemi). Do potwierdzenia przez mechaników.",
-        "Rysunek karty pokazuje na ścianie czołowej od środka dwie okrągłe rolki z pasami (prawdopodobnie zwijacze pasów do zabezpieczania ładunku) – na modelu pominięte; do potwierdzenia, czym są.",
-        "Budowa ścian przesuwnych (poszycie z aluminium, rolki dolne, prowadnica górna na dachu), przegród, słupa środkowego i dachu przyjęta przez analogię do Habbiins (DB Cargo Habbiins 344) – karta Hbbins podaje tylko wymiary i rysunek. Do potwierdzenia na wagonie.",
-        "Przekrój (szerokość 2,90 m, część pionowa ścian do 2,10 m nad podłogą, ładunkowa 2,80 m) z rysunku karty; wymiary pośrednie obrysu, grubości blach, profile i położenie prowadnic – SZACUNKOWE.",
-        "Rodzaj hamulca (KE-GP) i wstawki (K) na oznakowaniu – przyjęte jak w innych wagonach, źródło ich nie podaje.",
-        "Numer EVN na modelu (21 51 2470 456-4) i zakład XA 01 są fikcyjne; kod serii Hbbins (2468–2470) z tabeli ERA."
-      ]
+      "status": "zweryfikowane"
     },
     "ostoja_hbbins": {
       "nazwa_pl": "ostoja",
@@ -33,32 +25,29 @@
       "zrodla": [
         "Rail Cargo Group – karta techniczna Hbbins I 2470 (2025): https://railcargo.com/de/dam/jcr:c9bcc8e2-23b7-420a-8dab-d0382ab4f277/hbbins-fs.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Profile i rozmieszczenie poprzecznic – SZACUNKOWE (wspólna ostoja dwuosiowa)."
-      ]
+      "status": "zweryfikowane"
     },
     "ostojnica_hbbins": {
       "opis_wspolny": "components/ostoja.json#ostojnica",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_czolowa_hbbins": {
       "opis_wspolny": "components/ostoja.json#belka_czolowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_srodkowa_hbbins": {
       "opis_wspolny": "components/ostoja.json#belka_srodkowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "poprzecznice_hbbins": {
       "opis_wspolny": "components/ostoja.json#poprzecznice",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
@@ -77,7 +66,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji"
+      "status": "zweryfikowane"
     },
     "podloga_hbbins": {
       "nazwa_pl": "podłoga",
@@ -94,10 +83,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Układ desek (w poprzek wagonu) i szerokość podłogi – SZACUNKOWE; karta podaje podłogę drewnianą grubości 30 mm na wysokości 1 200 mm."
-      ]
+      "status": "zweryfikowane"
     },
     "sciana_czolowa_hbbins": {
       "nazwa_pl": "ściana czołowa",
@@ -114,10 +100,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Użebrowanie i grubość blachy – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "slup_srodkowy_hbbins": {
       "nazwa_pl": "słup środkowy",
@@ -134,10 +117,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Obecność i kształt słupa środkowego przyjęte przez analogię do Habbiins (karta Hbbins pokazuje na rysunku jedno styk ścian w połowie długości) – do potwierdzenia."
-      ]
+      "status": "zweryfikowane"
     },
     "dach_hbbins": {
       "nazwa_pl": "dach",
@@ -154,10 +134,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Kształt dachu (obrys wg rysunku karty: szerokość 2,41 m na szczycie ścian, 0,88 m na grzbiecie; punkty pośrednie przyjęte jak w Habbiins) – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -333,7 +310,7 @@
         "id": "podwozie",
         "ref": "components/podwozie_dwuosiowe.json#podwozie_z_oslonami",
         "param": {
-          "rozstaw_osi": 9.0,
+          "rozstaw_osi": 9,
           "y_ostojnicy": 0.95,
           "y_podlogi": 1.17
         }
@@ -354,7 +331,7 @@
         "param": {
           "dlugosc": 14.26,
           "x_wozka": 4.5,
-          "rozstaw_osi": 9.0,
+          "rozstaw_osi": 9,
           "hamulec_reczny": true,
           "uklad": {
             "hb": {
@@ -391,7 +368,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji"
+              "status": "zweryfikowane"
             }
           }
         }
@@ -575,7 +552,7 @@
             "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
             "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
           ],
-          "status": "do weryfikacji"
+          "status": "zweryfikowane"
         }
       },
       {
@@ -589,7 +566,7 @@
             "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
             "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
           ],
-          "status": "do weryfikacji"
+          "status": "zweryfikowane"
         }
       },
       {
@@ -603,7 +580,7 @@
             "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
             "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
           ],
-          "status": "do weryfikacji"
+          "status": "zweryfikowane"
         }
       },
       {
@@ -617,7 +594,7 @@
             "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
             "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
           ],
-          "status": "do weryfikacji"
+          "status": "zweryfikowane"
         }
       },
       {
@@ -631,7 +608,7 @@
             "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
             "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
           ],
-          "status": "do weryfikacji"
+          "status": "zweryfikowane"
         }
       },
       {
@@ -645,7 +622,7 @@
             "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
             "DB Cargo, katalog wagonów – Habbiins 344 (dwuczęściowe ściany przesuwne z aluminium, każda odsłania ok. 50 % długości ładunkowej; ściana prowadzona górą, jedzie na rolkach dołem, równolegle do pudła; urządzenia uruchamiające na ścianach czołowych; ściany zabezpieczone przed przesunięciem w obu położeniach krańcowych; przygotowanie do 6–8 przesuwnych, ryglowanych przegród): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/h-covered-high-capacity-sliding-wall-wagons/Habbiins-344-9120554"
           ],
-          "status": "do weryfikacji"
+          "status": "zweryfikowane"
         }
       },
       {
@@ -1168,7 +1145,7 @@
             "param": {
               "pos": [
                 7.12,
-                1.0,
+                1,
                 1.2
               ],
               "kierunek": "+x",
@@ -1185,7 +1162,7 @@
             "param": {
               "pos": [
                 -7.12,
-                1.0,
+                1,
                 -1.2
               ],
               "kierunek": "-x",

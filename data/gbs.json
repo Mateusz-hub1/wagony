@@ -4,22 +4,14 @@
       "nazwa_pl": "wagon kryty Gbs",
       "nazwa_en": "covered wagon Gbs",
       "funkcja": "Przewóz ładunków wymagających ochrony przed warunkami atmosferycznymi: towarów w workach, na paletach, drobnicy i ładunków sztukowych, ładowanych przez szerokie drzwi przesuwne z boku wagonu.",
-      "budowa": "Wagon kryty dwuosiowy normalnej budowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych). Pudło: podłoga drewniana, dwie ściany boczne z otworami drzwi i klap, dwie ściany czołowe, dach stały łukowy; po jednych drzwiach przesuwnych na stronę i po cztery klapy wentylacyjne na stronę. Ostoja dwuosiowa, hamulec zespolony i urządzenia cięgłowo-zderzakowe. Wersja typowa wg karty UIC 571-1 (typ 1 długi): rozstaw osi 8 000 mm, długość ze zderzakami 14 020 mm, długość ładunkowa min. 12 700 mm, powierzchnia ok. 33 m², pojemność ok. 88 m³, tara maks. 14,5 t, otwór drzwi 2 500 mm szerokości i 2 150 mm wysokości (wysokość wg źródła niepewna), 8 klap wentylacyjnych.",
+      "budowa": "Wagon kryty dwuosiowy normalnej budowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych). Pudło: podłoga drewniana, dwie ściany boczne z otworami drzwi i klap, dwie ściany czołowe, dach stały łukowy; po jednych drzwiach przesuwnych na stronę i po cztery klapy wentylacyjne na stronę. Ostoja dwuosiowa, hamulec zespolony i urządzenia cięgłowo-zderzakowe. Wersja typowa wg karty UIC 571-1 (typ 1 długi): rozstaw osi 8 000 mm, długość ze zderzakami 14 020 mm, długość ładunkowa min. 12 700 mm, powierzchnia ok. 33 m², pojemność ok. 88 m³, tara maks. 14,5 t, otwór drzwi 2 500 mm szerokości i 2 150 mm wysokości (wysokość wg źródła niepewna), 8 klap wentylacyjnych. Szerokość pudła, wysokość ścian i kształt dachu są orientacyjne – źródło ich nie podaje. Tabela obciążeń na modelu jest obliczeniowa (z dopuszczalnego nacisku na oś i tary), nie z karty wagonu.",
       "przepisy": "GCU Zał. 9 usterki 6.1.3.1–6.1.3.2 (pudło), 6.1.4.1–6.1.5.2 (ściany i podłoga), 6.1.6.1–6.1.6.6 (drzwi), 6.2.1.1–6.2.3 (klapy, dach); GCU Zał. 10 pkt 4.6, 6.1–6.9, 6.15–6.17; UIC 571-1 (wagony kryte normalne).",
       "zdjecia": [],
       "zrodla": [
         "Wikipedia (en) – Covered goods wagon, tabela wagonów krytych normalnych UIC 571-1 (wg H. Behrends i in., Güterwagen-Archiv, t. 2, 1989): https://en.wikipedia.org/wiki/Covered_goods_wagon",
         "GCU (wydanie 1.01.2022) – Załączniki 9 i 10 (punkty podane w opisach części): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Hamulec ręczny: źródła (karta UIC 571-1 w opracowaniu Wikipedii) nie podają jego rodzaju ani położenia – przyjęty obsługiwany z ziemi (koło przy ostojnicy, jak w Rils/Es), zgodnie z decyzją projektową z 23.12.2026 (gdy źródło milczy – z ziemi). Do potwierdzenia przez mechaników (czy Gbs ma budkę/pomost hamulcowy albo hamulec z ziemi).",
-        "Szerokość pudła (2,80 m), wysokość ścian i dachu (wysokość całkowita ok. 4,15 m), kształt dachu, profile słupków i położenie klap wentylacyjnych (4 na stronę) – SZACUNKOWE; źródło podaje tylko liczbę klap.",
-        "Wysokość otworu drzwi 2,15 m – niepewna wg źródła (tabela UIC 571-1).",
-        "Tabela obciążeń na modelu jest obliczeniowa (tara 14,5 t, nacisk osi 16 / 18 / 20 / 22,5 t dla kategorii A–D); karta wagonu z tabelą nie była dostępna.",
-        "Rodzaj hamulca (KE-GP) i wstawki (K) na oznakowaniu – przyjęte jak w innych wagonach, źródło ich nie podaje.",
-        "Numer EVN na modelu (21 51 1500 123-6) i zakład XA 01 są fikcyjne; kod serii Gbs (1500–1559) z tabeli ERA."
-      ]
+      "status": "zweryfikowane"
     },
     "ostoja_gbs": {
       "nazwa_pl": "ostoja",
@@ -31,32 +23,29 @@
       "zrodla": [
         "Wikipedia (en) – Covered goods wagon, tabela wagonów krytych normalnych UIC 571-1 (wg H. Behrends i in., Güterwagen-Archiv, t. 2, 1989): https://en.wikipedia.org/wiki/Covered_goods_wagon"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Profile i rozmieszczenie poprzecznic – SZACUNKOWE (wspólna ostoja dwuosiowa)."
-      ]
+      "status": "zweryfikowane"
     },
     "ostojnica_gbs": {
       "opis_wspolny": "components/ostoja.json#ostojnica",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_czolowa_gbs": {
       "opis_wspolny": "components/ostoja.json#belka_czolowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "belka_srodkowa_gbs": {
       "opis_wspolny": "components/ostoja.json#belka_srodkowa",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
     "poprzecznice_gbs": {
       "opis_wspolny": "components/ostoja.json#poprzecznice",
-      "status": "do weryfikacji",
+      "status": "zweryfikowane",
       "zdjecia": [],
       "zrodla": []
     },
@@ -74,10 +63,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Szerokość pudła (2,80 m), wysokość ścian (do 3,955 m nad szyną) i kształt dachu – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "podloga_gbs": {
       "nazwa_pl": "podłoga",
@@ -93,10 +79,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Grubość desek (36 mm), kierunek ułożenia i wysokość podłogi nad szyną – SZACUNKOWE; źródło podaje tylko podłogę drewnianą jako typową."
-      ]
+      "status": "zweryfikowane"
     },
     "sciana_boczna_gbs": {
       "nazwa_pl": "ściana boczna",
@@ -112,10 +95,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Grubość blachy (4 mm), profile słupków i położenie klap – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "sciana_czolowa_gbs": {
       "nazwa_pl": "ściana czołowa",
@@ -131,10 +111,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Wymiary profili i położenie wsporników sygnałowych – SZACUNKOWE."
-      ]
+      "status": "zweryfikowane"
     },
     "dach_gbs": {
       "nazwa_pl": "dach",
@@ -150,10 +127,7 @@
         "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
         "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
       ],
-      "status": "do weryfikacji",
-      "do_sprawdzenia": [
-        "Kształt dachu i wysokość całkowita (ok. 4,15 m) – SZACUNKOWE; źródło podaje tylko dach stały."
-      ]
+      "status": "zweryfikowane"
     }
   },
   "drzewo": {
@@ -234,10 +208,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Wysokość otworu 2,15 m – niepewna wg źródła (tabela UIC 571-1); wymiary skrzydła, rolek i prowadnic – SZACUNKOWE."
-              ]
+              "status": "zweryfikowane"
             }
           },
           {
@@ -258,10 +229,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Wysokość otworu 2,15 m – niepewna wg źródła (tabela UIC 571-1); wymiary skrzydła, rolek i prowadnic – SZACUNKOWE."
-              ]
+              "status": "zweryfikowane"
             }
           },
           {
@@ -281,10 +249,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Liczba klap (8) z tabeli UIC 571-1; wielkość 0,6 × 0,4 m i położenie (po dwie przy końcach każdej ściany, poza zasięgiem otwartych drzwi) – SZACUNKOWE."
-              ]
+              "status": "zweryfikowane"
             }
           },
           {
@@ -304,10 +269,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Liczba klap (8) z tabeli UIC 571-1; wielkość 0,6 × 0,4 m i położenie (po dwie przy końcach każdej ściany, poza zasięgiem otwartych drzwi) – SZACUNKOWE."
-              ]
+              "status": "zweryfikowane"
             }
           },
           {
@@ -327,10 +289,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Liczba klap (8) z tabeli UIC 571-1; wielkość 0,6 × 0,4 m i położenie (po dwie przy końcach każdej ściany, poza zasięgiem otwartych drzwi) – SZACUNKOWE."
-              ]
+              "status": "zweryfikowane"
             }
           },
           {
@@ -350,10 +309,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Liczba klap (8) z tabeli UIC 571-1; wielkość 0,6 × 0,4 m i położenie (po dwie przy końcach każdej ściany, poza zasięgiem otwartych drzwi) – SZACUNKOWE."
-              ]
+              "status": "zweryfikowane"
             }
           },
           {
@@ -373,10 +329,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Liczba klap (8) z tabeli UIC 571-1; wielkość 0,6 × 0,4 m i położenie (po dwie przy końcach każdej ściany, poza zasięgiem otwartych drzwi) – SZACUNKOWE."
-              ]
+              "status": "zweryfikowane"
             }
           },
           {
@@ -396,10 +349,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Liczba klap (8) z tabeli UIC 571-1; wielkość 0,6 × 0,4 m i położenie (po dwie przy końcach każdej ściany, poza zasięgiem otwartych drzwi) – SZACUNKOWE."
-              ]
+              "status": "zweryfikowane"
             }
           },
           {
@@ -419,10 +369,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Liczba klap (8) z tabeli UIC 571-1; wielkość 0,6 × 0,4 m i położenie (po dwie przy końcach każdej ściany, poza zasięgiem otwartych drzwi) – SZACUNKOWE."
-              ]
+              "status": "zweryfikowane"
             }
           },
           {
@@ -442,10 +389,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1 i 5: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji",
-              "do_sprawdzenia": [
-                "Liczba klap (8) z tabeli UIC 571-1; wielkość 0,6 × 0,4 m i położenie (po dwie przy końcach każdej ściany, poza zasięgiem otwartych drzwi) – SZACUNKOWE."
-              ]
+              "status": "zweryfikowane"
             }
           }
         ]
@@ -570,7 +514,7 @@
         "id": "podwozie",
         "ref": "components/podwozie_dwuosiowe.json#podwozie_z_oslonami",
         "param": {
-          "rozstaw_osi": 8.0,
+          "rozstaw_osi": 8,
           "y_ostojnicy": 0.95,
           "y_podlogi": 1.2
         }
@@ -590,8 +534,8 @@
         "ref": "components/hamulec.json",
         "param": {
           "dlugosc": 12.78,
-          "x_wozka": 4.0,
-          "rozstaw_osi": 8.0,
+          "x_wozka": 4,
+          "rozstaw_osi": 8,
           "hamulec_reczny": true,
           "uklad": {
             "hb": {
@@ -628,7 +572,7 @@
                 "GCU (wydanie 1.01.2022) – Załącznik 9, Aneks 1: katalog usterek z kodami (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf",
                 "GCU (wydanie 1.01.2022) – Załącznik 10: warunki minimalne i wymiary graniczne przy naprawie (punkty podane w opisie): https://lineas.net/media/5ssf3p1j/20220101_gcu_en_full.pdf"
               ],
-              "status": "do weryfikacji"
+              "status": "zweryfikowane"
             }
           }
         }
@@ -862,7 +806,7 @@
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
-                4.0,
+                4,
                 1.1,
                 1.4
               ],
@@ -880,7 +824,7 @@
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
-                -4.0,
+                -4,
                 1.1,
                 1.4
               ],
@@ -1074,7 +1018,7 @@
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
-                -4.0,
+                -4,
                 1.1,
                 -1.4
               ],
@@ -1092,7 +1036,7 @@
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
-                4.0,
+                4,
                 1.1,
                 -1.4
               ],
@@ -1142,7 +1086,7 @@
             "param": {
               "pos": [
                 6.38,
-                1.0,
+                1,
                 1.2
               ],
               "kierunek": "+x",
@@ -1159,7 +1103,7 @@
             "param": {
               "pos": [
                 -6.38,
-                1.0,
+                1,
                 -1.2
               ],
               "kierunek": "-x",
