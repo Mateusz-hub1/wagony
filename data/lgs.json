@@ -4,7 +4,7 @@
       "nazwa_pl": "wagon do kontenerów Lgs",
       "nazwa_en": "two-axle container flat wagon Lgs",
       "funkcja": "Przewóz kontenerów i nadwozi wymiennych w transporcie kombinowanym: 2 × 20 ft, 1 × 20–26 ft, 1 × 30–31 ft albo 1 × 40 ft. Jednostki ładunkowe ustalają składane zaczepy na ostoi.",
-      "budowa": "Wagon dwuosiowy bez wózków i bez podłogi: spawana ostoja dwuosiowa (ostojnice nad widłami maźnicowymi, belki czołowe, belka środkowa, poprzecznice) z konsolami, na których stoją 12 składanych zaczepów kontenerowych; podwozie dwuosiowe (zestawy kołowe w widłach maźnicowych, resory piórowe w zawieszeniu dwuogniwowym, osłony przeciwiskrowe nad kołami), urządzenia cięgłowo-zderzakowe, hamulec zespolony KE-GP-A z hamulcem postojowym obsługiwanym z ziemi. Wg DB Cargo (Lgs 580): długość ładunkowa 12 500 mm, wysokość pomostu ładunkowego 1 200 mm nad główką szyny, tara średnio 12,5 t, prędkość 120 km/h, rama z walcowanych i giętych profili ze stali S335J2G3, największa średnica okręgu tocznego kół 900 mm, najmniejszy promień łuku 75 m, talerze zderzaków 450 × 340 mm, przygotowany do sprzęgu samoczynnego; wagon powstał w 1998 r. z przebudowy wagonów Hbis 297 i 299. Rozstaw osi 8 000 mm i długość ze zderzakami 13 860 mm – wymiary orientacyjne (katalog ich nie podaje; przyjęto jak w platformie Kbs o tej samej długości ładunkowej).",
+      "budowa": "Wagon dwuosiowy bez wózków i bez podłogi: spawana ostoja dwuosiowa (ostojnice nad widłami maźnicowymi, belki czołowe, belka środkowa, poprzecznice) z konsolami, na których stoi 16 składanych zaczepów kontenerowych; podwozie dwuosiowe (zestawy kołowe w widłach maźnicowych, resory piórowe w zawieszeniu dwuogniwowym, osłony przeciwiskrowe nad kołami), urządzenia cięgłowo-zderzakowe, hamulec zespolony KE-GP-A z hamulcem postojowym obsługiwanym z ziemi; siła hamowania regulowana samoczynnie i bezstopniowo zależnie od obciążenia (wg DB Cargo: „stepless, independent, pneumatic”, zawór rozrządczy KE 2adSL-ALD), więc wagon nie ma ręcznego przestawiacza próżny/ładowny. Tabela granic obciążenia wg katalogu (z hamulcem postojowym): S – A 19,0 / B1 23,0 / B2 23,0 / C 27,0 t; wiersz „120” – wagon może jechać 120 km/h tylko próżny (oznaczenie „120 | 00,0” wg GCU Zał. 11 pkt 2.4; katalog podaje wiersz „120” bez wartości). Wg DB Cargo (Lgs 580): długość ładunkowa 12 500 mm, wysokość pomostu ładunkowego 1 200 mm nad główką szyny, tara średnio 12,5 t, prędkość 120 km/h, rama z walcowanych i giętych profili ze stali S335J2G3, największa średnica okręgu tocznego kół 900 mm, najmniejszy promień łuku 75 m, talerze zderzaków 450 × 340 mm, przygotowany do sprzęgu samoczynnego; wagon powstał w 1998 r. z przebudowy wagonów Hbis 297 i 299. Rozstaw osi 8 000 mm i długość ze zderzakami 13 860 mm – wymiary orientacyjne (katalog ich nie podaje; przyjęto jak w platformie Kbs o tej samej długości ładunkowej).",
       "przepisy": "Oznaczenie literowe wg UIC 438-2: L – platforma dwuosiowa specjalna, g – przystosowana do kontenerów, s – dopuszczona do pociągów do 100 km/h (wg katalogu DB Cargo wagon jest dopuszczony do 120 km/h). GCU Zał. 9 usterki 6.7.1, 6.7.5, 7.7.2–7.7.3 (zaczepy kontenerowe i mocowanie jednostek ładunkowych); GCU Zał. 10 pkt 4.6 (osłony przeciwiskrowe platform bez podłogi do kontenerów), kody prac CU61010–CU61012; UIC 571, UIC 592.",
       "zdjecia": [],
       "zrodla": [
@@ -15,14 +15,12 @@
       ],
       "status": "do weryfikacji",
       "do_sprawdzenia": [
-        "Liczba zaczepów kontenerowych: opis ogólny w katalogu DB Cargo mówi o 12 składanych zaczepach, a „Additional information” w tym samym wpisie – o 16. Przyjęto 12 (zgodnie z decyzją przy sprzecznym źródle). Uwaga: 16 zaczepów (8 stanowisk po 2 strony) pasowałoby do wszystkich wymienionych wariantów (2 × 20', 20–26', 30–31', 40'); przy 12 w modelu są stanowiska pod 40' / skrajne naroża 2 × 20' (±5,99 m), 30' (±4,46 m) i 20' (±2,93 m), a środkowe naroża 2 × 20' (±0,14 m) pominięto.",
         "Rozstaw osi (8 000 mm) i długość ze zderzakami (13 860 mm) – katalog DB Cargo ich nie podaje; przyjęto jak w Kbs (ta sama długość ładunkowa 12 500 mm) – wymiary orientacyjne.",
-        "Tabela granic obciążenia (znak): wg katalogu z hamulcem postojowym A 19,0 / B1 23,0 / B2 23,0 / C 27,0 t, bez hamulca postojowego o 0,5 t więcej; przy wierszu „S” katalog podaje liczbę 120 – sprawdzić, czy to wiersz prędkości (120 km/h, litera „ss”) czy wiersz S.",
         "Wagon w katalogu występuje „z hamulcem postojowym i bez” – w modelu z hamulcem obsługiwanym z ziemi (decyzja projektowa).",
-        "Model hamulca zawiera wspólny przestawiacz próżny/ładowny (ręczny); wg katalogu KE-GP-A ma ciągłą, samoczynną regulację siły hamowania (zawór rozrządczy KE 2adSL-ALD) – różnica nieodwzorowana.",
         "Wstawki hamulcowe na znakach (LL) – katalog nie podaje; wersja typowa.",
         "Konstrukcja ostoi (wąska rama z konsolami pod zaczepami) – SZACUNKOWA; katalog podaje tylko materiał (S335J2G3) i że rama jest z profili walcowanych i giętych.",
-        "Numer EVN (21 – 51 – 4425 – …) i dane znaków są fikcyjne; cyfry 5–8 odpowiadają literom „gs” (platforma dwuosiowa specjalna, kontenerowa)."
+        "Numer EVN (21 – 51 – 4425 – …) i dane znaków są fikcyjne; cyfry 5–8 odpowiadają literom „gs” (platforma dwuosiowa specjalna, kontenerowa).",
+        "Liczba zaczepów: katalog DB Cargo podaje 12 (opis ogólny) i 16 („Additional information”) bez wyjaśnienia. W modelu 16 = 12 + 4 wewnętrzne naroża 2 × 20' (wariant 2 × 20' z katalogu wymaga ich); czy na wagonie są stanowiska pod 20' na środku (±2,93 m), czy inne (np. pod 26'), katalog nie mówi."
       ]
     },
     "ostoja_lgs": {
@@ -68,7 +66,7 @@
       "nazwa_pl": "zaczepy kontenerowe",
       "nazwa_en": "container spigots",
       "funkcja": "Ustalają położenie kontenerów i nadwozi wymiennych na wagonie – czopy wchodzą w otwory dolnych naroży jednostki ładunkowej. Składane zaczepy kładzie się na bok tam, gdzie przy danym układzie jednostek nie stoi naroże.",
-      "budowa": "Wg DB Cargo (Lgs 580) pomost ładunkowy ma 12 składanych zaczepów (opis ogólny; informacja dodatkowa podaje 16). W modelu 12 zaczepów w 6 położeniach wzdłuż wagonu, wyliczonych z wymiarów kontenerów ISO (rozstaw naroży 20' – 5 853 mm, 30' – 8 918 mm, 40' – 11 985 mm): naroża 40' (i skrajne naroża 2 × 20'), naroża 30' oraz naroża 20' na środku. Zaczepy stoją na konsolach przy ostojnicach, na wysokości pomostu 1 200 mm.",
+      "budowa": "Wg DB Cargo (Lgs 580) pomost ładunkowy ma składane zaczepy: 12 według opisu ogólnego, 16 według informacji dodatkowej. W modelu 16 zaczepów w 8 położeniach wzdłuż wagonu, wyliczonych z wymiarów kontenerów ISO (rozstaw naroży 20' – 5 853 mm, 30' – 8 918 mm, 40' – 11 985 mm; odstęp dwóch 20' w miejscu 40' – 76 mm): naroża 40' (i skrajne naroża 2 × 20'), naroża 30', naroża 20' na środku oraz wewnętrzne naroża 2 × 20' (para wsporników tuż obok siebie, ok. 0,14 m od środka wagonu). Bez zaczepów wewnętrznych nie da się ustalić dwóch kontenerów 20', które katalog wymienia wśród wariantów. Zaczepy stoją na konsolach przy ostojnicach, na wysokości pomostu 1 200 mm.",
       "typowe_uszkodzenia": "Czop lub płyta oporowa odkształcone (GCU 6.7.1.3 – nieużywany, 6.7.1.4 – używany); ruchome części niezabezpieczone (6.7.5); naroża kontenerów nieosadzone na czopach (7.7.2); czopy płyt uchylnych ani podniesione, ani zabezpieczone (7.7.3).",
       "przepisy": "GCU Zał. 9 Aneks 1 usterki 6.7.1, 6.7.5, 7.7.2, 7.7.3; GCU Zał. 10 kody prac CU61010–CU61012; UIC 592.",
       "zdjecia": [],
@@ -80,7 +78,7 @@
       ],
       "status": "do weryfikacji",
       "do_sprawdzenia": [
-        "Liczba zaczepów: 12 (opis ogólny w katalogu DB Cargo) albo 16 („Additional information”) – przyjęto 12; rozmieszczenie wzdłuż wagonu i rozstaw poprzeczny naroży 2 259 mm – SZACUNKOWE."
+        "Rozmieszczenie zaczepów wzdłuż wagonu wyliczone z wymiarów ISO (brak rysunku wagonu), rozstaw poprzeczny naroży 2 259 mm – SZACUNKOWE."
       ]
     },
     "konsole_zaczepow_lgs": {
@@ -303,6 +301,26 @@
             "id": "zaczep_12",
             "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
             "dopisek": "nr 12 – stanowisko 6, strona 2"
+          },
+          {
+            "id": "zaczep_13",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 13 – stanowisko 7, strona 1"
+          },
+          {
+            "id": "zaczep_14",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 14 – stanowisko 7, strona 2"
+          },
+          {
+            "id": "zaczep_15",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 15 – stanowisko 8, strona 1"
+          },
+          {
+            "id": "zaczep_16",
+            "ref": "components/ladunek.json#zaczep_kontenerowy_skladany",
+            "dopisek": "nr 16 – stanowisko 8, strona 2"
           }
         ]
       },
@@ -334,12 +352,6 @@
           "rozstaw_osi": 8.0,
           "hamulec_reczny": true,
           "uklad": {
-            "loadValve": [
-              -0.25,
-              0.9,
-              1.04
-            ],
-            "plateZ": 0.928,
             "cylR": 0.15,
             "hb": {
               "leverZ": 0.9,
@@ -365,6 +377,9 @@
             }
           }
         },
+        "bez": [
+          "przestawiacz_prozny_ladowny"
+        ],
         "nadpisz": {
           "hamulec_reczny": {
             "typ": "hamulec_reczny_z_ziemi",
@@ -389,17 +404,6 @@
               ],
               "do_sprawdzenia": [
                 "Podwójny cylinder 255/300 mm (katalog) przedstawiony jako pojedynczy cylinder Ø300 mm."
-              ]
-            }
-          },
-          "przestawiacz_prozny_ladowny": {
-            "opis": {
-              "budowa": "W modelu wspólny przestawiacz ręczny (zawór z dźwignią wyprowadzoną na bok wagonu i tabliczką). Wg DB Cargo wagon Lgs ma hamulec KE-GP-A z ciągłą, samoczynną regulacją siły hamowania zależnie od obciążenia (zawór rozrządczy KE 2adSL-ALD) – w rzeczywistym wagonie ręcznego przestawiacza nie ma.",
-              "zrodla": [
-                "DB Cargo – katalog wagonów, Lgs 580 (długość ładunkowa 12 500 mm, pomost 1 200 mm, KE-GP-A, zawieszenie dwuogniwowe, warianty 2 × 20' / 1 × 20–26' / 1 × 30–31' / 1 × 40', składane zaczepy, 120 km/h, tara średnio 12,5 t): https://gueterwagenkatalog.dbcargo.com/catalogue/by-wagon-category/Lgs-580-9121254"
-              ],
-              "do_sprawdzenia": [
-                "Przestawiacz ręczny w modelu zamiast samoczynnej regulacji obciążeniowej KE-GP-A – uproszczenie wspólnego modułu hamulca."
               ]
             }
           }
@@ -431,6 +435,10 @@
                   "23,0",
                   "23,0",
                   "27,0"
+                ],
+                [
+                  "120",
+                  "00,0"
                 ]
               ],
               "zrodlo": "karta"
@@ -927,20 +935,6 @@
                 0.09
               ],
               "nr": 2
-            }
-          },
-          {
-            "id": "przestawiacz",
-            "ref": "components/oznakowanie.json#przestawiacz",
-            "dopisek": "bok 1",
-            "param": {
-              "pos": [
-                -0.25,
-                0.98,
-                0.928
-              ],
-              "kierunek": "+z",
-              "nosnik": "hamulec/przestawiacz_prozny_ladowny/dzwignia_przestawiacza"
             }
           },
           {

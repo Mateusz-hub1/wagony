@@ -46,7 +46,7 @@
     { "id": "fcs", "seria": "Fcs", "opis": "Wagon samowyładowczy dwuosiowy z wyładunkiem bocznym dozowanym", "plik": "fcs.json", "modul": "./src/wagons/fcs.js", "aktywny": false,
       "dlugosc_mm": 9640, "rozstaw_osi_mm": 6000, "osie": 2, "wozki": "bez wózków", "tara_kg": 12500, "sylwetka": "lejowy" },
     { "id": "kbs", "seria": "Kbs", "opis": "Platforma dwuosiowa z kłonicami i opuszczanymi burtami", "plik": "kbs.json", "modul": "./src/wagons/kbs.js", "aktywny": false,
-      "dlugosc_mm": 13860, "rozstaw_osi_mm": 8000, "osie": 2, "wozki": "bez wózków", "tara_kg": 12800, "sylwetka": "platforma" },
+      "dlugosc_mm": 13860, "rozstaw_osi_mm": 8000, "osie": 2, "wozki": "bez wózków", "tara_kg": 13100, "sylwetka": "platforma" },
     { "id": "lgs", "seria": "Lgs", "opis": "Wagon dwuosiowy do kontenerów (2 × 20 ft albo 1 × 40 ft)", "plik": "lgs.json", "modul": "./src/wagons/lgs.js", "aktywny": false,
       "osie": 2, "wozki": "bez wózków", "tara_kg": 12500, "predkosc_kmh": 120, "sylwetka": "kontenerowa" },
     { "id": "gbs", "seria": "Gbs", "opis": "Wagon kryty dwuosiowy z drzwiami przesuwnymi (wersja typowa UIC 571-1)", "plik": "gbs.json", "modul": "./src/wagons/gbs.js", "aktywny": false,
