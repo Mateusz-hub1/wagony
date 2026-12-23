@@ -4,7 +4,7 @@
       "nazwa_pl": "wagon samowyładowczy Fcs",
       "nazwa_en": "self-discharging hopper wagon Fcs",
       "funkcja": "Przewóz ładunków sypkich (węgiel, koks, stłuczka szklana i inne odpady) z wyładunkiem grawitacyjnym, dozowanym, na wybraną stronę toru albo na obie strony.",
-      "budowa": "Wagon dwuosiowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych), otwarty lej z wyładunkiem bocznym na obie strony: cztery zsuwnie (po dwie na stronę), każda z zasuwą obrotową (największy przekrój otwarcia 1 495 × 430 mm) i zsuwnią ruchomą; zsuwnie stałe. Pudło: lej z dnem pochylonym ku otworom zsuwni, ściany boczne z nadstawami zwężającymi otwór ładunkowy do 1,94 m, pochylone ściany czołowe; spawana ostoja dwuosiowa; urządzenia cięgłowo-zderzakowe; hamulec zespolony z hamulcem postojowym obsługiwanym z ziemi. Rozstaw osi 6 000 mm, długość ze zderzakami 9 640 mm, tara 12,1–12,5 t, pojemność 40 m³, otwór ładunkowy 8,80 × 1,94 m, dolne krawędzie zsuwni ruchomych 385 mm, stałych 720 mm nad główką szyny, najmniejszy promień łuku 35 m.",
+      "budowa": "Wagon dwuosiowy bez wózków (zawieszenie dwuogniwowe na resorach piórowych), otwarty lej z wyładunkiem bocznym na obie strony: cztery zsuwnie (po dwie na stronę), każda z zasuwą obrotową (największy przekrój otwarcia 1 495 × 430 mm) i zsuwnią ruchomą; zsuwnie stałe. Pudło: lej z dnem pochylonym ku otworom zsuwni, ściany boczne z nadstawami zwężającymi otwór ładunkowy do 1,94 m, ściany czołowe prawie pionowe, wysunięte ok. 0,2 m poza czołownice (rysunek karty Rail Cargo; górna krawędź leja ok. 0,41 m od czoła zderzaków); spawana ostoja dwuosiowa; urządzenia cięgłowo-zderzakowe; hamulec zespolony z hamulcem postojowym obsługiwanym z ziemi. Rozstaw osi 6 000 mm, długość ze zderzakami 9 640 mm, tara 12,1–12,5 t, pojemność 40 m³, otwór ładunkowy 8,80 × 1,94 m, dolne krawędzie zsuwni ruchomych 385 mm, stałych 720 mm nad główką szyny, najmniejszy promień łuku 35 m.",
       "przepisy": "Oznaczenie literowe wg UIC 438-2: F – specjalny wagon odkryty wysokoburtowy, c – wyładunek grawitacyjny sterowany, s – dopuszczony do pociągów do 100 km/h; brak litery „a” – dwie osie. GCU Zał. 9 usterki 6.1.1 (oznakowanie wagonu), 6.1.2 (tabliczka utrzymania), 6.6.6 (zasuwy wyładunkowe niezamknięte); GCU Zał. 10 pkt 6.1–6.14, 6.50–6.51; EN 12663-2.",
       "zdjecia": [],
       "zrodla": [
@@ -21,7 +21,7 @@
         "Źródło (karta Rail Cargo) milczy o hamulcu ręcznym; w modelu przyjęto obsługę z ziemi (jedno koło przy ostojnicy, strona 1, między zsuwnią a zestawem kołowym) jak w pokrewnych wagonach bez pomostu – do potwierdzenia przez mechaników.",
         "Liczba zsuwni (po dwie na stronę) i ich położenie (zewnętrzne końce 1 780 mm od środka wagonu, 1 220 mm od osi zestawu) odczytane z rysunku wymiarowego i zdjęcia karty (napisy „Schieber 1 / Schieber 2”).",
         "Czy zasuwy obrotowe obsługuje się ręcznie dźwigniami przy każdej zsuwni (jak w Facns) – karta tego nie podaje.",
-        "Kształt leja (nachylenie dna 40°, załamanie ścian na 3,0 m, nadstawy do 3,9 m, pochylone ściany czołowe) – SZACUNKOWE, dobrane do szerokości 3 070 mm, wysokości 4 000 mm, otworu 8,80 × 1,94 m i pojemności 40 m³ (objętość do załamania ściany).",
+        "Kształt leja (nachylenie dna 40°, załamanie ścian na 3,0 m, nadstawy do 3,9 m) – SZACUNKOWE, dobrane do szerokości 3 070 mm, wysokości 4 000 mm, otworu 8,80 × 1,94 m i pojemności 40 m³ (objętość do załamania ściany).",
         "Tabela obciążeń z karty Rail Cargo (A 19,5 / B 23,5 / C 27,5 t, wiersz s); tara 12 500 kg – górna wartość z zakresu 12,10–12,50 t."
       ]
     },
@@ -68,7 +68,7 @@
       "nazwa_pl": "pudło",
       "nazwa_en": "body",
       "funkcja": "Przestrzeń ładunkowa wagonu: zbiera ładunek sypki i kieruje go grawitacyjnie do czterech otworów wyładowczych.",
-      "budowa": "Lej z blach pochylonych ku otworom zsuwni, dwie pionowe ściany boczne z użebrowaniem, dwie ściany czołowe (dolna część pionowa, środkowa pochylona na zewnątrz), nadstawy zwężające otwór ładunkowy u góry do 1,94 m i pas górny. Konstrukcja spawana. Otwór ładunkowy 8,80 × 1,94 m, pojemność 40 m³, szerokość 3 070 mm, wysokość całkowita 4 000 mm (rysunek karty Rail Cargo).",
+      "budowa": "Lej z blach pochylonych ku otworom zsuwni, dwie pionowe ściany boczne z użebrowaniem, dwie ściany czołowe prawie pionowe, wysunięte nad czołownice, nadstawy zwężające otwór ładunkowy u góry do 1,94 m i pas górny. Konstrukcja spawana. Otwór ładunkowy 8,80 × 1,94 m, pojemność 40 m³, szerokość 3 070 mm, wysokość całkowita 4 000 mm (rysunek karty Rail Cargo).",
       "typowe_uszkodzenia": "Wgniecenia i przetarcia blach od ładunku (węgiel, koks, stłuczka), pęknięcia spoin, korozja w narożach i przy dnie. Wg katalogu GCU: uszkodzona część szkieletu pudła – bez naruszenia skrajni (6.1.3.1) lub z naruszeniem skrajni – odstawienie (6.1.3.2); dziurawe lub złamane poszycie ścian (6.1.4); ściany boczne uszkodzone z ryzykiem utraty ładunku lub naruszenia skrajni (6.3.1).",
       "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.52 (sprawdzanie skrajni po odkształceniu wg Wytycznych załadunku); EN 12663-2.",
       "zdjecia": [],
@@ -107,7 +107,7 @@
       "nazwa_pl": "ściana boczna",
       "nazwa_en": "side wall",
       "funkcja": "Zamyka lej z boku i przenosi parcie ładunku; na ścianie malowane są znaki wagonu.",
-      "budowa": "Pionowa blacha nad dnem leja z pionowymi profilami kapeluszowymi (pola między nimi – miejsce na oznakowanie), belką okapową u góry i pochylonymi końcami zgodnymi z kształtem ścian czołowych.",
+      "budowa": "Pionowa blacha nad dnem leja z pionowymi profilami kapeluszowymi (pola między nimi – miejsce na oznakowanie), belką okapową u góry i końcami dochodzącymi do ścian czołowych (lekko rozchylonych ku górze).",
       "typowe_uszkodzenia": "Wgniecenia i wybrzuszenia od parcia ładunku, pęknięcia spoin użebrowania, korozja przy dnie leja. Wg katalogu GCU: uszkodzona część szkieletu pudła (6.1.3), dziurawe lub złamane poszycie (6.1.4), ściany uszkodzone z ryzykiem utraty ładunku lub naruszenia skrajni (6.3.1).",
       "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.52 (sprawdzanie skrajni po odkształceniu wg Wytycznych załadunku); EN 12663-2.",
       "zdjecia": [],
@@ -123,7 +123,7 @@
       "nazwa_pl": "ściana czołowa",
       "nazwa_en": "end wall",
       "funkcja": "Zamyka lej od czoła wagonu i przenosi parcie ładunku na końcach.",
-      "budowa": "Trzy blachy: dolna pionowa o obrysie dna leja (z grzbietem), środkowa pochylona na zewnątrz i górna pionowa z nadstawami; płaskowniki poziome i pionowe na krawędź oraz rura górnej krawędzi. Pochylenie powoduje, że dolna część leja nie wystaje nad zderzaki i belkę czołową.",
+      "budowa": "Trzy blachy: dolna pionowa o obrysie dna leja (z grzbietem), środkowa lekko pochylona na zewnątrz (ok. 8 cm) i górna pionowa z nadstawami; płaskowniki poziome i pionowe na krawędź oraz rura górnej krawędzi. Wg rysunku karty Rail Cargo ściana jest prawie pionowa od ok. 1,3 m nad główką szyny do góry i wystaje ok. 0,2 m poza czołownicę – lej o długości 8,80 m sięga nad belkę czołową; górna krawędź ok. 0,41 m od czoła zderzaków.",
       "typowe_uszkodzenia": "Wybrzuszenia, pęknięcia spoin z lejem i nadstawami, korozja. Wg katalogu GCU: uszkodzona część szkieletu pudła (6.1.3), dziurawe lub złamane poszycie (6.1.4).",
       "przepisy": "GCU Zał. 9 usterki 6.1.3–6.1.4, 6.3.1; GCU Zał. 10 pkt 6.1–6.2, 6.52 (sprawdzanie skrajni po odkształceniu wg Wytycznych załadunku); EN 12663-2.",
       "zdjecia": [],
@@ -135,7 +135,7 @@
       ],
       "status": "do weryfikacji",
       "do_sprawdzenia": [
-        "Pochylenie ścian czołowych odczytane z rysunku karty (długość otworu 8,80 m przy długości wagonu 9,64 m ze zderzakami) – kąt SZACUNKOWY."
+        "Położenie ściany (4,33 m od środka u dołu, 4,40 m u góry) odczytane z rysunku karty w skali – SZACUNKOWE."
       ]
     },
     "nadstawa_fcs": {

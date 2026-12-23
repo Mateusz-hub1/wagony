@@ -31,8 +31,9 @@ const FRAME = { half: HALF_LEN, rozstaw: 2 * AXLE_X, UF_TOP, EDGE_Z: null, BUF_Y
 
 // ---------- Wymiary leja ----------
 const XE = 4.4;                 // pół długości otworu ładunkowego (8,80 m)
-const XB = 4.05;                // pół długości leja nisko (ściany czołowe pochylone – nad zderzakami nie wystaje)
-const Y1 = 1.8, Y2 = 2.5;       // pochylenie ścian czołowych: pionowo do Y1, skos do Y2, dalej pionowo (SZACUNKOWE)
+const XB = 4.33;                // pół długości leja nisko – rysunek karty: ściana czołowa prawie pionowa, ok. 1,3 m nad
+                                // szyną 4,33 m od środka (górna krawędź 4,40 m); wystaje poza czołownicę (4,20 m) – SZACUNKOWE
+const Y1 = 1.8, Y2 = 2.5;       // lekkie pochylenie ścian czołowych (8 cm): pionowo do Y1, skos do Y2, dalej pionowo (SZACUNKOWE)
 const TOP_Z = 1.94 / 2;         // pół szerokości otworu ładunkowego u góry (1,94 m)
 const ZI = 1.49;                // wnętrze ściany bocznej (szerokość całkowita 3 070 mm z użebrowaniem)
 const ZB = ZI + 0.008;          // zewnętrzna powierzchnia ściany bocznej
@@ -140,8 +141,8 @@ export function buildSideWall() {
   return g;
 }
 
-// Ściana czołowa (koniec +x; druga obrócona o 180°): trzy blachy – dolna pionowa (nad zderzakami nie
-// wystaje), środkowa pochylona na zewnątrz i górna pionowa; obrys: dno leja (z grzbietem), ściany
+// Ściana czołowa (koniec +x; druga obrócona o 180°): trzy blachy – dolna pionowa (nad czołownicą, jak na
+// rysunku karty), środkowa lekko pochylona na zewnątrz i górna pionowa; obrys: dno leja (z grzbietem), ściany
 // boczne, nadstawy.
 export function buildEndWall() {
   const g = part('sciana_czolowa');
