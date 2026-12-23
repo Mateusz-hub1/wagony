@@ -3,7 +3,7 @@
 // członów, pudło (ściany boczne, dach), osłonę przejścia między członami i przewód hamulcowy
 // łączący człony; pokłady, najazdy, słupy, drzwi czołowe i drążek – wspólne moduły etapu 18.
 // WERSJA TYPOWA NA Y25: oryginał (DB Cargo Hccrrs 332) ma wózki z kołami Ø760 mm – w atlasie
-// wszystkie wagony są na wózkach Y25 (decyzja Mateusza, 9.12.2026).
+// wszystkie wagony są na wózkach Y25 (decyzja projektowa, 9.12.2026).
 // Układ wagonu: x wzdłuż (0 = środek jednostki, między członami), y w górę (0 = główka szyny), z w poprzek.
 // Układ członu: x = 0 w środku członu, +x = czoło ze zderzakami i drzwiami czołowymi, −x = drążek
 // sprzęgowy (człon 2 obrócony o 180°).

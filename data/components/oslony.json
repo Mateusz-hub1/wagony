@@ -480,7 +480,7 @@
           "id": "skrzydlo_1",
           "typ": "skrzydlo_drzwi_czolowych",
           "zdejmowalny": true,
-          "dopisek": "strona +z",
+          "dopisek": "strona 1",
           "param": {
             "strona": 1
           }
@@ -489,7 +489,7 @@
           "id": "skrzydlo_2",
           "typ": "skrzydlo_drzwi_czolowych",
           "zdejmowalny": true,
-          "dopisek": "strona −z",
+          "dopisek": "strona 2",
           "param": {
             "strona": -1
           }

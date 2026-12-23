@@ -15,7 +15,7 @@
       ],
       "status": "do weryfikacji",
       "do_sprawdzenia": [
-        "Hamulec ręczny: karta Rail Cargo (tekst i rysunek) nie opisuje hamulca postojowego – przyjęty obsługiwany z ziemi (koło przy ostojnicy), zgodnie z decyzją Mateusza z 23.12.2026 (gdy źródło milczy – z ziemi). Do potwierdzenia przez mechaników.",
+        "Hamulec ręczny: karta Rail Cargo (tekst i rysunek) nie opisuje hamulca postojowego – przyjęty obsługiwany z ziemi (koło przy ostojnicy), zgodnie z decyzją projektową z 23.12.2026 (gdy źródło milczy – z ziemi). Do potwierdzenia przez mechaników.",
         "Rysunek karty pokazuje na ścianie czołowej od środka dwie okrągłe rolki z pasami (prawdopodobnie zwijacze pasów do zabezpieczania ładunku) – na modelu pominięte; do potwierdzenia, czym są.",
         "Budowa ścian przesuwnych (poszycie z aluminium, rolki dolne, prowadnica górna na dachu), przegród, słupa środkowego i dachu przyjęta przez analogię do Habbiins (DB Cargo Habbiins 344) – karta Hbbins podaje tylko wymiary i rysunek. Do potwierdzenia na wagonie.",
         "Przekrój (szerokość 2,90 m, część pionowa ścian do 2,10 m nad podłogą, ładunkowa 2,80 m) z rysunku karty; wymiary pośrednie obrysu, grubości blach, profile i położenie prowadnic – SZACUNKOWE.",
@@ -185,12 +185,12 @@
           {
             "id": "slup_srodkowy_1",
             "typ": "slup_srodkowy_hbbins",
-            "dopisek": "strona +z"
+            "dopisek": "strona 1"
           },
           {
             "id": "slup_srodkowy_2",
             "typ": "slup_srodkowy_hbbins",
-            "dopisek": "strona −z"
+            "dopisek": "strona 2"
           },
           {
             "id": "dach",
@@ -399,7 +399,7 @@
       {
         "id": "prowadnice_1",
         "ref": "components/oslony.json#prowadnica_sciany",
-        "dopisek": "strona +z",
+        "dopisek": "strona 1",
         "param": {
           "prowadnice_scian": {
             "dlugosc": 14.22,
@@ -415,7 +415,7 @@
       {
         "id": "prowadnice_2",
         "ref": "components/oslony.json#prowadnica_sciany",
-        "dopisek": "strona −z",
+        "dopisek": "strona 2",
         "param": {
           "prowadnice_scian": {
             "dlugosc": 14.22,
@@ -431,7 +431,7 @@
       {
         "id": "sciana_przesuwna_1_1",
         "ref": "components/oslony.json#sciana_przesuwna",
-        "dopisek": "strona +z, połowa +x",
+        "dopisek": "strona 1, przy końcu 1",
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 6.99,
@@ -465,7 +465,7 @@
       {
         "id": "sciana_przesuwna_1_2",
         "ref": "components/oslony.json#sciana_przesuwna",
-        "dopisek": "strona +z, połowa −x",
+        "dopisek": "strona 1, przy końcu 2",
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 6.99,
@@ -499,7 +499,7 @@
       {
         "id": "sciana_przesuwna_2_1",
         "ref": "components/oslony.json#sciana_przesuwna",
-        "dopisek": "strona −z, połowa +x",
+        "dopisek": "strona 2, przy końcu 1",
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 6.99,
@@ -533,7 +533,7 @@
       {
         "id": "sciana_przesuwna_2_2",
         "ref": "components/oslony.json#sciana_przesuwna",
-        "dopisek": "strona −z, połowa −x",
+        "dopisek": "strona 2, przy końcu 2",
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 6.99,

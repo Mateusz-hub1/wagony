@@ -360,12 +360,12 @@
               {
                 "id": "sciana_boczna_1",
                 "typ": "sciana_boczna_hccrrs",
-                "dopisek": "strona +z"
+                "dopisek": "strona 1"
               },
               {
                 "id": "sciana_boczna_2",
                 "typ": "sciana_boczna_hccrrs",
-                "dopisek": "strona −z"
+                "dopisek": "strona 2"
               },
               {
                 "id": "dach",
@@ -705,12 +705,12 @@
               {
                 "id": "sciana_boczna_1",
                 "typ": "sciana_boczna_hccrrs",
-                "dopisek": "strona +z"
+                "dopisek": "strona 2"
               },
               {
                 "id": "sciana_boczna_2",
                 "typ": "sciana_boczna_hccrrs",
-                "dopisek": "strona −z"
+                "dopisek": "strona 1"
               },
               {
                 "id": "dach",
@@ -836,6 +836,14 @@
             "ref": "components/oslony.json#drzwi_czolowe",
             "param": {
               "grupa_otwierania": "drzwi_czlon_2"
+            },
+            "nadpisz": {
+              "skrzydlo_1": {
+                "dopisek": "strona 2"
+              },
+              "skrzydlo_2": {
+                "dopisek": "strona 1"
+              }
             }
           },
           {

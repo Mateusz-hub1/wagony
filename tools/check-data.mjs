@@ -31,6 +31,8 @@
 //  15. lista części poziomu (src/lib/partsList.js – numery w 3D, tabela, karta do druku): powtarzające się
 //      części jako jedna pozycja z liczbą sztuk (2 koła w zestawie), numery 1..n bez luk w każdym zespole,
 //      w kolumnie kodów tylko kody usterek GCU Zał. 9
+//  16. teksty widoczne dla użytkownika (dopisek, nazwy, pola opisu, podpisy pokazów) bez oznaczeń osi
+//      układu 3D („+x”, „−x”, „+z”, „−z”) – pisz „strona 1 / strona 2”, „koniec 1 / koniec 2”
 import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, relative, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -213,6 +215,25 @@ for (const [file, json] of data) {
       const comp = data.get(f);
       if (!comp) err(`[opis_wspolny] data/${file} ${where}: "${o.opis_wspolny}" – brak pliku data/${f}`);
       else if (!anchor || !comp.opisy?.[anchor]) err(`[opis_wspolny] data/${file} ${where}: "${o.opis_wspolny}" – brak opisu "${anchor}" w data/${f}`);
+    }
+  });
+}
+
+// ---------- 16. oznaczenia osi w tekstach widocznych dla użytkownika ----------
+// Strona 1 = +z, koniec 1 = +x (jak resory, cięgła i oznakowanie). Kod serii (np. „Eas-z”, „Falns-x”) nie jest błędem,
+// bo przed znakiem stoi litera. Pola ukryte (do_sprawdzenia, zrodla, uwagi) i param nie są sprawdzane.
+const VISIBLE = new Set(['dopisek', 'nazwa', 'nazwa_pl', 'nazwa_en', 'funkcja', 'budowa', 'typowe_uszkodzenia',
+  'wymiary_graniczne', 'przepisy', 'tytul', 'opis']);
+const AXIS_RE = /(^|[^\p{L}\d])[+\-−–][xz](?![\p{L}\d_])/u;
+for (const [file, json] of data) {
+  eachObject(json, (o, where) => {
+    for (const [k, v] of Object.entries(o)) {
+      if (!VISIBLE.has(k)) continue;
+      for (const t of (Array.isArray(v) ? v : [v])) {
+        if (typeof t !== 'string') continue;
+        const m = t.match(AXIS_RE);
+        if (m) err(`[osie] data/${file} ${where}.${k}: „${t.slice(Math.max(0, m.index - 20), m.index + 25)}” – zamiast osi „+x/−x/+z/−z” pisz „koniec 1 / 2”, „strona 1 / 2”`);
+      }
     }
   });
 }

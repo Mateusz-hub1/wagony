@@ -393,7 +393,7 @@
       {
         "id": "prowadnice_1",
         "ref": "components/oslony.json#prowadnica_sciany",
-        "dopisek": "strona +z",
+        "dopisek": "strona 1",
         "param": {
           "prowadnice_scian": {
             "dlugosc": 21.96,
@@ -409,7 +409,7 @@
       {
         "id": "prowadnice_2",
         "ref": "components/oslony.json#prowadnica_sciany",
-        "dopisek": "strona −z",
+        "dopisek": "strona 2",
         "param": {
           "prowadnice_scian": {
             "dlugosc": 21.96,
@@ -425,7 +425,7 @@
       {
         "id": "sciana_przesuwna_1_1",
         "ref": "components/oslony.json#sciana_przesuwna",
-        "dopisek": "strona +z, połowa +x",
+        "dopisek": "strona 1, przy końcu 1",
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 10.86,
@@ -443,7 +443,7 @@
       {
         "id": "sciana_przesuwna_1_2",
         "ref": "components/oslony.json#sciana_przesuwna",
-        "dopisek": "strona +z, połowa −x",
+        "dopisek": "strona 1, przy końcu 2",
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 10.86,
@@ -461,7 +461,7 @@
       {
         "id": "sciana_przesuwna_2_1",
         "ref": "components/oslony.json#sciana_przesuwna",
-        "dopisek": "strona −z, połowa +x",
+        "dopisek": "strona 2, przy końcu 1",
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 10.86,
@@ -479,7 +479,7 @@
       {
         "id": "sciana_przesuwna_2_2",
         "ref": "components/oslony.json#sciana_przesuwna",
-        "dopisek": "strona −z, połowa −x",
+        "dopisek": "strona 2, przy końcu 2",
         "param": {
           "sciana_przesuwna": {
             "dlugosc": 10.86,
