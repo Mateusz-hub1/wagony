@@ -1,6 +1,6 @@
 #!/bin/bash
 # Regresja kolizji (stany zamknięte i otwarte) we wszystkich wagonach – headless Chrome.
-# Wymaga lokalnego serwera: python3 -m http.server 8000 (w katalogu projektu).
+# Wymaga lokalnego serwera: python3 -m http.server 8000 --bind 127.0.0.1 (w katalogu projektu).
 #
 #   tools/overlaps.sh                 – wszystkie wagony z data/wagons.json
 #   tools/overlaps.sh habbiins faccpp – wybrane wagony
@@ -19,7 +19,7 @@ OUT="${OUT:-${TMPDIR:-/tmp}/wagony-overlaps}"
 mkdir -p "$OUT"
 
 if ! curl -s -o /dev/null "http://localhost:$PORT/index.html"; then
-  echo "Brak serwera na porcie $PORT (python3 -m http.server $PORT)"; exit 1
+  echo "Brak serwera na porcie $PORT (python3 -m http.server $PORT --bind 127.0.0.1)"; exit 1
 fi
 
 if [ $# -gt 0 ]; then WAGONS="$*"

@@ -1,3 +1,8 @@
 .DS_Store
 node_modules/
-.claude/worktrees/
+.env*
+*.pem
+*.key
+*.numbers
+*.xlsx
+*.csv

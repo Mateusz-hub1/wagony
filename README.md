@@ -82,7 +82,7 @@ Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zes
 Strona nie wymaga instalacji ani budowania. W katalogu projektu:
 
 ```
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 i w przeglądarce: http://localhost:8000
@@ -115,7 +115,7 @@ zmienia status wszystkich opisów w pliku (także w `nadpisz`) na „zweryfikowa
 ### Kolizje i wygląd modeli
 
 ```
-tools/overlaps.sh                  # wszystkie wagony (wymaga python3 -m http.server 8000)
+tools/overlaps.sh                  # wszystkie wagony (wymaga python3 -m http.server 8000 --bind 127.0.0.1)
 tools/overlaps.sh habbiins faccpp  # wybrane
 ```
 
