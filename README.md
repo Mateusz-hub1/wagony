@@ -38,6 +38,12 @@ Strona jest przeznaczona dla pracowników biurowych serwisu naprawy wagonów –
 | Tadns | wagon kryty lejowy z dachem wahliwym i wyładunkiem bocznym przez zsuwnie |
 | Sdggmrs | wagon przegubowy kieszeniowy do naczep (T3000): dwa człony na trzech wózkach Y25 |
 | Hccrrs | kryta dwupoziomowa jednostka do samochodów: dwa człony na czterech wózkach (wersja typowa na Y25) |
+| Es | węglarka dwuosiowa (wersja typowa UIC 571-1) |
+| Fcs | wagon samowyładowczy dwuosiowy z wyładunkiem bocznym dozowanym |
+| Kbs | platforma dwuosiowa z kłonicami i opuszczanymi burtami |
+| Lgs | wagon dwuosiowy do kontenerów (2 × 20 ft albo 1 × 40 ft) |
+| Gbs | wagon kryty dwuosiowy z drzwiami przesuwnymi (wersja typowa UIC 571-1) |
+| Hbbins | wagon kryty dwuosiowy ze ścianami przesuwnymi, do palet |
 
 Wspólne podzespoły (wózek Y25, urządzenia cięgłowo-zderzakowe, hamulec zespolony, przegub, układ wyładunku z zsuwniami i zamknięciami, uchylna ściana czołowa, osłony przesuwne – plandeka i pokrywy teleskopowe, ściany przesuwne, dach wahliwy, koryta na kręgi, kieszeń na koła naczepy z podporą siodłową, pokłady z najazdami, drzwi czołowe, sprzęg stały członów, oznakowanie) są zbudowane raz i użyte we wszystkich wagonach.
 
