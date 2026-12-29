@@ -389,16 +389,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": -1
                     },
@@ -427,16 +429,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": 1
                     },
@@ -458,7 +462,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": -1
                     },
@@ -487,16 +491,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": 1
                     },
@@ -518,7 +524,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": -1
                     },
@@ -547,16 +553,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": 1
                     },
@@ -578,7 +586,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": -1
                     },
@@ -607,16 +615,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": 1
                     },
@@ -638,7 +648,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": -1
                     },
@@ -667,16 +677,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": 1
                     },
@@ -698,7 +710,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": -1
                     },
@@ -727,16 +739,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": 1
                     },
@@ -758,7 +772,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": -1
                     },
@@ -787,16 +801,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": 1
                     },
@@ -818,7 +834,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": -1
                     },
@@ -850,16 +866,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": 1
                     },
@@ -898,16 +916,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": -1
                     },
@@ -936,16 +956,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": 1
                     },
@@ -967,7 +989,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": -1
                     },
@@ -996,16 +1018,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": 1
                     },
@@ -1027,7 +1051,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": -1
                     },
@@ -1056,16 +1080,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": 1
                     },
@@ -1087,7 +1113,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": -1
                     },
@@ -1116,16 +1142,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": 1
                     },
@@ -1147,7 +1175,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": -1
                     },
@@ -1176,16 +1204,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": 1
                     },
@@ -1207,7 +1237,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": -1
                     },
@@ -1236,16 +1266,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": 1
                     },
@@ -1267,7 +1299,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": -1
                     },
@@ -1296,16 +1328,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": 1
                     },
@@ -1327,7 +1361,7 @@
                   {
                     "id": "zamkniecie_2",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec −",
+                    "dopisek": "koniec 1",
                     "param": {
                       "sx": -1
                     },
@@ -1359,16 +1393,18 @@
                 "children": [
                   {
                     "id": "zawias_1",
+                    "dopisek": "koniec 1",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zawias_2",
+                    "dopisek": "koniec 2",
                     "typ": "zawias_burty_res"
                   },
                   {
                     "id": "zamkniecie_1",
                     "typ": "zamkniecie_burty_res",
-                    "dopisek": "koniec +",
+                    "dopisek": "koniec 2",
                     "param": {
                       "sx": 1
                     },
@@ -1399,10 +1435,12 @@
             "children": [
               {
                 "id": "zawias_1",
+                "dopisek": "strona 1",
                 "typ": "zawias_burty_czolowej_res"
               },
               {
                 "id": "zawias_2",
+                "dopisek": "strona 2",
                 "typ": "zawias_burty_czolowej_res"
               },
               {
@@ -1451,10 +1489,12 @@
             "children": [
               {
                 "id": "zawias_1",
+                "dopisek": "strona 2",
                 "typ": "zawias_burty_czolowej_res"
               },
               {
                 "id": "zawias_2",
+                "dopisek": "strona 1",
                 "typ": "zawias_burty_czolowej_res"
               },
               {

@@ -211,176 +211,218 @@
           },
           {
             "id": "belka_boczna_1",
+            "dopisek": "strona 1",
             "typ": "belka_boczna_rils",
             "children": [
               {
                 "id": "uchwyt_1",
+                "dopisek": "nr 15",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_2",
+                "dopisek": "nr 14",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_3",
+                "dopisek": "nr 13",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_4",
+                "dopisek": "nr 12",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_5",
+                "dopisek": "nr 11",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_6",
+                "dopisek": "nr 10",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_7",
+                "dopisek": "nr 9",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_8",
+                "dopisek": "nr 8",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_9",
+                "dopisek": "nr 7",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_10",
+                "dopisek": "nr 6",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_11",
+                "dopisek": "nr 5",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_12",
+                "dopisek": "nr 4",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_13",
+                "dopisek": "nr 3",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_14",
+                "dopisek": "nr 2",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_15",
+                "dopisek": "nr 1",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               }
             ]
           },
           {
             "id": "belka_boczna_2",
+            "dopisek": "strona 2",
             "typ": "belka_boczna_rils",
             "children": [
               {
                 "id": "uchwyt_1",
+                "dopisek": "nr 1",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_2",
+                "dopisek": "nr 2",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_3",
+                "dopisek": "nr 3",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_4",
+                "dopisek": "nr 4",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_5",
+                "dopisek": "nr 5",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_6",
+                "dopisek": "nr 6",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_7",
+                "dopisek": "nr 7",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_8",
+                "dopisek": "nr 8",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_9",
+                "dopisek": "nr 9",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_10",
+                "dopisek": "nr 10",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_11",
+                "dopisek": "nr 11",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_12",
+                "dopisek": "nr 12",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_13",
+                "dopisek": "nr 13",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_14",
+                "dopisek": "nr 14",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_15",
+                "dopisek": "nr 15",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               }
             ]
           },
           {
             "id": "sciana_czolowa_1",
+            "dopisek": "koniec 1",
             "typ": "sciana_czolowa_rils",
             "children": [
               {
                 "id": "uchwyt_1",
+                "dopisek": "nr 4",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_2",
+                "dopisek": "nr 3",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_3",
+                "dopisek": "nr 2",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_4",
+                "dopisek": "nr 1",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               }
             ]
           },
           {
             "id": "sciana_czolowa_2",
+            "dopisek": "koniec 2",
             "typ": "sciana_czolowa_rils",
             "children": [
               {
                 "id": "uchwyt_1",
+                "dopisek": "nr 1",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_2",
+                "dopisek": "nr 2",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_3",
+                "dopisek": "nr 3",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               },
               {
                 "id": "uchwyt_4",
+                "dopisek": "nr 4",
                 "ref": "components/ladunek.json#uchwyt_mocujacy"
               }
             ]

@@ -163,37 +163,93 @@
               {
                 "id": "burta_1",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 1"
+                "dopisek": "nr 1",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 1"
+                  }
+                }
               },
               {
                 "id": "burta_2",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 2"
+                "dopisek": "nr 2",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 1"
+                  }
+                }
               },
               {
                 "id": "burta_3",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 3"
+                "dopisek": "nr 3",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 1"
+                  }
+                }
               },
               {
                 "id": "burta_4",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 4"
+                "dopisek": "nr 4",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 1"
+                  }
+                }
               },
               {
                 "id": "burta_5",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 5"
+                "dopisek": "nr 5",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 1"
+                  }
+                }
               },
               {
                 "id": "burta_6",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 6"
+                "dopisek": "nr 6",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 1"
+                  }
+                }
               },
               {
                 "id": "burta_7",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 7"
+                "dopisek": "nr 7",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 1"
+                  }
+                }
               }
             ]
           },
@@ -213,37 +269,135 @@
               {
                 "id": "burta_1",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 1"
+                "dopisek": "nr 1",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zamkniecie_2": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zamkniecie_1": {
+                    "dopisek": "koniec 2"
+                  }
+                }
               },
               {
                 "id": "burta_2",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 2"
+                "dopisek": "nr 2",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zamkniecie_2": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zamkniecie_1": {
+                    "dopisek": "koniec 2"
+                  }
+                }
               },
               {
                 "id": "burta_3",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 3"
+                "dopisek": "nr 3",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zamkniecie_2": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zamkniecie_1": {
+                    "dopisek": "koniec 2"
+                  }
+                }
               },
               {
                 "id": "burta_4",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 4"
+                "dopisek": "nr 4",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zamkniecie_2": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zamkniecie_1": {
+                    "dopisek": "koniec 2"
+                  }
+                }
               },
               {
                 "id": "burta_5",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 5"
+                "dopisek": "nr 5",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zamkniecie_2": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zamkniecie_1": {
+                    "dopisek": "koniec 2"
+                  }
+                }
               },
               {
                 "id": "burta_6",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 6"
+                "dopisek": "nr 6",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zamkniecie_2": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zamkniecie_1": {
+                    "dopisek": "koniec 2"
+                  }
+                }
               },
               {
                 "id": "burta_7",
                 "ref": "components/pudlo.json#burta_boczna_opuszczana",
-                "dopisek": "nr 7"
+                "dopisek": "nr 7",
+                "nadpisz": {
+                  "zawias_1": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zawias_2": {
+                    "dopisek": "koniec 2"
+                  },
+                  "zamkniecie_2": {
+                    "dopisek": "koniec 1"
+                  },
+                  "zamkniecie_1": {
+                    "dopisek": "koniec 2"
+                  }
+                }
               }
             ]
           },
@@ -258,6 +412,14 @@
                 "os_pod_podloga": 0.03,
                 "gleb": 0.06
               }
+            },
+            "nadpisz": {
+              "zawias_1": {
+                "dopisek": "strona 1"
+              },
+              "zawias_2": {
+                "dopisek": "strona 2"
+              }
             }
           },
           {
@@ -270,6 +432,14 @@
                 "wysokosc": 0.44,
                 "os_pod_podloga": 0.03,
                 "gleb": 0.06
+              }
+            },
+            "nadpisz": {
+              "zawias_1": {
+                "dopisek": "strona 2"
+              },
+              "zawias_2": {
+                "dopisek": "strona 1"
               }
             }
           },

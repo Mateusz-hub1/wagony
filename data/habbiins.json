@@ -216,18 +216,22 @@
           },
           {
             "id": "sciana_czolowa_1",
+            "dopisek": "koniec 1",
             "typ": "sciana_czolowa_habbiins"
           },
           {
             "id": "sciana_czolowa_2",
+            "dopisek": "koniec 2",
             "typ": "sciana_czolowa_habbiins"
           },
           {
             "id": "slup_srodkowy_1",
+            "dopisek": "strona 1",
             "typ": "slup_srodkowy_habbiins"
           },
           {
             "id": "slup_srodkowy_2",
+            "dopisek": "strona 2",
             "typ": "slup_srodkowy_habbiins"
           },
           {
@@ -262,22 +266,27 @@
         "children": [
           {
             "id": "ostojnica_1",
+            "dopisek": "strona 1",
             "typ": "ostojnica_habbiins"
           },
           {
             "id": "ostojnica_2",
+            "dopisek": "strona 2",
             "typ": "ostojnica_habbiins"
           },
           {
             "id": "belka_czolowa_1",
+            "dopisek": "nr 1",
             "typ": "belka_czolowa_habbiins"
           },
           {
             "id": "belka_czolowa_2",
+            "dopisek": "nr 2",
             "typ": "belka_czolowa_habbiins"
           },
           {
             "id": "belka_skretowa_1",
+            "dopisek": "nr 1",
             "typ": "belka_skretowa_habbiins",
             "children": [
               {
@@ -288,6 +297,7 @@
           },
           {
             "id": "belka_skretowa_2",
+            "dopisek": "nr 2",
             "typ": "belka_skretowa_habbiins",
             "children": [
               {
@@ -306,6 +316,7 @@
           },
           {
             "id": "stopien_manewrowy_1",
+            "dopisek": "narożnik 1",
             "ref": "components/ostoja.json#stopien_manewrowy",
             "param": {
               "sx": 1,
@@ -314,6 +325,7 @@
           },
           {
             "id": "stopien_manewrowy_2",
+            "dopisek": "narożnik 2",
             "ref": "components/ostoja.json#stopien_manewrowy",
             "param": {
               "sx": 1,
@@ -322,6 +334,7 @@
           },
           {
             "id": "stopien_manewrowy_3",
+            "dopisek": "narożnik 3",
             "ref": "components/ostoja.json#stopien_manewrowy",
             "param": {
               "sx": -1,
@@ -330,6 +343,7 @@
           },
           {
             "id": "stopien_manewrowy_4",
+            "dopisek": "narożnik 4",
             "ref": "components/ostoja.json#stopien_manewrowy",
             "param": {
               "sx": -1,
@@ -338,6 +352,7 @@
           },
           {
             "id": "porecz_manewrowa_1",
+            "dopisek": "narożnik 1",
             "ref": "components/ostoja.json#porecz_manewrowa",
             "param": {
               "sx": 1,
@@ -346,6 +361,7 @@
           },
           {
             "id": "porecz_manewrowa_2",
+            "dopisek": "narożnik 2",
             "ref": "components/ostoja.json#porecz_manewrowa",
             "param": {
               "sx": 1,
@@ -354,6 +370,7 @@
           },
           {
             "id": "porecz_manewrowa_3",
+            "dopisek": "narożnik 3",
             "ref": "components/ostoja.json#porecz_manewrowa",
             "param": {
               "sx": -1,
@@ -362,6 +379,7 @@
           },
           {
             "id": "porecz_manewrowa_4",
+            "dopisek": "narożnik 4",
             "ref": "components/ostoja.json#porecz_manewrowa",
             "param": {
               "sx": -1,
@@ -605,6 +623,7 @@
         "children": [
           {
             "id": "evn_1",
+            "dopisek": "bok 1",
             "ref": "components/oznakowanie.json#evn",
             "param": {
               "pos": [
@@ -623,6 +642,7 @@
           },
           {
             "id": "tara_1",
+            "dopisek": "bok 1",
             "ref": "components/oznakowanie.json#tara",
             "param": {
               "pos": [
@@ -640,6 +660,7 @@
           },
           {
             "id": "dlugosc_1",
+            "dopisek": "bok 1",
             "ref": "components/oznakowanie.json#dlugosc",
             "param": {
               "pos": [
@@ -657,6 +678,7 @@
           },
           {
             "id": "tabela_obciazen_1",
+            "dopisek": "bok 1",
             "ref": "components/oznakowanie.json#tabela_obciazen",
             "param": {
               "pos": [
@@ -674,6 +696,7 @@
           },
           {
             "id": "naklejka_serwisowa_1",
+            "dopisek": "bok 1",
             "ref": "components/oznakowanie.json#naklejka_serwisowa",
             "param": {
               "pos": [
@@ -688,6 +711,7 @@
           },
           {
             "id": "evn_2",
+            "dopisek": "bok 2",
             "ref": "components/oznakowanie.json#evn",
             "param": {
               "pos": [
@@ -706,6 +730,7 @@
           },
           {
             "id": "tara_2",
+            "dopisek": "bok 2",
             "ref": "components/oznakowanie.json#tara",
             "param": {
               "pos": [
@@ -723,6 +748,7 @@
           },
           {
             "id": "dlugosc_2",
+            "dopisek": "bok 2",
             "ref": "components/oznakowanie.json#dlugosc",
             "param": {
               "pos": [
@@ -740,6 +766,7 @@
           },
           {
             "id": "tabela_obciazen_2",
+            "dopisek": "bok 2",
             "ref": "components/oznakowanie.json#tabela_obciazen",
             "param": {
               "pos": [
@@ -757,6 +784,7 @@
           },
           {
             "id": "naklejka_serwisowa_2",
+            "dopisek": "bok 2",
             "ref": "components/oznakowanie.json#naklejka_serwisowa",
             "param": {
               "pos": [
@@ -771,6 +799,7 @@
           },
           {
             "id": "obwodzina_1",
+            "dopisek": "bok 1",
             "ref": "components/oznakowanie.json#obwodzina",
             "param": {
               "pos": [
@@ -784,6 +813,7 @@
           },
           {
             "id": "hamulec_1",
+            "dopisek": "bok 1",
             "ref": "components/oznakowanie.json#hamulec",
             "param": {
               "pos": [
@@ -797,6 +827,7 @@
           },
           {
             "id": "wstawki_1",
+            "dopisek": "bok 1",
             "ref": "components/oznakowanie.json#wstawki",
             "param": {
               "pos": [
@@ -810,6 +841,7 @@
           },
           {
             "id": "utrzymanie_1",
+            "dopisek": "bok 1",
             "ref": "components/oznakowanie.json#utrzymanie",
             "param": {
               "pos": [
@@ -823,6 +855,7 @@
           },
           {
             "id": "podnoszenie_1_1",
+            "dopisek": "bok 1, koniec 1",
             "ref": "components/oznakowanie.json#podnoszenie",
             "param": {
               "pos": [
@@ -840,6 +873,7 @@
           },
           {
             "id": "podnoszenie_1_2",
+            "dopisek": "bok 1, koniec 2",
             "ref": "components/oznakowanie.json#podnoszenie",
             "param": {
               "pos": [
@@ -857,6 +891,7 @@
           },
           {
             "id": "numer_zestawu_1_1",
+            "dopisek": "bok 1, zestaw 1",
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
@@ -875,6 +910,7 @@
           },
           {
             "id": "numer_zestawu_1_2",
+            "dopisek": "bok 1, zestaw 2",
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
@@ -893,6 +929,7 @@
           },
           {
             "id": "numer_zestawu_1_3",
+            "dopisek": "bok 1, zestaw 3",
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
@@ -911,6 +948,7 @@
           },
           {
             "id": "numer_zestawu_1_4",
+            "dopisek": "bok 1, zestaw 4",
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
@@ -929,6 +967,7 @@
           },
           {
             "id": "obwodzina_2",
+            "dopisek": "bok 2",
             "ref": "components/oznakowanie.json#obwodzina",
             "param": {
               "pos": [
@@ -942,6 +981,7 @@
           },
           {
             "id": "hamulec_2",
+            "dopisek": "bok 2",
             "ref": "components/oznakowanie.json#hamulec",
             "param": {
               "pos": [
@@ -955,6 +995,7 @@
           },
           {
             "id": "wstawki_2",
+            "dopisek": "bok 2",
             "ref": "components/oznakowanie.json#wstawki",
             "param": {
               "pos": [
@@ -968,6 +1009,7 @@
           },
           {
             "id": "utrzymanie_2",
+            "dopisek": "bok 2",
             "ref": "components/oznakowanie.json#utrzymanie",
             "param": {
               "pos": [
@@ -981,6 +1023,7 @@
           },
           {
             "id": "podnoszenie_2_1",
+            "dopisek": "bok 2, koniec 2",
             "ref": "components/oznakowanie.json#podnoszenie",
             "param": {
               "pos": [
@@ -998,6 +1041,7 @@
           },
           {
             "id": "podnoszenie_2_2",
+            "dopisek": "bok 2, koniec 1",
             "ref": "components/oznakowanie.json#podnoszenie",
             "param": {
               "pos": [
@@ -1015,6 +1059,7 @@
           },
           {
             "id": "numer_zestawu_2_1",
+            "dopisek": "bok 2, zestaw 4",
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
@@ -1033,6 +1078,7 @@
           },
           {
             "id": "numer_zestawu_2_2",
+            "dopisek": "bok 2, zestaw 3",
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
@@ -1051,6 +1097,7 @@
           },
           {
             "id": "numer_zestawu_2_3",
+            "dopisek": "bok 2, zestaw 2",
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
@@ -1069,6 +1116,7 @@
           },
           {
             "id": "numer_zestawu_2_4",
+            "dopisek": "bok 2, zestaw 1",
             "ref": "components/oznakowanie.json#numer_zestawu",
             "param": {
               "pos": [
@@ -1100,6 +1148,7 @@
           },
           {
             "id": "kontrolny_1",
+            "dopisek": "czoło 1",
             "ref": "components/oznakowanie.json#kontrolny",
             "param": {
               "pos": [
@@ -1117,6 +1166,7 @@
           },
           {
             "id": "kontrolny_2",
+            "dopisek": "czoło 2",
             "ref": "components/oznakowanie.json#kontrolny",
             "param": {
               "pos": [

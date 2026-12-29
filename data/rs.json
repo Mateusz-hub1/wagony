@@ -233,10 +233,12 @@
             "children": [
               {
                 "id": "zawias_1",
+                "dopisek": "strona 1",
                 "typ": "zawias_burty_czolowej_rs"
               },
               {
                 "id": "zawias_2",
+                "dopisek": "strona 2",
                 "typ": "zawias_burty_czolowej_rs"
               }
             ]
@@ -249,10 +251,12 @@
             "children": [
               {
                 "id": "zawias_1",
+                "dopisek": "strona 2",
                 "typ": "zawias_burty_czolowej_rs"
               },
               {
                 "id": "zawias_2",
+                "dopisek": "strona 1",
                 "typ": "zawias_burty_czolowej_rs"
               }
             ]
