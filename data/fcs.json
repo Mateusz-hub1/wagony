@@ -32,27 +32,47 @@
     },
     "ostojnica_fcs": {
       "opis_wspolny": "components/ostoja.json#ostojnica",
-      "status": "zweryfikowane",
+      "funkcja": "Główna podłużna belka ostoi po boku wagonu: przez wsporniki resorów przenosi masę leja i ładunku na resory i zestawy kołowe; pod lejem, gdzie belka środkowa jest przerwana, przenosi też siły pociągowe i ściskające.",
+      "budowa": "Ceownik nad ramionami wideł maźnicowych (środnik nad widłami, półki do środka) z przeponami wewnątrz, z nakładkami i żebrami pod wspornikami resorów; bez belki krawędziowej. Przyspawana do belek czołowych i poprzecznic.",
+      "status": "do weryfikacji",
       "zdjecia": [],
-      "zrodla": []
+      "zrodla": [],
+      "do_sprawdzenia": [
+        "Funkcja i budowa opisane według modelu 3D (wspólna ostoja dwuosiowa, src/components/ostoja/twoAxleFrame.js) i opisu ostoi wagonu – bez osobnego źródła publicznego; do potwierdzenia przez mechaników."
+      ]
     },
     "belka_czolowa_fcs": {
       "opis_wspolny": "components/ostoja.json#belka_czolowa",
-      "status": "zweryfikowane",
+      "funkcja": "Zamyka ostoję na końcu wagonu; na niej mocowane są zderzaki i przez nią przechodzi hak cięgłowy.",
+      "budowa": "Belka skrzynkowa: blacha czołowa, półki górna i dolna, ściana wewnętrzna od strony ostoi i żebra; na blasze czołowej nakładki wzmacniające pod zderzaki i rama otworu haka. Przyspawana do ostojnic i belki środkowej.",
+      "status": "do weryfikacji",
       "zdjecia": [],
-      "zrodla": []
+      "zrodla": [],
+      "do_sprawdzenia": [
+        "Funkcja i budowa opisane według modelu 3D (wspólna ostoja dwuosiowa, src/components/ostoja/twoAxleFrame.js) i opisu ostoi wagonu – bez osobnego źródła publicznego; do potwierdzenia przez mechaników."
+      ]
     },
     "belka_srodkowa_fcs": {
       "opis_wspolny": "components/ostoja.json#belka_srodkowa",
-      "status": "zweryfikowane",
+      "funkcja": "Przy końcach wagonu mieści urządzenie cięgłowe i przekazuje jego siły na poprzecznice i ostojnice.",
+      "budowa": "Dwa krótkie odcinki z dwóch ceowników przy belkach czołowych; pod lejem belka środkowa jest przerwana.",
+      "status": "do weryfikacji",
       "zdjecia": [],
-      "zrodla": []
+      "zrodla": [],
+      "do_sprawdzenia": [
+        "Funkcja i budowa opisane według modelu 3D (wspólna ostoja dwuosiowa, src/components/ostoja/twoAxleFrame.js) i opisu ostoi wagonu – bez osobnego źródła publicznego; do potwierdzenia przez mechaników."
+      ]
     },
     "poprzecznice_fcs": {
       "opis_wspolny": "components/ostoja.json#poprzecznice",
-      "status": "zweryfikowane",
+      "funkcja": "Łączą ostojnice, usztywniają ostoję w poprzek i niosą osprzęt hamulca: zawór rozrządczy, zbiornik i wieszaki przewodu głównego, a nad belkami hamulcowymi – ich wieszaki i strzemiona zabezpieczające.",
+      "budowa": "Dwuteowniki spawane między ostojnicami na całej szerokości (pod lejem nie ma belki środkowej): zwykłe – przy zaworze rozrządczym i w połowie drogi do belek hamulcowych, oraz głębsze, sięgające spodu ostojnicy – nad belkami hamulcowymi obu osi.",
+      "status": "do weryfikacji",
       "zdjecia": [],
-      "zrodla": []
+      "zrodla": [],
+      "do_sprawdzenia": [
+        "Funkcja i budowa opisane według modelu 3D (wspólna ostoja dwuosiowa, src/components/ostoja/twoAxleFrame.js) i opisu ostoi wagonu – bez osobnego źródła publicznego; do potwierdzenia przez mechaników."
+      ]
     },
     "pudlo_fcs": {
       "nazwa_pl": "pudło",
