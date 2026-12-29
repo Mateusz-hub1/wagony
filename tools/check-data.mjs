@@ -32,7 +32,12 @@
 //      części jako jedna pozycja z liczbą sztuk (2 koła w zestawie), numery 1..n bez luk w każdym zespole,
 //      w kolumnie kodów tylko kody usterek GCU Zał. 9
 //  16. teksty widoczne dla użytkownika (dopisek, nazwy, pola opisu, podpisy pokazów) bez oznaczeń osi
-//      układu 3D („+x”, „−x”, „+z”, „−z”) – pisz „strona 1 / strona 2”, „koniec 1 / koniec 2”
+//      układu 3D („+x”, „−x”, „+z”, „−z”) – pisz „strona 1 / strona 2”, „koniec 1 / koniec 2”;
+//      także urwane „koniec −” / „strona +” (znak bez numeru)
+//  17. kompletność opisów (po rozwinięciu ref, szablonów i opis_wspolny): każda część ma pola funkcja i budowa,
+//      rodzeństwo nie ma identycznych nazw (nazwa_pl + dopisek – dodaj „strona 1 / 2”, „koniec 1 / 2”, „nr …”),
+//      w tekstach widocznych nie ma słowa SZACUNKOWE (to oznaczenie tylko dla komentarzy w kodzie – w opisie
+//      pisz „wymiar orientacyjny”)
 import { readFileSync, readdirSync, existsSync, statSync, writeFileSync } from 'node:fs';
 import { resolve, relative, join } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -225,6 +230,7 @@ for (const [file, json] of data) {
 const VISIBLE = new Set(['dopisek', 'nazwa', 'nazwa_pl', 'nazwa_en', 'funkcja', 'budowa', 'typowe_uszkodzenia',
   'wymiary_graniczne', 'przepisy', 'tytul', 'opis']);
 const AXIS_RE = /(^|[^\p{L}\d])[+\-−–][xz](?![\p{L}\d_])/u;
+const SIGN_RE = /\b(?:koniec|strona|bok|czoło)\s+[+\-−–]\s*(?:,|$)/u; // dopisek „koniec −” po usunięciu „x”
 for (const [file, json] of data) {
   eachObject(json, (o, where) => {
     for (const [k, v] of Object.entries(o)) {
@@ -233,6 +239,9 @@ for (const [file, json] of data) {
         if (typeof t !== 'string') continue;
         const m = t.match(AXIS_RE);
         if (m) err(`[osie] data/${file} ${where}.${k}: „${t.slice(Math.max(0, m.index - 20), m.index + 25)}” – zamiast osi „+x/−x/+z/−z” pisz „koniec 1 / 2”, „strona 1 / 2”`);
+        if (k === "dopisek" && SIGN_RE.test(t)) err(`[osie] data/${file} ${where}.${k}: „${t}” – znak zamiast numeru, pisz „koniec 1 / 2”, „strona 1 / 2”`);
+        // 17. słowo SZACUNKOWE tylko w komentarzach kodu (pola ukryte, np. uwagi, nie są sprawdzane)
+        if (/SZACUNKOWE/i.test(t)) err(`[opis] data/${file} ${where}.${k}: słowo „SZACUNKOWE” w tekście widocznym – pisz „wymiar orientacyjny”`);
       }
     }
   });
@@ -282,7 +291,7 @@ console.warn = (...a) => {
   else origWarn(...a);
 };
 
-const { loadWagonData, walk } = await import(pathToFileURL(join(ROOT, 'src/engine/dataLoader.js')).href);
+const { loadWagonData, walk, displayName } = await import(pathToFileURL(join(ROOT, "src/engine/dataLoader.js")).href);
 const { isValidEVN } = await import(pathToFileURL(join(ROOT, 'src/lib/evn.js')).href);
 // Fikcyjne oznaczenia posiadacza (VKM) dozwolone na modelach – sprawdzone, że nie ma ich w rejestrze ERA (200. lista, 09.11.2026)
 const VKM_FIKCYJNE = ['XATL'];
@@ -310,6 +319,19 @@ for (const w of [...wagons, ...testWagons]) {
     if (badId(node.id)) err(`[${w.id}] ${node.path}: niepoprawne id "${node.id}"`);
     const ids = node.children.map((c) => c.id);
     for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) err(`[${w.id}] ${node.path}: powtórzone id dziecka "${id}"`);
+    // 17. kompletność opisu i jednoznaczne nazwy rodzeństwa (tylko wagony z listy – testowe pomijamy)
+    if (!testWagons.includes(w)) {
+      const lack = ['funkcja', 'budowa'].filter((k) => !String(node.opis[k] ?? '').trim());
+      if (lack.length) err(`[opis] [${w.id}] ${node.path} (${node.typ}): brak pola ${lack.join(' i ')}`);
+      const names = new Map();
+      for (const ch of node.children) {
+        const nm = displayName(ch);
+        names.set(nm, [...(names.get(nm) ?? []), ch.id]);
+      }
+      for (const [nm, same] of names) {
+        if (same.length > 1) err(`[nazwy] [${w.id}] ${node.path}: ${same.length} części o tej samej nazwie „${nm}” (${same.join(', ')}) – dodaj dopisek „strona 1 / 2”, „koniec 1 / 2” albo „nr …”`);
+      }
+    }
 
     if (node.model) continue; // część z pliku .glb – gniazda są w pliku, nie w kodzie
     const build = builders[node.typ];
