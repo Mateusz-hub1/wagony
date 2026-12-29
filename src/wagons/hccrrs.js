@@ -118,9 +118,9 @@ export function buildHccrrs() {
   const g = part('hccrrs');
   slot(g, 'czlon_1', { pos: [U, 0, 0], explode: [1.6, 1.0, 0] });
   slot(g, 'czlon_2', { pos: [-U, 0, 0], rot: [0, Math.PI, 0], explode: [-1.6, 1.0, 0] });
-  slot(g, 'sprzeg', { pos: [0, DRAW_Y, 0], explode: [0, -0.8, 0] });
+  slot(g, 'sprzeg', { pos: [0, DRAW_Y, 0], explode: [0, -0.6, 0] });
   slot(g, 'oslona_przejscia', { explode: [0, 1.4, 0] });
-  slot(g, 'waz_hamulcowy', { explode: [0, -0.7, 0] });
+  slot(g, 'waz_hamulcowy', { explode: [0, -0.5, 0] });
   slot(g, 'wozek_1', { pos: [U + PIVOT, 0, 0], explode: [2.2, 0, 0] });
   slot(g, 'wozek_2', { pos: [U - PIVOT, 0, 0], rot: [0, Math.PI, 0], explode: [0, 0, 2.2] });
   slot(g, 'wozek_3', { pos: [-(U - PIVOT), 0, 0], explode: [0, 0, -2.2] });

@@ -89,7 +89,7 @@ export function buildShimmns() {
   slot(g, 'klonice_2', { rot: [0, Math.PI, 0], explode: [0, 0.3, -0.8] });
   // trzy pokrywy teleskopowe – gniazdo na wysokości góry prowadnic
   slot(g, 'oslona', { pos: [0, RAIL_TOP, 0], explode: [0, 1.6, 0] });
-  slot(g, 'hamulec', { explode: [0, -0.15, 0] });
+  slot(g, 'hamulec', { explode: [0, 0.1, 0] });
   slot(g, 'oznakowanie', {});
   return g;
 }

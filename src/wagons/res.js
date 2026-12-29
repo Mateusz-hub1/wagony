@@ -120,7 +120,7 @@ export function buildRes() {
   slot(g, 'ciegla_zderzaki_1', { pos: [HALF_LEN, BUF_Y, 0], explode: [2.6, 0, 0] });
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
   // hamulec zespolony – układ elementów dopasowany przez "uklad" w data/res.json
-  slot(g, 'hamulec', { explode: [0, -0.15, 0] });
+  slot(g, 'hamulec', { explode: [0, 0.1, 0] });
   // oznakowanie (napisy i znaki) – położenia w data/res.json (wspólny moduł src/components/oznakowanie).
   // Znaki boczne są na środniku ostojnicy (y ≤ 1,095 – pod uchami zawiasów burt). Burty boczne
   // ich nie zasłaniają: zamknięte stoją nad ostojnicą (od y = 1,19), opuszczone obracają się

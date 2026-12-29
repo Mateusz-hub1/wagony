@@ -12,6 +12,9 @@ const SPEED = 5; // im większe, tym szybciej (wykładnicze dochodzenie do celu)
 export class Animator {
   constructor(root) {
     this.root = root;
+    // Uniesienie całego wagonu nad tor [m] (patrz neededLift): bieżące i docelowe
+    this.curLift = 0;
+    this.lift = 0;
   }
 
   // Wywoływane co klatkę. Zwraca true, gdy któraś część właśnie skończyła się zdejmować
@@ -19,6 +22,8 @@ export class Animator {
   update(dt) {
     const k = 1 - Math.exp(-dt * SPEED);
     let removalChanged = false;
+    this.curLift = approach(this.curLift, this.lift, k);
+    this.root.object.position.y = this.curLift;
     for (const n of walk(this.root)) {
       if (!n.parent) continue;
       const o = n.object, u = o.userData;
@@ -38,8 +43,12 @@ export class Animator {
     return removalChanged;
   }
 
+  // Od razu położenia końcowe, bez animacji
+  finish() { for (let i = 0; i < 3; i++) this.update(100); }
+
   // Czy coś się jeszcze rusza
   isMoving() {
+    if (Math.abs(this.curLift - this.lift) > 0.002) return true;
     for (const n of walk(this.root)) {
       if (!n.parent) continue;
       const u = n.object.userData;
@@ -48,6 +57,41 @@ export class Animator {
     }
     return false;
   }
+}
+
+// ---------- Tor (y = 0 to wierzch główki szyny) ----------
+// Części rozkładane w dół (zestaw kołowy, cylinder hamulcowy, zsuwnie…) nie mogą wejść w szyny i podkłady.
+// Zamiast skracać rozkładanie, unosimy cały wagon o tyle, ile brakuje – jak na podnośnikach.
+const RAIL_CLEARANCE = 0.03;
+
+// Najniższy punkt części (z podczęściami) w układzie sceny; Infinity, gdy nie ma siatek
+export function lowestPoint(node, skip = null) {
+  let y = Infinity;
+  for (const n of walk(node)) {
+    if (skip?.(n)) continue;
+    for (const m of n.meshes ?? []) y = Math.min(y, box.setFromObject(m).min.y);
+  }
+  return y;
+}
+const box = new THREE.Box3();
+
+// Zapamiętuje najniższy punkt każdej części w złożonym wagonie (wołane raz, zaraz po zbudowaniu modelu).
+// Koła dotykają szyn, a obrzeża są poniżej ich wierzchu – te części mogą zostać tak nisko jak w złożonym wagonie.
+export function rememberBase(root) {
+  root.object.updateMatrixWorld(true);
+  for (const n of walk(root)) n.baseLow = lowestPoint(n);
+}
+
+// O ile trzeba unieść wagon, żeby części bieżącego poziomu nie wchodziły w tor.
+// Wołać, gdy części stoją w położeniach końcowych, a wagon na wysokości 0.
+export function neededLift(focus, skip = null) {
+  let lift = 0;
+  for (const c of focus.children.length ? focus.children : [focus]) {
+    if (skip?.(c)) continue;
+    const low = lowestPoint(c, skip);
+    if (low !== Infinity) lift = Math.max(lift, Math.min(c.baseLow ?? RAIL_CLEARANCE, RAIL_CLEARANCE) - low);
+  }
+  return lift > 0.005 ? lift : 0;
 }
 
 function approach(cur, target, k) {

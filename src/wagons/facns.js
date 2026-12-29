@@ -66,12 +66,12 @@ export function buildFacns() {
   const g = part('facns');
   slot(g, 'pudlo', { explode: [0, 1.8, 0] });
   slot(g, 'ostoja', { explode: [0, 0.6, 0] });
-  slot(g, 'wyladunek', { explode: [0, -0.75, 0] });
+  slot(g, 'wyladunek', { explode: [0, -0.55, 0] });
   slot(g, 'wozek_1', { pos: [PIVOT_X, 0, 0], explode: [1.8, 0, 0] });
   slot(g, 'wozek_2', { pos: [-PIVOT_X, 0, 0], rot: [0, Math.PI, 0], explode: [-1.8, 0, 0] });
   slot(g, 'ciegla_zderzaki_1', { pos: [HALF_LEN, BUF_Y, 0], explode: [2.6, 0, 0] });
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
-  slot(g, 'hamulec', { explode: [0, -0.1, 0] });
+  slot(g, 'hamulec', { explode: [0, 0.1, 0] });
   slot(g, 'oznakowanie', {});
   return g;
 }

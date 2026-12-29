@@ -115,7 +115,7 @@ export function buildFalns() {
   slot(g, 'ciegla_zderzaki_1', { pos: [HALF_LEN, BUF_Y, 0], explode: [2.4, 0, 0] });
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.4, 0, 0] });
   // hamulec zespolony – układ elementów przesunięty przez "uklad" w data/falns.json
-  slot(g, 'hamulec', { explode: [0, -0.1, 0] });
+  slot(g, 'hamulec', { explode: [0, 0.1, 0] });
   // oznakowanie (napisy i znaki) – położenia znaków w data/falns.json (wspólny moduł src/components/oznakowanie).
   // Napisy boczne są na klapach (jedyne płaskie, pionowe pola poniżej 2 m), małe znaki – na ostojnicy pod wałem klap.
   slot(g, 'oznakowanie', {});

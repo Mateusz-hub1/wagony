@@ -113,7 +113,7 @@ export function buildRs() {
   slot(g, 'ciegla_zderzaki_1', { pos: [HALF_LEN, BUF_Y, 0], explode: [2.6, 0, 0] });
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
   // hamulec zespolony – układ elementów dopasowany przez "uklad" w data/rs.json
-  slot(g, 'hamulec', { explode: [0, -0.15, 0] });
+  slot(g, 'hamulec', { explode: [0, 0.1, 0] });
   // oznakowanie (napisy i znaki) – położenia w data/rs.json (wspólny moduł src/components/oznakowanie).
   // Znaki boczne na środniku ostojnicy między kieszeniami kłonic; znak kontrolny na burcie czołowej
   // (lico belki czołowej zajmują zderzaki, kieszenie kłonic czołowych i poręcze).

@@ -130,6 +130,15 @@ Odcisk (wierzchołki siatek i gniazda każdej części, budowane w Node) pokazuj
 
 Szybciej, bez przeglądarki: `node tools/overlaps-node.mjs <wagon> '*'` (wszystko otwarte; `PROFILE=mobile` – profil telefonu, `PAIR="a/b|c/d"` – które wierzchołki są wewnątrz). Ostateczny wynik – `tools/overlaps.sh`.
 
+`tools/overlaps.sh` sprawdza wagony złożone i otwarte. Rozłożone sprawdza osobny skrypt (bez przeglądarki, także w GitHub Actions):
+
+```
+node tools/explode-check.mjs            # wszystkie wagony: tor, koła na szynach, kolizje po rozłożeniu
+node tools/explode-check.mjs hbbins     # wybrane
+```
+
+Części rozkładane w dół nie wchodzą w tor, bo cały wagon unosi się o brakującą wysokość (`neededLift` w `src/engine/explode.js`).
+
 ## Budowa projektu
 
 - `index.html`, `src/main.js` – strona i start aplikacji,

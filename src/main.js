@@ -5,7 +5,7 @@ import { loadWagonList, loadWagonData, loadJSON, walk } from './engine/dataLoade
 import { buildModel, materialize } from './engine/partRegistry.js';
 import { perf, onNarrowChange } from './engine/device.js';
 import { Navigator } from './engine/navigator.js';
-import { Animator, setOpenRotation, applyCarrier, carrierOf, applyOpenAnim } from './engine/explode.js';
+import { Animator, setOpenRotation, applyCarrier, carrierOf, applyOpenAnim, rememberBase, neededLift } from './engine/explode.js';
 import { applyVisibility, applyHighlight } from './engine/visibility.js';
 import { Picker } from './engine/picking.js';
 import { TreeView } from './ui/tree.js';
@@ -157,7 +157,11 @@ function closeTransientUI() {
   document.body.classList.remove('tree-open');
   markings.hide();
   search.close?.();
-  current.nav.select(null);
+  // pokaz startuje zawsze ze złożonego wagonu: bez rozłożonych, otwartych, zdjętych i ukrytych części
+  // (scenariusz bierze położenia części z chwili startu, a animacja rozkładania jest w pokazie wstrzymana)
+  current.nav.reset();
+  current.animator.finish();
+  applyVisibility(current.nav);
 }
 
 // Część o ścieżce (bez nazwy wagonu na początku), np. "wozek_1/zestaw_1/maznica_1"
@@ -341,6 +345,7 @@ async function openWagon(w) {
     const lazy = perf.lazyDetails && (!q.has('debug') || q.has('lazy'));
     const model = await buildModel(root, mod.builders, { lazy });
     viewer.scene.add(model);
+    rememberBase(root); // najniższe punkty części w złożonym wagonie (rozkładanie nie może wejść w tor)
 
     const nav = new Navigator(root);
     const animator = new Animator(root);
@@ -408,6 +413,9 @@ function onChange(kind) {
   let deep = false;
   for (let n = nav.focus; n; n = n.parent) if (n.ukryjOtoczenie) deep = true;
   viewer.setTrackDim(deep);
+  // części rozłożone w dół nie mogą wejść w tor – cały wagon unosi się o brakującą wysokość
+  // (tor ukryty: zostaje bieżące uniesienie)
+  if (!deep) current.animator.lift = liftFor(nav);
   tree.update();
   toolbar.update();
   updateMarkingsButton();
@@ -563,10 +571,13 @@ function buildDetails() {
   }).catch((e) => console.error(e));
 }
 
-// Pudełko obejmujące część PO zakończeniu animacji (żeby kamera od razu leciała w dobre miejsce)
-function targetBox(node) {
+// Wykonuje fn, gdy wszystkie części stoją w położeniach KOŃCOWYCH (po animacji),
+// a wagon jest uniesiony o lift; potem przywraca bieżący stan animacji.
+function atRest(lift, fn) {
   const { root } = current;
   const saved = [];
+  const y = root.object.position.y;
+  root.object.position.y = lift;
   for (const n of walk(root)) {
     if (!n.parent) continue;
     const o = n.object, u = o.userData;
@@ -579,16 +590,31 @@ function targetBox(node) {
     applyCarrier(n, root, o);
   }
   root.object.updateMatrixWorld(true);
-  const box = new THREE.Box3();
-  for (const n of walk(node)) {
-    if (skip(n)) continue;
-    for (const m of n.meshes ?? []) box.expandByObject(m); // część jeszcze niezbudowana (leniwa) nie ma siatek
-  }
+  const result = fn();
   for (const [o, p, r] of saved) { o.position.copy(p); o.rotation.copy(r); }
+  root.object.position.y = y;
   // ruch wewnątrz części (onOpen) wraca do bieżącego stanu animacji
   for (const n of walk(root)) if (n.parent) applyOpenAnim(n, n.object.userData.curR);
   root.object.updateMatrixWorld(true);
-  return box;
+  return result;
+}
+
+// Uniesienie wagonu dla bieżącego poziomu (0, gdy wagon jest złożony)
+function liftFor(nav) {
+  if (nav.focus === nav.root && !nav.root.exploded) return 0;
+  return atRest(0, () => neededLift(nav.focus, skip));
+}
+
+// Pudełko obejmujące część PO zakończeniu animacji (żeby kamera od razu leciała w dobre miejsce)
+function targetBox(node) {
+  return atRest(current.animator.lift, () => {
+    const box = new THREE.Box3();
+    for (const n of walk(node)) {
+      if (skip(n)) continue;
+      for (const m of n.meshes ?? []) box.expandByObject(m); // część jeszcze niezbudowana (leniwa) nie ma siatek
+    }
+    return box;
+  });
 }
 function skip(n) {
   for (let p = n; p; p = p.parent) if (p.hidden || (p.removed && !p.object.userData.opens)) return true;

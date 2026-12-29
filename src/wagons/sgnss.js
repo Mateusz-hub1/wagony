@@ -131,7 +131,7 @@ export function buildSgnss() {
   slot(g, 'ciegla_zderzaki_1', { pos: [HALF_LEN, BUF_Y, 0], explode: [2.6, 0, 0] });
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
   // hamulec zespolony – układ elementów przesunięty przez "uklad" w data/sgnss.json
-  slot(g, 'hamulec', { explode: [0, -0.25, 0] });
+  slot(g, 'hamulec', { explode: [0, 0.25, 0] });
   // oznakowanie (napisy i znaki na ostojnicach i belkach czołowych) – położenia w data/sgnss.json
   slot(g, 'oznakowanie', {});
   return g;

@@ -89,7 +89,7 @@ export function buildHabbiins() {
   slot(g, 'wozek_2', { pos: [-PIVOT_X, 0, 0], rot: [0, Math.PI, 0], explode: [-1.8, 0, 0] });
   slot(g, 'ciegla_zderzaki_1', { pos: [HALF_LEN, BUF_Y, 0], explode: [2.6, 0, 0] });
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
-  slot(g, 'hamulec', { explode: [0, -0.15, 0] });
+  slot(g, 'hamulec', { explode: [0, 0.1, 0] });
   // prowadnice ścian: szyna jezdna dolna i prowadnica górna każdej strony
   slot(g, 'prowadnice_1', { explode: [0, 0, 0.9] });
   slot(g, 'prowadnice_2', { rot: [0, Math.PI, 0], explode: [0, 0, -0.9] });

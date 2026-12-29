@@ -81,7 +81,7 @@ export function buildRils() {
   // osłona przesuwna (plandeka na łukach) – gniazdo na wysokości góry prowadnic
   slot(g, 'oslona', { pos: [0, RAIL_TOP, 0], explode: [0, 1.6, 0] });
   // hamulec zespolony – układ elementów dopasowany przez "uklad" w data/rils.json
-  slot(g, 'hamulec', { explode: [0, -0.15, 0] });
+  slot(g, 'hamulec', { explode: [0, 0.1, 0] });
   // oznakowanie (napisy i znaki na środnikach ostojnic i belkach czołowych) – położenia w data/rils.json
   slot(g, 'oznakowanie', {});
   return g;

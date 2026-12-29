@@ -20,3 +20,6 @@ jobs:
           node-version: 24
       - name: Sprawdź dane i buildery
         run: node tools/check-data.mjs
+      # rozłożone wagony: nic nie wchodzi w tor ani w sąsiednią część (ok. pół minuty)
+      - name: Sprawdź rozkładanie
+        run: node tools/explode-check.mjs

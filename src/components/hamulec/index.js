@@ -18,13 +18,13 @@ export function buildAirBrake(node) {
   const [cx, cy, cz] = lay.cock;
   slot(g, 'zawor_rozrzadczy', { explode: [0, -0.45, 0.35] });
   slot(g, 'cylinder_hamulcowy', { pos: lay.cyl, explode: [0, -0.6, 0.25] });
-  slot(g, 'nastawiacz', { explode: [0, -0.5, 0.2] });
+  slot(g, 'nastawiacz', { explode: [0, -0.3, 0.1] });
   // przestawiacz ręczny – wagon z samoczynną regulacją siły hamowania pomija go ("bez" w JSON)
   if (hasPart(node, 'przestawiacz_prozny_ladowny')) slot(g, 'przestawiacz_prozny_ladowny', { explode: [0, -0.35, 0.55] });
   slot(g, 'luzownik', { explode: [0, -0.4, 0] });
   slot(g, 'zbiornik_pomocniczy', { explode: [0, -0.55, 0.5] });
   slot(g, 'przewod_glowny', { explode: [0, -0.15, 0] });
-  slot(g, 'rury_laczace', { explode: [0, -0.3, 0.1] });
+  slot(g, 'rury_laczace', { explode: [0, 0.15, 0.1] });
   slot(g, 'ciegla_hamulcowe', { explode: [0, -0.25, -0.2] });
   slot(g, 'kurek_koncowy_1', { pos: [cx, cy, cz], explode: [0.4, -0.15, 0] });
   slot(g, 'sprzeg_hamulcowy_1', { pos: [cx + 0.1, cy, cz], explode: [0.8, -0.25, 0] });

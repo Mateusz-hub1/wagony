@@ -71,11 +71,11 @@ export function buildFcs() {
   const g = part('fcs');
   slot(g, 'pudlo', { explode: [0, 1.8, 0] });
   slot(g, 'ostoja', { explode: [0, 0.6, 0] });
-  slot(g, 'wyladunek', { explode: [0, -0.75, 0] });
+  slot(g, 'wyladunek', { explode: [0, -0.45, 0] });
   slot(g, 'podwozie', {});
   slot(g, 'ciegla_zderzaki_1', { pos: [HALF_LEN, BUF_Y, 0], explode: [2.0, 0, 0] });
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.0, 0, 0] });
-  slot(g, 'hamulec', { explode: [0, -0.1, 0] });
+  slot(g, 'hamulec', { explode: [0, 0.1, 0] });
   slot(g, 'oznakowanie', {});
   return g;
 }

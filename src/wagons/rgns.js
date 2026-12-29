@@ -163,7 +163,7 @@ export function buildRgns() {
   slot(g, 'ciegla_zderzaki_1', { pos: [HALF_LEN, BUF_Y, 0], explode: [2.6, 0, 0] });
   slot(g, 'ciegla_zderzaki_2', { pos: [-HALF_LEN, BUF_Y, 0], rot: [0, Math.PI, 0], explode: [-2.6, 0, 0] });
   // hamulec zespolony – układ elementów przesunięty przez "uklad" w data/rgns.json
-  slot(g, 'hamulec', { explode: [0, -0.25, 0] });
+  slot(g, 'hamulec', { explode: [0, 0.1, 0] });
   // oznakowanie (napisy i znaki) – położenia w data/rgns.json (wspólny moduł src/components/oznakowanie).
   // Znaki boczne na środniku ostojnicy między kieszeniami kłonic (zaczepy kontenerowe są w podłodze,
   // nad ostojnicą – nie zasłaniają napisów); znak kontrolny na burcie czołowej (lico belki
